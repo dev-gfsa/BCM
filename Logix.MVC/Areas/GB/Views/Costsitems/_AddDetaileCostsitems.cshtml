@@ -1,0 +1,227 @@
+﻿@using Logix.Application.DTOs.ACC
+@using Logix.Application.DTOs.GB
+@using Logix.MVC.ViewModels
+@inject ILocalizationService localization
+@inject ISessionHelper session
+@model BudgTransactionDetaileDto
+@{
+
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+    var errorHelper = ViewData["ERRORS"] as ErrorsHelper;
+    var Detailes = session.GetData<List<BudgTransactionDetaileDto>>(SessionKeys.CostsitemsAdd);
+}
+
+<div class='widget-box operations-box'>
+    <div class="widget-header">
+        <span class='widget-title'>
+            @localization.GetCoreResource("Detailes")
+        </span>
+    </div>
+    <div class="widget-body">
+        <div class="widget-main">
+            @if (TempData.ContainsKey("testError"))
+            {
+                <div class="alert alert-danger" role="alert">
+                    <strong>@TempData["testError"]</strong>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+            <form asp-controller="InitialCredits" id="addDetaileForm" asp-action="DetaileAdd" method="post" enctype="multipart/form-data" class="multi-inputs small-inputs many">
+
+                <div class="input-container span3">
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="AccGroupId">
+                        </label>
+                        <span asp-validation-for="AccGroupId" class="text-danger"></span>
+                    </div>
+                    <select asp-for="AccGroupId" ID="Item-selected-AccGroupId" asp-items="@ddlHelper.GetSelectList("ddGroupList")">
+                    </select>
+                </div>
+                <div class="input-container span6">
+                    <label asp-for="AccAccountCode">
+
+                    </label>
+                    <span asp-validation-for="AccAccountCode" class="text-danger"></span>
+
+                    <div class="two-inputs">
+                        <input asp-for="AccAccountCode" name="AccAccountCode" id="Sub-popup-id" />
+                        <input asp-for="AccAccountName" name="AccAccountName" readonly="readonly" id="Sub-popup-name" placeholder="@localization.GetAccResource("itemsNameAr")" />
+                    </div>
+                </div>
+                <div class="input-container span6">
+                    <label asp-for="CostCenterCode">
+
+                    </label>
+                    <div class="two-inputs">
+                        <input asp-for="CostCenterCode" name="CostCenterCode" id="costcenter-popup-id" />
+                        <input asp-for="CostCenterName" name="CostCenterName" readonly="readonly" id="costcenter-popup-name" placeholder="@localization.GetAccResource("Cc_Name")" />
+                    </div>
+                </div>
+
+
+                <div class="input-container span3">
+
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="Value"> </label>
+                        <span class="text-danger" asp-validation-for="Value"></span>
+                    </div>
+                    <input asp-for="Value">
+                </div>
+
+
+                <div class="input-container ">
+                    <button id="refreshButtonx00" form="addDetaileForm" class="btn purple" style="width:120px ">@localization.GetCommonResource("add")</button>
+
+                </div>
+
+                @*                <div class="text-danger" asp-validation-summary="All"></div>
+                *@
+            </form>
+
+            <div id="show-details-view" class="full-input">
+                @if (Detailes != null && Detailes.Any())
+                {
+
+
+
+
+                    <table id="uploaded-Detaile-table" class="table table-striped table-bordered">
+                        <thead>
+                            <tr class="thead">
+                                <th>الرقم</th>
+                                <th>@localization.GetAccResource("items_No")</th>
+                                <th>@localization.GetAccResource("itemsNameAr")</th>
+                                <th>@localization.GetAccResource("Cc_No")</th>
+                                <th>@localization.GetAccResource("Cc_Name")</th>
+                                <th> @localization.GetAccResource("AmountCertified")</th>
+                                <th>@localization.GetAccResource("transactions")</th>
+
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @{
+                                decimal? SumValue = 0;
+
+
+                            }
+                            @foreach (var item in Detailes)
+                            {
+                                SumValue += item.Value;
+                                <tr>
+                                    <td> @item.IncreasId</td>
+                                    <td> @item.AccAccountCode</td>
+                                    <td> @item.AccAccountName</td>
+                                    <td> @item.CostCenterCode</td>
+                                    <td> @item.CostCenterName</td>
+                                    <td> @item.Value </td>
+
+                                    <td>
+                                        <button data-detailNo="@item.IncreasId" class="btn btn-mini btn-danger deleteDetails" title="حذف">
+                                            <i class="icon-trash bigger-120"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+
+                        @if (Detailes != null && Detailes.Any())
+                        {
+                            <tfoot style="background-color: #FFFFCC;">
+                                <tr>
+                                    <td style="text-align: center;"> </td>
+                                    <td style="text-align: center;"> </td>
+                                    <td style="text-align: center;"> </td>
+                                    <td style="text-align: center;"> </td>
+                                    <td style="text-align: center;"> الاجمالي  </td>
+                                    <td style="text-align: center;"><span>@SumValue</span></td>
+                                    <td style="text-align: center;"> </td>
+                                </tr>
+                            </tfoot>
+                        }
+                    </table>
+                }
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+
+@await Html.PartialAsync("PopUps/CostCenters/_CostCentersPopUp", new List<AccCostCenteHelpVw>())
+@await Html.PartialAsync("PopUps/Accounts/_SubitemsPopUp", new List<AccAccountsSubHelpeVw>())
+
+
+<script>
+    $(document).ready(function () {
+
+        $('#addDetaileForm').submit(function (event) {
+            console.log("===========rrrefresh=============")
+            event.preventDefault(); // Prevent the form from submitting normally
+            var frm = $('#addDetaileForm');
+            // Construct the FormData object
+            var formData = new FormData(frm[0]);
+            //const formData = $(this).serialize();
+            console.log("---formData: ", formData);
+            // Submit the request using AJAX
+            $('#show-details-loading-indicator').show(); // Show the spinner when the button is clicked
+            // $('#add-details-view').html('');
+
+            $.ajax({
+                url: '/GB/Costsitems/DetaileAdd',
+                type: 'POST',
+                dataType: 'html',
+                data: formData,
+                contentType: false,
+                processData: false,
+                success: function (data) {
+                    $('#add-details-view').html(data); // Update the page with the retrieved data
+                    $('#show-details-loading-indicator').hide(); // Hide the spinner once the request is complete
+                    //$('#Sub-popup-id').val('');
+                    //$('#Sub-popup-name').val('');
+                    //$('#costcenter-popup-id').val('');
+                    //$('#costcenter-popup-name').val('');
+                    //$('#detail-DateGregorian').val('');
+                    //$('#Credit').val('');
+                    // $('#show-details-view').html(data); // Update the page with the retrieved data
+
+                },
+                error: function () {
+                    alert('An error occurred while retrieving data.'); // Handle errors
+                    $('#show-details-loading-indicator').hide(); // Hide the spinner on error as well
+                }
+            });
+        });
+
+
+        //-------------------- this is for show details partial view -----------------------------
+
+        // ====================== delete detail function =============================================================
+        $('button.deleteDetails').click(function (event) {
+            var detailNo = $(this).data('detailno');
+            console.log("---Details Data: ", detailNo);
+            console.log("---this Data: ", this);
+            console.log("---event Data: ", event);
+            $('#show-details-loading-indicator').show(); // Show the spinner when the button is clicked
+            $('#show-details-view').html('');
+
+            $.ajax({
+                url: '/Gb/Costsitems/DetaileDelete/' + detailNo,
+                type: 'GET',
+                dataType: 'html',
+                //data: formData,
+                contentType: false,
+                processData: false,
+                success: function (data) {
+                    $('#show-details-view').html(data); // Update the page with the retrieved data
+                    $('#show-details-loading-indicator').hide(); // Hide the spinner once the request is complete
+                },
+                error: function () {
+                    alert('An error occurred while retrieving data.'); // Handle errors
+                    $('#show-details-loading-indicator').hide(); // Hide the spinner on error as well
+                }
+            });
+        });
+
+    });
+</script>

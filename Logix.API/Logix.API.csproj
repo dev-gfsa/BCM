@@ -1,0 +1,114 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RunAnalyzersDuringBuild>False</RunAnalyzersDuringBuild>
+    <RunAnalyzersDuringLiveAnalysis>False</RunAnalyzersDuringLiveAnalysis>
+    <EnableNETAnalyzers>False</EnableNETAnalyzers>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="Services\**" />
+    <Content Remove="Services\**" />
+    <EmbeddedResource Remove="Services\**" />
+    <None Remove="Services\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="Controllers\FilesController.cs" />
+    <Compile Remove="Controllers\Main\AnnouncementApiController.cs" />
+    <Compile Remove="Controllers\Main\AutoCompleteApiController.cs" />
+    <Compile Remove="Controllers\Main\CrmEmailTemplateAttachController.cs" />
+    <Compile Remove="Controllers\Main\CustomReportController.cs" />
+    <Compile Remove="Controllers\Main\InvestBranchController.cs" />
+    <Compile Remove="Controllers\Main\PERMISSIONACCTransfer.cs" />
+    <Compile Remove="Controllers\Main\PopupApiController.cs" />
+    <Compile Remove="Controllers\Main\SysCurrencyController.cs" />
+    <Compile Remove="Controllers\Main\SysCustomerGroupAccountController.cs" />
+    <Compile Remove="Controllers\Main\SysCustomerGroupController.cs" />
+    <Compile Remove="Controllers\Main\SysDynamicAttributeController.cs" />
+    <Compile Remove="Controllers\Main\SysExchangeRateController.cs" />
+    <Compile Remove="Controllers\Main\SysFormsController.cs" />
+    <Compile Remove="Controllers\Main\SysLicenseController.cs" />
+    <Compile Remove="Controllers\Main\SysLookupCategoryController.cs" />
+    <Compile Remove="Controllers\Main\SysLookupDataController.cs" />
+    <Compile Remove="Controllers\Main\SysPoliciesProcedureController.cs" />
+    <Compile Remove="Controllers\Main\SysSystemsApiController.cs" />
+    <Compile Remove="Controllers\Main\SysTemplateController.cs" />
+    <Compile Remove="Controllers\Main\SysUserLogTimeController.cs" />
+    <Compile Remove="Controllers\TestApiController.cs" />
+    <Compile Remove="Extentions\ViewDataExtensions.cs" />
+    <Compile Remove="Filters\ModifyDecimalInputsAttribute.cs" />
+    <Compile Remove="Filters\TrackingModelBinder.cs" />
+    <Compile Remove="Helpers\ExceptionsHelper.cs" />
+    <Compile Remove="Helpers\IEmailServiceHelper.cs" />
+    <Compile Remove="Helpers\IEncryptionHelper.cs" />
+    <Compile Remove="Helpers\IFilesHelper.cs" />
+    <Compile Remove="Helpers\IWorkflowSendHelper.cs" />
+    <Compile Remove="Helpers\MessagesHelper.cs" />
+    <Compile Remove="Helpers\QRHelper.cs" />
+    <Compile Remove="ViewComponents\CustomerContactsViewComponent.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Autofac" Version="7.0.1" />
+    <PackageReference Include="Autofac.Extensions.DependencyInjection" Version="8.0.0" />
+    <PackageReference Include="Dapper" Version="2.1.35" />
+    <PackageReference Include="DevExpress.AspNetCore.Core" Version="22.2.4" />
+    <PackageReference Include="DevExpress.AspNetCore.Reporting" Version="22.2.4" />
+    <PackageReference Include="DinkToPdf" Version="1.0.8" />
+    <PackageReference Include="itext7.bouncy-castle-adapter" Version="8.0.3" />
+    <PackageReference Include="LibWkHtmlToX-32" Version="0.12.6.1" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="6.0.10" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="6.0.10">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="QuestPDF" Version="2023.12.5" />
+    <PackageReference Include="Serilog.AspNetCore" Version="9.0.0" />
+    <PackageReference Include="Serilog.Sinks.MSSqlServer" Version="8.1.0" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.2.3" />
+    <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="6.35.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Logix.Domain\Logix.Domain.csproj" />
+    <ProjectReference Include="..\Logix.Infrastructure\Logix.Infrastructure.csproj" />
+   
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="Resources\SharedResources.Designer.cs">
+      <DependentUpon>SharedResources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Update="Resources\SharedResources.resx">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <LastGenOutput>SharedResources.Designer.cs</LastGenOutput>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Filters\" />
+    <Folder Include="ViewComponents\" />
+    <Folder Include="wwwroot\Documents\AssetFiles\" />
+    <Folder Include="wwwroot\images\imagesprofile\" />
+    <Folder Include="wwwroot\images\users\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Update="appsettings.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+  </ItemGroup>
+
+</Project>

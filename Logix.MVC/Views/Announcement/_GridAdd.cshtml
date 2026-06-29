@@ -1,0 +1,86 @@
+﻿@using Logix.MVC.Controllers
+@model List<MyModel>
+
+@{
+    ViewBag.Title = "Grid Add View";
+}
+
+<h2 class="text-center">TEST GRID ADD ROWS</h2>
+
+<button id="addRowButton">Add Row</button>
+
+<form id="gridForm">
+    <table id="grid">
+        <tr>
+            <th>Property 1</th>
+            <th>Property 2</th>
+            <th>Property 3</th>
+            <th>Property 4</th>
+            <th>Action</th>
+        </tr>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td><input type="text" name="Property1" /></td>
+                <td><input type="text" name="Property2" /></td>
+                <td><input type="text" name="Property3" /></td>
+                <td><input type="text" name="Property4" /></td>
+                <td><button class="deleteRowButton">Delete</button></td>
+            </tr>
+        }
+    </table>
+    <button type="submit">Submit</button>
+</form>
+
+<script>
+    $(document).ready(function () {
+        var defaultRowCount = 3;
+
+        // Add default rows
+        for (var i = 0; i < defaultRowCount; i++) {
+            addRow();
+        }
+
+        // Event handler for adding a new row
+        $('#addRowButton').click(function () {
+            addRow();
+        });
+
+        // Event handler for deleting a row
+        $(document).on('click', '.deleteRowButton', function () {
+            $(this).closest('tr').remove();
+        });
+
+        // Event handler for form submission
+        $('#gridForm').submit(function (e) {
+            e.preventDefault(); // Prevent default form submission
+
+            var formData = $(this).serializeArray();
+            console.log(formData); // You can process the form data here or send it to the server
+
+            // Example: Send data to server using AJAX
+            $.ajax({
+                url: '/YourController/YourAction',
+                type: 'POST',
+                data: formData,
+                success: function (response) {
+                    // Handle success response from the server
+                },
+                error: function (xhr, status, error) {
+                    // Handle error response from the server
+                }
+            });
+        });
+
+        // Function to add a new row to the grid
+        function addRow() {
+            var newRow = $('<tr></tr>');
+            var cells = $('#grid tr')[0].cells;
+            for (var i = 0; i < cells.length - 1; i++) {
+                newRow.append('<td><input type="text" name="Property' + (i + 1) + '" /></td>');
+            }
+            newRow.append('<td><button class="deleteRowButton">Delete</button></td>');
+            $('#grid').append(newRow);
+        }
+    });
+</script>

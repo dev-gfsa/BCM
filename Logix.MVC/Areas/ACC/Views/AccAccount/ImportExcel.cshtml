@@ -1,0 +1,120 @@
+﻿@using Logix.Application.DTOs.GB;
+@using Logix.Infrastructure.Localization;
+@model AccAccountDto
+@inject IPermissionHelper permission
+@inject ILocalizationService localization
+@{
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+
+    var errorHelper = ViewData["ERRORS"] as ErrorsHelper;
+}
+
+<div class="widget-box operations-box">
+    <div class="widget-body">
+        <div class="widget-main">
+            <div>
+                @if (TempData.ContainsKey("error"))
+                {
+                    <div class="alert-danger">@TempData["error"]</div>
+                }
+                @if (TempData.ContainsKey("attention"))
+                {
+                    <div class="alert alert-warning">
+                        @TempData["attention"]
+                    </div>
+                }
+                @if (TempData.ContainsKey("msg"))
+                {
+                    <div class="alert-success">@TempData["msg"]</div>
+                }
+            </div>
+            <form id="myForm" asp-action="ImportExcel" method="post" enctype="multipart/form-data" class="multi-inputs second-form">
+                <div class="input-container">
+
+                    <label for="ccFile">
+                        ملف الاكسل
+
+                    </label>
+
+                    <input type="file" name="ccFile" id="ccFile">
+                </div>
+
+                <div class="buttons-container">
+                    <div class="buttons">
+                        <button id="showData" type="button" class="btn purple">@localization.GetCommonResource("رفع الملف")</button>
+                        <button type="submit" id="submit" class="btn purple">@localization.GetCommonResource("add")</button>
+                    </div>
+                </div>
+
+
+            </form>
+
+            <div class="text-danger" asp-validation-summary="All"></div>
+
+        </div>
+    </div>
+</div>
+<div id="popUpRes" class="table-container">
+</div>
+
+<div id="search-loading-indicator" class="spinner-border text-primary text-center" role="status">
+    <span class="visually-hidden">Loading...</span>
+</div>
+@section scripts {
+    <script>
+        $(document).ready(function () {
+
+            //====================== begin ===================
+            $('#showData').click(function (e) {
+                console.log("===========rrrefresh=============")
+                //e.preventDefault(); // Prevent the form from submitting normally
+                var frm = $('#myForm');
+                // Construct the FormData object
+                var formData = new FormData(frm[0]);
+
+                // Submit the request using AJAX
+                $('#loading-indicator').show(); // Show the spinner when the button is clicked
+                $('#popUpRes').html('');
+
+                $.ajax({
+                    url: '/ACC/AccAccount/ShowData',
+                    type: 'POST',
+                    dataType: 'html',
+                    data: formData,
+                    contentType: false,
+                    processData: false,
+                    success: function (data) {
+                        $('#popUpRes').html(data); // Update the page with the retrieved data
+                        $('#loading-indicator').hide(); // Hide the spinner once the request is complete
+                
+                    },
+                    error: function () {
+                        alert('An error occurred while retrieving data.'); // Handle errors
+                        $('#loading-indicator').hide(); // Hide the spinner on error as well
+                    }
+                });
+            });
+            //====================== end ===================
+
+        });
+    </script>
+    <script>
+        // Assume you have a button with an ID "submitButton" to trigger the AJAX request
+        document.getElementById("submit").addEventListener("click", function () {
+            var models = @Html.Raw(Json.Serialize(Model));
+
+            $.ajax({
+                url: '/AccAccount/ImportExcel',
+                type: 'POST',
+                data: JSON.stringify(models),
+                contentType: 'application/json',
+                success: function (response) {
+                    // Handle the response from the controller
+                },
+                error: function (xhr, status, error) {
+                    // Handle errors
+                }
+            });
+        });
+    </script>
+}

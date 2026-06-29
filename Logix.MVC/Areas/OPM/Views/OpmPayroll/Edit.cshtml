@@ -1,0 +1,369 @@
+﻿@using Logix.Application.DTOs.ACC;
+@using Logix.Application.DTOs.HR;
+@using Logix.Application.DTOs.OPM;
+@using Logix.Infrastructure.Localization;
+@model OPMPayrollVm
+
+@inject IPermissionHelper permission
+@inject ILocalizationService localization
+@inject ISessionHelper session
+@{
+    var errorHelper = ViewData["ERRORS"] as ErrorsHelper;
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+    ViewData["Title"] = @localization.GetHrResource("ViewMonthlyPayroll");
+
+
+
+
+}
+<div class="widget-box operations-box">
+    <div class="widget-header">
+        <span class="widget-title">
+            @localization.GetHrResource("ViewMonthlyPayroll")
+        </span>
+        <div class="buttons">
+
+            <div class="btn-group">
+                <a asp-action="PrintِEdit" asp-route-encId="@EncryptionHelper.Encrypt(@Model.OPMPayrollDto.MsId)" target="_blank" ID="btnPrint" class="btn purple">
+                    <i class="icon-print"></i>
+                    @localization.GetCommonResource("print")
+                </a>
+            </div>
+
+        </div>
+    </div>
+    <div class="widget-body">
+
+
+        <div class="widget-main">
+            @if (TempData.ContainsKey("EmpError"))
+            {
+                <div class="alert alert-danger" role="alert">
+                    <strong>@TempData["EmpError"]</strong>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+            <form id="main-add-form" asp-action="PayrollAdd" method="post" class="multi-inputs">
+                <div class="input-container">
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="OPMPayrollDto.BranchId">
+
+                        </label>
+                    </div>
+                    <select name="OPMPayrollDto.BranchId" disabled ID="BranchId" asp-items="@ddlHelper.GetSelectList("DDLBranches")"></select>
+                </div>
+                <div class="input-container">
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="OPMPayrollDto.FacilityId">
+
+                        </label>
+                    </div>
+                    <select name="OPMPayrollDto.FacilityId" disabled ID="FacilityId" asp-items="@ddlHelper.GetSelectList("ddFacilityList")"></select>
+                </div>
+
+
+                <div class="input-container">
+
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="OPMPayrollDto.FinancelYear">
+                        </label>
+                    </div>
+                    <select name="OPMPayrollDto.FinancelYear" disabled asp-items="@ddlHelper.GetSelectList("DrpFinYear")">
+                    </select>
+                </div>
+                <div class="input-container">
+
+                    <label asp-for="OPMPayrollDto.MsMonth">
+
+
+                    </label>
+                    <select name="OPMPayrollDto.MsMonth" disabled asp-items="@ddlHelper.GetSelectList("DrpMonth")">
+                    </select>
+                </div>
+              
+                <div class="input-container">
+                    <label asp-for="OPMPayrollDto.StartDate">
+
+                    </label>
+                    <input name="OPMPayrollDto.StartDate" readonly="readonly" asp-for="OPMPayrollDto.StartDate" class="popupDatepicker">
+                </div>
+                <div class="input-container">
+                    <label asp-for="OPMPayrollDto.EndDate">
+
+                    </label>
+                    <input name="EndDate" asp-for="OPMPayrollDto.EndDate" readonly="readonly" class="popupDatepicker">
+                </div>
+             
+
+               
+              
+
+            
+
+                <br />
+                <br />
+             
+
+                <div class="input-container  span4">
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="OPMPayrollDto.MsTitle">
+                        </label>
+                    </div>
+                    <input asp-for="OPMPayrollDto.MsTitle" readonly="readonly" id="MsTitle" />
+
+                </div>
+               
+            </form>
+        </div>
+    </div>
+    
+    @await Html.PartialAsync("PopUps/Contracts/_ContractsPopUp", new List<OpmContractDto>())
+
+
+
+</div>
+<div class="widget-box operations-box">
+    <div class="widget-header">
+        <span class="widget-title">
+        </span>
+        <div class="btn-group">
+        </div>
+    </div>
+    <div class="widget-body">
+
+
+        <div class="widget-main">
+          
+                @if (Model.Children2 != null && Model.Children2.Any())
+                {
+
+                    <table id="custom-table" class="table table-striped table-bordered table-hover" style="width:99%;border-collapse:collapse;">
+                        <thead>
+                            <tr class="thead">
+
+                                <th scope="col">@localization.GetHrResource("EmpNo") </th>
+                                <th scope="col">@localization.GetHrResource("EmpName") </th>
+                            <th scope="col">@localization.GetHrResource("JobName") </th>
+
+                                <th scope="col">@localization.GetPMResource("ContractNo") </th>
+                                @* <th scope="col">@localization.GetHrResource("LocationProject") </th>*@
+                                <th scope="col">@localization.GetHrResource("OvertimeHours") </th>
+                                <th scope="col">@localization.GetHrResource("Overtime") </th>
+                                <th scope="col">@localization.GetHrResource("BasicSalary") </th>
+                                <th scope="col">@localization.GetHrResource("Attendance") </th>
+                                <th scope="col">@localization.GetHrResource("Absences") </th>
+                                <th scope="col">@localization.GetHrResource("AbsenceDeduction") </th>
+                                <th scope="col">@localization.GetHrResource("DelayDeduction") </th>
+                                <th scope="col">@localization.GetHrResource("Net") </th>
+
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @{
+                                decimal? SumNet = 0;
+                                decimal? SumDelay = 0;
+                                decimal? SumAbsence = 0;
+                                decimal? SumCntAbsence = 0;
+                                decimal? SumCountDayWork = 0;
+                                decimal? SumSalary = 0;
+                                decimal? SumHOverTime = 0;
+                                decimal? SumOverTime = 0;
+
+
+
+
+                            }
+                            @for (int i = 0; i < Model.Children2.Count(); i++)
+                            {
+                                SumNet += Model.Children2[i].Net;
+                                SumDelay += Model.Children2[i].Delay;
+                                SumAbsence += Model.Children2[i].Absence;
+                                SumCntAbsence += Model.Children2[i].CntAbsence;
+                                SumCountDayWork += Model.Children2[i].CountDayWork;
+                                SumSalary += Model.Children2[i].Salary;
+                                SumHOverTime += Model.Children2[i].HOverTime;
+                                SumOverTime += Model.Children2[i].OverTime;
+                                <tr>
+
+                                    <td>@Model.Children2[i].EmpCode</td>
+                                    <td>
+                                        <input hidden readonly="readonly" asp-for="Children2[i].ItemsId" />
+                                        <input hidden readonly="readonly" asp-for="Children2[i].BankId" />
+                                        @if (session.Language == 1)
+                                        {
+                                            @Model.Children2[i].EmpName
+                                        }
+                                        else
+                                        {
+                                            @Model.Children2[i].EmpName
+                                        }
+                                    </td>
+                                <td>
+                                    <input hidden readonly="readonly" asp-for="Children2[i].JobId" />
+
+                                    @if (session.Language == 1)
+                                    {
+                                        <input hidden readonly="readonly" asp-for="Children2[i].CatName" />
+
+                                        @Model.Children2[i].CatName
+                                    }
+                                    else
+                                    {
+                                        <input hidden readonly="readonly" asp-for="Children2[i].CatName2" />
+                                        @Model.Children2[i].CatName2
+                                    }
+                                </td>
+                                    <td>
+                                        <input hidden readonly="readonly" asp-for="Children2[i].EmpId" />
+                                        <input hidden readonly="readonly" asp-for="Children2[i].ContractId" />
+                                        <input hidden readonly="readonly" asp-for="Children2[i].EmpAccountNo" />
+                                        @Model.Children2[i].ContractCode
+                                    </td>
+                                    @*  <td>
+                            <input hidden readonly="readonly" asp-for="Children2[i].LocationName" />
+                            @if (session.Language == 1)
+                            {
+                            @Model.Children2[i].LocationName
+                            }
+                            else
+                            {
+                            @Model.Children2[i].LocationName2
+                            }
+                            </td>*@
+                                    <td>
+                                        <input hidden readonly="readonly" asp-for="Children2[i].HOverTime" />
+                                        @Model.Children2[i].HOverTime
+                                    </td>
+                                    <td>
+                                        <input hidden readonly="readonly" asp-for="Children2[i].HOverPrice" />
+                                        <input hidden readonly="readonly" asp-for="Children2[i].OverTime" />
+                                        @Model.Children2[i].OverTime
+                                    </td>
+                                    <td>
+                                        <input hidden readonly="readonly" asp-for="Children2[i].LocationId" />
+
+                                        <input hidden readonly="readonly" asp-for="Children2[i].Salary" />
+                                        @Model.Children2[i].Salary
+                                    </td>
+                                    <td>
+                                        <input hidden readonly="readonly" asp-for="Children2[i].CountDayWork" />
+                                        @Model.Children2[i].CountDayWork
+                                    </td>
+                                    <td>
+                                        <input hidden readonly="readonly" asp-for="Children2[i].Absenceprice" />
+                                        <input hidden readonly="readonly" asp-for="Children2[i].CntAbsence" />
+                                        @Model.Children2[i].CntAbsence
+                                    </td>
+                                    <td>
+                                        <input hidden readonly="readonly" asp-for="Children2[i].Absence" />
+                                        @Model.Children2[i].Absence
+                                    </td>
+                                    <td>
+                                        <input hidden readonly="readonly" asp-for="Children2[i].Delay" />
+                                        @Model.Children2[i].Delay
+                                    </td>
+                                    <td>
+                                        <input hidden readonly="readonly" asp-for="Children2[i].Net" />
+                                        @Model.Children2[i].Net
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                        <tfoot style="background-color: #FFFFCC;">
+                            <tr>
+
+                                <td style="text-align: center;"> </td>
+                                <td style="text-align: center;"> </td>
+                            <td style="text-align: center;"> </td>
+
+                                <td style="text-align: center;"> الاجمالي  </td>
+                                <td style="text-align: center;">
+                                    @SumHOverTime
+                                </td>
+                                <td style="text-align: center;">
+
+
+                                    @SumOverTime
+                                </td>
+                                <td style="text-align: center;">
+                                    @SumSalary
+                                </td>
+                                <td style="text-align: center;">
+                                    @SumCountDayWork
+                                </td>
+
+                                <td style="text-align: center;">
+                                    @SumCntAbsence
+                                </td>
+                                <td style="text-align:center;">
+                                    @SumAbsence
+                                </td>
+
+                                <td style="text-align: center;">
+                                    @SumDelay
+                                </td>
+                                <td style="text-align: center;">
+                                    @SumNet
+                                </td>
+
+                            </tr>
+                        </tfoot>
+                    </table>
+                }
+         
+        </div>
+    </div>
+    @await Html.PartialAsync("_EditFiles",133)
+
+</div>
+
+@section scripts {
+    <script>
+        $(document).ready(function () {
+            $('#send-main-form-btn').click(function () {
+                console.log("=== send-main-form-btn btn clicked");
+                var form = $('#main-add-form');
+                console.log("--- form: ", form);
+                form.submit();
+            });
+
+            $('#contract-popup-id').on('contractCodeChange', function (event) {
+                fillLocation();
+            });
+
+            $('#contract-popup-name').on('contractNameChange', function (event) {
+                fillLocation();
+            });
+
+            function fillLocation() {
+                var contractCode = $('#contract-popup-id').val();
+
+                $.ajax({
+                    url: '/OPM/OpmPayroll/FillLocations',
+                    type: 'GET',
+                    data: { contractCode: contractCode },
+                    success: function (response) {
+                        $('#NewContractLocationId').empty();
+                        $.each(response.locations, function (index, location) {
+                            $('#NewContractLocationId').append($('<option></option>').val(location.value).text(location.text));
+                        });
+
+                    },
+                    error: function () {
+                        alert('error');
+                    }
+                });
+            }
+        });
+    </script>
+    <script>
+        // wwwroot/js/genericScript.js// تم نقل دالة تأكيد الحذف و دالة ارسال الفورم للاكسل الى ملف جافاسكريب فيه الدوال العامه
+
+        $(document).ready(function () {
+
+        });
+
+
+
+    </script>
+    }

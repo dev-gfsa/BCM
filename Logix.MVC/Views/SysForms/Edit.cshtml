@@ -1,0 +1,88 @@
+﻿@model SysFormEditDto
+@inject ILocalizationService localization
+@inject ISessionHelper session
+@{
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+    var errorHelper = ViewData["ERRORS"] as ErrorsHelper;
+}
+@{
+    ViewData["Title"] = @localization.GetMainResource("EditForm");
+}
+<div class="widget-box operations-box">
+    <div class="widget-header">
+        <span class="widget-title">
+            @localization.GetMainResource("EditForm")
+        </span>
+        <span class="widget-toolbar">
+            <a href="#" data-action="collapse">
+                <i class="icon-chevron-up"></i>
+            </a>
+
+            <a href="#" data-action="close">
+                <i class="icon-remove"></i>
+            </a>
+        </span>
+    </div>
+    <div class="widget-body">
+        <div class="widget-main">
+            <form asp-action="Edit" method="post" class="multi-inputs" enctype="multipart/form-data">
+                <input asp-for="Id" hidden />
+                <input asp-for="Url" hidden />
+                <div class="input-container">
+                    <label>
+                        @localization.GetCommonResource("ar_name")
+                        @if (errorHelper.HasError("Name1"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                    </label>
+                    <input asp-for="Name1">
+                </div>
+
+                <div class="input-container">
+                    <label>
+                        @localization.GetCommonResource("en_name")
+                    </label>
+                    <input asp-for="Name2">
+                </div>
+
+                <div class="input-container">
+                    <label>
+                        @localization.GetMainResource("System")
+                        @if (errorHelper.HasError("SystemId"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                    </label>
+                    <select asp-for="SystemId" asp-items="@ddlHelper.GetSelectList("ddSystemsList")"></select>
+                </div>
+
+                <div class="input-container">
+                    <label>
+                        @localization.GetMainResource("Path")
+                    </label>
+                    <input asp-for="FileUploaded" type="file" />
+                </div>
+
+                @if (!string.IsNullOrEmpty(Model.Url))
+                {
+                    <div class="input-container">
+                        <label>
+                            
+                        </label>
+                        <a href="~/@Model.Url" target="_blank">@localization.GetMainResource("FormLink")</a>
+                    </div>
+                }
+
+                <div class="buttons-container">
+                    <div class="buttons">
+                        <button type="submit" class="btn purple">
+                            @localization.GetCommonResource("save")
+                        </button>
+                    </div>
+                </div>
+            </form>
+            <div class="text-danger" asp-validation-summary="All"></div>
+        </div>
+    </div>
+</div>

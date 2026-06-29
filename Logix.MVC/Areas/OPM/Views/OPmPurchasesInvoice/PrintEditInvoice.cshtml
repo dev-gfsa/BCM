@@ -1,0 +1,209 @@
+﻿@using Logix.Application.DTOs.PUR
+@{
+    Layout = null;
+    ViewData["Title"] = "فاتورة المشتريات";
+}
+@model PrintPURInvoiceVM
+@inject ILocalizationService localization
+<!DOCTYPE html>
+<html dir="rtl" lang="en" dark="false">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="~/v2/css/all.min.css">
+    <link rel="stylesheet" href="~/v2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="~/v2/css/jquery-ui.min.css">
+    <link rel="stylesheet" href="~/v2/css/fonts.css">
+    <link rel="stylesheet" href="~/v2/css/general.css">
+    <link rel="stylesheet" href="~/v2/css/core.css">
+
+    <style>
+        .right {
+            text-align: right;
+        }
+
+        .center {
+            text-align: center;
+        }
+
+        .left {
+            text-align: left;
+        }
+    </style>
+</head>
+<body style="font-weight:bold;">
+    <div class="main-content">
+        <div class="container-fluid content-wrapper p-md-4 px-2 py-4">
+            <div class="widget-box">
+                <div class="widget-body">
+                    <div class="widget-main">
+                        <table class="table table-striped table-hover" style="width:99%;border-collapse:collapse;border: 1px solid lightgray;">
+                            <tr>
+                                <td class="right">
+                                    <img src="~/AllFiles/@Model.FacilityLogo" width="200px" height="120px" alt="شعار الشركة" />
+
+                                </td>
+                                <td class="center">
+                                    <span class="center" style="font-size:larger;">فاتورة المشتريات</span><br />
+                                    <span class="center" style="font-size:larger;">Bill</span>
+                                </td>
+                                <td class="left">
+                                    <img src="~/@Model.QrCode" width="150px" height="150px" alt="QR Not Found" />
+                                </td>
+                            </tr>
+                        </table>
+
+                        <table class="table table-striped table-bordered table-hover" style="width:99%;border-collapse:collapse;">
+                            <tr>
+                                <td class="right">
+                                    <span>الرقم المرجعي:</span><br />
+                                    <span>رقم الفاتورة:</span><br />
+                                    <span>تاريخ الاصدار:</span><br />
+                                    <span> تاريخ التسليم: </span><br />
+                                    <span>تاريخ الطباعة:</span>
+                                </td>
+                                <td class="center">
+                                    <span>@Model.RefNumber</span><br />
+                                    <span>@Model.InvoiceNumber</span><br />
+                                    <span>@Model.ReleaseDate</span><br />
+                                    <span>@Model.DeliveryDate</span><br />
+                                    <span>@Model.PrintDate</span>
+                                </td>
+                                <td class="left" dir="ltr">
+                                    <span>Ref. Number:</span><br />
+                                    <span>Invoice Number:</span><br />
+                                    <span>Release Date:</span><br />
+                                    <span>Delivery Date:</span><br />
+                                    <span>Print Date;</span>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <table class="table table-striped table-bordered table-hover" style="width:99%;border-collapse:collapse;">
+                            <tr style="background-color: lightgray">
+                                <td class="right">بيانات المورد</td>
+                                <td class="center">Supplier Information</td>
+                                <td class="right">بيانات المشتريات</td>
+                                <td class="center">Buyer Information</td>
+                            </tr>
+                            <tr>
+                                <td class="right">المورد-Supplier:</td>
+                                <td class="center">@Model.CustomerName</td>
+                                <td dir="rtl" class="right">المشتري-Buyer:</td>
+                                <td class="center">@Model.SellerName</td>
+                            </tr>
+                            <tr>
+                                <td class="right">الرقم الضريبي-Vat No:</td>
+                                <td class="center">@Model.CustomerVat</td>
+                                <td class="right">الرقم الضريبي-Vat No:</td>
+                                <td class="center">@Model.SellerVat</td>
+                            </tr>
+                            <tr>
+                                <td class="right">المشروع-Project:</td>
+                                <td class="center">@Model.CustomerProject</td>
+                                <td class="right">اسم المستخدم-User Creator:</td>
+                                <td class="center">@Model.UserCreator</td>
+                            </tr>
+                            <tr>
+                                <td class="right">عنوان المورد-Supplier Address:</td>
+                                <td class="center">@Model.CustomerAddress</td>
+                                <td class="right">عنوان المشتري-Buyer Address:</td>
+                                <td class="center">@Model.SellerAddress</td>
+                            </tr>
+                        </table>
+
+                        <table class="table table-striped table-hover" style="width:99%;border-collapse:collapse;">
+                            <tr style="background-color: lightgray;">
+                                <td class="right">معلومات المنتجات والخدمات المباعة</td>
+                                <td></td>
+                                <td class="left">Services & Products Information</td>
+                            </tr>
+                        </table>
+
+                        <table class="table table-striped table-bordered table-hover" style="width:99%;border-collapse:collapse;">
+                            <tr style="background-color: lightgray;">
+                                <td>م</td>
+                                <th scope="col"> @localization.GetPMResource("ContractNo")</th>
+                                <th scope="col"> @localization.GetCoreResource("ContractName")</th>
+                                <th scope="col"> @localization.GetSALResource("Quantity")</th>
+                                <th scope="col"> @localization.GetCoreResource("workhours")</th>
+                                <th scope="col"> @localization.GetCoreResource("MonthlySalary")</th>
+                                <th scope="col"> @localization.GetCommonResource("total") </th>
+                                <th scope="col">@localization.GetAccResource("TaxValue") </th>
+                                <th scope="col"> @localization.GetCommonResource("total") </th>
+                            </tr>
+                            @{
+                                int i = 0;
+                            }
+                            @foreach (var item in Model.InvoiceDetails)
+                            {
+                                ++i;
+                                <tr>
+                                    <td>@i</td>
+                                  <td>@item.ContractCode</td>
+                                    <td>@item.ContractName</td>
+                                    <td>@item.Qty</td>
+                                    <td>@item.WorkHours</td>
+                                    <td>@item.Salary</td>
+                                    <td>@item.Total</td>
+                                    <td>@item.VatAmount</td>
+                                    <td>@item.Net</td>
+                                </tr>
+                            }
+                        </table>
+
+                        <table class="table table-striped table-hover" style="width:99%;border-collapse:collapse;">
+                            <tr style="background-color: lightgray;">
+                                <td class="right">معلومات اجمالي المبالغ المالية</td>
+                                <td></td>
+                                <td class="left">Total Amount Information</td>
+                            </tr>
+                        </table>
+
+                        <table class="table table-striped table-bordered table-hover">
+                            <tr>
+                                <td class="right">الاجمالي بدون ضريبة القيمة المضافة:</td>
+                                <td class="center">@Model.TotalWithoutVat</td>
+                                <td dir="ltr" class="left">Total Without Tax:</td>
+                            </tr>
+                            <tr>
+                                <td class="right">اجمالي ضريبة القيمة المضافة 15%:</td>
+                                <td class="center">@Model.TotalVat</td>
+                                <td dir="ltr" class="left">Total Vat &#64; 15&#37:</td>
+                            </tr>
+                            <tr>
+                                <td class="right">الاجمالي مع ضريبة القيمة المضافة:</td>
+                                <td class="center">@Model.TotalWithVat</td>
+                                <td dir="ltr" class="left">Total Due Amount With Vat:</td>
+                            </tr>
+                        </table>
+
+                        <table class="table table-striped table-hover" style="width:99%;border-collapse:collapse;">
+                            <tr style="background-color: lightgray;">
+                                <td class="right">معلومات السداد المصرفي</td>
+                                <td></td>
+                                <td class="left">Banking Payment Method</td>
+                            </tr>
+                        </table>
+
+                        <table class="table table-striped table-hover" style="width:99%;border-collapse:collapse;">
+                            <tr>
+                                <td class="right">الراجحي</td>
+                                <td class="center">
+                                    <div style="border-left: 3px solid gray;height: 100px;"></div>
+                                </td>
+                                <td class="left">الأهلي</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+<script>
+    window.print();
+</script>

@@ -1,0 +1,63 @@
+﻿@using Logix.Application.DTOs.ACC
+@{
+    Layout = "_popUpLayout";
+}
+@model List<AccAccountDto>
+@if(Model != null && Model.Any()){
+    <table id="popUpResultTable" class="display table table-bordered">
+    <thead>
+        <tr class="light-blue">
+            <th scope="col">الرقم</th>
+            <th scope="col">الاسم</th>
+            <th scope="col">اخرى</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+        <tr class="testClk" data-rwid="@item.AccAccountId" >
+            <td  id="code-@item.AccAccountId" data-rwvalue="@item.AccAccountName" scope="row">@item.AccAccountId</td>
+            <td id="name-@item.AccAccountId" data-rwvalue=@item.AccAccountName>@item.AccAccountName</td>
+            <td>@item.AccAccountName2</td>
+        </tr>
+        }
+       
+
+                                          
+
+    </tbody>
+</table>
+}
+else{
+    <div class="alert alert-info"> No Data Found ...</div>
+}
+
+
+@section Scripts{
+<script>
+  //  $(document).ready(function() {
+
+       //$('#popUpResultTable').DataTable();
+    
+
+    $('.testClk').on('click', function() {
+      // Perform the action on double-click
+      console.log("=====", this)
+
+      var trid = $(this).data('rwid');
+      var code = $('#code-'+trid).data('rwvalue');
+      var name = $('#name-'+trid).data('rwvalue');
+
+      $('#testSearch').val(trid);
+      $('#testRes').val(code);
+      console.log("======RWID: ", trid);
+      console.log("======Code: ", code);
+      console.log("======Name: ", name);
+      $('#staticBackdrop').modal('hide');
+    });
+
+
+    
+ //   });
+</script>
+}

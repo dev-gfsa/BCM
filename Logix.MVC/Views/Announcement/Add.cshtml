@@ -1,0 +1,269 @@
+﻿@using Logix.Application.DTOs.ACC
+@using Logix.Application.DTOs.HR
+@model SysAnnouncementDto
+@{
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+    var errorHelper = ViewData["ERRORS"] as ErrorsHelper;
+}
+@inject ILocalizationService localization
+@{
+    ViewData["Title"] = @localization.GetMainResource("MCAddAnnouncement");
+}
+<style>
+    .input-group {
+        position: relative;
+    }
+
+    .input-icon {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        left: 10px;
+        pointer-events: none;
+    }
+
+        .input-icon i {
+            color: #ccc;
+        }
+</style>
+<div class="widget-box operations-box">
+    <div class="widget-header">
+        <span class="widget-title">
+            @localization.GetMainResource("MCAddAnnouncement")
+        </span>
+    </div>
+
+    <div class="widget-body">
+        <div class="widget-main">
+
+            <form asp-action="Add" id="Add-Announcement" method="post" enctype="multipart/form-data" class="multi-inputs">
+
+                 @* <div class="input-container">
+                     <div class="d-flex gap-1 w-100">
+                        <label asp-for="Credit">
+
+                        </label>
+                        <span class="text-danger" asp-validation-for="Credit"></span>
+                    </div>
+                    <input asp-for="Credit">
+                </div> *@
+                <div class="input-container">
+                        <div class="d-flex gap-1 w-100">
+                            <label asp-for="Type">
+
+                            </label>
+                        <span class="text-danger" asp-validation-for="Type"></span>
+                        </div>
+                    <select asp-for="Type" asp-items="@ddlHelper.GetSelectList("ddTypeList")">
+                    </select>
+                </div>
+                <div class="input-container">
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="StartDate">
+
+                        </label>
+                       <span class="text-danger" asp-validation-for="StartDate"></span>
+                    </div>
+                  
+                    <input asp-for="StartDate"  class="popupDatepicker">
+                </div>
+                <div class="input-container">
+                     <div class="d-flex gap-1 w-100">
+                        <label asp-for="EndDate">
+
+                        </label>
+                        <span class="text-danger" asp-validation-for="EndDate"></span>
+                    </div>
+                    <input asp-for="EndDate" class="popupDatepicker">
+                </div>
+                <div class="input-container">
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="BranchId">
+
+                        </label>
+                       <span class="text-danger" asp-validation-for="BranchId"></span>
+                    </div>
+                    <select asp-for="BranchId" asp-items="@ddlHelper.GetSelectList("ddBranchesList")">
+                    </select>
+                </div>
+
+
+                <div class="input-container span4">
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="Subject">
+
+                        </label>                        
+                        <span class="text-danger" asp-validation-for="Subject"></span>
+                    </div>
+                    
+                    <input asp-for="Subject" id="Subject">
+                </div>
+                <div class="input-container">
+                     <div class="d-flex gap-1 w-100">
+                        <label asp-for="LocationId">
+
+                        </label>
+                        <span class="text-danger" asp-validation-for="LocationId"></span>
+                    </div>
+                    <select asp-for="LocationId" asp-items="@ddlHelper.GetSelectList("ddAnnouncementLocationList")">
+                    </select>
+                </div>
+                <div class="input-container">
+                       <div class="d-flex gap-1 w-100">
+                        <label asp-for="DeptId">
+
+                        </label>
+                        <span class="text-danger" asp-validation-for="DeptId"></span>
+                    </div>
+                    <select asp-for="DeptId" asp-items="@ddlHelper.GetSelectList("ddDeptsList")">
+                    </select>
+                </div>
+                <div class="input-container">
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="DeptLocationId">
+
+                        </label>
+                        <span class="text-danger" asp-validation-for="DeptLocationId"></span>
+                    </div>
+                  
+                    <select asp-for="DeptLocationId" asp-items="@ddlHelper.GetSelectList("ddDeptLocationsList")">
+                    </select>
+                </div>
+
+                <div class="input-container">
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="IsActive">
+
+                        </label>
+                        @if (errorHelper.HasError("IsActive"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                    </div>
+             
+
+                    <select asp-for="IsActive">
+                        <option value='true'>@localization.GetMainResource("Active")</option>
+                        <option value='false'> @localization.GetMainResource("Inactive") </option>
+                    </select>
+
+                </div>
+                <div class="input-container">
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="Language">
+
+                        </label>
+                        <span class="text-danger" asp-validation-for="Language"></span>
+                    </div>
+                    <select asp-for="Language">
+                        <option value="0">@localization.GetCommonResource("all")</option>
+                        <option value="1">@localization.GetMainResource("Arabic")</option>
+                        <option value="2">@localization.GetMainResource("English")</option>
+                    </select>
+                   @* <input asp-for="Language" id="Language">*@
+                </div>
+                <div class="input-container">
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="AttachFile">
+
+                        </label>
+                        @if (errorHelper.HasError("AttachFile"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                    </div>
+            
+                    <input type="file" name="file" id="code">
+                </div>
+                <div class="input-container span4">
+                     <div class="d-flex gap-1 w-100">
+                        <label asp-for="Detailes">
+
+                        </label>
+                        <span class="text-danger" asp-validation-for="Detailes"></span>
+                    </div>
+
+                    <textarea asp-for="Detailes" id="notes" cols="30" rows="2"></textarea>
+                </div>
+                <div class="buttons-container">
+                    <div class="buttons">
+
+                        <button type="submit" form="Add-Announcement" class="btn purple">@localization.GetCommonResource("add")</button>
+                    </div>
+                </div>
+                <div class="input-container span4">
+
+                    <div class="text-danger" asp-validation-summary="All"></div>
+                </div>               
+            </form>
+
+        </div>
+    </div>
+</div>
+
+
+
+
+
+@section Scripts{
+<script>
+    $(document).ready(function () {
+        // $('#uploaded-files-table').DataTable();
+        function confirmDelete(event, url) {
+            event.preventDefault(); // prevent the link from navigating to its href
+            console.log("===== event:", event.target)
+            if (confirm("Are you sure you want to delete this item?")) {
+                // if the user clicks "OK" in the confirmation dialog, navigate to the delete page
+                window.location.href = url;
+                // window.location.href = event.target.href;
+            }
+        }
+
+        $('#refreshButtonx-old').click(function (e) {
+            console.log("===========rrrefresh=============")
+            //e.preventDefault(); // Prevent the form from submitting normally
+            var frm = $('#addFilesForm');
+            // Construct the FormData object
+            var formData = new FormData(frm[0]);
+
+            // Submit the request using AJAX
+            $('#loading-indicator').show(); // Show the spinner when the button is clicked
+            $('#partialViewContainer').html('');
+
+            $.ajax({
+                url: '/TestFiles/TestAdd',
+                type: 'POST',
+                dataType: 'html',
+                data: formData,
+                contentType: false,
+                processData: false,
+                success: function (data) {
+                    $('#partialViewContainer').html(data); // Update the page with the retrieved data
+                    $('#loading-indicator').hide(); // Hide the spinner once the request is complete
+                },
+                error: function () {
+                    alert('An error occurred while retrieving data.'); // Handle errors
+                    $('#loading-indicator').hide(); // Hide the spinner on error as well
+                }
+            });
+        });
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    });
+</script>
+}

@@ -1,0 +1,54 @@
+﻿table.dataTable tbody th, table.dataTable tbody td {
+    padding: 5px;
+}
+table .btn#dropdownoprations{
+    margin: 0;
+}
+table.table-bordered th {
+    font-size: 14px;
+    vertical-align: middle;
+}
+.modal-body {
+    max-height: unset !important;
+    height: 80vh;
+    overflow-y: hidden !important;
+}
+
+thead tr.light-blue {
+    position: sticky;
+    top: -5px;
+    background-color: rgba(79, 134, 247, 1);
+    z-index: 9999;
+}
+
+.table-responsive {
+    max-height: 10%;
+    max-height: 60vh; /* Set the maximum height for the table */
+    overflow-y: auto; /* Enable vertical scroll when content exceeds the height */
+}
+.jstree-themeicon-custom-plus {
+    background-image: url('~/plus.png');
+    background-repeat: no-repeat;
+    background-position: center center;
+    width: 16px; /* Adjust the width and height as per your custom icon dimensions */
+    height: 16px;
+}
+#loading-indicator {
+    display: none;
+}
+
+#search-loading-indicator, #show-details-loading-indicator, #costcenter-search-loading-indicator, #acc-search-loading-indicator, #Customer-search-loading-indicator, #emp-search-loading-indicator, #search-loading-indicator-1, .generic-loadind-indicator {
+    display: none;
+}
+#emp-popup-id, #acc-popup-id, #Sub-popup-id, #costcenter-popup-id, #Customer-popup-id, #project-popup-id, #contract-popup-id, #latitude, #longitude, #Sub-popup-id2, #Link-popup-id, #EmpId, #accSales-popup-id, #accDiscountCredit-popup-id, #accDiscount-popup-id, #accExpense-popup-id, #Customer2-popup-id,#SubS-popup-id {
+    background-image: url(../imgs/apps.png);
+    background-position: calc(100% - 10px) 10px;
+    background-size: 20px;
+    background-repeat: no-repeat;
+}
+:root[dir="rtl"] #emp-popup-id, :root[dir="rtl"] #acc-popup-id, :root[dir="rtl"] #Sub-popup-id,
+:root[dir="rtl"] #costcenter-popup-id, :root[dir="rtl"] #Customer-popup-id, :root[dir="rtl"] #project-popup-id, :root[dir="rtl"] #contract-popup-id,
+:root[dir="rtl"] #latitude, :root[dir="rtl"] #longitude, :root[dir="rtl"] #Sub-popup-id2, :root[dir="rtl"] #Link-popup-id, :root[dir="rtl"] #EmpId, :root[dir="rtl"] #accExpense-popup-id, :root[dir="rtl"] #accSales-popup-id, :root[dir="rtl"] #accDiscountCredit-popup-id, :root[dir="rtl"] #accDiscount-popup-id, :root[dir="rtl"] #Customer2-popup-id, :root[dir="rtl"] #SubS-popup-id {
+    background-position: 5px 10px;
+}
+

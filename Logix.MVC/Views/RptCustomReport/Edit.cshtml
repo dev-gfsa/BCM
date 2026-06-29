@@ -1,0 +1,158 @@
+﻿@using Logix.Application.DTOs.RPT
+@model RptCustomReportEditDto
+@inject ILocalizationService localization
+@inject ISessionHelper session
+@{
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+    var errorHelper = ViewData["ERRORS"] as ErrorsHelper;
+}
+@{
+    ViewData["Title"] = "تعديل تقرير مخصص";
+}
+
+<div class="widget-box operations-box">
+    <div class="widget-header">
+        <span class="widget-title">
+            بيانات التقرير
+        </span>
+    </div>
+    <div class="widget-body">
+        <div class="widget-main">
+            <form asp-action="Edit" method="post" class="multi-inputs" enctype="multipart/form-data">
+                <input asp-for="Id" hidden />
+                <input asp-for="ReportLink" hidden />
+                <div class="input-container">
+                    <label>
+                        @localization.GetMainResource("System")
+                        @if (errorHelper.HasError("SystemId"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                    </label>
+                    <select id="SystemId" asp-for="SystemId" asp-items="@ddlHelper.GetSelectList("ddSystemsList")"></select>
+                </div>
+                <div class="input-container">
+                    <label>
+                        @localization.GetMainResource("Tab")
+                        @if (errorHelper.HasError("ParentId"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                    </label>
+                    <select id="ParentsId" asp-for="ParentId" asp-items="@ddlHelper.GetSelectList("ddParentScreensList")"></select>
+                </div>
+                <div class="input-container">
+                    <label>
+                        @localization.GetMainResource("Screen")
+                        @if (errorHelper.HasError("ScreenId"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                    </label>
+                    <select id="ScreenId" asp-for="ScreenId" asp-items="@ddlHelper.GetSelectList("ddChildScreensList")"></select>
+                </div>
+                <div class="input-container">
+                    <label>
+                        @localization.GetCommonResource("ar_name")
+                        @if (errorHelper.HasError("Name"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                    </label>
+                    <input asp-for="Name">
+                </div>
+                <div class="input-container">
+                    <label>
+                        @localization.GetCommonResource("en_name")
+                        @if (errorHelper.HasError("Name2"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                    </label>
+                    <input asp-for="Name2">
+                </div>
+                <div class="input-container">
+                    <label>
+                        مسار التقرير
+                        @if (errorHelper.HasError("UploadFile"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                    </label>
+                    <input asp-for="UploadFile" type="file">
+                </div>
+                <div class="input-container">
+                    <label>
+                        @Model.ReportLink
+                    </label>
+                    <a href="~/@Model.ReportLink" download>تنزيل التقرير</a>
+                </div>
+                <div class="input-container">
+                    <label>
+                        @localization.GetMainResource("Active")
+                        <input asp-for="Active" type="checkbox" />
+                    </label>
+                </div>
+                <div class="buttons-container">
+                    <div class="buttons">
+                        <button type="submit" class="btn purple">
+                            @localization.GetCommonResource("save")
+                        </button>
+                    </div>
+                </div>
+            </form>
+            <div class="text-danger" asp-validation-summary="All"></div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+    $(document).ready(function () {
+
+        $('#SystemId').change(function () {
+            var systemId = $(this).val();
+            if(systemId==0){
+                //if user select first choice 'اختر', we clear other select lists.
+                $('#ParentsId').empty();
+                $('#ScreenId').empty();
+            }
+            else{
+                $.ajax({
+                url: '/RptCustomReport/GetParentScreens',
+                type: 'GET',
+                data: { systemId: systemId },
+                success: function (response) {
+                    $('#ParentsId').empty();
+                    $.each(response.parentScreens, function (index, parentScreen) {
+                        $('#ParentsId').append($('<option></option>').val(parentScreen.value).text(parentScreen.text));
+                    });
+                }
+            });
+            }
+        });
+
+        $('#ParentsId').change(function () {
+            var ParentId = $(this).val();
+            if(ParentId==0)
+            {
+                $('#ScreenId').empty();
+            }
+            else{
+                $.ajax({
+                url: '/RptCustomReport/GetChildScreens',
+                type: 'GET',
+                data: { ParentId: ParentId },
+                success: function (response) {
+                    $('#ScreenId').empty();
+                    $.each(response.childScreens, function (index, childScreen) {
+                        $('#ScreenId').append($('<option></option>').val(childScreen.value).text(childScreen.text));
+                    });
+                }
+            });
+            }
+        });
+
+    });
+</script>
+}

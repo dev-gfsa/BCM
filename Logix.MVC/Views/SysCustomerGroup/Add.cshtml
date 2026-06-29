@@ -1,0 +1,56 @@
+﻿@inject IDDListHelper listHelper
+@inject IMainServiceManager serviceManager
+@inject ILocalizationService localization
+@model SysCustomerGroupDto
+@{
+    ViewData["Title"] = @localization.GetMainResource("AddCategory");
+}
+@{
+    var types = await serviceManager.SysCustomerTypeService.GetAll();
+    var ddTypesList = listHelper.GetFromList<long>(types.Data.Select(t => new DDListItem<long> { Name = t.CusTypeName, Value = t.TypeId }), defaultText: "إختر");
+}
+@{
+    var errorHelper = ViewData["ERRORS"] as ErrorsHelper;
+}
+
+<div class="widget-box operations-box">
+    <div class="widget-header">
+        <span class="widget-title">
+            @localization.GetMainResource("CategoryData")
+        </span>
+    </div>
+    <div class="widget-body">
+        <div class="widget-main">
+            <form asp-action="Add" asp-controller="SysCustomerGroup" method="post" class="multi-inputs">
+                <div class="input-container">
+                    <label asp-for="CusTypeId">
+                        @localization.GetMainResource("CategoryType")
+                        @if (errorHelper.HasError("CusTypeId"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                    </label>
+                    <select asp-for="CusTypeId" asp-items='@ddTypesList'></select>
+                </div>
+                <div class="input-container">
+                    <label asp-for="Name">
+                        @localization.GetMainResource("Category")
+                        @if (errorHelper.HasError("Name"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                    </label>
+                    <input asp-for="Name" id="Name">
+                </div>
+                <div class="buttons-container">
+                    <div class="buttons">
+                        <button type="submit" class="btn purple">
+                            @localization.GetCommonResource("add")
+                        </button>
+                    </div>
+                </div>
+            </form>
+            <div class="text-danger input-container" asp-validation-summary="All"></div>
+        </div>
+    </div>
+</div>

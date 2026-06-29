@@ -1,0 +1,250 @@
+﻿@using Logix.Application.DTOs.WA
+@model WaWhatsappSettingDto
+@inject ILocalizationService localization
+@{
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+    ViewData["Title"] = "إضافة ضبط إعدادات الإتصال";
+    var errorHelper = ViewData["ERRORS"] as ErrorsHelper;
+}
+
+<div class="widget-box operations-box">
+    <div class="widget-header">
+        <span class="widget-title">
+            بيانات الإتصال
+        </span>
+    </div>
+    <div class="widget-body">
+        <div class="widget-main">
+            <div>
+                @if (TempData.ContainsKey("error"))
+                {
+                    <div class="alert alert-danger">
+                        @TempData["error"]
+                    </div>
+                }
+                @if (TempData.ContainsKey("msg"))
+                {
+                    <div class="alert alert-success">
+                        @TempData["msg"]
+                    </div>
+                }
+            </div>
+                <form id="myForm" asp-action="Add" method="post" class="multi-inputs second-form">
+                <div class="input-container">
+                    <label asp-for="FacilityId">
+                        @localization.GetMainResource("FacilityId")
+                       @* @if (errorHelper.HasError("FacilityId"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }*@
+                    </label>
+                    <select asp-for="FacilityId" asp-items="@ddlHelper.GetSelectList("facilityList")"></select>
+                </div>
+
+                <div class="input-container">
+                    <label  asp-for="BusinessId">
+                        BusinessId رقم
+                      @*  @if (errorHelper.HasError("BusinessId"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }*@
+                    </label>
+                   
+                    <input asp-for="BusinessId" >
+                </div>
+                <div class="input-container">
+                    <label asp-for="ApplicationId">
+                       رقم ApplicationId
+                     @*   @if (errorHelper.HasError("ApplicationId"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }*@
+                    </label>
+                    <input asp-for="ApplicationId" />
+                </div>
+                <div class="input-container">
+                    <label asp-for="PhoneNumberId">
+                        رقم PhoneNumberId
+                      @*  @if (errorHelper.HasError("PhoneNumberId"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }*@
+                    </label>
+                    <input asp-for="PhoneNumberId" />
+                </div>
+
+                <div class="input-container">
+                    <label asp-for="PhoneNumber">
+                        رقم الجوال الشخصي
+                      @*  @if (errorHelper.HasError("PhoneNumber"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }*@
+                    </label>
+                    <input asp-for="PhoneNumber" />
+                </div>
+
+                <div class="input-container">
+                    <label asp-for="BaseUrl">
+                        رابط الاساسي
+                      @*  @if (errorHelper.HasError("BaseUrl"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }*@
+                    </label>
+                    <input asp-for="BaseUrl" />
+                </div>
+            
+                <div class="input-container">
+                    <label asp-for="AccessToken">
+                        whatsApp Access Token
+                       @* @if (errorHelper.HasError("AccessToken"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }*@
+                    </label>
+                    <input asp-for="AccessToken" />
+                </div>
+
+                     <div class="input-container">
+                    <label asp-for="WebhookUrl">
+                        Webhook Url
+                      @*  @if (errorHelper.HasError("WebhookUrl"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }*@
+                    </label>
+                    <input asp-for="WebhookUrl" />
+                </div>
+
+                     <div class="input-container">
+                    <label asp-for="WebhookVerifyToken">
+                       Webhook Verify Token
+                      @*  @if (errorHelper.HasError("WebhookVerifyToken"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }*@
+                    </label>
+                    <input asp-for="WebhookVerifyToken" />
+                </div>
+
+ 
+
+
+                <div class="input-container">
+                    <label asp-for="IsActive">
+                        الحالة
+                       @* @if (errorHelper.HasError("IsActive"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }*@
+                    </label>
+                    <select  asp-for="IsActive">
+                        <option value='true'>فعال</option>
+                        <option value='false'>غير فعال</option>
+                    </select>
+                </div>
+                <div class="buttons-container">
+                    <div class="buttons">
+                        <button type="submit" class="btn purple">
+                            @localization.GetCommonResource("add")
+                        </button>
+                    </div>
+                </div>
+                <div class="input-container">
+                    <div class="text-danger" asp-validation-summary="All"></div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+@*@await Html.PartialAsync("_EmployeePopUp")*@
+
+@section Scripts{
+    <script>
+        $(document).ready(function () {
+            // $('#uploaded-files-table').DataTable();
+            function confirmDelete(event, url) {
+                event.preventDefault(); // prevent the link from navigating to its href
+                console.log("===== event:", event.target)
+                if (confirm("Are you sure you want to delete this item?")) {
+                    // if the user clicks "OK" in the confirmation dialog, navigate to the delete page
+                    window.location.href = url;
+                    // window.location.href = event.target.href;
+                }
+            }
+
+            $('#refreshButtonx').click(function (e) {
+                console.log("===========rrrefresh=============")
+                //e.preventDefault(); // Prevent the form from submitting normally
+                var frm = $('#addFilesForm');
+                // Construct the FormData object
+                var formData = new FormData(frm[0]);
+
+                // Submit the request using AJAX
+                $('#loading-indicator').show(); // Show the spinner when the button is clicked
+                $('#partialViewContainer').html('');
+
+                $.ajax({
+                    url: '/TestFiles/TestAdd',
+                    type: 'POST',
+                    dataType: 'html',
+                    data: formData,
+                    contentType: false,
+                    processData: false,
+                    success: function (data) {
+                        $('#partialViewContainer').html(data); // Update the page with the retrieved data
+                        $('#loading-indicator').hide(); // Hide the spinner once the request is complete
+                    },
+                    error: function () {
+                        alert('An error occurred while retrieving data.'); // Handle errors
+                        $('#loading-indicator').hide(); // Hide the spinner on error as well
+                    }
+                });
+            });
+
+
+
+
+
+
+
+
+
+            $('#testSearch').on('blur', function () {
+                $('#search-loading-indicator-1').show();
+                var idVal = $(this).val();
+                $.ajax({
+                    url: '/Announcement/GetNameById/' + idVal,
+                    type: 'GET',
+                    success: function (res) {
+                        console.log('------------- Succes in ajax ---------------', res);
+                        $('#testRes').val(res);
+                        $('#search-loading-indicator-1').hide();
+                    },
+                    error: function () {
+                        console.log('------------- Error in ajax ---------------');
+                        $('#search-loading-indicator-1').hide();
+                    }
+                });
+            });
+
+
+
+
+
+
+
+        });
+    </script>
+}
+
+
+
+
+
+
+
+

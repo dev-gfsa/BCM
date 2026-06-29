@@ -1,0 +1,35 @@
+﻿@using Logix.MVC.Controllers
+@model List<MyModel>
+
+    <h2 class="text-center">TEST GRID EDIT FOR ALL ROWS</h2>
+    <table id="example" class="display" style="width:100%">
+        <thead>
+            <tr>
+            <th>Property 1</th>
+            <th>Property 2</th>
+            <th>Property 3</th>
+            <th>Property 4</th>
+            </tr>
+        </thead>
+        <tbody>
+           @for (var i=0; i < Model.Count(); i++)
+    {
+         <tr>
+                <td>@Model[i].Property1 
+
+                     <input type="hidden" id="row-@i-1" name="[@i].Property2" value="@Model[i].Property1">
+                </td>
+               
+                <td><input type="text" id="row-@i-2" name="[@i].Property2" value="@Model[i].Property2"></td>
+                <td><input type="text" id="row-@i-3" name="[@i].Property3" value="@Model[i].Property3"></td>
+                <td><input type="text" id="row-@i-4" name="[@i].Property4" value="@Model[i].Property4"></td>
+                
+            </tr>
+          
+    }
+        </tbody>
+       
+    </table>
+    <br />
+    <p><button id="submit" type="submit">Submit form</button></p>
+    <br />

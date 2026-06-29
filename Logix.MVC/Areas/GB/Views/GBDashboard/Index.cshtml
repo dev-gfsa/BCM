@@ -1,0 +1,269 @@
+﻿@using Logix.Application.DTOs.ACC;
+@using Logix.Application.DTOs.GB;
+@using Logix.Application.DTOs.Main
+@using Logix.Application.DTOs.RPT
+@using Logix.MVC.ViewModels
+
+@inject IAccServiceManager accServiceManager
+@inject ILocalizationService localization
+@inject ISessionHelper session
+@{
+    ViewData["Title"] = localization.GetMessagesResource("Governmentbudget");
+
+    // =================== List Binding ===============================
+    var bindList = ViewData["BINDLIST"] as BindListHelper;
+
+    var finalList = bindList.GetList<List<ScreenVM>>("finalList");
+    var screensList = bindList.GetList<List<DashboardScreensVM>>("screensList");
+    var statisticsList = bindList.GetList<IEnumerable<GbStatisticsDto>>("statisticsList");
+    var reportsList = bindList.GetList<IEnumerable<RptReportDto>>("reportsList");
+    var favList = bindList.GetList<List<SysFavMenuDto>>("favList");
+    int lang = session.Language;
+}
+
+<div class="manage">
+      <div class="manage-cards numbers">
+
+       
+
+        @if (statisticsList != null)
+        {
+            
+            @foreach (var item in statisticsList)
+            {
+                <div class="col-3 manage-card color-@item.Color">
+                    <div class="icon-wrapper @item.Color">
+                        <i class="fa-solid fa-chart-column"></i>
+                    </div>
+                    <div class="projects-num color-@item.Color">
+                        <p class="num">@item.CreditSum</p>
+                        @if (lang == 1)
+                        {
+                            <p class="disc">@item.DocTypeName</p>
+                        }
+                        else
+                        {
+                            <p class="disc">@item.DocTypeName2</p>
+
+                        }
+                    </div>
+                    
+
+                    <a href="#"  class="btn btn-outline color-@item.Color">
+                  
+                            @localization.GetPMResource("ViewDetails")
+                    </a>
+                  @*  <button class="btn btn-outline color-@item.Color">   @localization.GetPMResource("ViewDetails")     </button>*@
+                </div>
+            }
+
+        }
+    </div>
+
+    <div class="widget-box" id="favourite">
+        <div class="widget-header" id="headingOne">
+            <span class="widget-title color-yellow">
+                @localization.GetCommonResource("my_favorite")
+            </span>
+            <a class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                @localization.GetMainResource("ShowMore")
+            </a>
+        </div>
+        <div id="Realestat">
+            @if (favList is not null && favList.Any())
+            {
+
+
+                <div class="shown-items">
+                    @foreach (var fav in favList)
+
+                    {
+                        <div class="item light-yellow">
+                            <a href="@fav.Url">
+                                <span class="item-letter yellow p-1 rounded">
+
+                                    @if (lang == 1)
+                                    {
+                                        @fav.Title.Substring(0,1)
+
+                                    }
+                                    else
+                                    {
+                                        @fav.Title.Substring(0,1)
+                                    }
+                                </span>
+                                <span class="item-content">
+                                    @if (lang == 1)
+                                    {
+                                        @fav.Title
+                                    }
+                                    else
+                                    {
+                                        @fav.Title
+                                    }
+                                </span>
+                            </a>
+                        </div>
+
+                    }
+                </div>
+
+
+            }
+
+            <div id="collapse_item.ParentScreen.ScreenId" class="widget-collapse collapse show" aria-labelledby="headingTwo" data-bs-parent="#widget_ item.ParentScreen.ScreenId">
+            </div>
+        </div>
+
+    </div>
+
+
+    @if (screensList is not null && screensList.Any())
+    {
+        @foreach (var item in screensList)
+        {
+            <div class="widget-box" id="widget_@item.ParentScreen.SCREEN_ID">
+                <div class="widget-header" id="heading_@item.ParentScreen.SCREEN_ID">
+                    <span class="widget-title color-@item.ParentScreen.Color_Css">
+                        @if (lang == 1)
+                        {
+                            @item.ParentScreen.SCREEN_NAME
+                        }
+                        else
+                        {
+                            @item.ParentScreen.SCREEN_NAME2
+                        }
+                    </span>
+                    @*  <span class="widget-title color-yellow">@item.ParentScreen.ScreenName </span>
+            <span class="widget-title color-@item.ParentScreen.ColorCss">@item.ParentScreen.ScreenName</span>
+            <a class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="true" aria-controls="collapseTwo">
+            عرض المزيد
+            </a>*@
+                    <a class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                       data-bs-target="#collapse_@item.ParentScreen.SCREEN_ID" aria-expanded="true" aria-controls="collapse_@item.ParentScreen.SCREEN_ID">
+                        @localization.GetMainResource("ShowMore")
+                    </a>
+                </div>
+                <div id="Realestat">
+                    @if (finalList is not null && item.Children.Any())
+                    {
+
+
+                        <div class="shown-items">
+                            @foreach (var item1 in item.Children)
+
+                            {
+
+                                @* <a href="@item1.Url">
+
+                <div class="item light-@item1.ColorCss">
+                <span class="item-letter @item1.ColorCss p-1 rounded">@item1.ScreenName.Substring(0,1)</span>
+                <span class="item-content">@item1.ScreenName</span>
+                </div>
+                </a>*@
+                                <div class="item light-@item.ParentScreen.Color_Css">
+                                    @if (accServiceManager.AccDashboardService.CheckPage(item1.SCREEN_ID) > 0)
+                                    {
+                                        <span class='badge badge-important'>@accServiceManager.AccDashboardService.CheckPage(item1.SCREEN_ID)</span>
+                                    }
+                                    <a href="@item1.URL">
+                                        <span class="item-letter @item.ParentScreen.Color_Css p-1 rounded">
+                                            @*حطاء*@
+                                            @* <span class="item-letter DataBinder.Eval(Container.Parent.Parent, @item1.ColorCss)">*@
+
+                                            @if (lang == 1)
+                                            {
+                                                @item1.SCREEN_NAME.Substring(0,1)
+                                                @* Mid(@item1.ScreenName, 1, 1)*@
+                                            }
+                                            else
+                                            {
+                                                @item1.SCREEN_NAME2.Substring(0,1)
+                                                @* Mid(@item1.ScreenName2, 1, 1)*@
+                                            }
+                                        </span>
+                                        <span class="item-content">
+                                            @if (lang == 1)
+                                            {
+                                                @item1.SCREEN_NAME
+                                            }
+                                            else
+                                            {
+                                                @item1.SCREEN_NAME2
+                                            }
+                                        </span>
+                                    </a>
+                                </div>
+
+                            }
+                        </div>
+
+
+                    }
+
+                    <div id="collapse_@item.ParentScreen.SCREEN_ID" class="widget-collapse collapse show" aria-labelledby="headingTwo" data-bs-parent="#widget_ @item.ParentScreen.SCREEN_ID">
+                    </div>
+                </div>
+            </div>
+
+        }
+    }
+
+    <div class="widget-box" id="favourite">
+        <div class="widget-header" id="headingOne">
+            <span class="widget-title color-bright-blue">
+                @localization.GetHrResource("CustomeReports")
+            </span>
+            <a class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                @localization.GetMainResource("ShowMore")
+            </a>
+        </div>
+        <div id="Realestat">
+            @if (reportsList is not null && reportsList.Any())
+            {
+
+
+                <div class="shown-items">
+                    @foreach (var report in reportsList)
+
+                    {
+                        <div class="item light-bright-blue">
+                            <a href="@report.ScreenUrl">
+                                <span class="item-letter bright-blue p-1 rounded">
+
+                                    @if (lang == 1)
+                                    {
+                                        @report.ReportName.Substring(0,1)
+
+                                    }
+                                    else
+                                    {
+                                        @report.ReportName2.Substring(0,1)
+                                    }
+                                </span>
+                                <span class="item-content">
+                                    @if (lang == 1)
+                                    {
+                                        @report.ReportName
+                                    }
+                                    else
+                                    {
+                                        @report.ReportName2
+                                    }
+                                </span>
+                            </a>
+                        </div>
+
+                    }
+                </div>
+
+
+            }
+
+            <div id="collapse_item.ParentScreen.ScreenId" class="widget-collapse collapse show" aria-labelledby="headingTwo" data-bs-parent="#widget_ item.ParentScreen.ScreenId">
+            </div>
+        </div>
+
+    </div>
+
+</div>

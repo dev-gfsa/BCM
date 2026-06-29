@@ -1,0 +1,318 @@
+﻿@using Logix.Application.DTOs.Main;
+@using Logix.MVC.ViewModels;
+@using Logix.Application.DTOs.HR;
+@model HrSalaryGroupDto
+@inject IPermissionHelper permission
+
+@inject ILocalizationService localization
+@{
+          var errorHelper = ViewData["ERRORS"] as ErrorsHelper;
+
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+    ViewData["Title"] = @localization.GetHrResource("AddSalaryGroup");
+
+}
+ 
+        <script type="text/javascript">
+            function openHelper(Code, Name) {
+                var win = window.open("/Apps/Accounting/LOV.aspx?Code=" + Code + "&Name=" + Name, null, "toolbar=no,location=no,titlebar=no,status=no,menubar=no,scrollbars=no,resizable=no,width=520,height=580,scrollbars=no");
+                win.focus();
+            }
+        </script>
+    
+
+        <div class="widget-box operations-box">
+            <div class="widget-header">
+                <span class="widget-title">
+                    @localization.GetHrResource("AddSalaryGroup")
+                 
+                </span>
+            </div>
+            <div class="widget-body">
+                    @if (TempData.ContainsKey("error"))
+        {
+            <div class="alert alert-danger">
+                @TempData["error"]
+            </div>
+        }
+        @if (TempData.ContainsKey("msg"))
+        {
+            <div class="alert alert-success">
+                @TempData["msg"]
+            </div>
+        }
+                <div class="widget-main">
+                    <label></label>
+                                <form id="myForm" asp-action="Index" method="get" class="multi-inputs three-inputs">
+
+                   
+                        <div class="input-container">
+                            <label asp-for="Name">
+                                 @localization.GetHrResource("GroupName")
+                               
+                            </label>
+                            <input  asp-for="Name" name="Name"/>
+                           
+                        </div>
+                        <div class="input-container span2">
+                            <label asp-for="FacilityId">
+                                  @localization.GetHrResource("Company")
+                            
+                            </label>
+                            <select  asp-for="FacilityId" name="FacilityId"></select>
+
+                        </div>
+                        <div class="input-container">
+                            <label asp-for="AccountDueSalaryId">
+                                 @localization.GetHrResource("SalaryDueAccount")
+                               
+                            </label>
+                            <div class="two-inputs">
+                                <input id="txtAccount_Due_Salary_ID" ondblclick="openHelper('ContentPlaceHolder1_txtAccount_Due_Salary_ID','ContentPlaceHolder1_txtAccount_Due_Salary_Name')"  asp-for="AccountDueSalaryId" name="AccountDueSalaryId" /> 
+                                
+                                <input id="txtAccount_Due_Salary_Name" />
+                               
+                            </div>
+                        </div>
+                        <div class="input-container">
+                            <label asp-for="AccountSalaryId">
+                                @localization.GetHrResource("SalaryExpenseAccount")
+                               
+                            </label>
+                            <div class="two-inputs">
+                                <input  ID="txtAccount_Salary_ID"    
+                                ondblclick="openHelper('ContentPlaceHolder1_txtAccount_Salary_ID','ContentPlaceHolder1_txtAccount_Salary_Name')" asp-for="AccountSalaryId" name="AccountSalaryId"/>
+                               
+                              <input ID="txtAccount_Salary_Name" />
+                                
+                            </div>
+                        </div>
+                        <div class="input-container">
+                            <label asp-for="AccountAllowancesId">
+                                 @localization.GetHrResource("AllownceExpenseAccount")
+                               
+                            </label>
+                            <div class="two-inputs">
+                                <input ID="txtAccount_Allowances_ID"
+                         ondblclick="openHelper('ContentPlaceHolder1_txtAccount_Allowances_ID','ContentPlaceHolder1_txtAccount_Allowances_Name')" asp-for="AccountAllowancesId" name="AccountAllowancesId" /> 
+                                <input ID="txtAccount_Allowances_Name" />
+                                
+                            </div>
+                        </div>
+                        <div class="input-container">
+                            <label asp-for="AccountOverTimeId">
+                                 @localization.GetHrResource("OverTimeExpenseAccount")
+                               
+                            </label>
+                            <div class="two-inputs">
+                                <input  ID="txtAccount_OverTime_ID"
+                                 ondblclick="openHelper('ContentPlaceHolder1_txtAccount_OverTime_ID','ContentPlaceHolder1_txtAccount_OverTime_Name')"  asp-for="AccountOverTimeId" name="AccountOverTimeId"/>
+                                <input ID="txtAccount_OverTime_Name" />
+                              
+                            </div>
+                        </div>
+                        <div class="input-container">
+                            <label asp-for="AccountDeductionId">
+                                @localization.GetHrResource("DeductionIncomeAccount")
+                                
+                            </label>
+                            <div class="two-inputs">
+                                <input ID="txtAccount_Deduction_ID"
+                                ondblclick="openHelper('ContentPlaceHolder1_txtAccount_Deduction_ID','ContentPlaceHolder1_TxtAccount_Deduction_Name')" asp-for="AccountDeductionId" name="AccountDeductionId"/>
+                               <input ID="TxtAccount_Deduction_Name" />
+                              
+                            </div>
+                        </div>
+                        <div class="input-container">
+                            <label asp-for="AccountLoanId">
+                                @localization.GetHrResource("LoanAccount")
+                               
+                            </label>
+                            <div class="two-inputs">
+                                <input  ID="txtAccount_Loan_ID" 
+                                 ondblclick="openHelper('ContentPlaceHolder1_txtAccount_Loan_ID','ContentPlaceHolder1_txtAccount_Loan_Name')" asp-for="AccountLoanId" name="AccountLoanId"/>
+                               <input ID="txtAccount_Loan_Name"  />
+                                
+                            </div>
+                        </div>
+                        <div class="input-container">
+                            <label asp-for="AccountOhadId">
+                                 @localization.GetHrResource("PettyCashAccount")
+                               
+                            </label>
+                            <div class="two-inputs">
+                                <input  ID="txtAccount_Ohad_ID" 
+                                 ondblclick="openHelper('ContentPlaceHolder1_txtAccount_Ohad_ID','ContentPlaceHolder1_txtAccount_Ohad_Name')" asp-for="AccountOhadId" name="AccountOhadId"/>
+                               <input ID="txtAccount_Ohad_Name" />
+                              
+                            </div>
+                        </div>
+                        <div class="input-container">
+                            <label asp-for="AccountDueTicketsId">
+                                 @localization.GetHrResource("TicketsProvisionAccount")
+                                
+                            </label>
+                            <div class="two-inputs">
+                                <input ID="txtAccount_Due_Tickets_ID"
+                                 ondblclick="openHelper('ContentPlaceHolder1_txtAccount_Due_Tickets_ID','ContentPlaceHolder1_txtAccount_Due_Tickets_Name')" asp-for="AccountDueTicketsId" name="AccountDueTicketsId"/> 
+                               <input ID="txtAccount_Due_Tickets_Name" />
+                           </div>
+                        </div>
+                            <div class="input-container">
+                            <label asp-for="AccountTicketsId">
+                                 @localization.GetHrResource("TicketsExpenseAccount")
+                               
+                            </label>
+                            <div class="two-inputs">
+                                <input  ID="txtAccount_Tickets_ID" 
+                                ondblclick="openHelper('ContentPlaceHolder1_txtAccount_Tickets_ID','ContentPlaceHolder1_txtAccount_Tickets_Name')" asp-for="AccountTicketsId" name="AccountTicketsId"/>
+                               <input ID="txtAccount_Tickets_Name" />
+                              
+                            </div>
+                        </div>
+                        
+                        <div class="input-container">
+                            <label asp-for="AccountDueVacationId">
+                                 @localization.GetHrResource("VacationProvisionAccount")
+                               
+                            </label>
+                            <div class="two-inputs">
+                                <input  ID="txtAccount_Due_Vacation_ID"
+                                ondblclick="openHelper('ContentPlaceHolder1_txtAccount_Due_Vacation_ID','ContentPlaceHolder1_txtAccount_Due_Vacation_Name')"   asp-for="AccountDueVacationId" name="AccountDueVacationId"/>
+                                <input ID="txtAccount_Due_Vacation_Name"/>
+                                
+                            </div>
+                        </div>
+                        <div class="input-container">
+                            <label asp-for="AccountVacationSalaryId">
+                                 @localization.GetHrResource("VacationExpenseAccount")
+                               
+                            </label>
+                            <div class="two-inputs">
+                                <input ID="txtAccount_Vacation_salary_ID" 
+                                 ondblclick="openHelper('ContentPlaceHolder1_txtAccount_Vacation_salary_ID','ContentPlaceHolder1_txtAccount_Vacation_salary_Name')" asp-for="AccountVacationSalaryId" name="AccountVacationSalaryId"/>
+                                <input ID="txtAccount_Vacation_salary_Name" />
+                               
+                            </div>
+                        </div>
+                        <div class="input-container">
+                            <label asp-for="AccountDueEndServiceId"> 
+                                @localization.GetHrResource("EndOfServiceProvisionAccount")
+                                
+                            </label>
+                            <div class="two-inputs">
+                                <input ID="txtAccount_Due_End_Service_ID"
+                                ondblclick="openHelper('ContentPlaceHolder1_txtAccount_Due_End_Service_ID','ContentPlaceHolder1_TxtAccount_Due_End_Service_Name')" asp-for="AccountDueEndServiceId" name="AccountDueEndServiceId"/>
+                                <input ID="TxtAccount_Due_End_Service_Name"/>
+                               
+                            </div>
+                        </div>
+                        <div class="input-container">
+                            <label asp-for="AccountEndServiceId">
+                                @localization.GetHrResource("EndOfServiceExpenseAccount")
+                              
+                            </label>
+                            <div class="two-inputs">
+                             
+                                <input ID="txtAccount_End_Service_ID" 
+                                 ondblclick="openHelper('ContentPlaceHolder1_txtAccount_End_Service_ID','ContentPlaceHolder1_TxtAccount_End_Service_Name')" asp-for="AccountEndServiceId" name="AccountEndServiceId"/>
+                                <input ID="TxtAccount_End_Service_Name" />
+                               
+                            </div>
+                        </div>
+                        <div class="input-container">
+                            <label asp-for="AccountGosiId">
+                                @localization.GetHrResource("GOSIAccount")
+                               
+                            </label>
+                            <div class="two-inputs">
+                                 <input TextBox ID="TxtAccount_GOSI_ID"
+                                 ondblclick="openHelper('ContentPlaceHolder1_TxtAccount_GOSI_ID','ContentPlaceHolder1_TxtAccount_GOSI_Name')" asp-for="AccountGosiId" name="AccountGosiId"/>
+                                <input ID="TxtAccount_GOSI_Name" />
+                               
+                              
+                            </div>
+                        </div>
+                        <div class="input-container">
+                            <label asp-for="AccountDueGosiId ">
+                                @localization.GetHrResource("GOSIDueAccount")
+                               
+                            </label>
+                            <div class="two-inputs">
+                                 <input ID="TxtAccount_Due_GOSI_ID"
+                                 ondblclick="openHelper('ContentPlaceHolder1_TxtAccount_Due_GOSI_ID','ContentPlaceHolder1_TxtAccount_Due_GOSI_Name')" asp-for="AccountGosiId " name="AccountGosiId"/>
+                                <input ID="TxtAccount_Due_GOSI_Name" />
+                                
+                               
+                            </div>
+                        </div>
+                        <div class="input-container">
+                            <label asp-for="AccountMandateId">
+                                @localization.GetHrResource("MandateAccount")
+                               
+                            </label>
+                            <div class="two-inputs">
+                                 <input  ID="TxtAccount_Mandate_ID"
+                                 ondblclick="openHelper('ContentPlaceHolder1_TxtAccount_Mandate_ID','ContentPlaceHolder1_TxtAccount_Mandate_Name')" asp-for="AccountMandateId" name="AccountMandateId"/>
+                                <input  ID="TxtAccount_Mandate_Name"  />
+                                
+                            </div>
+                        </div>
+                        <div class="input-container">
+                            <label asp-for="AccountDueMandateId">
+                                @localization.GetHrResource("MandateDueAccount")
+                               
+                            </label>
+                            <div class="two-inputs">
+                                 <input  ID="TxtAccount_Due_Mandate_ID"
+                                 ondblclick="openHelper('ContentPlaceHolder1_TxtAccount_Due_Mandate_ID','ContentPlaceHolder1_TxtAccount_Due_Mandate_Name')"  asp-for="AccountDueMandateId" name="AccountDueMandateId"/>
+                                <input  ID="TxtAccount_Due_Mandate_Name"  />
+                                
+                            </div>
+                        </div>
+                        <div class="input-container">
+                            <label asp-for="AccountCommissionId">
+                                @localization.GetHrResource("CommissionAccount")
+                                
+                            </label>
+                            <div class="two-inputs">
+                                 <input  ID="TxtAccount_Commission_ID"
+                                  ondblclick="openHelper('ContentPlaceHolder1_TxtAccount_Commission_ID','ContentPlaceHolder1_TxtAccount_Commission_Name')"  asp-for="AccountCommissionId" name="AccountCommissionId"/>
+                                <input ID="TxtAccount_Commission_Name" />
+                                
+                                
+                            </div>
+                        </div>
+                        <div class="input-container">
+                            <label asp-for="AccountDueCommissionId">
+                                @localization.GetHrResource("CommissionDueAccount")
+                               
+                            </label>
+                            <div class="two-inputs">
+                                 <input ID="TxtAccount_Due_Commission_ID"
+                                 ondblclick="openHelper('ContentPlaceHolder1_TxtAccount_Due_Commission_ID','ContentPlaceHolder1_TxtAccount_Due_Commission_Name')"asp-for="AccountDueCommissionId" name="AccountDueCommissionId"/>
+                                <input ID="TxtAccount_Due_Commission_Name" />
+                              
+                            </div>
+                        </div>
+                    </form>
+
+
+
+
+
+
+                    <div class="multi-inputs">
+                        <div class="buttons-container">
+                            <div class="buttons">
+                                 <button type="submit" class="btn purple">  @localization.GetCommonResource("add")</button>
+                                
+                            </div>
+                        </div>
+                    </div>
+                   <div class="text-danger" asp-validation-summary="All"></div>
+
+                </div>
+            </div>
+        </div>
+ 

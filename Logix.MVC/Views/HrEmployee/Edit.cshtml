@@ -1,0 +1,90 @@
+﻿@inject IDDListHelper listHelper
+@inject ILocalizationService localization
+@inject IPermissionHelper permission
+@using Logix.Application.DTOs.OPM
+@using Logix.Domain.HR
+@model HrEmployee
+@using Logix.Application.DTOs.HR
+
+@{
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+    var errorHelper = ViewData["ERRORS"] as ErrorsHelper;
+}
+@{
+    ViewData["Title"] = @localization.GetMainResource("تعديل بيانات موظف");
+}
+
+<div class="widget-box operations-box">
+    <div class="widget-header">
+        <span class="widget-title">
+            @localization.GetMainResource("تعديل بيانات موظف")
+        </span>
+    </div>
+    <div class="widget-body">
+        @if (TempData.ContainsKey("error"))
+        {
+            <div class="alert alert-danger">
+                @TempData["error"]
+            </div>
+        }
+        @if (TempData.ContainsKey("msg"))
+        {
+            <div class="alert alert-success">
+                @TempData["msg"]
+            </div>
+        }
+        <div class="widget-main">
+            <label></label>
+            <form id="myForm" asp-action="Edit" class="multi-inputs five-inputs">
+                <div class="input-container">
+                    <label asp-for="EmpId">
+                        @localization.GetHrResource("EmpID")
+
+                    </label>
+                    <input asp-for="EmpId" name="EmpId" />
+                </div>
+                <div class="input-container">
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="EmpName">
+                            @localization.GetHrResource("EmpArName")
+                        </label>
+                        @if (errorHelper.HasError("EmpName"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                    </div>
+
+                    <input asp-for="EmpName" name="EmpName" />
+                </div>
+                <div class="input-container">
+                    <label>
+                        @localization.GetHrResource("EmpEnName")
+
+                    </label>
+                    <input />
+                </div>
+                <div class="input-container">
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="BranchId">
+                            @localization.GetCommonResource("branch")
+                        </label>
+                        @if (errorHelper.HasError("BranchId"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                    </div>
+                    <select asp-for="BranchId" name="BranchId"></select>
+                </div>
+                <div class="buttons-container">
+
+                    <div class="buttons ">
+                        <button type="submit" class="btn purple">
+                            @localization.GetCommonResource("save")
+                        </button>
+                    </div>
+                </div>
+            </form>
+            <div class="text-danger" asp-validation-summary="All"></div>
+        </div>
+    </div>
+</div>

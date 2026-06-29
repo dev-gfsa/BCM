@@ -1,0 +1,127 @@
+﻿@using Logix.Application.DTOs.GB;
+@using Logix.Application.DTOs.Main;
+@model BudgTransactionDto
+@inject ILocalizationService localization
+@{
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+    ViewData["Title"] = @localization.GetCoreResource("NewItemCosts");
+}
+
+<div class="widget-box operations-box">
+    <div class="widget-header">
+        <span class="widget-title">
+            @localization.GetCoreResource("NewItemCosts")
+        </span>
+        <div class="buttons">
+            <div class="btn-group">
+                <a asp-action="PrintAdd" asp-route-encId="@EncryptionHelper.Encrypt(@Model.Id)" target="_blank" ID="btnPrint" class="btn purple">
+                    <i class="icon-print"></i>
+                    @localization.GetCommonResource("print")
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="widget-body">
+        <div class="widget-main">
+            <form asp-action="Add" id="main-add-form" method="post" enctype="multipart/form-data" class="multi-inputs second-form">
+                <div class="input-container">
+
+                    <label asp-for="JENO">
+
+
+                    </label>
+
+                    <input asp-for="Code" id="Code" value="@ViewData["Code"]" readonly="readonly">
+                </div>
+
+
+
+
+                <div class="input-container">
+
+                  
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="DateGregorian"> </label>
+                        <span asp-validation-for="DateGregorian" class="text-danger"></span>
+
+                    </div>
+
+                    <input asp-for="DateGregorian" id="DateGregorian" class="popupDatepicker">
+                </div>
+
+
+
+
+                <div class="input-container span3">
+                    <label asp-for="Description">
+
+                    </label>
+                    <textarea id="Description" asp-for="Description" cols="30" rows="2" placeholder="Note"></textarea>
+                </div>
+
+
+            </form>
+        
+
+        </div>
+        <div class="text-danger" asp-validation-summary="All"></div>
+    </div>
+
+</div>
+<div id="add-details-view">
+    @await Html.PartialAsync("_AddDetaileCostsitems", new BudgTransactionDetaileDto())
+</div>
+
+<div id="add-files-view">
+    @await Html.PartialAsync("_AddFiles",125)
+</div>
+<button id="send-main-form-btn" form="main-add-form" class="btn purple">@localization.GetCommonResource("add")</button>
+
+@section scripts {
+    <script>
+
+        $(document).ready(function () {
+            $('#send-main-form-btn').click(function () {
+                console.log("=== send-main-form-btn btn clicked");
+                var form = document.getElementById("main-add-form");
+                console.log("--- form: ", form);
+                form.submit();
+            });
+
+            $('#Currency-selected-type').change(function () {
+                updateSecondSelect();
+            });
+
+            function updateSecondSelect() {
+                var selectedValue = $("#Currency-selected-type").val();
+                var dateValue = $("#DateGregorian").val();
+                var inputField = $('#ExchangeRate'); // استهداف الحقل النصي
+                var url = '/GB/Costsitems/GetExchangeRateValue';
+
+                $.ajax({
+                    url: url,
+                    type: 'GET',
+                    data: { ID: selectedValue, ExchangeDate: dateValue.toString() },
+                    dataType: 'json',
+                    success: function (data) {
+                        // Update the input field value
+                        inputField.val(data);
+                    },
+                    error: function (xhr, status, error) {
+                        console.error('Error:==<', error);
+                    }
+                });
+            }
+
+            // تنفيذ الدالة عند تحميل الصفحة الأولية
+            updateSecondSelect();
+        });
+    </script>
+    }
+
+
+
+
+

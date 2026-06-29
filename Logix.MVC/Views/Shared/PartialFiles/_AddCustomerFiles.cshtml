@@ -1,0 +1,217 @@
+﻿@model int
+@inject ILocalizationService localization
+@inject ISessionHelper session
+@inject IDDListHelper listHelper
+@{
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+    var DDLFielType = await listHelper.GetList(344, defaultText: localization.GetResource1("Choose")); // types
+    
+    var errorHelper = ViewData["ERRORS"] as ErrorsHelper;
+    var files = session.GetData<List<SysCustomerFileDto>>(SessionKeys.AddTempCustomerFiles);
+    if(files == null)
+    {
+        files = new List<SysCustomerFileDto>();
+    }
+}
+<div id="add-files-container">
+    <div class="widget-box operations-box">
+        <div class="widget-header">
+            <span class="widget-title">
+                @localization.GetPMResource("Files")
+            </span>
+        </div>
+        <div class="widget-body">
+            @if (TempData.ContainsKey("filesError"))
+                {
+                    <div class="alert alert-danger" role="alert">
+                        <strong>@TempData["filesError"]</strong>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                }
+            <div class="widget-main">
+                <form id="addFilesForm" asp-controller="TestFiles" asp-action="AddCustomerFile" method="POST" enctype="multipart/form-data">
+                <div class="multi-inputs small-inputs">
+                    <div class="input-container">
+                        <label>
+                            @localization.GetCommonResource("doc_type")
+                            @if (errorHelper.HasError("FileType"))
+                            {
+                                <span class="text-danger"> * </span>
+                            }
+                        </label>
+
+
+                        <select name="FileType" asp-items="@DDLFielType">
+                        </select>
+
+                    </div>
+                    <div class="input-container">
+                        <label>
+                            @localization.GetCommonResource("doc_name")
+                            @if (errorHelper.HasError("FileName"))
+                            {
+                                <span class="text-danger"> * </span>
+                            }
+
+                        </label>
+                        <input name="FileName">
+
+                    </div>
+                    <div class="input-container">
+                        <label>
+                            @localization.GetCommonResource("doc_date")
+                            @if (errorHelper.HasError("FileDate"))
+                            {
+                                <span class="text-danger"> * </span>
+                            }
+
+                        </label>
+                        <input name="FileDate" class="popupDatepicker">
+                    </div>
+                    <div class="input-container span3">
+                        <label>
+                                @localization.GetPMResource("Description")
+
+                        </label>
+                        <input name="FileDescription">
+
+                    </div>
+                    <div class="input-container">
+                        <label>
+                            @localization.GetCommonResource("file_path")
+
+                        </label>
+                        <input name="file" type="file">
+
+                    </div>
+                        <div class="buttons-container">
+                            <div class="buttons">
+
+
+                        <button type="submit" form="addFilesForm" class="btn purple" style="width:150px">  @localization.GetCommonResource("upload_doc")</button>
+
+                    </div>
+                        </div>
+                </div>
+                </form>
+               
+
+               @*   @if (Model is not null && Model.ListModel.Any())
+                {*@
+                    <table id="myTable" class="display table table-striped table-bordered table-hover" style="width:99%;border-collapse:collapse;">
+                        <thead>
+                            <tr class="thead">
+                                <th scope="col">   @localization.GetCommonResource("No") </th>
+                                <th scope="col">   @localization.GetCommonResource("doc_name")</th>
+                                <th scope="col">   @localization.GetCommonResource("Tdate")</th>
+                                <th scope="col">   @localization.GetPMResource("Description")</th>
+                                <th scope="col">   @localization.GetCommonResource("type")</th>
+                                <th scope="col">   @localization.GetCommonResource("Actions")</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (files != null)
+                            {
+                                @foreach (var item in files)
+                                {
+                                    <tr>
+                                        <td>@item.IncreasId</td>
+                                        <td>@item.FileName</td>
+                                        <td>@item.FileDate</td>
+                                        <td>@item.FileDescription</td>
+                                        @if (item.FileType != null)
+                                        {
+                                            <td>@DDLFielType.Where(s=>s.Value == item.FileType.ToString()).FirstOrDefault()?.Text </td>
+                                        }
+                                        else
+                                        {
+                                            <td></td>
+                                        }
+                                        <td>
+                                            <button data-FilesNo="@item.IncreasId" class="btn btn-mini btn-danger FilesDelete" title="حذف">
+                                                <i class="icon-trash bigger-120"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                        </tbody>
+                    </table>
+
+
+
+               @* }*@
+
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+
+
+
+<script>
+    $(document).ready(function() {
+
+        $('#addFilesForm').submit(function (event) {
+            console.log("===========rrrefresh=============")
+            event.preventDefault(); // Prevent the form from submitting normally
+            var frm = $('#addFilesForm');
+            // Construct the FormData object
+            var formData = new FormData(frm[0]);
+            //const formData = $(this).serialize();
+            console.log("---formData: ", formData);
+            // Submit the request using AJAX
+            $('#loading-indicator').show(); // Show the spinner when the button is clicked
+            $('#partialViewContainer').html('');
+
+            $.ajax({
+                url: '/../../../TestFiles/AddCustomerFile',
+                type: 'POST',
+                dataType: 'html',
+                data: formData,
+                contentType: false,
+                processData: false,
+                success: function (data) {
+                    frm[0].reset();
+                    $('#add-files-container').html(data); // Update the page with the retrieved data
+                    $('#loading-indicator').hide(); // Hide the spinner once the request is complete
+                },
+                error: function () {
+                    alert('An error occurred while retrieving data.'); // Handle errors
+                    $('#loading-indicator').hide(); // Hide the spinner on error as well
+                }
+            });
+        }); // ============= end of Add Files form submit function =======================
+
+        // ====================== delete detail function =============================================================
+        $('button.FilesDelete').click(function (event) {
+            var filesid = $(this).data('filesno');
+           // var tableId = $('#table-id-value').val();
+            var formData = new FormData();
+            formData.append('Id', filesid);
+            //formData.append('tableId', tableId);
+            $('#loading-indicator').show(); // Show the spinner when the button is clicked
+            //$('#show-details-view').html('');
+
+            $.ajax({
+                url: '/../../../TestFiles/CustomerFilesDelete/' + filesid,
+                type: 'POST',
+                dataType: 'html',
+                data: formData,
+                contentType: false,
+                processData: false,
+                success: function (data) {
+                    $('#add-files-container').html(data); // Update the page with the retrieved data
+                    $('#loading-indicator').hide(); // Hide the spinner once the request is complete
+                },
+                error: function () {
+                    alert('An error occurred while retrieving data.'); // Handle errors
+                    $('#loading-indicator').hide(); // Hide the spinner on error as well
+                }
+            });
+        });//
+    });
+</script>

@@ -1,0 +1,151 @@
+﻿@using Logix.Application.DTOs.OPM
+@model List<OpmContractDto>
+@inject ISessionHelper session
+@inject ILocalizationService localization
+<div id="contract-popup-container">
+    <div class="modal" id="contract-staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="contract-staticBackdropLabel" aria-hidden="true">
+        <div class="modal-header">
+            <h5 class="modal-title" id="contract-staticBackdropLabel">بحث عن عقد</h5>
+            <button id="contract-hideMe" type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body overflow-hidden operations-box">
+            <form id="contract-popupForm" class="multi-inputs" style="border-bottom: 1px solid #ddd; padding-block-end:1rem" asp-action="Index" method="get">
+                @if (TempData.ContainsKey("error"))
+                {
+                    <div class="alert-danger">@TempData["error"]</div>
+                }
+                @if (TempData.ContainsKey("msg"))
+                {
+                    <div class="alert-success">@TempData["msg"]</div>
+                }
+
+                <div class="input-container">
+                    <label for="Code">
+                        رقم العقد
+                    </label>
+                    <input name="Code" id="contract-code">
+                </div>
+                <div class="input-container span2">
+                    <label for="Name">
+                        اسم العقد
+                    </label>
+                    <input name="Name" id="contract-name">
+                    <input type="hidden" name="TransTypeId" id="Contract-TransTypeId">
+                </div>
+
+                <div class="buttons-container">
+                    <div class="buttons">
+
+                        <button type="submit" class="btn purple">@localization.GetCommonResource("search")</button>
+                    </div>
+                </div>
+            </form>
+
+            <div id="contract-popUpRes" class="table-container">
+                @if (Model != null && Model.Any())
+                {
+                    <div class="table-responsive">
+                        <table id="contract-popUpResultTable" class="table table-responsive table-bordered">
+                            <thead>
+                                <tr class="light-blue">
+                                    <th scope="col">الرقم</th>
+                                    <th scope="col">الاسم</th>
+                                    <th scope="col">اخرى</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model)
+                                {
+                                    <tr class="contract-testClk" data-rwid="@item.Id">
+                                        <td id="contract-code-@item.Id" data-rwvalue="@item.Code" scope="row">@item.Code</td>
+                                        <td id="contract-name-@item.Id" data-rwvalue="@item.Name">@item.Name</td>
+                                        <td>@item.Description</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                     @*<div class="alert alert-info"> No Data Found ...</div>*@
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        console.log("==== in employee popUp ========")
+            $('#contract-popupForm').submit(function (event) {
+                // Prevent the form from submitting normally
+                event.preventDefault();
+                var selectedValue = $("#Contract-selected-type").val();
+                // Update the hidden input with the selected value
+                $("#Contract-TransTypeId").val(selectedValue);
+                const formData = $(this).serialize();
+
+                // Send the form data using AJAX
+                $.ajax({
+                    type: 'GET',
+                    url: '/Popup/GetContractsPopUp',
+                    data: formData,
+                    success: function (response) {
+                        // Handle the successful response
+                        $('#contract-staticBackdrop').modal('hide');
+                        $('#contract-popup-container').html(response);
+                        $('#contract-staticBackdrop').modal('show');
+                    },
+                    error: function () {
+                        // Handle the error
+                        console.log('Error submitting form');
+                        
+                    }
+                });
+            }); // =============== end of on send search form =========================
+
+            $('#contract-popup-id').on('dblclick', function() {
+
+                $('#contract-staticBackdrop').modal('show');
+            });//==================== end of on dbkclick function =====================
+
+            $('#contract-hideMe').on('click', function () {
+                // Perform the action on double-click
+                console.log('hide me btn clicked');
+                $('#contract-staticBackdrop').modal('hide');
+            }); //===================== end of on hide clicked function =============================
+
+
+            $('#contract-popup-id').on('blur', function(){
+              //$('#search-loading-indicator-1').show();
+              var idVal = $(this).val();
+              $.ajax({
+                  url: '/Popup/GetContractNameById?code='+idVal,
+                  type: 'GET',
+                  success: function(res){
+                      console.log('------------- Succes in ajax ---------------', res);
+                      $('#contract-popup-name').val(res).trigger('contractNameChange');
+                  },
+                  error: function(){
+                      console.log('------------- Error in ajax ---------------');                     
+                  }
+              });
+          });//===================== end of on blur function to get name ==========================
+
+
+          //----------------------------- this script for contracts table click to get name -----------------------
+          $('.contract-testClk').on('click', function() {
+          
+          var trid = $(this).data('rwid');
+          var code = $('#contract-code-'+trid).data('rwvalue');
+          var name = $('#contract-name-'+trid).data('rwvalue');
+          
+          $('#contract-popup-id').val(code).trigger('contractCodeChange');
+          $('#contract-popup-name').val(name);
+          
+          $('#contract-staticBackdrop').modal('hide');
+        });
+
+        });
+</script>

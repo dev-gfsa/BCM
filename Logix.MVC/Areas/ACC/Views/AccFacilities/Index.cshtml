@@ -1,0 +1,148 @@
+﻿@using Logix.MVC.ViewModels
+@model SearchVM<AccFacilityDto, AccFacilitiesVw>
+@inject ILocalizationService localization
+@inject ISessionHelper session
+@{
+    ViewData["Title"] = @localization.GetMainResource("Facilities");
+}
+
+<div class="widget-box operations-box">
+    <div class="widget-header">
+        <span class="widget-title">
+            @localization.GetMainResource("search-options")
+        </span>
+    </div>
+    <div class="widget-body">
+        <div class="widget-main">
+            <form id="myForm" asp-action="Index" method="get" class="multi-inputs three-inputs">
+                <div class="input-container">
+                    <label>
+                        @localization.GetMainResource("FacilityName")
+                    </label>
+                    <input name="FacilityName" value="@Model.SearchModel.FacilityName">
+                </div>
+                <div class="input-container">
+                    <label>
+                        @localization.GetMainResource("IDNo")
+                    </label>
+                    <input name="IdNumber" value="@Model.SearchModel.IdNumber" type="number">
+                </div>
+                <div class="input-container">
+                    <label>
+                        @localization.GetMainResource("LaborOfficeFileNumber")
+                    </label>
+                    <input name="NoLabourOfficeFile" value="@Model.SearchModel.NoLabourOfficeFile" type="number">
+                </div>
+                <div class="input-container">
+                    <label>
+                        @localization.GetCommonResource("phone")
+                    </label>
+                    <input name="FacilityPhone" value="@Model.SearchModel.FacilityPhone" type="number">
+                </div>
+                <div class="input-container">
+                    <label>
+                        @localization.GetCommonResource("email")
+                    </label>
+                    <input name="FacilityEmail" value="@Model.SearchModel.FacilityEmail" type="email">
+                </div>
+                <div class="input-container">
+                    <label>
+                        @localization.GetMainResource("CommissionerName")
+                    </label>
+                    <input name="CommissionerName" value="@Model.SearchModel.CommissionerName">
+                </div>
+                <div class="input-container span3">
+                    <label>
+                        @localization.GetMainResource("NationalAddress")
+                    </label>
+                    <input name="FacilityAddress" value="@Model.SearchModel.FacilityAddress">
+                </div>
+
+                <div multi-inputs>
+                    <div class="buttons-container">
+                        <div class="buttons">
+                            <button type="submit" class="btn purple">
+                                @localization.GetCommonResource("search")
+                            </button>
+                            <div class="d-flex align-items-center gap-2">
+                                <span>
+                                    @localization.GetCommonResource("search_results")
+                                </span>
+                                <span class="num">
+                                    @if (Model.ListModel.Any() || Model.ListModel != null)
+                                    {
+                                        @Model.ListModel.Count()
+                                    }
+                                    else
+                                    {
+                                        <div>0</div>
+                                    }
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="widget-box operations-box">
+    <div class="widget-header">
+        <span class="widget-title">
+            @localization.GetCommonResource("search_results")
+        </span>
+    </div>
+
+    <div class="widget-body">
+        <div class="widget-main">
+
+            <table id="custom-table" class="table table-striped table-bordered table-hover" style="width:99%;border-collapse:collapse;">
+                <thead>
+                    <tr class="thead">
+                        <th>#</th>
+                        <th scope="col">@localization.GetMainResource("FacilityName")</th>
+                        <th scope="col">@localization.GetCommonResource("phone")</th>
+                        <th scope="col">@localization.GetMainResource("Commissioner")</th>
+                        <th scope="col">@localization.GetCommonResource("email")</th>
+                        <th scope="col">@localization.GetCommonResource("address")</th>
+                        <th scope="col"></th>
+                    </tr>
+                </thead>
+                @if (Model is not null && Model.ListModel.Any())
+                {
+                    <tbody>
+                        @{
+                            int i = 0;
+                        }
+                        @foreach (var item in Model.ListModel)
+                        {
+                            ++i;
+                            <tr>
+                                <td>@i</td>
+                                <td> @if (session.Language == 2)
+                                    {
+                                        @item.FacilityName2
+                                    }
+                                    else
+                                    {
+                                        @item.FacilityName
+                                    } </td>
+                                <td>  @item.FacilityPhone</td>
+                                <td>  @item.CommissionerName</td>
+                                <td>  @item.FacilityEmail</td>
+                                <td>  @item.FacilityAddress</td>
+                                <td>
+                                    <a asp-action="Edit" asp-route-encId="@EncryptionHelper.Encrypt(@item.FacilityId)" class="btn color-purple light-purple" title="تعديل">
+                                        <i class="fa-solid fa-pen-to-square"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                }
+            </table>
+
+        </div>
+    </div>
+</div>

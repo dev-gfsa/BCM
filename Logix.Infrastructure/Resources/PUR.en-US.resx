@@ -1,0 +1,960 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AAccountType" xml:space="preserve">
+    <value>Account Type</value>
+  </data>
+  <data name="AActions" xml:space="preserve">
+    <value>Actions</value>
+  </data>
+  <data name="Account" xml:space="preserve">
+    <value>Account</value>
+  </data>
+  <data name="AccountingPeriod" xml:space="preserve">
+    <value>Accounting Period</value>
+  </data>
+  <data name="AccountName" xml:space="preserve">
+    <value>Account Name</value>
+  </data>
+  <data name="AccountNo" xml:space="preserve">
+    <value>Account No</value>
+  </data>
+  <data name="AccountStatementFromTo" xml:space="preserve">
+    <value>Account Statement From To</value>
+  </data>
+  <data name="AccountType" xml:space="preserve">
+    <value>Account Type</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
+    <value>Actions</value>
+  </data>
+  <data name="AddIncentive" xml:space="preserve">
+    <value>Add Incentive</value>
+  </data>
+  <data name="AddNewExpenseType" xml:space="preserve">
+    <value>Add New Expense Type</value>
+  </data>
+  <data name="AddPurchaseInvoiceData" xml:space="preserve">
+    <value>Add Purchase Invoice Data</value>
+  </data>
+  <data name="AddPurchaseOrder" xml:space="preserve">
+    <value>Add Purchase Order</value>
+  </data>
+  <data name="AddPurchaseRequest" xml:space="preserve">
+    <value>Add Purchase Request</value>
+  </data>
+  <data name="AddPurchaseRequestData" xml:space="preserve">
+    <value>Add Purchase Request Data</value>
+  </data>
+  <data name="AddPurchasesBill" xml:space="preserve">
+    <value>Add Purchases Bill</value>
+  </data>
+  <data name="AddPurchasesDiscountMemo" xml:space="preserve">
+    <value>Add Purchases Discount Memo</value>
+  </data>
+  <data name="AddQuotation" xml:space="preserve">
+    <value>Add Quotation</value>
+  </data>
+  <data name="AgesOfSuppliersDebt" xml:space="preserve">
+    <value>Ages Of Suppliers Debt</value>
+  </data>
+  <data name="Amount" xml:space="preserve">
+    <value>Amount</value>
+  </data>
+  <data name="AmountFrom" xml:space="preserve">
+    <value>Amount From</value>
+  </data>
+  <data name="AmountFromNumeric" xml:space="preserve">
+    <value>Amount From Must Be Numeric</value>
+  </data>
+  <data name="AmountNumeric" xml:space="preserve">
+    <value>Amount Must Be Numeric</value>
+  </data>
+  <data name="AmountTo" xml:space="preserve">
+    <value>Amount To</value>
+  </data>
+  <data name="AmountToNumeric" xml:space="preserve">
+    <value>Amount To Must Be Numeric</value>
+  </data>
+  <data name="AmountValue" xml:space="preserve">
+    <value>Amount Value</value>
+  </data>
+  <data name="AppCode" xml:space="preserve">
+    <value>App Code</value>
+  </data>
+  <data name="AppDate" xml:space="preserve">
+    <value>App Date</value>
+  </data>
+  <data name="AutoAfterSaved" xml:space="preserve">
+    <value>AutoAfterSaved</value>
+  </data>
+  <data name="Balance" xml:space="preserve">
+    <value>Balance</value>
+  </data>
+  <data name="Bank" xml:space="preserve">
+    <value>Bank</value>
+  </data>
+  <data name="BatchCode" xml:space="preserve">
+    <value>Batch Code</value>
+  </data>
+  <data name="BillData" xml:space="preserve">
+    <value>Bill Data</value>
+  </data>
+  <data name="BillDate" xml:space="preserve">
+    <value>Bill Date</value>
+  </data>
+  <data name="BillNo" xml:space="preserve">
+    <value>Bill No</value>
+  </data>
+  <data name="BillNoFrom" xml:space="preserve">
+    <value>Bill No From</value>
+  </data>
+  <data name="BillNoTo" xml:space="preserve">
+    <value>Bill No To</value>
+  </data>
+  <data name="BillPaymentStatus" xml:space="preserve">
+    <value>Bill Payment Status</value>
+  </data>
+  <data name="BillTotal" xml:space="preserve">
+    <value>Bill Total</value>
+  </data>
+  <data name="BillType" xml:space="preserve">
+    <value>Bill Type</value>
+  </data>
+  <data name="BillValue" xml:space="preserve">
+    <value>Bill Value</value>
+  </data>
+  <data name="CalculationMethod" xml:space="preserve">
+    <value>Calculation Method</value>
+  </data>
+  <data name="CalculationRate" xml:space="preserve">
+    <value>Calculation Rate</value>
+  </data>
+  <data name="CalculationValue" xml:space="preserve">
+    <value>Calculation Value</value>
+  </data>
+  <data name="CashBank" xml:space="preserve">
+    <value>Cash / Bank</value>
+  </data>
+  <data name="CCategory" xml:space="preserve">
+    <value>Category</value>
+  </data>
+  <data name="ChequeTransferDate" xml:space="preserve">
+    <value>Cheque / Transfer Date</value>
+  </data>
+  <data name="ChequeTransferNo" xml:space="preserve">
+    <value>Cheque / Transfer No</value>
+  </data>
+  <data name="Contract" xml:space="preserve">
+    <value>Contract</value>
+  </data>
+  <data name="CostCenterName" xml:space="preserve">
+    <value>Cost Center Name</value>
+  </data>
+  <data name="CostCenterNo" xml:space="preserve">
+    <value>Cost Center No</value>
+  </data>
+  <data name="CostCentersPurchasesBill" xml:space="preserve">
+    <value>Cost Centers Purchases Bill</value>
+  </data>
+  <data name="Credit" xml:space="preserve">
+    <value>Credit</value>
+  </data>
+  <data name="Currency" xml:space="preserve">
+    <value>Currency</value>
+  </data>
+  <data name="Customer" xml:space="preserve">
+    <value>Customer</value>
+  </data>
+  <data name="CustomerName" xml:space="preserve">
+    <value>Customer Name</value>
+  </data>
+  <data name="CustomerNo" xml:space="preserve">
+    <value>Customer No</value>
+  </data>
+  <data name="DDescription" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="Debit" xml:space="preserve">
+    <value>Debit</value>
+  </data>
+  <data name="DeleteAllExpenses" xml:space="preserve">
+    <value>Delete All Expenses</value>
+  </data>
+  <data name="DeliveryDate" xml:space="preserve">
+    <value>Delivery Date</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="DetailedBillsReport" xml:space="preserve">
+    <value>Detailed Bills Report</value>
+  </data>
+  <data name="Discount" xml:space="preserve">
+    <value>Discount</value>
+  </data>
+  <data name="DiscountAmount" xml:space="preserve">
+    <value>Discount Amount</value>
+  </data>
+  <data name="DiscountNotifyData" xml:space="preserve">
+    <value>Discount Notify Data</value>
+  </data>
+  <data name="DiscountNotifyDate" xml:space="preserve">
+    <value>Discount Notify Date</value>
+  </data>
+  <data name="DiscountNotifyNo" xml:space="preserve">
+    <value>Discount Notify No</value>
+  </data>
+  <data name="DiscountNumeric" xml:space="preserve">
+    <value>Discount Must Be Numeric</value>
+  </data>
+  <data name="DiscountRate" xml:space="preserve">
+    <value>Discount Rate</value>
+  </data>
+  <data name="DiscountRateBetween0A100" xml:space="preserve">
+    <value>Discount Rate Must Be Between 0 And 100</value>
+  </data>
+  <data name="DiscountValue" xml:space="preserve">
+    <value>Discount Value</value>
+  </data>
+  <data name="DistributionMethod" xml:space="preserve">
+    <value>Distribution Method</value>
+  </data>
+  <data name="DistributionRate" xml:space="preserve">
+    <value>Distribution Rate</value>
+  </data>
+  <data name="DueDate" xml:space="preserve">
+    <value>Due Date</value>
+  </data>
+  <data name="DueDateFrom" xml:space="preserve">
+    <value>Due Date From</value>
+  </data>
+  <data name="DueDateTo" xml:space="preserve">
+    <value>Due Date To</value>
+  </data>
+  <data name="EditPurchaseOrder" xml:space="preserve">
+    <value>Edit Purchase Order</value>
+  </data>
+  <data name="EditPurchasesBill" xml:space="preserve">
+    <value>Edit Purchases Bill</value>
+  </data>
+  <data name="EditPurchasesDiscountMemoData" xml:space="preserve">
+    <value>Edit Purchases Discount Memo Data</value>
+  </data>
+  <data name="EditPurchasesRequestData" xml:space="preserve">
+    <value>Edit Purchases Request Data</value>
+  </data>
+  <data name="EditQuotation" xml:space="preserve">
+    <value>Edit Quotation</value>
+  </data>
+  <data name="EditReturnedPurchasesData" xml:space="preserve">
+    <value>Edit Returned Purchases Data</value>
+  </data>
+  <data name="EEnglishTemplate" xml:space="preserve">
+    <value>English Template</value>
+  </data>
+  <data name="EEnglishTemplateWithoutHeader" xml:space="preserve">
+    <value>English Template Without Header</value>
+  </data>
+  <data name="EEnglishTemplateWithoutHeaderAndPO" xml:space="preserve">
+    <value>English Template Without Header And PO</value>
+  </data>
+  <data name="EExchangeRate" xml:space="preserve">
+    <value>Exchange Rate</value>
+  </data>
+  <data name="EExchangeRateNumeric" xml:space="preserve">
+    <value>Exchange Rate Must Be Numeric</value>
+  </data>
+  <data name="EndDate" xml:space="preserve">
+    <value>End Date</value>
+  </data>
+  <data name="ExpenseArName" xml:space="preserve">
+    <value>Expense Ar Name</value>
+  </data>
+  <data name="ExpenseEnName" xml:space="preserve">
+    <value>Expense En Name</value>
+  </data>
+  <data name="Expenses" xml:space="preserve">
+    <value>Expenses</value>
+  </data>
+  <data name="ExpensesTypes" xml:space="preserve">
+    <value>Expenses Types</value>
+  </data>
+  <data name="ExpenseType" xml:space="preserve">
+    <value>Expense Type</value>
+  </data>
+  <data name="ExternalPurchasesBill" xml:space="preserve">
+    <value>External Purchases Bill</value>
+  </data>
+  <data name="From1T3Months" xml:space="preserve">
+    <value>From 1 To 3 Months</value>
+  </data>
+  <data name="From4T6Months" xml:space="preserve">
+    <value>From 4 To 6 Months</value>
+  </data>
+  <data name="From6T12Months" xml:space="preserve">
+    <value>From 6 T 12 Months</value>
+  </data>
+  <data name="IItems" xml:space="preserve">
+    <value>Items</value>
+  </data>
+  <data name="ImportFromPurchaseOrder" xml:space="preserve">
+    <value>Import From Purchase Order</value>
+  </data>
+  <data name="ImportFromPurchaseRequest" xml:space="preserve">
+    <value>Import From Purchase Request</value>
+  </data>
+  <data name="IncentiveData" xml:space="preserve">
+    <value>Incentive Data</value>
+  </data>
+  <data name="Incentives" xml:space="preserve">
+    <value>Incentives</value>
+  </data>
+  <data name="IncorrectItem" xml:space="preserve">
+    <value>Incorrect Item</value>
+  </data>
+  <data name="InLocalCurrency" xml:space="preserve">
+    <value>In Local Currency</value>
+  </data>
+  <data name="Inventory" xml:space="preserve">
+    <value>Inventory</value>
+  </data>
+  <data name="InvoiceDate" xml:space="preserve">
+    <value>Invoice Date</value>
+  </data>
+  <data name="InvoiceNo" xml:space="preserve">
+    <value>Invoice No</value>
+  </data>
+  <data name="InvoiceValue" xml:space="preserve">
+    <value>Invoice Value</value>
+  </data>
+  <data name="IssuingDeliveringNote" xml:space="preserve">
+    <value>Issuing Delivering Note?</value>
+  </data>
+  <data name="IssuingReceivingNote" xml:space="preserve">
+    <value>Issuing Receiving Note ?</value>
+  </data>
+  <data name="Item" xml:space="preserve">
+    <value>Item</value>
+  </data>
+  <data name="ItemCode" xml:space="preserve">
+    <value>Item Code</value>
+  </data>
+  <data name="ItemName" xml:space="preserve">
+    <value>Item Name</value>
+  </data>
+  <data name="ItemNo" xml:space="preserve">
+    <value>Item No</value>
+  </data>
+  <data name="ItemNoFrom" xml:space="preserve">
+    <value>Item No From</value>
+  </data>
+  <data name="ItemNoTo" xml:space="preserve">
+    <value>Item NoTo</value>
+  </data>
+  <data name="Items" xml:space="preserve">
+    <value>Items</value>
+  </data>
+  <data name="ItemsReport" xml:space="preserve">
+    <value>Items Report</value>
+  </data>
+  <data name="JENo" xml:space="preserve">
+    <value>Journal Entry No</value>
+  </data>
+  <data name="LinkAccounts" xml:space="preserve">
+    <value>Link Accounts</value>
+  </data>
+  <data name="MainOperations" xml:space="preserve">
+    <value>Main Operations</value>
+  </data>
+  <data name="MakingDecision" xml:space="preserve">
+    <value>Making Decision</value>
+  </data>
+  <data name="MoreThan12Months" xml:space="preserve">
+    <value>More Than 12 Months</value>
+  </data>
+  <data name="Net" xml:space="preserve">
+    <value>Net</value>
+  </data>
+  <data name="NewExpenseType" xml:space="preserve">
+    <value>New Expense Type</value>
+  </data>
+  <data name="NewIncentive" xml:space="preserve">
+    <value>New Incentive</value>
+  </data>
+  <data name="NewPurchaseOrder" xml:space="preserve">
+    <value>New Purchase Order</value>
+  </data>
+  <data name="NewPurchaseRequest" xml:space="preserve">
+    <value>New Purchase Request</value>
+  </data>
+  <data name="NewQuotation" xml:space="preserve">
+    <value>New Quotation</value>
+  </data>
+  <data name="NewReturnedPurchase" xml:space="preserve">
+    <value>New Returned Purchases</value>
+  </data>
+  <data name="NNewReturnedPurchase" xml:space="preserve">
+    <value>New Returned Purchases</value>
+  </data>
+  <data name="NNo" xml:space="preserve">
+    <value>No</value>
+  </data>
+  <data name="NNotes" xml:space="preserve">
+    <value>Notes</value>
+  </data>
+  <data name="NotifyNewPurchasesDiscount" xml:space="preserve">
+    <value>Notify New Purchases Discount</value>
+  </data>
+  <data name="Paid" xml:space="preserve">
+    <value>Paid</value>
+  </data>
+  <data name="PaidAmount" xml:space="preserve">
+    <value>Paid Amount</value>
+  </data>
+  <data name="PaymentDate" xml:space="preserve">
+    <value>Payment Date</value>
+  </data>
+  <data name="PaymentType" xml:space="preserve">
+    <value>Payment Type</value>
+  </data>
+  <data name="PPaid" xml:space="preserve">
+    <value>Paid</value>
+  </data>
+  <data name="PPay" xml:space="preserve">
+    <value>Pay</value>
+  </data>
+  <data name="PPaymentData" xml:space="preserve">
+    <value>Payment Data</value>
+  </data>
+  <data name="PreviousActions" xml:space="preserve">
+    <value>Previous Actions</value>
+  </data>
+  <data name="Price" xml:space="preserve">
+    <value>Price</value>
+  </data>
+  <data name="PricesGroup" xml:space="preserve">
+    <value>Prices Group</value>
+  </data>
+  <data name="PrintBill" xml:space="preserve">
+    <value>Print Bill</value>
+  </data>
+  <data name="PrintInvoice" xml:space="preserve">
+    <value>Print Invoice</value>
+  </data>
+  <data name="PrintPurchaseRequest" xml:space="preserve">
+    <value>Print Purchase Request</value>
+  </data>
+  <data name="Project" xml:space="preserve">
+    <value>Project</value>
+  </data>
+  <data name="ProjectName" xml:space="preserve">
+    <value>Project Name</value>
+  </data>
+  <data name="ProjectNo" xml:space="preserve">
+    <value>Project No</value>
+  </data>
+  <data name="PurchaseBillNo" xml:space="preserve">
+    <value>Purchase Bill No</value>
+  </data>
+  <data name="PurchaseOrderData" xml:space="preserve">
+    <value>Purchase Order Data</value>
+  </data>
+  <data name="PurchaseOrderDate" xml:space="preserve">
+    <value>Purchase Order Date</value>
+  </data>
+  <data name="PurchaseOrderNo" xml:space="preserve">
+    <value>Purchase Order No</value>
+  </data>
+  <data name="PurchaseOrders" xml:space="preserve">
+    <value>Purchase Orders</value>
+  </data>
+  <data name="PurchaseOrderTotal" xml:space="preserve">
+    <value>Purchase Order Total</value>
+  </data>
+  <data name="PurchaseOrderValue" xml:space="preserve">
+    <value>Purchase Order Value</value>
+  </data>
+  <data name="PurchaseQuantity" xml:space="preserve">
+    <value>Purchase Quantity</value>
+  </data>
+  <data name="PurchaseRequestData" xml:space="preserve">
+    <value>Purchase Request Data</value>
+  </data>
+  <data name="PurchaseRequestDate" xml:space="preserve">
+    <value>Purchase Request Date</value>
+  </data>
+  <data name="PurchaseRequestNo" xml:space="preserve">
+    <value>Purchase Request No</value>
+  </data>
+  <data name="PurchaseRequests" xml:space="preserve">
+    <value>Purchase Requests</value>
+  </data>
+  <data name="PurchasesBill" xml:space="preserve">
+    <value>Purchases Bills</value>
+  </data>
+  <data name="PurchasesBillsReport" xml:space="preserve">
+    <value>Purchases Bills Report</value>
+  </data>
+  <data name="PurchasesDiscountMemo" xml:space="preserve">
+    <value>Purchases Discount Memo</value>
+  </data>
+  <data name="PurchasingPrice" xml:space="preserve">
+    <value>Purchase Price</value>
+  </data>
+  <data name="PurchasingPriceNumeric" xml:space="preserve">
+    <value>Purchasing Price Must Be Numeric</value>
+  </data>
+  <data name="QQuotationDate" xml:space="preserve">
+    <value>Quotation Date</value>
+  </data>
+  <data name="QQuotationNo" xml:space="preserve">
+    <value>Quotation No</value>
+  </data>
+  <data name="Quantity" xml:space="preserve">
+    <value>Quantity</value>
+  </data>
+  <data name="QuantityFrom" xml:space="preserve">
+    <value>Quantity From</value>
+  </data>
+  <data name="QuantityFromNumeric" xml:space="preserve">
+    <value>Quantity To Must Be Numeric</value>
+  </data>
+  <data name="QuantityNumeric" xml:space="preserve">
+    <value>Quantity Must Be Numeric</value>
+  </data>
+  <data name="QuantityTo" xml:space="preserve">
+    <value>Quantity To</value>
+  </data>
+  <data name="QuantityToNumeric" xml:space="preserve">
+    <value>Quantity From Must Be Numeric</value>
+  </data>
+  <data name="Quotation" xml:space="preserve">
+    <value>Quotations</value>
+  </data>
+  <data name="QuotationData" xml:space="preserve">
+    <value>Quotation Data</value>
+  </data>
+  <data name="QuotationTotal" xml:space="preserve">
+    <value>Quotation Total</value>
+  </data>
+  <data name="Rate" xml:space="preserve">
+    <value>Rate</value>
+  </data>
+  <data name="RateNumeric" xml:space="preserve">
+    <value>Rate Must Be Numeric</value>
+  </data>
+  <data name="ReferenceNo" xml:space="preserve">
+    <value>Reference No</value>
+  </data>
+  <data name="Remaining" xml:space="preserve">
+    <value>Remaining</value>
+  </data>
+  <data name="RequiredAmount" xml:space="preserve">
+    <value>Required Amount</value>
+  </data>
+  <data name="ReturnedPurchaseDate" xml:space="preserve">
+    <value>Returned Purchases Date</value>
+  </data>
+  <data name="ReturnedPurchaseNo" xml:space="preserve">
+    <value>Returned Purchases No</value>
+  </data>
+  <data name="ReturnedPurchases" xml:space="preserve">
+    <value>Returned Purchases</value>
+  </data>
+  <data name="ReturnedPurchaseTotal" xml:space="preserve">
+    <value>Returned Purchases Total</value>
+  </data>
+  <data name="ReturnedPurchaseValue" xml:space="preserve">
+    <value>Returned Purchases Value</value>
+  </data>
+  <data name="BillPayment" xml:space="preserve">
+    <value>Bills Payment</value>
+  </data>
+  <data name="SelectAccountTypeFirst" xml:space="preserve">
+    <value>Select Account Type First</value>
+  </data>
+  <data name="SellingPrice" xml:space="preserve">
+    <value>Selling Price</value>
+  </data>
+  <data name="SellingPriceNumeric" xml:space="preserve">
+    <value>Selling Price Must Be Numeric</value>
+  </data>
+  <data name="SSelectCustomerTypeFirst" xml:space="preserve">
+    <value>Select Customer Type First</value>
+  </data>
+  <data name="SStep" xml:space="preserve">
+    <value>Step</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="String1" xml:space="preserve">
+    <value />
+  </data>
+  <data name="Supplier" xml:space="preserve">
+    <value>Supplier</value>
+  </data>
+  <data name="SupplierBillNo" xml:space="preserve">
+    <value>Supplier Bill No</value>
+  </data>
+  <data name="SupplierName" xml:space="preserve">
+    <value>Supplier Name</value>
+  </data>
+  <data name="SupplierNo" xml:space="preserve">
+    <value>Supplier No</value>
+  </data>
+  <data name="SupplierNoName" xml:space="preserve">
+    <value>Supplier No / Name</value>
+  </data>
+  <data name="SupplierQuotationNo" xml:space="preserve">
+    <value>Supplier Quotation No</value>
+  </data>
+  <data name="SupplyDate" xml:space="preserve">
+    <value>Supply Date</value>
+  </data>
+  <data name="ToAccount" xml:space="preserve">
+    <value>To Account</value>
+  </data>
+  <data name="Transfer" xml:space="preserve">
+    <value>Transfer</value>
+  </data>
+  <data name="TransferToCostCentersPurchasesInvoice" xml:space="preserve">
+    <value>Transfer To Cost Centers Purchases Invoice</value>
+  </data>
+  <data name="TransferToExternalPurchasesInvoice" xml:space="preserve">
+    <value>Transfer To External Purchases Invoice</value>
+  </data>
+  <data name="TransferToInventoryPurchasesInvoice" xml:space="preserve">
+    <value>Transfer To Inventory Purchases Invoice</value>
+  </data>
+  <data name="TransferToPurchaseOrder" xml:space="preserve">
+    <value>Transfer To Purchase Order</value>
+  </data>
+  <data name="TTemplateNo1" xml:space="preserve">
+    <value>Template No 1</value>
+  </data>
+  <data name="TTemplateNo2" xml:space="preserve">
+    <value>Template No 2</value>
+  </data>
+  <data name="TTemplateNo2RTL" xml:space="preserve">
+    <value>Template No 2 RTL</value>
+  </data>
+  <data name="Unit" xml:space="preserve">
+    <value>Unit</value>
+  </data>
+  <data name="UnitPrice" xml:space="preserve">
+    <value>Unit Price</value>
+  </data>
+  <data name="UnitPriceNumeric" xml:space="preserve">
+    <value>Unit Price Must Be Numeric</value>
+  </data>
+  <data name="UUndue" xml:space="preserve">
+    <value>Undue</value>
+  </data>
+  <data name="UUnpaid" xml:space="preserve">
+    <value>Unpaid</value>
+  </data>
+  <data name="Value" xml:space="preserve">
+    <value>Value</value>
+  </data>
+  <data name="ValueInLocalCurrency" xml:space="preserve">
+    <value>Value In Local Currency</value>
+  </data>
+  <data name="VatAmount" xml:space="preserve">
+    <value>Vat Amount</value>
+  </data>
+  <data name="VatAmountNumeric" xml:space="preserve">
+    <value>Vat Amount Must Be Numeric</value>
+  </data>
+  <data name="VatRate" xml:space="preserve">
+    <value>Vat Rate</value>
+  </data>
+  <data name="VatRateBetween0A100" xml:space="preserve">
+    <value>Vat Rate Must Be Between 0 And 100</value>
+  </data>
+  <data name="ViewEditExpensesTypes" xml:space="preserve">
+    <value>View | Edit Expenses Types</value>
+  </data>
+  <data name="ViewEditIncentive" xml:space="preserve">
+    <value>View / Edit Incentive</value>
+  </data>
+  <data name="ViewPurchaseRequest" xml:space="preserve">
+    <value>View Purchase Request</value>
+  </data>
+  <data name="VVat" xml:space="preserve">
+    <value>Vat</value>
+  </data>
+  <data name="Warning" xml:space="preserve">
+    <value>Warning</value>
+  </data>
+  <data name="WelcomeToPurchasesMS" xml:space="preserve">
+    <value>Welcome To Purchases Management System</value>
+  </data>
+  <data name="WithoutHeaderLTR" xml:space="preserve">
+    <value>Without Header LTR</value>
+  </data>
+  <data name="WorkflowAppNo" xml:space="preserve">
+    <value>Workflow App No</value>
+  </data>
+  <data name="WriteYourCommentFirst" xml:space="preserve">
+    <value>Write Your Comment First</value>
+  </data>
+  <data name="YYes" xml:space="preserve">
+    <value>Yes</value>
+  </data>
+  <data name="ImportFromReceivingNote" xml:space="preserve">
+    <value>Import From Receiving Note</value>
+  </data>
+  <data name="SupplierAccountStatementFromTo" xml:space="preserve">
+    <value>Supplier Account Statement From To</value>
+  </data>
+  <data name="QualifyVender" xml:space="preserve">
+    <value>Qualify a new Vendor</value>
+  </data>
+  <data name="CostUnit" xml:space="preserve">
+    <value>Cost Unit</value>
+  </data>
+  <data name="RFQ" xml:space="preserve">
+    <value>Request for Qutation</value>
+  </data>
+  <data name="Supply_Date" xml:space="preserve">
+    <value>Supply Date</value>
+  </data>
+  <data name="Terms" xml:space="preserve">
+    <value>Terms</value>
+  </data>
+  <data name="RFQDate" xml:space="preserve">
+    <value>RFQ Date</value>
+  </data>
+  <data name="RFQNo" xml:space="preserve">
+    <value>RFQ#</value>
+  </data>
+  <data name="RP_Quotation" xml:space="preserve">
+    <value>Quotation</value>
+  </data>
+  <data name="Request_Code" xml:space="preserve">
+    <value>Request No</value>
+  </data>
+  <data name="ImportFromQutation" xml:space="preserve">
+    <value>Import From Qutation</value>
+  </data>
+  <data name="SelectItems" xml:space="preserve">
+    <value>Choose at least one of the items</value>
+  </data>
+  <data name="CurQtyMorethanRemain" xml:space="preserve">
+    <value>Qty More than remain</value>
+  </data>
+  <data name="DocDate" xml:space="preserve">
+    <value>Doc Date</value>
+  </data>
+  <data name="DocNo" xml:space="preserve">
+    <value>Doc No</value>
+  </data>
+  <data name="DoTransfer" xml:space="preserve">
+    <value>Transfer</value>
+  </data>
+  <data name="EntrCurQty" xml:space="preserve">
+    <value>Entr Qty </value>
+  </data>
+  <data name="QtyRemain" xml:space="preserve">
+    <value>Qty Remain</value>
+  </data>
+  <data name="QtyRequest" xml:space="preserve">
+    <value>Qty in Doc</value>
+  </data>
+  <data name="QtyTransfred" xml:space="preserve">
+    <value>Qty Transfred</value>
+  </data>
+  <data name="Followuppurchaseorders" xml:space="preserve">
+    <value>Follow up  purchase orders</value>
+  </data>
+  <data name="SupplyEndDate" xml:space="preserve">
+    <value>Supply End Date</value>
+  </data>
+  <data name="SupplyEndDateFrom" xml:space="preserve">
+    <value>Supply End Date From</value>
+  </data>
+  <data name="SupplyStartDate" xml:space="preserve">
+    <value>Supply Start Date</value>
+  </data>
+  <data name="SupplyStartDatefrom" xml:space="preserve">
+    <value>Supply Start Date from</value>
+  </data>
+  <data name="deletallitems" xml:space="preserve">
+    <value>Delete All Items</value>
+  </data>
+  <data name="DetailedPurchaseRequestReport" xml:space="preserve">
+    <value>Detailed Purchase Request Report</value>
+  </data>
+  <data name="LastPurchasePrice" xml:space="preserve">
+    <value>Last Purchase Price</value>
+  </data>
+  <data name="LastSupplierSupply" xml:space="preserve">
+    <value>Last supplier to supply</value>
+  </data>
+  <data name="PurchaseOrderQuantity" xml:space="preserve">
+    <value>Purchase Order Quantity</value>
+  </data>
+  <data name="PurchaseRequestReport" xml:space="preserve">
+    <value>Purchase Request Report</value>
+  </data>
+  <data name="QuantitiesRequired" xml:space="preserve">
+    <value>Quantities Required</value>
+  </data>
+  <data name="SalesOrderQuantity" xml:space="preserve">
+    <value>Sales Order Quantity</value>
+  </data>
+  <data name="FollowuppurchaseordersDetails" xml:space="preserve">
+    <value>Follow up purchase orders Details</value>
+  </data>
+  <data name="SContractor" xml:space="preserve">
+    <value>Contarctor</value>
+  </data>
+  <data name="SCustomer" xml:space="preserve">
+    <value>Customer</value>
+  </data>
+  <data name="SSelectVendorTypeFirst" xml:space="preserve">
+    <value>Please Choose Vendor Type</value>
+  </data>
+  <data name="SSupplier" xml:space="preserve">
+    <value>Supplier</value>
+  </data>
+  <data name="PrintComparison" xml:space="preserve">
+    <value>Print Comparison</value>
+  </data>
+  <data name="Billvalueafterdeductingpreviousnotices" xml:space="preserve">
+    <value>Bill value after deducting previous notices</value>
+  </data>
+  <data name="Billvalueafterdiscount" xml:space="preserve">
+    <value>Bill value after discount</value>
+  </data>
+  <data name="DiscountonBill" xml:space="preserve">
+    <value>Discount on Bill</value>
+  </data>
+  <data name="totalamountdiscount" xml:space="preserve">
+    <value>total amount discount</value>
+  </data>
+  <data name="TransferStatus" xml:space="preserve">
+    <value>Transfer Status</value>
+  </data>
+  <data name="DistributionCostcenterAllitems" xml:space="preserve">
+    <value>Distribution the cost center for all items</value>
+  </data>
+</root>

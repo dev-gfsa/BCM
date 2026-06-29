@@ -1,0 +1,199 @@
+﻿@model SysPoliciesProcedureEditVM
+@inject ILocalizationService localization
+@inject ISessionHelper session
+@{
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+    var errorHelper = ViewData["ERRORS"] as ErrorsHelper;
+}
+
+@{
+    ViewData["Title"] = @localization.GetMainResource("EditPolicyProcedure");
+}
+
+<div class="widget-box">
+    <div class="widget-header">
+        <h4>
+            @localization.GetMainResource("EditPolicyProcedure")
+        </h4>
+
+        <span class="widget-toolbar">
+            <a href="#" data-action="collapse">
+                <i class="icon-chevron-up"></i>
+            </a>
+            <a href="#" data-action="close">
+                <i class="icon-remove"></i>
+            </a>
+        </span>
+    </div>
+
+    <div class="widget-body">
+        <div class="widget-main">
+            <form asp-action="Edit" method="post" enctype="multipart/form-data">
+                <input asp-for="SysPoliciesProcedureEditDto.Id" hidden />
+                <input asp-for="SysPoliciesProcedureEditDto.FileUrl" hidden />
+                <div class="row-fluid">
+                    <div class="span6">
+                        <div class="control-group">
+                            <label class="control-label" for="form-field-1">
+                                @localization.GetCommonResource("ar_name")
+                                @if (errorHelper.HasError("SysPoliciesProcedureEditDto.Name"))
+                                {
+                                    <span class="text-danger"> * </span>
+                                }
+                            </label>
+                            <div class="controls">
+                                <input asp-for="SysPoliciesProcedureEditDto.Name" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="span6">
+                        <div class="control-group">
+                            <label class="control-label" for="form-field-1">
+                                @localization.GetCommonResource("en_name")
+                                @if (errorHelper.HasError("SysPoliciesProcedureEditDto.Name2"))
+                                {
+                                    <span class="text-danger"> * </span>
+                                }
+                            </label>
+                            <div class="controls">
+                                <input asp-for="SysPoliciesProcedureEditDto.Name2" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row-fluid">
+                    <div class="span6">
+                        <div class="control-group">
+                            <label class="control-label" for="form-field-1">
+                                @localization.GetCommonResource("type")
+                            </label>
+
+                            <div class="controls">
+                                <select asp-for="SysPoliciesProcedureEditDto.TypeId" asp-items="@ddlHelper.GetSelectList("ddTypesList")"></select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="span6">
+                        <div class="control-group">
+                            <label class="control-label" for="form-field-1">
+                                <label>
+                                    @localization.GetMainResource("Active")
+
+                                    <div class="controls">
+                                        <input asp-for="SysPoliciesProcedureEditDto.IsActive" type="checkbox" class="span12" />
+                                    </div>
+                                </label>
+                            </label>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="row-fluid">
+                    <div class="span12">
+                        <label style="font-weight:bold">
+                            @localization.GetMainResource("GrantPermissions")
+                        </label>
+                        <span style="font-size:smaller;color:brown">
+                            في حال لم يتم إختيار أي مجموعة سوف يظهر للجميع
+                        </span>
+                        <div id="ChkBox">
+                            <label>
+                                <input type="checkbox" id="checkAll" class="checkbox" />
+                                @localization.GetCommonResource("all")
+                            </label>
+                            @for (int i = 0; i < Model.SysGroupsList.Count(); i++)
+                            {
+                                <br />
+                                <input asp-for="@Model.SysGroupsList[i].GroupName" hidden />
+                                <input asp-for="@Model.SysGroupsList[i].GroupId" hidden />
+                                <label>
+                                    <input type="checkbox" asp-for="@Model.SysGroupsList[i].IsSelected" class="checkbox" />
+                                    @Model.SysGroupsList[i].GroupName
+                                </label>
+                            }
+                        </div>
+                    </div>
+                </div>
+                <h3 class="header smaller lighter blue">
+                    @localization.GetMainResource("Attachment")
+                </h3>
+
+                <div class="row-fluid">
+                    <div class="span6">
+                        @* <div class="control-group">
+                            <label class="control-label" for="form-field-1">
+                            </label>
+                            <div class="controls">
+                                <input asp-for="SysPoliciesProcedureEditDto.FileUpload" type="file" />
+                            </div>
+                        </div> *@
+                    </div>
+                    <div class="span6">
+                        <div class="control-group">
+                            <label class="control-label" for="form-field-1">
+                            </label>
+                            <div class="controls">
+                                @if (@Model.SysPoliciesProcedureEditDto.FileUrl != null)
+                                {
+                                    <a href="~/@Model.SysPoliciesProcedureEditDto.FileUrl" target="_blank">@Model.SysPoliciesProcedureEditDto.Name</a>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row-fluid">
+
+                    <div class="row-fluid">
+                        <div class="span3">
+                            <div class="control-group">
+                                <label class="control-label" for="form-field-1">
+                                </label>
+                            </div>
+                            <div class="controls">
+                                <button type="submit" class="btn purple">
+                                    @localization.GetCommonResource("save")
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="row-fluid">
+                        <div class="span12">
+                            <div class="control-group">
+                                <label class="control-label" for="form-field-1">
+                                </label>
+                            </div>
+                            <div class="controls">
+                                <div class="text-danger" asp-validation-summary="All"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+    $(document).ready(function() {
+        // Handle the "All" checkbox change event
+        $('#checkAll').change(function() {
+            // Check/uncheck all other checkboxes based on the state of the "All" checkbox
+            $('.checkbox').not(this).prop('checked', this.checked);
+        });
+
+        // Handle the other checkboxes change event
+        $('.checkbox').not('#checkAll').change(function() {
+            // Uncheck the "All" checkbox if any other checkbox is unchecked
+            if (!this.checked) {
+                $('#checkAll').prop('checked', false);
+            }
+        });
+    });
+</script>
+}

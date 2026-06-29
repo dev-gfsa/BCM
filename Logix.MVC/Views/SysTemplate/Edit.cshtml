@@ -1,0 +1,156 @@
+﻿@model SysTemplateEditDto
+@inject ILocalizationService localization
+@inject ISessionHelper session
+@{
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+    var errorHelper = ViewData["ERRORS"] as ErrorsHelper;
+}
+@{
+    ViewData["Title"] = @localization.GetSALResource("EEditTemplate");
+}
+
+<div class="widget-box operations-box">
+    <div class="widget-header">
+        <span class="widget-title">
+            @localization.GetSALResource("EEditTemplate")
+        </span>
+    </div>
+    <div class="widget-body">
+        <div class="widget-main">
+            <form asp-action="Edit" method="post" class="multi-inputs" enctype="multipart/form-data">
+                <input asp-for="Id" hidden />
+                <input asp-for="Url" hidden />
+                <div class="input-container">
+                    <label>
+                        @localization.GetSALResource("TTemplateTitle")
+                        @if (errorHelper.HasError("Name"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                    </label>
+                    <input asp-for="Name">
+                </div>
+
+                <div class="input-container">
+                    <label>
+                        @localization.GetSALResource("SSystem")
+                        @if (errorHelper.HasError("SystemId"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                    </label>
+                    <select id="SystemId" asp-for="SystemId" asp-items="@ddlHelper.GetSelectList("ddSystemsList")"></select>
+                </div>
+
+                <div class="input-container">
+                    <label>
+                        @localization.GetSALResource("Screen")
+                    </label>
+                    <select id="ScreenId" asp-for="ScreenId" asp-items="@ddlHelper.GetSelectList("ddScreensList")"></select>
+                </div>
+
+                <div class="input-container">
+                    <label>
+                        @localization.GetCommonResource("type")
+                        @if (errorHelper.HasError("TypeId"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                    </label>
+                    <select id="typeId" asp-for="TypeId">
+                        <option value="1">@localization.GetSALResource("TText")</option>
+                        <option value="2">@localization.GetSALResource("FFile")</option>
+                    </select>
+                </div>
+
+                <div id="forText" class="input-container">
+                    <label>
+                        @localization.GetSALResource("Details")
+                    </label>
+                    <textarea asp-for="Detailes"></textarea>
+                </div>
+
+                <div id="forFile">
+                    <div class="input-container">
+                        <label>
+                            @localization.GetSALResource("SelectFile")
+                        </label>
+                        <input asp-for="FileUploaded" type="file">
+                    </div>
+
+                    <div class="input-container">
+                        <label>
+
+                        </label>
+                        @if (@Model.Url != null)
+                        {
+                            <a href="~/@Model.Url" target="_blank">@Model.Url</a>
+                        }
+                    </div>
+                </div>
+
+                <div class="buttons-container">
+                    <div class="buttons">
+                        <button type="submit" class="btn purple">
+                            @localization.GetCommonResource("save")
+                        </button>
+                    </div>
+                </div>
+            </form>
+            <div class="text-danger" asp-validation-summary="All"></div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+    $(document).ready(function () {
+        $('#SystemId').change(function () {
+            var systemId = $(this).val();
+            $.ajax({
+                url: '/SysTemplate/GetScreens',
+                type: 'GET',
+                data: { systemId: systemId },
+                success: function (response) {
+                    $('#ScreenId').empty();
+                    $.each(response.screens, function (index, screen) {
+                        $('#ScreenId').append($('<option></option>').val(screen.value).text(screen.text));
+                    });
+                }
+            });
+        });
+
+        //take typeId when page is loaded to decide what div of input to show
+        var selectedOption = $('#typeId').val();
+        if (selectedOption === '1') {
+            $('#forText').show();
+            $('#forFile').hide();
+        }
+        else if (selectedOption === '2') {
+            $('#forText').hide();
+            $('#forFile').show();
+        }
+        else {
+            $('#forText').hide();
+            $('#forFile').hide();
+        }
+
+        //when typeId change
+        $('#typeId').on('change', function() {
+            var selectedOption = $(this).val();
+            if (selectedOption === '1') {
+                $('#forText').show();
+                $('#forFile').hide();
+            }
+            else if (selectedOption === '2') {
+                $('#forText').hide();
+                $('#forFile').show();
+            }
+            else {
+                $('#forText').hide();
+                $('#forFile').hide();
+            }
+        });
+        });
+</script>
+}

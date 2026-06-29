@@ -1,0 +1,148 @@
+﻿@model SysDynamicAttributeVM
+@{
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+}
+@inject ILocalizationService localization
+@{
+    ViewData["Title"] = @localization.GetMainResource("ScreenAttributes");
+}
+
+<form asp-action="AddAttribute" method="post">
+    <input asp-for="ScreenId" hidden>
+    <div class="widget-box">
+        <div class="widget-body">
+            <div class="widget-main multi-inputs">
+
+                <div class="input-container">
+                    <label>
+                        @localization.GetMainResource("ScreenArName")
+                    </label>
+                    <input asp-for="ScreenName">
+                </div>
+
+                <div class="input-container">
+                    <label>
+                        @localization.GetMainResource("ScreenEnName")
+                    </label>
+                    <input asp-for="ScreenName2">
+                </div>
+
+                <div class="input-container">
+                    <label>
+                        @localization.GetMainResource("System")
+                    </label>
+                    <select asp-for="SystemId" asp-items="@ddlHelper.GetSelectList("ddSystemsList")">
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="widget-box operations-box">
+        <div class="widget-header">
+            <span class="widget-title">
+                @localization.GetMainResource("NewAttribute")
+            </span>
+        </div>
+        <div class="widget-body">
+            <div class="widget-main multi-inputs">
+
+                <div class="input-container">
+                    <label>
+                        @localization.GetMainResource("AttributeArName")
+                    </label>
+                    <input asp-for="SysDynamicAttributeDto.AttributeName">
+                </div>
+
+                <div class="input-container">
+                    <label>
+                        @localization.GetMainResource("AttributeEnName")
+                    </label>
+                    <input asp-for="SysDynamicAttributeDto.AttributeName2">
+                </div>
+
+                <div class="input-container">
+                    <label>
+                        @localization.GetMainResource("AttributeType")
+                    </label>
+                    <select id="typeId" asp-for="SysDynamicAttributeDto.DataTypeId" asp-items="@ddlHelper.GetSelectList("ddTypesList")">
+                    </select>
+                </div>
+
+                <div id="divLookup" class="input-container">
+                    <label>
+                        @localization.GetMainResource("LookupCategory")
+                    </label>
+                    <select asp-for="SysDynamicAttributeDto.LookUpCatagoriesId" asp-items="@ddlHelper.GetSelectList("ddLookupsList")">
+                    </select>
+                </div>
+
+                <div id="divTables" class="input-container">
+                    <label>
+                        @localization.GetMainResource("Table")
+                    </label>
+                    <select asp-for="SysDynamicAttributeDto.TableId" asp-items="@ddlHelper.GetSelectList("ddTypesTableList")">
+                    </select>
+                </div>
+
+                <div class="input-container">
+                    <label>
+                        @localization.GetMainResource("AttOrder")
+                    </label>
+                    <input asp-for="SysDynamicAttributeDto.SortOrder">
+                </div>
+
+                <div class="input-container">
+                    <label>
+                        @localization.GetMainResource("DefaultValue")
+                    </label>
+                    <input asp-for="SysDynamicAttributeDto.DefaultValue">
+                </div>
+
+                <div class="input-container">
+                    <label>
+                        @localization.GetMainResource("FieldLength")
+                    </label>
+                    <input asp-for="SysDynamicAttributeDto.MaxLength">
+                </div>
+
+                <div class="buttons-container">
+                    <div class="buttons">
+                        <button type="submit" asp-action="AddAttribute" class="btn purple">
+                            @localization.GetCommonResource("save")
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</form>
+
+@section Scripts {
+<script>
+    $(document).ready(function () {
+         //hide two dropdown list (LookupCategory list and Table list)
+        $('#divLookup').hide();
+        $('#divTables').hide();
+
+        //when typeId change
+        $('#typeId').on('change', function() {
+            var selectedOption = $(this).val();
+            
+            if (selectedOption === '5') {
+                $('#divLookup').show();
+                $('#divTables').hide();
+            }
+            else if (selectedOption === '10') {
+                $('#divTables').show();
+                $('#divLookup').hide();
+            }
+            else {
+                $('#divLookup').hide();
+                $('#divTables').hide();
+            }
+        });
+        });
+</script>
+}

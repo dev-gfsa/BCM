@@ -1,0 +1,127 @@
+﻿@using Logix.Application.DTOs.GB;
+@inject ILocalizationService localization
+@{
+    Layout = null;
+    ViewData["Title"] = @localization.GetCoreResource("Finalcorrelation");
+}
+@inject ILocalizationService localization
+@model PrintBudgTransactionVM
+
+<!doctype html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <title>@localization.GetCoreResource("Finalcorrelation")</title>
+    <!-- Required meta tags -->
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+
+    <!-- Bootstrap CSS v5.2.1 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous" />
+    <link rel="stylesheet" href="~/css/printindex.css">
+</head>
+
+<body>
+    <header>
+        <!-- place navbar here -->
+    </header>
+    <main class="page" size="A4">
+        <div class="mt-3">
+            <div class="row">
+                <div class="col-4 text-center">
+                    <!-- <img src="./sudiaarabic.png" class="img-fluid" alt="المملكة العربية السعودية"> -->
+                    <div class="font-head">
+                        <p><b> @Model.FacilityName</b></p>
+                        <p><b> @Model.FacilityAddress</b></p>
+                        <p><b> @Model.FacilityMobile</b></p>
+                        @*                        <p><b>@Model.f</b></p>
+                        *@
+                    </div>
+                </div>
+                <div class="col-4 text-center">
+                    <img src="@Model.FacilityLogoPrint" width="200px" height="120px" alt="شعار الشركة" />
+
+                </div>
+                <div class="col-4 text-center">
+                    <p class="m-0">الرقم: ....................</p>
+                    <p class="m-0">التاريخ: ....................</p>
+                    <p class="m-0">المرفقات: ....................</p>
+                    <p class="m-0">الموضوع: ....................</p>
+                </div>
+            </div>
+        </div>
+        <hr>
+        <div class="mt-3 p-3 border border-black rounded rounded-2 content-table">
+            <table class="table table-bordered border">
+                <tbody>
+                    <tr>
+                        <td class="td-caption" colspan="4">@localization.GetCoreResource("Finalcorrelation")</td>
+
+                    </tr>
+                    <tr>
+                        <td class="td-header fw-bolder">مسمى العمليات</td>
+                        <td>@Model.ProjectName</td>
+                        <td class="td-header fw-bolder">@localization.GetCoreResource("Entitybeneficiary")</td>
+                        <td>@Model.DeptName</td>
+                    </tr>
+                    <tr>
+                        <td class="td-header fw-bolder">@localization.GetAccResource("Amount")</td>
+                        <td>@Model.Amount</td>
+                        <td class="td-header fw-bolder">@localization.GetCoreResource("Undertaker")</td>
+                        <td>@Model.AccAccountName</td>
+                    </tr>
+                    <tr>
+                        <td class="td-header fw-bolder">@localization.GetAccResource("items_No")</td>
+                        <td>@Model.ItemsName</td>
+                        <td class="td-header fw-bolder">@localization.GetCoreResource("linkNo")</td>
+                        <td>@Model.ItemsNo</td>
+                    </tr>
+                    <tr>
+                        <td class="td-header fw-bolder">@localization.GetCoreResource("linkNo")</td>
+                        <td>@Model.Code</td>
+                        <td class="td-header fw-bolder">@localization.GetAccResource("DocDate")</td>
+                        <td>@Model.DateGregorian</td>
+                    </tr>
+                </tbody>
+            </table>
+            <hr>
+
+            <h4 class="fw-bolder">المكرم مدير إدارة المشتريات</h4>
+            <h4 class="fw-bolder">المحترم</h4>
+            <div class="content text-center">
+                <p>السلام عليكم ورحمه الله وبركاته</p>
+                <p>اشارة الى طلب الارتباط نهائي حسب التفاصيل الموضحة اعلاه.</p>
+                <p>
+                    عليه نفيدكم بأنه تم الارتباط النهائي  وحجز المبلغ
+                    وتقبلوا تحياتنا
+                </p>
+            </div>
+            <br>
+            <br>
+            <br>
+            <br>
+            <br>
+            <br>
+            <br>
+            <br>
+            <h5 class="fw-bolder">مدير إدارة الميزانية</h5>
+            <h5 class="fw-bolder">عبدالعزيز بن ناصر</h5>
+        </div>
+        <div class="contact-company">
+            <img src="@Model.FacilityLogoFooter" alt="footer" style="width: 100%;">
+        </div>
+    </main>
+    <footer>
+        <!-- place footer here -->
+    </footer>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js"
+            integrity="sha384-BBtl+eGJRgqQAUMxJ7pMwbEyER4l1g+O15P+16Ep7Q9Q+zqX6gSbd85u4mG4QzX+"
+            crossorigin="anonymous"></script>
+</body>
+</html>
+<script>
+    window.print();
+</script>

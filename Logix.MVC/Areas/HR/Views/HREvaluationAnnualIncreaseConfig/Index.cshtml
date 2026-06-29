@@ -1,0 +1,138 @@
+﻿@using Logix.Domain.HR
+@inject IDDListHelper listHelper
+@inject ILocalizationService localization
+@model   HrEvaluationAnnualIncreaseConfig
+@{
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+    var errorHelper = ViewData["ERRORS"] as ErrorsHelper;
+}
+@{
+    ViewData["Title"] = @localization.GetHrResource("EvaluationAnnualIncreaseConfig");
+}
+  
+        <style type="text/css">
+            .auto-style1 {
+                width: 101px;
+            }
+        </style>
+   
+        <div class="widget-box operations-box">
+            <div class="widget-body">
+                <div class="widget-main">
+                      @if (TempData.ContainsKey("error"))
+                    {
+                         <div class="alert alert-danger">
+                             @TempData["error"]
+                                   </div>
+                     }
+                @if (TempData.ContainsKey("msg"))
+                {
+                <div class="alert alert-success">
+                      @TempData["msg"]
+                  </div>
+                     }
+                    <form class="multi-inputs small-inputs gap-3 text-center">
+                        <div class="input-container">
+                            <label asp-for="Name" >
+                                @localization.GetCommonResource("name")
+                                 @if (errorHelper.HasError("Name"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                    </label>
+                                    
+                           <input asp-for="Name" name="Name" placeholder='@localization.GetCommonResource("name")'/>
+                           
+                        </div>
+                        <div class="input-container span1">
+                            <label>
+                               @localization.GetHrResource("EvaluationFrom")
+                               @if (errorHelper.HasError("EvaluationFrom"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                                 
+                            </label>
+                            <input asp-for="EvaluationFrom" name="EvaluationFrom" placeholder='@localization.GetHrResource("EvaluationFrom")'/>
+                        </div>
+                        <div class="input-container span1">
+                            <label>
+                               @localization.GetHrResource("EvaluationTo")
+                                 @if (errorHelper.HasError("EvaluationTo"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                                
+                            </label>
+                              <input asp-for="EvaluationTo" name="EvaluationTo" placeholder='@localization.GetHrResource("EvaluationTo")'/>
+                        </div>
+                        <div class="input-container span1">
+                            <label>
+                              @localization.GetHrResource("IncreasePercentage")
+                                 @if (errorHelper.HasError("IncreasePercentage"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                                  
+                            </label>
+                              <input asp-for="IncreasePercentage" name="IncreasePercentage" placeholder='@localization.GetHrResource("IncreasePercentage")'/>
+
+                        </div>
+                        <div class="input-container span1">
+                            <div class="check-container">
+                                <input type="checkbox" />
+                                <label>
+                                    @localization.GetHrResource("Eligible")
+                                    
+                                </label>
+                            </div>
+                        </div>
+                        <div class="input-container span5">
+                            <label>
+                                @localization.GetHrResource("Note")
+                               
+                            </label>
+                            <input  placeholder='@localization.GetHrResource("Note")'/> 
+                            
+                        </div>
+                        <div class="buttons-container">
+                           <button type="submit" class="btn purple">
+                            @localization.GetCommonResource("add")
+                        </button>
+                        </div>
+                    </form>
+                     <div class="text-danger input-container" asp-validation-summary="All"></div>
+                </div>
+                 <table id="custom-table" class="table table-striped table-bordered table-hover" style="width:99%;border-collapse:collapse;">
+                <thead>
+                    <tr class="thead">
+                        <th scope="col">@localization.GetCommonResource("no")</th>
+                        <th scope="col">@localization.GetCommonResource("name")</th>
+                        <th scope="col">@localization.GetHrResource("EvaluationFrom")</th>
+                        <th scope="col">@localization.GetHrResource("EvaluationTo")</th>
+                        <th scope="col">@localization.GetHrResource("IncreasePercentage")</th>
+                        <th scope="col">@localization.GetHrResource("Eligible")</th>
+                        <th scope="col">@localization.GetHrResource("Note")</th>
+                        <th scope="col">@localization.GetMainResource("Actions")</th>
+                      
+                    </tr>
+                </thead>
+                  <tbody>
+                       <tr>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td><a>@localization.GetCommonResource("edit")</a></td>
+                                <td>    <a  class ="btn color-red light-red" title="@localization.GetCommonResource("delete")"> <i class="fa-solid fa-trash"></i></a></td>
+                                </tr>
+                  </tbody>    
+                           
+                        </table>
+               
+                    
+            </div>
+        </div>
+        

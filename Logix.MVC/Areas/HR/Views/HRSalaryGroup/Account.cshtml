@@ -1,0 +1,126 @@
+﻿@using Logix.Application.DTOs.Main;
+@using Logix.MVC.ViewModels;
+@using Logix.Application.DTOs.HR;
+@model HrSalaryGroupDto
+@inject IPermissionHelper permission
+
+@inject ILocalizationService localization
+@{
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+    ViewData["Title"] = @localization.GetHrResource("LinkEmpGroupsWithAccTypes");
+
+}
+    
+   
+            <div class="widget-header">
+                 <span class="widget-title">
+                    @localization.GetHrResource("LinkEmpGroupsWithAccTypes")
+                   
+                </span>
+               
+            </div>
+            <div class="widget-body">
+                    @if (TempData.ContainsKey("error"))
+        {
+            <div class="alert alert-danger">
+                @TempData["error"]
+            </div>
+        }
+        @if (TempData.ContainsKey("msg"))
+        {
+            <div class="alert alert-success">
+                @TempData["msg"]
+            </div>
+        }
+                <div class="widget-main">
+                    <label></label>
+
+                              <form id="myForm" asp-action="Account" method="get" class="multi-inputs">
+
+                        
+                        <div class="input-container">
+                            <label asp-for="Name">
+                                 @localization.GetHrResource("Group")
+                    
+                                
+                              
+                            </label>
+                            <select disabled  asp-for="Name" name="Name" ></select>
+                            
+                        </div>
+                        <div class="input-container">
+                            <label>
+                                 @localization.GetHrResource("AccountType")
+                              
+                            </label>
+                            <select></select>
+     
+                        </div>
+                        <div class="input-container">
+                            <label>
+                                 @localization.GetHrResource("Account")
+                               
+                                    
+            
+                            </label>
+                            <div class="two-inputs">
+                                <input  ID="TxtAccountCode"  ondblclick="ListOfAccounts()"/>
+                                <input ID="TxtAccountName"  readonly="readonly"  />
+                               
+                            </div>
+                        </div>
+                        <div class="buttons-container">
+                            <div class="buttons">
+                                  <button class="btn purple">
+
+                         @localization.GetCommonResource("add")
+                    </button>
+                                
+                            </div>
+                        </div>
+                        <div class="text-danger" asp-validation-summary="All"></div>
+                    </form>
+                    <table id="custom-table" class="table table-striped table-bordered table-hover" style="width:99%;border-collapse:collapse;">
+                                              <thead>
+                                <tr class="thead">
+                                   
+                                    <th> @localization.GetHrResource("Group")</th>
+                                   
+                                    <th> @localization.GetHrResource("AccountType")</th>
+                                    <th> @localization.GetHrResource("AccountNo")</th>
+                                    <th> @localization.GetHrResource("AccountName")</th>
+                                    <th> @localization.GetHrResource("Actions")</th>
+                                   
+    
+    
+                                
+                               
+                                </tr>
+                                </thead>
+                              
+                               
+                                <tbody>
+                                    <tr>
+                                    <td> </td>
+                                    
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                   
+        
+                                    <td>
+                                    
+                                    
+                                        <a  class ="btn color-red light-red" title="@localization.GetCommonResource("delete")"> <i class="fa-solid fa-trash"></i></a>
+                                       
+                                   
+                                </td>
+
+                                </tr>
+                                </tbody>
+
+                                             </table>
+                    
+                </div>
+            </div>
+     

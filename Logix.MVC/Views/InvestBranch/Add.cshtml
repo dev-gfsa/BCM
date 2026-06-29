@@ -1,0 +1,152 @@
+﻿@using Logix.Application.DTOs.ACC
+@model InvestBranchDto
+@inject IDDListHelper listHelper
+@inject ILocalizationService localization
+@{
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+    var errorHelper = ViewData["ERRORS"] as ErrorsHelper;
+}
+@{
+    ViewData["Title"] = @localization.GetMainResource("AddBranch");
+}
+
+<div class="widget-box operations-box">
+    <div class="widget-header">
+        <span class="widget-title">
+            @localization.GetMainResource("BranchData")
+        </span>
+    </div>
+    <div class="widget-body">
+        <div class="widget-main">
+            <form asp-action="Add" method="post" class="multi-inputs">
+                <div class="input-container">
+                    <div class="check-container">
+                        <label>
+                            <input asp-for="Auto" id="autochkbx" type="checkbox" onchange="toggleBranchCode()" />
+                            @localization.GetHrResource("Automatic")
+                        </label>
+                    </div>
+                </div>
+                <div class="input-container">
+                    <label>
+                        @localization.GetMainResource("BranchCode")
+                    </label>
+                    <input id="branchCode" readonly="readonly" asp-for="BranchCode" />
+                </div>
+                <div class="input-container">
+                    <label>
+                        @localization.GetMainResource("BranchArName")
+                        @if (errorHelper.HasError("BraName"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                    </label>
+                    <input asp-for="BraName" />
+                </div>
+
+                <div class="input-container">
+                    <label>
+                        @localization.GetMainResource("Facility")
+                        @if (errorHelper.HasError("FacilityId"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                    </label>
+                    <select asp-for="FacilityId" asp-items="@ddlHelper.GetSelectList("ddFacilitiesList")"></select>
+                </div>
+
+                <div class="input-container">
+                    <label>
+                        @localization.GetMainResource("BranchEnName")
+                        @if (errorHelper.HasError("BraName2"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                    </label>
+                    <input asp-for="BraName2" />
+                </div>
+                <div class="input-container">
+                    <label>
+                        @localization.GetCommonResource("mobile")
+                        @if (errorHelper.HasError("Mobile"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                    </label>
+                    <input asp-for="Mobile" />
+                </div>
+                <div class="input-container">
+                    <label>
+                        @localization.GetCommonResource("phone")
+                        @if (errorHelper.HasError("Telephone"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                    </label>
+                    <input asp-for="Telephone" />
+                </div>
+                <div class="input-container">
+                    <label>
+                        @localization.GetCommonResource("email")
+                        @if (errorHelper.HasError("Email"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                    </label>
+                    <input asp-for="Email" />
+                </div>
+                <div class="input-container">
+                    <label>
+                        @localization.GetMainResource("CostCenter")
+                    </label>
+                    <input asp-for="CostCenterCode" id="costcenter-popup-id" Placeholder="@localization.GetMainResource("CostCenterNo")" />
+                </div>
+                <div class="input-container">
+                    <label>
+                        @localization.GetMainResource("CostCenterName")
+                    </label>
+                    <input readonly="readonly" id="costcenter-popup-name" Placeholder="@localization.GetMainResource("CostCenterName")" />
+                </div>
+                <div class="input-container span4">
+                    <label>
+                        @localization.GetMainResource("Address")
+                        @if (errorHelper.HasError("Address"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                    </label>
+                    <textarea asp-for="Address" class="span12"></textarea>
+                </div>
+
+
+                <div class="buttons-container">
+                    <div class="buttons">
+                        <button type="submit" class="btn purple">
+                            @localization.GetCommonResource("add")
+                        </button>
+                    </div>
+                </div>
+
+            </form>
+            <div class="text-danger" asp-validation-summary="All"></div>
+        </div>
+    </div>
+</div>
+
+@await Html.PartialAsync("PopUps/CostCenters/_CostCentersPopUp", new List<AccCostCenterDto>())
+
+@section scripts {
+<script>
+        function toggleBranchCode() {
+      var autochkbx = document.getElementById("autochkbx");
+      var branchCode = document.getElementById("branchCode");
+
+      if (autochkbx.checked) {
+        branchCode.readOnly = true;
+        branchCode.value = "";
+      } else {
+        branchCode.readOnly = false;
+      }
+    }
+</script>
+}

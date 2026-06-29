@@ -1,0 +1,437 @@
+﻿@using Logix.Application.DTOs.Main;
+@using Logix.Application.DTOs.OPM;
+@using Logix.MVC.ViewModels;
+
+@using System.Globalization;
+
+@inject ISessionHelper session
+@model OpmContractItemDto
+@inject ILocalizationService localization
+@{
+
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+    var errorHelper = ViewData["ERRORS"] as ErrorsHelper;
+    var items = session.GetData<List<OpmContractItemDto>>(SessionKeys.AddOpmContractPurchaseItem);
+    var total = 0.00m;
+    if (items != null && items.Count() > 0)
+    {
+        total = items.Sum(s => s.Total) ?? 0.00m;
+    }
+    <input type="hidden" id="contractTotalTemp" value="@total" />
+}
+
+
+<div class="widget-box operations-box">
+    <div class="widget-header">
+        <span class="widget-title"> @localization.GetCoreResource("items") </span>
+    </div>
+    <div class="widget-body">
+        <div class="widget-main">
+            @if (TempData.ContainsKey("itemsError"))
+            {
+                <div class="alert alert-danger" role="alert">
+                    <strong>@TempData["itemsError"]</strong>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+
+            <div asp-controller="OPMContract" id="addItemsForm" asp-action="ItemsAdd" method="post" enctype="multipart/form-data" class="multi-inputs small-inputs many">
+
+                <div class="input-container span3 ">
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="JobCatagoriesId">
+
+                        </label>
+                        @if (errorHelper.HasError("JobCatagoriesId"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                    </div>
+                    <select asp-for="JobCatagoriesId" id="JobCatagoriesId" data-val="false" asp-items="@ddlHelper.GetSelectList("DDLjobCat")">
+                    </select>
+
+                </div>
+                <div class="input-container">
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="NationalityId">
+
+                        </label>
+                        @if (errorHelper.HasError("NationalityId"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                    </div>
+                    <select asp-for="NationalityId" id="NationalityId" data-val="false" asp-items="@ddlHelper.GetSelectList("DDLNationality")">
+                    </select>
+
+                </div>
+                <div class="input-container">
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="GenderId">
+
+
+                        </label>
+                        @if (errorHelper.HasError("GenderId"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                    </div>
+                    <select asp-for="GenderId" id="GenderId" data-val="false" asp-items="@ddlHelper.GetSelectList("DDLGender")">
+                    </select>
+                </div>
+                <div class="input-container span1">
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="Qty">
+
+                        </label>
+
+                        @if (errorHelper.HasError("Qty"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                    </div>
+                    <input type="text" asp-for="Qty" id="Qty" data-val="false" onchange="ClacDisc()" value="1">
+                </div>
+                <div class="input-container">
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="Salary">
+
+                        </label>
+                        @if (errorHelper.HasError("Salary"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                    </div>
+                    <input asp-for="Salary" id="Salary" data-val="false" value="0" onchange="ClacDisc()">
+
+                </div>
+
+
+                @* <div class="input-container ">
+                <label asp-for="DiscRate">
+
+                </label>
+                <input type="text" asp-for="DiscRate" id="DiscRate" onchange="ClacDisc()" value="0" title=@localization.GetSALResource("DiscountRate") placeholder="%">
+
+
+                </div>
+
+                <div class="input-container">
+                <label asp-for="DiscountAmount">
+
+                </label>
+                <input type="text" asp-for="DiscountAmount" title=@localization.GetSALResource("DiscountAmount") placeholder=@localization.GetSALResource("DiscountAmount") value="0">
+
+                </div>*@
+
+
+                @*<div class="input-container">
+                <label asp-for="Vat">
+
+                </label>
+                <input type="text" asp-for="Vat" id="Vat" title="نسبة ضريبة القيمة المضافة" placeholder="%" onchange="ClacDisc()" value="15">
+
+                </div>
+                <div class="input-container span2">
+                <label asp-for="VatAmount">
+
+                </label>
+                <input type="text" asp-for="VatAmount" id="VatAmount" value="0">
+
+                </div>*@
+
+
+                <div class="input-container">
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="WorkDays">
+
+                        </label>
+                        @if (errorHelper.HasError("WorkDays"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                    </div>
+                    <input type="text" asp-for="WorkDays" id="WorkDays" data-val="false" PlaceHolder=@localization.GetCoreResource("monthly") title="عدد أيام العمل في الشهر" value="6">
+
+                </div>
+                <div class="input-container ">
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="WorkHours">
+
+                        </label>
+                        @if (errorHelper.HasError("WorkHours"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                    </div>
+                    <input type="text" asp-for="WorkHours" id="WorkHours" data-val="false" placeholder=@localization.GetCoreResource("Daily") title="عدد ساعات الدوام في اليوم" value="8">
+                </div>
+
+                <div class="input-container">
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="OverTimePolicy">
+
+
+                        </label>
+                        @if (errorHelper.HasError("OverTimePolicy"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                    </div>
+                    <select asp-for="OverTimePolicy" id="OverTimePolicy" data-val="false" asp-items="@ddlHelper.GetSelectList("DDLOverTime")">
+                    </select>
+                </div>
+                <div class="input-container">
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="AbsencePolicy">
+                        </label>
+                        @if (errorHelper.HasError("AbsencePolicy"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                    </div>
+                    <select asp-for="AbsencePolicy" id="AbsencePolicy" data-val="false" asp-items="@ddlHelper.GetSelectList("DDLAbsence")">
+                    </select>
+                </div>
+                <div class="input-container">
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="LatePolicy">
+                        </label>
+                        @if (errorHelper.HasError("LatePolicy"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                    </div>
+                    <select asp-for="LatePolicy" id="LatePolicy" data-val="false" asp-items="@ddlHelper.GetSelectList("DDLDelay")">
+                    </select>
+                </div>
+                <div class="input-container span18">
+
+                    <textarea class="client-val" asp-for="Description" cols="30" rows="1" id="Description" placeholder="@localization.GetCommonResource("notes")"></textarea>
+
+
+                </div>
+                <div class="buttons-container span2">
+                    <button id="addItemBtn" class="btn purple" form="addItemsForm"> @localization.GetCommonResource("add")</button>
+                </div>
+
+
+            </div>
+
+            <div id="show-details-view">
+                @if (items != null && items.Any())
+                {
+
+                    <table id="uploaded-Detaile-table" class="table table-striped table-bordered">
+                        <thead>
+                            <tr class="thead">
+
+                                <th scope="col">@Html.DisplayNameFor(model => model.JobCatagoriesId)</th>
+
+                                <th scope="col">@Html.DisplayNameFor(model => model.NationalityId)</th>
+                                <th scope="col">@Html.DisplayNameFor(model => model.GenderId)</th>
+                                <th scope="col">@Html.DisplayNameFor(model => model.Qty)</th>
+                                <th scope="col">@Html.DisplayNameFor(model => model.WorkHours)</th>
+
+                                <th scope="col">@Html.DisplayNameFor(model => model.Salary)</th>
+
+                                @*  <th scope="col">@localization.GetSALResource("DiscountAmount") </th>*@
+                                <th scope="col"> @localization.GetCommonResource("total") </th>
+                                @*<th scope="col">@localization.GetAccResource("TaxValue") </th>*@
+
+                                <th scope="col"> @localization.GetCoreResource("OverTimepolicy") </th>
+                                <th scope="col">@localization.GetCoreResource("Absencepolicy") </th>
+                                <th scope="col">@localization.GetCoreResource("Latepolicy") </th>
+                                <th scope="col">@localization.GetCommonResource("notes") </th>
+                                <th scope="col"></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in items)
+                            {
+                                <tr>
+                                    @if (item.JobCatagoriesId != null)
+                                    {
+                                        <td>@ddlHelper.GetSelectList("DDLjobCat").FirstOrDefault(s=> s.Value == item.JobCatagoriesId.ToString())?.Text </td>
+                                    }
+                                    else
+                                    {
+                                        <td> @item.JobCatagoriesId</td>
+                                    }
+
+                                    @if (item.NationalityId != null)
+                                    {
+                                        <td>@ddlHelper.GetSelectList("DDLNationality").FirstOrDefault(s=> s.Value == item.NationalityId.ToString())?.Text </td>
+                                    }
+                                    else
+                                    {
+                                        <td> @item.NationalityId</td>
+                                    }
+
+                                    @if (item.GenderId != null)
+                                    {
+                                        <td>@ddlHelper.GetSelectList("DDLGender").FirstOrDefault(s=> s.Value == item.GenderId.ToString())?.Text </td>
+                                    }
+                                    else
+                                    {
+                                        <td> @item.GenderId</td>
+                                    }
+                                    <td> @item.Qty</td>
+                                    <td> @item.WorkHours </td>
+                                    <td> @item.Salary</td>
+                                    @*  <td> @item.DiscountAmount </td>*@
+                                    <td> @item.Total </td>
+                                    @*<td> @item.VatAmount </td>*@
+                                    <td>@ddlHelper.GetSelectList("DDLOverTime").FirstOrDefault(s=> s.Value == item.OverTimePolicy.ToString())?.Text </td>
+                                    <td>@ddlHelper.GetSelectList("DDLAbsence").FirstOrDefault(s=> s.Value == item.AbsencePolicy.ToString())?.Text </td>
+                                    <td>@ddlHelper.GetSelectList("DDLDelay").FirstOrDefault(s=> s.Value == item.LatePolicy.ToString())?.Text </td>
+                                    <td> @item.Description </td>
+
+                                    <td>
+                                        <button type="button" data-itemNo="@item.IncreasId" class="btn btn-mini btn-danger deleteItems" title="@localization.GetCommonResource("delete")">
+                                            <i class="icon-trash bigger-120"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+
+            </div>
+
+
+        </div>
+    </div>
+</div>
+
+
+
+<script>
+    $(document).ready(function () {
+        $('#addItemBtn').click(function (event) {
+
+            var formDiv = $('#addItemsForm');
+            var formData = new FormData();
+
+            // Get all input elements within the formDiv
+            var inputs = formDiv.find('input, select, textarea');
+
+            // Loop through each input element and add its name-value pair to the formData object
+            inputs.each(function () {
+                var input = $(this);
+                var name = input.attr('name');
+                var value = input.val();
+                formData.append(name, value);
+            });
+            $.ajax({
+                url: '/OPM/OPMContract/ItemsPurchaseAdd',
+                type: 'POST',
+                dataType: 'html',
+                data: formData,
+                contentType: false,
+                processData: false,
+                success: function (data) {
+                    $('#show-Items-view').html(data); // Update the page with the retrieved data
+                    var total = $('#contractTotalTemp').val();
+
+                    $('#ContractAmount').val(total);
+
+
+                    //  getTotalView(); // to refresh total view
+                    //$('#JobCatagoriesId').val('');
+                    // $('#NationalityId').val('');
+                    // $('#GenderId').val('');
+                    //$('#Qty').val('');
+                    //$('#WorkHours').val('');
+                    //$('#WorkDays').val('');
+                    //$('#Salary').val('');
+                    //$('#Vat').val('');
+                    //$('#VatAmount').val('');
+                    //$('#OverTimePolicy').val('');
+                    //$('#AbsencePolicy').val('');
+                    // $('#Description').val('');
+                    //$('#DiscRate').val('');
+                    //$('#DiscountAmount').val('');
+                },
+                error: function () {
+                    alert('An error occurred while retrieving data.'); // Handle errors
+                }
+            });
+        });
+
+
+        //-------------------- this is for show details partial view -----------------------------
+
+        // ====================== delete item function =============================================================
+        $('button.deleteItems').click(function () {
+            var itemNo = $(this).data('itemno');
+            var formData = new FormData();
+            formData.append('Id', itemNo);
+            $.ajax({
+                url: '/OPM/OPMContract/DeletePurchaseItem',
+                type: 'POST',
+                dataType: 'html',
+                data: formData,
+                contentType: false,
+                processData: false,
+                success: function (data) {
+                    $('#show-Items-view').html(data); // Update the page with the retrieved data
+
+                    var total = $('#contractTotalTemp').val();
+                    $('#ContractAmount').val(total);
+                    // getTotalView(); // to refresh total view
+
+                },
+                error: function () {
+                    alert('An error occurred while retrieving data.'); // Handle errors
+                    //     $('#show-details-loading-indicator').hide(); // Hide the spinner on error as well
+                }
+            });
+        });
+
+        //==========================  start of function to refresh total after add item ======================
+        function getTotalView() {
+            //var detailNo = $(this).data('detailno');
+            $.ajax({
+                url: '/OPM/SALTransaction/GetTotalView',
+                type: 'GET',
+                dataType: 'html',
+                //data: formData,
+                contentType: false,
+                processData: false,
+                success: function (data) {
+                    $('#show-total-view').html(data); // Update the page with the retrieved data
+                    //       $('#show-details-loading-indicator').hide(); // Hide the spinner once the request is complete
+                },
+                error: function () {
+                    alert('An error occurred while retrieving data.'); // Handle errors
+                    //     $('#show-details-loading-indicator').hide(); // Hide the spinner on error as well
+                }
+            });
+        }
+        //========================== end of function to refresh total after add item ======================
+
+    });
+
+
+    function ClacDisc() {
+        var x = document.getElementById("Salary");//price
+        var y = document.getElementById("Qty");//QTY
+        var u = document.getElementById("Vat");
+        var VatAmount = $('#VatAmount');
+        VatAmount.val((u.value / 100) * ((x.value * y.value)));
+    }
+</script>
+<script>
+    $(document).ready(function () {
+        $('#JobCatagoriesId').select2();
+        $('#NationalityId').select2();
+        $('#GenderId').select2();
+        $('#OverTimePolicy').select2();
+        $('#AbsencePolicy').select2();
+        $('#LatePolicy').select2();
+    });
+
+
+</script>

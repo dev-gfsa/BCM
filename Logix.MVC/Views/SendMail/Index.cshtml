@@ -1,0 +1,86 @@
+﻿
+@inject IDDListHelper listHelper
+@inject ILocalizationService localization
+@inject ISessionHelper session
+
+@{
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+}
+@{
+     var errorHelper = ViewData["ERRORS"] as ErrorsHelper;
+    ViewData["Title"] = @localization.GetMainResource("SendEEmailMessage");
+}
+
+            <div class="widget-box operations-box">
+                <div class="widget-header">
+                    <span class="widget-title">
+                        @localization.GetMainResource("SendEEmailMessage")
+                        
+                    </span>
+                    <div class="buttons">
+                         <button type="submit" class="btn purple">
+                          الرجوع للرئيسية
+                        </button>
+                       
+                    </div>
+                </div>
+                <div class="widget-body">
+                    <div class="widget-main">
+                        <asp:Label ID="labmsg" runat="server" EnableViewState="False"></asp:Label>
+                        <form class="multi-inputs my-3">
+                            <div class="input-container">
+                                <label>
+                                     @localization.GetMainResource("Group")
+                                   
+                                </label>
+                                <select>
+                                    <option>  @localization.GetMainResource("Customers")</option>
+                                    <option>  @localization.GetMainResource("Suppliers")</option>
+                                    <option>  @localization.GetMainResource("Emps")</option>
+                                    <option>  @localization.GetMainResource("OpportunitiesDonors")</option>
+                                    <option>  @localization.GetMainResource("Members")</option>
+                                    <option>  @localization.GetMainResource("Contractors")</option>
+                                    <option>  @localization.GetMainResource("Others")</option>
+                                 
+                                </select>
+                            </div>
+                            <div class="input-container">
+                                <label>
+                                     @localization.GetMainResource("Subject")
+                                   
+                                </label>
+                                <input />
+                               
+                            </div>
+                            <div class="input-container span4">
+                                <label>
+                                     @localization.GetMainResource("MessageText")
+                                   
+                                </label>
+                              <textarea cols="30" rows="3"></textarea>
+                               
+                            </div>
+                           
+                           
+                        
+                          
+                            
+                            <div class="buttons-container grid-column-1">
+                                <div class="buttons">
+                                    <button type="submit" class="btn purple">
+                          @localization.GetCommonResource("send")
+                        </button>
+                          <button type="submit" class="btn purple-outline">
+                          @localization.GetCommonResource("clear")
+                        </button>
+                                   
+                                </div>
+                            </div>
+                              <div class="text-danger" asp-validation-summary="All">
+
+                        </div>
+                        </form>
+                       
+                    </div>
+                </div>
+            </div>

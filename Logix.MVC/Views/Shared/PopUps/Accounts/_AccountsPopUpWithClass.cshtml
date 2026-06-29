@@ -1,0 +1,192 @@
+﻿@using Logix.Application.DTOs.ACC
+@model IEnumerable<AccAccountDto>
+@inject ISessionHelper session
+@inject ILocalizationService localization
+<div id="acc-popup-container">
+    <div class="modal" id="acc-staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="acc-staticBackdropLabel" aria-hidden="true">
+        <div class="modal-header">
+            <h5 class="modal-title" id="acc-staticBackdropLabel">بحث عن حساب</h5>
+            <button id="acc-hideMe" type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body overflow-hidden operations-box">
+
+            <form id="acc-popupForm" class="multi-inputs" style="border-bottom: 1px solid #ddd; padding-block-end:1rem" asp-action="Index" method="get">
+                @if (TempData.ContainsKey("error"))
+                {
+                    <div class="alert-danger">@TempData["error"]</div>
+                }
+                @if (TempData.ContainsKey("msg"))
+                {
+                    <div class="alert-success">@TempData["msg"]</div>
+                }
+                <div class="input-container">
+                    <label for="AccAccountCode">
+                        كود الحساب
+                    </label>
+                    <input name="AccAccountCode" id="acc-code">
+                </div>
+                <div class="input-container span2">
+                    <label for="AccAccountName">
+                        اسم الحساب
+                    </label>
+                    <input name="AccAccountName" id="acc-name">
+
+                </div>
+
+
+                <div class="buttons-container">
+                    <div class="buttons">
+
+                        <button type="submit" class="btn purple">@localization.GetCommonResource("search")</button>
+                    </div>
+                </div>
+            </form>
+
+
+            <div id="acc-search-loading-indicator" class="spinner-border text-primary text-center generic-loadind-indicator" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+            <div id="acc-popUpRes">
+                @if (Model != null && Model.Any())
+                {
+                    <div class="table-responsive">
+                        <table id="acc-popUpResultTable" class="display table table-bordered">
+                            <thead>
+                                <tr class="light-blue">
+                                    <th scope="col">رقم الحساب</th>
+                                    <th scope="col">إسم الحساب</th>
+                                    @*<th scope="col">@Html.DisplayNameFor(model=>model.AccAccountName)</th>*@
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model)
+                                {
+                                    <tr class="acc-testClk" data-rwid="@item.AccAccountId">
+                                        <td id="acc-code-@item.AccAccountId" data-rwvalue="@item.AccAccountCode" scope="row">@item.AccAccountCode</td>
+                                        @if (session.GetData<int>("language") == 1)
+                                        {
+                                            <td id="acc-name-@item.AccAccountId" data-rwvalue="@item.AccAccountName"> @item.AccAccountName</td>
+                                        }
+                                        else
+                                        {
+                                            <td id="acc-name-@item.AccAccountId" data-rwvalue="@item.AccAccountName2"> @item.AccAccountName2</td>
+
+                                        }
+
+                                    </tr>
+                                }
+
+
+
+
+                            </tbody>
+                        </table>
+                    </div>
+
+                }
+                else
+                {
+                    @* <div class="alert alert-info"> No Data Found ...</div>*@
+                }
+            </div>
+
+
+        </div>
+    </div>
+</div>
+
+
+<script>
+    $(document).ready(function () {
+        console.log("==== in account popUp ========")
+            $('#acc-popupForm').submit(function (event) {
+                // Prevent the form from submitting normally
+                event.preventDefault();
+                $('#acc-search-loading-indicator').show(); // Show the spinner when the button is clicked
+                //$('#acc-popUpRes').html('');
+                // Get the form data
+                const formData = $(this).serialize();
+
+                // Send the form data using AJAX
+                $.ajax({
+                    type: 'GET',
+                    url: '/Popup/GetAccountsPopUpWithClass',
+                    data: formData,
+                    success: function (response) {
+                        // Handle the successful response
+                        $('#acc-search-loading-indicator').hide();
+                        $('#acc-staticBackdrop').modal('hide');
+                        $('#acc-popup-container').html(response);
+                        $('#acc-staticBackdrop').modal('show');
+                    },
+                    error: function () {
+                        // Handle the error
+                        console.log('Error submitting form');
+                        $('#acc-search-loading-indicator').hide();
+                    }
+                });
+            });
+
+            $('.acc-popup-class').on('dblclick', function() {
+                // Perform the action on double-click
+
+                //save index of input element that call this popup,, save it in hidden input element
+                $('#rowIndex').val($(this).data('index'));
+
+                console.log('Input field was double-clicked');
+                $('#acc-staticBackdrop').modal('show');
+            });
+
+            $('#acc-hideMe').on('click', function () {
+                // Perform the action on double-click
+                console.log('hide me btn clicked');
+                $('#acc-staticBackdrop').modal('hide');
+            });
+
+
+            $('.acc-popup-class').on('blur', function(){
+              //$('#search-loading-indicator-1').show();
+              var idVal = $(this).val();
+              $('#rowIndex').val($(this).data('index'));
+              
+              
+              $.ajax({
+                  url: '/Popup/GetAccountNameById?code='+idVal,
+                  type: 'GET',
+                  success: function(res){
+                      console.log('------------- Succes in ajax ---------------', res);
+                      var rowIndex= $('#rowIndex').val();
+                      $('#acc-popup-name-'+rowIndex).val(res);
+                     // $('#search-loading-indicator-1').hide();
+                  },
+                  error: function(){
+                      console.log('------------- Error in ajax ---------------');
+                     // $('#search-loading-indicator-1').hide();
+                  }
+              });
+          });//===================== end of on blur function to get name ==========================
+
+
+          //----------------------------- this script for accounts table click to get name -----------------------
+          $('.acc-testClk').on('click', function() {
+          // Perform the action on double-click
+          console.log("====--=", this)
+          
+          //take value from input hidden in view that use this popup
+          var rowIndex= $('#rowIndex').val();
+
+          var trid = $(this).data('rwid');
+          var code = $('#acc-code-'+trid).data('rwvalue');
+          var name = $('#acc-name-'+trid).data('rwvalue');
+
+          $('#acc-popup-id-' +rowIndex).val(code);
+          $('#acc-popup-name-'+ rowIndex).val(name);
+          console.log("======RWID: ", trid);
+          console.log("======Code: ", code);
+          console.log("======Name: ", name);
+          $('#acc-staticBackdrop').modal('hide');
+        });
+
+        });
+
+</script>

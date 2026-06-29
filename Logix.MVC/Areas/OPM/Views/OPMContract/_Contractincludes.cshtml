@@ -1,0 +1,53 @@
+﻿@using Logix.Application.DTOs.OPM
+@model OpmContractAddVM
+@inject ILocalizationService localization
+
+<div class="widget-box operations-box">
+    <div class="widget-header justify-content-start">
+        <span class="widget-title">@localization.GetCoreResource("Contractincludes")   </span>
+        <div class="d-flex align-items-center gap-2">
+            <input type="checkbox" id="checkAll" class="m-0 checkbox">
+            <span class="widget-title">
+                @localization.GetCoreResource("selectall")
+            </span>
+        </div>
+    </div>
+    <div class="widget-body">
+        <div class="widget-main">
+            <div class="multi-inputs small-inputs">
+                @if (Model.QuotationList != null)
+                {
+                    for (int i = 0; i < Model.QuotationList.Count; i++)
+                    {
+                        <div class="input-container">
+                            <div class="check-container d-flex gap-2 align-items-center">
+                                <input asp-for="QuotationList[i].Code" type="hidden">
+                                    <input asp-for="QuotationList[i].Name" type="hidden">
+                                    <input asp-for="QuotationList[i].Selected" type="checkbox" class="checkbox"> @Model.QuotationList[i].Name
+                            </div>
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script>
+    $(document).ready(function (){
+        
+        $('#checkAll').change(function() {
+            // Check/uncheck all other checkboxes based on the state of the "All" checkbox
+            $('.checkbox').not(this).prop('checked', this.checked);
+        });
+
+        // Handle the other checkboxes change event
+        $('.checkbox').not('#checkAll').change(function() {
+            // Uncheck the "All" checkbox if any other checkbox is unchecked
+            if (!this.checked) {
+                $('#checkAll').prop('checked', false);
+            }
+        });
+    });
+</script>

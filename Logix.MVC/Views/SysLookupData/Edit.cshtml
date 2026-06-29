@@ -1,0 +1,173 @@
+﻿@model SysLookupDataDto
+@inject ILocalizationService localization
+@{
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+
+}
+@{
+    var errorHelper = ViewData["ERRORS"] as ErrorsHelper;
+}
+@{
+    ViewData["Title"] = @localization.GetMainResource("EditSubcategory");
+}
+<form asp-action="Edit" method="post">
+    <div class="widget-box operations-box">
+        <div class="widget-header">
+            <span class="widget-title">
+                @localization.GetMainResource("EditSubcategory")
+            </span>
+        </div>
+        <div class="widget-body">
+            <div class="widget-main">
+
+                <div class="multi-inputs">
+
+                    <div class="input-container">
+                        <input asp-for="CatagoriesId" hidden />
+                        <input asp-for="Id" hidden />
+                        <input asp-for="Code" hidden />
+                        <input asp-for="UserId" hidden />
+                        <label>
+                            @localization.GetMainResource("MainCategory")
+                            @if (errorHelper.HasError("CatagoriesId"))
+                            {
+                                <span class="text-danger"> * </span>
+                            }
+                        </label>
+                        <select id="CatagoriesId" asp-for="CatagoriesId" asp-items="@ddlHelper.GetSelectList("ddCategoriesList")" disabled></select>
+                    </div>
+
+                    <div class="input-container">
+                        <label>
+                            @localization.GetMainResource("CategoryArName")
+                            @if (errorHelper.HasError("Name"))
+                            {
+                                <span class="text-danger"> * </span>
+                            }
+                        </label>
+                        <input asp-for="Name">
+                    </div>
+
+                    <div class="input-container">
+                        <label>
+                            @localization.GetMainResource("CategoryEnName")
+                        </label>
+                        <input asp-for="Name2">
+                    </div>
+
+                    <div class="input-container">
+                        <label>
+                            @localization.GetMainResource("SSort")
+                        </label>
+                        <input asp-for="SortNo">
+                    </div>
+                    <div class="input-container span4">
+                        <label>
+                            @localization.GetCommonResource("notes")
+                        </label>
+                        <textarea asp-for="Note"></textarea>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="accordion accordion-flush" id="accordionFlushExample">
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="flush-headingOne">
+                <button class="accordion-button collapsed fs-5 fw-bold" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#flush-collapseOne" aria-expanded="false" aria-controls="flush-collapseOne">
+                    @localization.GetMainResource("AdvancedOptions")
+                </button>
+            </h2>
+            <div id="flush-collapseOne" class="accordion-collapse collapse" aria-labelledby="flush-headingOne"
+                 data-bs-parent="#accordionFlushExample">
+                <div class="accordion-body">
+                    <div class="multi-inputs">
+
+                        <div class="input-container span2">
+                            <label>
+                                @localization.GetMainResource("AccountNoName")
+                            </label>
+                            <div class="two-inputs">
+                                <input id="acc-popup-id" asp-for="AccountCode">
+                                <input id="acc-popup-name" asp-for="AccountName" readonly="readonly">
+                            </div>
+                        </div>
+
+                        <div class="input-container span2">
+                            <label>
+                                @localization.GetMainResource("CostCenter")
+                            </label>
+                            <div class="two-inputs">
+                                <input id="costcenter-popup-id" asp-for="CostCenterCode" placeholder="@localization.GetMainResource("CostCenterNo")">
+                                <input id="costcenter-popup-name" asp-for="CostCenterName" readonly="readonly" placeholder="@localization.GetMainResource("CostCenterName")">
+                            </div>
+                        </div>
+
+                        <div class="input-container">
+                            <label>
+                                @localization.GetMainResource("Color")
+                            </label>
+                            <select asp-for="ColorId" asp-items="@ddlHelper.GetSelectList("ddColorsList")"></select>
+                        </div>
+
+                        <div class="input-container">
+                            <label>
+                                @localization.GetMainResource("Icon")
+                            </label>
+                            <input asp-for="Icon">
+                        </div>
+
+                        <div class="input-container">
+                            <label>
+                                @localization.GetMainResource("ReferenceNo")
+                            </label>
+                            <input asp-for="RefranceNo">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="multi-inputs">
+        <div class="buttons-container">
+            <div class="buttons">
+                <button type="submit" class="btn purple d-block my-3" width="150">
+                    @localization.GetCommonResource("save")
+                </button>
+            </div>
+        </div>
+    </div>
+</form>
+
+<div class="text-danger" asp-validation-summary="All"></div>
+
+@await Html.PartialAsync("PopUps/Accounts/_AccountsPopUp")
+@await Html.PartialAsync("PopUps/CostCenters/_CostCentersPopUp")
+
+
+@section Scripts {
+<script>
+    $(document).ready(function () {
+
+        $('#SystemId').change(function () {
+            var systemId = $(this).val();
+
+            $.ajax({
+                url: '/SysLookupData/GetCategories',
+                type: 'GET',
+                data: { systemId: systemId },
+                success: function (response) {
+                    $('#CatagoriesId').empty();
+                    $.each(response.categories, function (index, category) {
+                        $('#CatagoriesId').append($('<option></option>').val(category.value).text(category.text));
+                    });
+                }
+            });
+        });
+
+    });
+</script>
+}

@@ -1,0 +1,97 @@
+﻿@model AccCashOnHandEditDto
+@inject ILocalizationService localization
+@{
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+    ViewData["Title"] = @localization.GetAccResource("EditCash_on_hand");
+}
+
+
+
+    <div class="widget-box">
+
+    <div class="widget-header" id="headingOne">
+        <span class="widget-title">
+            @localization.GetAccResource("Cash_on_handData")
+        </span>
+    </div>
+    <div class="widget-body">
+        <div>
+            @if (TempData.ContainsKey("error"))
+            {
+                <div class="alert-danger">@TempData["error"]</div>
+            }
+            @if (TempData.ContainsKey("msg"))
+            {
+                <div class="alert-success">@TempData["msg"]</div>
+            }
+        </div>
+          <form asp-action="Edit" method="post" enctype="multipart/form-data" class="multi-inputs"> 
+            <div class="input-container">
+                <label asp-for="Code">
+
+                </label>
+                <input name="Code" />
+            </div>
+            <div class="input-container">
+                <label asp-for="BranchId">
+
+                </label>
+                 <select name="BranchId" asp-items="@ddlHelper.GetSelectList("ddBranchesList")">
+                </select>
+                @*<select name="BranchId">
+                </select>*@
+            </div>
+
+            <div class="input-container">
+                <label asp-for="Name">
+
+                </label>
+                <input name="Name" />
+            </div>
+            <div class="input-container">
+                <label asp-for="Name2">
+
+                </label>
+                <input name="Name2" />
+            </div>
+
+
+
+            <div class="input-container span4">
+                <label asp-for="Description">
+
+                </label>
+                <textarea asp-for="Description" id="Description" cols="30" rows="2"></textarea>
+
+
+            </div>
+
+            <div class="input-container">
+                <label asp-for="AccAccountCode">
+
+                </label>
+                <div class="two-inputs">
+                  @*  <input name="AccAccountCode" id="popup-id-result" placeholder="" />*@
+                    <input name="AccAccountCode" id="acc-popup-id" placeholder="" />
+                    <input name="accountName" id="acc-popup-name" placeholder="" readonly="readonly" />
+                   @* <input name="AccAccountName" id="popup-name-result" placeholder="" readonly="readonly" />*@
+               
+
+                </div>
+            </div>
+            <div class="buttons-container">
+                <div class="buttons">
+                    <button type="submit" class="btn purple">@localization.GetCommonResource("save")</button>
+                </div>
+            </div>
+
+        </form>
+
+        <div class="full-input">
+            <div class="text-danger" asp-validation-summary="All"></div>
+        </div>
+    </div>
+</div>
+
+@await Html.PartialAsync("PopUps/Accounts/_AccountsPopUp")
+

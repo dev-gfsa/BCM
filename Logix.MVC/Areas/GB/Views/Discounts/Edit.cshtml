@@ -1,0 +1,267 @@
+﻿@using Logix.Application.DTOs.ACC;
+@using Logix.Application.DTOs.GB;
+
+@model BudgTransactionEditVM
+@inject ILocalizationService localization
+@{
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+    ViewData["Title"] = @localization.GetCoreResource("ShowDiscounts");
+}
+
+
+<form asp-action="Edit" id="main-add-form" method="post" enctype="multipart/form-data">
+
+<div class="widget-box operations-box">
+    <div class="widget-header">
+        <span class="widget-title">
+            @localization.GetCoreResource("DiscountsData")
+        </span>
+        <div class="buttons">
+
+            <div class="btn-group">
+                <a asp-action="PrintEdit" asp-route-encId="@EncryptionHelper.Encrypt(@Model.BudgTransactionEditDto.Id)" target="_blank" ID="btnPrint" class="btn purple">
+                    <i class="icon-print"></i>
+                    @localization.GetCommonResource("print")
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="widget-body">
+            <div class="widget-main multi-inputs second-form">
+
+
+                <div class="input-container">
+                    <input type="hidden" asp-for="BudgTransactionEditDto.Id" />
+                    <input type="hidden" asp-for="BudgTransactionEditDto.AccAccountType" value="0" />
+                    <input type="hidden" asp-for="BudgTransactionEditDto.CustomerId" value="0" />
+                    <label>
+                        @localization.GetCoreResource("DiscountsNo")
+
+                    </label>
+
+
+                    <input asp-for="BudgTransactionEditDto.Code" id="Code" readonly="readonly">
+
+                </div>
+
+
+
+
+                <div class="input-container">
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="BudgTransactionEditDto.DateGregorian"> </label>
+                       
+                        <span asp-validation-for="BudgTransactionEditDto.DateGregorian" class="text-danger"></span>
+
+                    </div>
+
+                    <input asp-for="BudgTransactionEditDto.DateGregorian" id="DateGregorian" class="popupDatepicker">
+                </div>
+
+
+
+                <div class="input-container span3">
+                    <label asp-for="BudgTransactionEditDto.Description">
+
+                    </label>
+                    <textarea id="Description" asp-for="BudgTransactionEditDto.Description" cols="30" rows="2" placeholder="Note"></textarea>
+                </div>
+              
+
+       
+       
+
+        </div>
+
+     
+    </div>
+  
+
+</div>
+
+
+<div class='widget-box operations-box'>
+    <div class="widget-header">
+        <span class='widget-title'>
+            @localization.GetCoreResource("Detailes")
+        </span>
+    </div>
+    <div class="widget-body">
+        <div class="widget-main">
+            <div class="multi-inputs  five-inputs">
+                <div class="input-container">
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="BudgTransactionDetaileEditDto.AccGroupId">
+                        </label>
+                        <span asp-validation-for="BudgTransactionDetaileEditDto.AccGroupId" class="text-danger"></span>
+                    </div>
+                    <select asp-for="BudgTransactionDetaileEditDto.AccGroupId" ID="Item-selected-AccGroupId" asp-items="@ddlHelper.GetSelectList("ddGroupList")">
+                    </select>
+                </div>
+                <div class="input-container">
+                    <input type="hidden" asp-for="BudgTransactionDetaileEditDto.IsDeleted" />
+                    <input type="hidden" asp-for="BudgTransactionDetaileEditDto.Id" />
+                    <input type="hidden" asp-for="BudgTransactionDetaileEditDto.Value" value="1" />
+
+                    <input hidden asp-for="BudgTransactionDetaileEditDto.CostCenterCode" value="0" readonly="readonly" />
+                    <input hidden asp-for="BudgTransactionDetaileEditDto.CostCenterName" value="." readonly="readonly" />
+
+
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="BudgTransactionDetaileEditDto.AccAccountCode"> </label>
+
+                        <span asp-validation-for="BudgTransactionDetaileEditDto.AccAccountCode" class="text-danger"></span>
+
+                    </div>
+                    <input asp-for="BudgTransactionDetaileEditDto.AccAccountCode" id="Sub-popup-id" />
+
+                </div>
+                <div class="input-container">
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="BudgTransactionDetaileEditDto.AccAccountName"> </label>
+
+                        <span asp-validation-for="BudgTransactionDetaileEditDto.AccAccountName" class="text-danger"></span>
+
+                    </div>
+
+                    <input asp-for="BudgTransactionDetaileEditDto.AccAccountName" id="Sub-popup-name" readonly="readonly" placeholder="@localization.GetAccResource("itemsNameAr")" />
+
+                </div>
+                <div class="input-container">
+
+                    <label asp-for="BudgTransactionDetaileEditDto.AmountInitial">
+
+                    </label>
+
+
+                    <input asp-for="BudgTransactionDetaileEditDto.AmountInitial" id="AmountInitial" readonly="readonly" />
+
+                </div>
+                <div class="input-container">
+
+                    <label asp-for="BudgTransactionDetaileEditDto.AmountTransfersFrom">
+
+                    </label>
+
+
+                    <input asp-for="BudgTransactionDetaileEditDto.AmountTransfersFrom" id="AmountTransfersFrom" readonly="readonly" />
+                </div>
+                <div class="input-container">
+
+                    <label asp-for="BudgTransactionDetaileEditDto.AmountTransfersTO">
+
+                    </label>
+
+
+                    <input asp-for="BudgTransactionDetaileEditDto.AmountTransfersTO" id="AmountTransfersTO" readonly="readonly" />
+                </div>
+                <div class="input-container">
+
+
+                    <label asp-for="BudgTransactionDetaileEditDto.AmountReinforcements">
+
+                    </label>
+
+
+                    <input asp-for="BudgTransactionDetaileEditDto.AmountReinforcements" id="AmountReinforcements" readonly="readonly" />
+                </div>
+                <div class="input-container">
+
+
+                    <label asp-for="BudgTransactionDetaileEditDto.AmountLinks">
+
+                    </label>
+
+
+                    <input asp-for="BudgTransactionDetaileEditDto.AmountLinks" id="AmountLinks" readonly="readonly" />
+                </div>
+                <div class="input-container">
+
+
+
+                    <label asp-for="BudgTransactionDetaileEditDto.AmountDiscounts">
+
+                    </label>
+
+                    <input asp-for="BudgTransactionDetaileEditDto.AmountDiscounts" id="AmountDiscounts" readonly="readonly" />
+                </div>
+                <div class="input-container">
+
+                    <label asp-for="BudgTransactionDetaileEditDto.AmountTotal">
+
+                    </label>
+
+                    <input asp-for="BudgTransactionDetaileEditDto.AmountTotal" id="AmountTotal" readonly="readonly" />
+                </div>
+
+                <div class="input-container">
+                    <input type="hidden" asp-for="BudgTransactionDetaileEditDto.Credit" value="0" />
+                    <label>
+                        @localization.GetAccResource("Amount")
+                    </label>
+
+
+                    <input asp-for="BudgTransactionDetaileEditDto.Debit" id="AmountTransfers" />
+                    <span id="Masspan"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</form>
+<div id="edit-files-view">
+    @await Html.PartialAsync("_EditFiles",125)
+</div>
+<div class="text-danger" asp-validation-summary="All"></div>
+<button type="submit" id="send-main-form-btn" class="btn purple">@localization.GetCommonResource("save")</button>
+
+@await Html.PartialAsync("PopUps/Accounts/_SubitemsPopUp", new List<AccAccountsSubHelpeVw>())
+@section scripts {
+
+    <script>
+        $(window).on('load', function () {
+            GetItemsValue($('#Sub-popup-id').val());
+        });
+
+        $(document).on('change', '#Sub-popup-id', function () {
+            var selectedValue = $(this).val();
+            GetItemsValue(selectedValue);
+        });
+    </script>
+
+    <script>
+        $(document).ready(function () {
+            $('#AmountTransfers').on('input', function () {
+                var value1 = parseInt($(this).val());
+                var value2 = parseInt($('#AmountTotal').val());
+
+                if (value1 > value2) {
+                    $(this).val('');
+                    $('#Masspan').text('المبلغ التخفيض أكبر من المبلغ المتاح');
+                    $('#Masspan').css('color', 'red');
+                    $('#AmountTransfers2').val('');
+                } else if (value2 >= value1) {
+                    $(this).val(value1);
+                    $('#Masspan').text('');
+                    $('#AmountTransfers2').val(value1);
+                }
+            });
+        });
+        $(document).ready(function () {
+            $('#send-main-form-btn').click(function () {
+                console.log("=== send-main-form-btn btn clicked");
+                var form = document.getElementById("main-add-form");
+                console.log("--- form: ", form);
+                form.submit();
+            });
+
+
+        });
+
+    </script>
+    }
+
+
+
+
+

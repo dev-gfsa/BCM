@@ -1,0 +1,114 @@
+﻿@using Logix.Application.Common;
+@using Logix.Application.DTOs.GB;
+@using Logix.MVC.Helpers;
+@model IEnumerable<BudgTransactionDetaileDto>
+
+@{
+    Layout = null;
+}
+@inject IPermissionHelper permission
+@inject ILocalizationService localization
+@{
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+}
+
+
+<div class="widget-box operations-box">
+
+    <div class="widget-body">
+        <div class="widget-main">
+            <div>
+                @if (TempData.ContainsKey("error"))
+                {
+                    <div class="alert-danger">@TempData["error"]</div>
+                }
+                @if (TempData.ContainsKey("attention"))
+                {
+                    <div class="alert alert-warning">
+                        @TempData["attention"]
+                    </div>
+                }
+                @if (TempData.ContainsKey("msg"))
+                {
+                    <div class="alert-success">@TempData["msg"]</div>
+                }
+            </div>
+
+        </div>
+    </div>
+</div>
+<div class="widget-box operations-box">
+
+    <div class="widget-body">
+        <div class="widget-main">
+
+            @*@if (Model is not null && Model.ListModel.Any())
+            {*@
+            <table id="myTable" class="table table-striped table-bordered table-hover" style="width:99%;border-collapse:collapse;">
+                <thead>
+                    <tr class="thead">
+                        <th scope="col">@Html.DisplayNameFor(model => model.AccAccountCode) </th>
+                        <th scope="col">@Html.DisplayNameFor(model => model.AccAccountName)</th>
+                        <th scope="col">@Html.DisplayNameFor(model => model.CostCenterCode)</th>
+                        <th scope="col">@Html.DisplayNameFor(model => model.CostCenterName)</th>
+                        <th scope="col">@Html.DisplayNameFor(model => model.Credit)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>  @item.AccAccountCode </td>
+                            <td>  @item.AccAccountName </td>
+                            <td>  @item.CostCenterCode </td>
+                            <td>  @item.CostCenterName </td>
+                            <td>  @item.Credit </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+            @*}*@
+
+        </div>
+    </div>
+
+
+
+</div>
+
+@section scripts {
+    <script>
+        function confirmDelete(event, url) {
+            event.preventDefault(); // prevent the link from navigating to its href
+            console.log("===== event:", event.target)
+            if (confirm("Are you sure you want to delete this item?")) {
+                // if the user clicks "OK" in the confirmation dialog, navigate to the delete page
+                window.location.href = url;
+                // window.location.href = event.target.href;
+            }
+        }
+        $(document).ready(function () {
+
+            $('#confirm-delete').on('click', '#confirm', function (e) {
+                e.preventDefault();
+                window.location.href = $(this).attr('href');
+            });
+
+
+            var tableId = '#myTable';
+            var tableConfig = {};
+            tableConfig.paging = true;
+            tableConfig.lengthChange = false;
+            tableConfig.searching = false;
+            tableConfig.lengthMenu = [[5, 10, 25, 50, 100, -1], [5, 10, 25, 50, 100, "All"]];
+            tableConfig.pageLength = 10;
+            tableConfig.pagingType = "full_numbers";
+            $(tableId).DataTable(tableConfig);
+        });
+
+
+
+    </script>
+
+    }

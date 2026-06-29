@@ -1,0 +1,105 @@
+﻿@inject ISessionHelper session
+@inject ILocalizationService localization
+@model List<SysScreenPermissionDtoVM>
+
+<form asp-action="EditPermissions" method="post">
+    @if (Model is not null && Model.Any())
+    {
+        <table class="table table-striped table-bordered table-hover" style="width:99%;border-collapse:collapse;">
+            <thead>
+                <tr class="thead">
+                    <th scope="col">@localization.GetMainResource("ScreenNo")</th>
+                    <th scope="col">@localization.GetMainResource("ScreenTitle")</th>
+                    <th scope="col">@localization.GetMainResource("Browse") <input type="checkbox" id="checkAllShow" class="checkBoxShow" /> </th>
+                    <th scope="col">@localization.GetCommonResource("add") <input type="checkbox" id="checkAllAdd" class="checkBoxAdd" /> </th>
+                    <th scope="col">@localization.GetCommonResource("delete") <input type="checkbox" id="checkAllDel" class="checkBoxDel" /> </th>
+                    <th scope="col">@localization.GetCommonResource("edit") <input type="checkbox" id="checkAllEdit" class="checkBoxEdit" /> </th>
+                    <th scope="col">@localization.GetCommonResource("print") <input type="checkbox" id="checkAllPrint" class="checkBoxPrint" /> </th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @for (int i = 0; i < Model.Count(); i++)
+                {
+                    <tr>
+                        <input asp-for="@Model[i].GroupId" value="@Model[i].GroupId" hidden>
+                        <input asp-for="@Model[i].GroupId" value="@Model[i].GroupId" hidden>
+                        <input asp-for="@Model[i].PriveId" value="@Model[i].PriveId" hidden>
+                        <input asp-for="@Model[i].ScreenId" value="@Model[i].ScreenId" hidden>
+
+                        <td> @Model[i].ScreenId </td>
+                        <td> @Model[i].ScreenName </td>
+                        <td> <input asp-for="@Model[i].ScreenShow" type="checkbox" class="checkBoxShow"> </td>
+                        <td> <input asp-for="@Model[i].ScreenAdd" type="checkbox" class="checkBoxAdd"> </td>
+                        <td> <input asp-for="@Model[i].ScreenDelete" type="checkbox" class="checkBoxDel"> </td>
+                        <td> <input asp-for="@Model[i].ScreenEdit" type="checkbox" class="checkBoxEdit"> </td>
+                        <td> <input asp-for="@Model[i].ScreenPrint" type="checkbox" class="checkBoxPrint"> </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+        <button type="submit" class="btn purple d-block my-3" Width="200px">  @localization.GetMainResource("GrantPermissions")</button>
+    }
+</form>
+
+<script>
+    $(document).ready(function () {
+    //check all Show
+        $('#checkAllShow').change(function() {
+                // Check/uncheck all other checkboxes based on the state of the "All" checkbox
+                $('.checkBoxShow').not(this).prop('checked', this.checked);
+            });
+
+            // Handle the other checkboxes change event
+            $('.checkBoxShow').not('#checkAllShow').change(function() {
+                // Uncheck the "All" checkbox if any other checkbox is unchecked
+                if (!this.checked) {
+                    $('#checkAllShow').prop('checked', false);
+                }
+            });
+
+         //check all Add
+        $('#checkAllAdd').change(function() {
+                $('.checkBoxAdd').not(this).prop('checked', this.checked);
+            });
+
+            $('.checkBoxAdd').not('#checkAllAdd').change(function() {
+                if (!this.checked) {
+                    $('#checkAllAdd').prop('checked', false);
+                }
+            });
+
+        //check all Delete
+        $('#checkAllDel').change(function() {
+                $('.checkBoxDel').not(this).prop('checked', this.checked);
+            });
+
+            $('.checkBoxDel').not('#checkAllDel').change(function() {
+                if (!this.checked) {
+                    $('#checkAllDel').prop('checked', false);
+                }
+            });
+
+        //check all Edit
+        $('#checkAllEdit').change(function() {
+                $('.checkBoxEdit').not(this).prop('checked', this.checked);
+            });
+
+            $('.checkBoxEdit').not('#checkAllEdit').change(function() {
+                if (!this.checked) {
+                    $('#checkAllEdit').prop('checked', false);
+                }
+            });
+
+        //check all Print
+        $('#checkAllPrint').change(function() {
+                $('.checkBoxPrint').not(this).prop('checked', this.checked);
+            });
+
+            $('.checkBoxPrint').not('#checkAllPrint').change(function() {
+                if (!this.checked) {
+                    $('#checkAllPrint').prop('checked', false);
+                }
+            });
+            });
+</script>

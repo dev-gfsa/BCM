@@ -1,0 +1,119 @@
+﻿@using Logix.Application.DTOs.HR
+@using Logix.Domain.HR
+@inject IDDListHelper listHelper
+@inject ILocalizationService localization
+@model SearchVM<HrTrainingBagDto,HrTrainingBagVw>
+
+
+@{
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+    var errorHelper = ViewData["ERRORS"] as ErrorsHelper;
+}
+@{
+    ViewData["Title"] = @localization.GetHrResource("إعدادت الحقائب التدريبية");
+}
+  
+  
+        <div class="widget-box operations-box">
+            <div class="widget-header">
+                <span class="widget-title">
+                     @localization.GetCommonResource("search_options")
+                </span>
+                <div class="buttons">
+                    <button type="submit" class="btn purple">
+                                             @localization.GetMainResource("NewRecord")
+                                                        </button>
+                   
+                </div>
+            </div>
+            <div class="widget-body">
+                <div class="widget-main">
+                        <label></label>
+                    <form class="multi-inputs">
+                        <div class="input-container">
+                            <label asp-for="@Model.SearchModel.TypeId" >
+                                نوع الحقيبة
+                              
+                            </label>
+                           <select asp-for="@Model.SearchModel.TypeId" name="TypeId"></select>  
+                        </div>
+                        <div class="input-container">
+                            <label asp-for="@Model.SearchModel.Name">
+                              @localization.GetCommonResource("name")
+                            </label>
+                           <input asp-for="@Model.SearchModel.Name" name="Name"/>
+                        </div>
+                       
+
+                              <div class="buttons-container">
+                            <div class="buttons">
+                                 <button type="submit" class="btn purple">
+                            @localization.GetCommonResource("search")
+                        </button>
+                   
+                              
+                                <div class="d-flex gap-2 align-items-end">
+                                    @localization.GetCommonResource("search_results")
+                                  <label></label>
+
+                                  
+                                </div>
+                            </div>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="widget-box operations-box">
+            <div class="widget-header">
+                <span class="widget-title">
+                      @localization.GetCommonResource("search_results")
+                   
+                </span>
+            </div>
+            <div class="widget-body">
+                <div class="widget-main">
+                   <table id="custom-table" class="table table-striped table-bordered table-hover" style="width:99%;border-collapse:collapse;">
+                <thead>
+                    <tr class="thead">
+                        <th scope="col">  نوع الحقيبة</th>
+                        <th scope="col"> @localization.GetCommonResource("ar_name") </th>
+                        <th scope="col"> @localization.GetCommonResource("en_name") </th>
+                        <th scope="col">@localization.GetHrResource("Note")</th>
+                        <th scope="col">@localization.GetMainResource("Actions")</th>
+                      
+                    </tr>
+                </thead>
+                  <tbody>
+                       <tr>
+                               
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                
+                                <td>
+                                    <a class="btn dropdown-toggle color-purple light-purple" href="#" role="button"
+                               id="dropdownoprations" data-bs-toggle="dropdown" aria-expanded="false">
+                                        <i class="fa-duotone fa-gear"></i>
+                                    </a>
+                                    <ul class="dropdown-menu dropdown-menu-end operations"
+                                aria-labelledby="dropdownoprations">
+                                        <a  class="btn color-purple light-purple" title="@localization.GetCommonResource("edit")">
+                                            <i class="fa-solid fa-pen-to-square"></i>
+                                        </a>
+                                        <a class="btn delete color-red light-red" title="@localization.GetCommonResource("delete")">
+                                            <i class="fa-solid fa-trash"></i>
+                                        </a>
+                                    </ul>
+                                </td>
+                                </tr>
+                  </tbody>    
+                           
+                        </table>
+                       
+                   
+                </div>
+            </div>
+        </div>

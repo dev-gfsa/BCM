@@ -1,0 +1,186 @@
+﻿@using Logix.Application.DTOs.ACC
+@model IEnumerable<AccAccountsSubHelpeVw>
+@inject ISessionHelper session
+@inject ILocalizationService localization
+<div id="accSales-popup-container">
+    <div class="modal" id="accSales-staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="accSales-staticBackdropLabel" aria-hidden="true">
+        <div class="modal-header">
+            <h5 class="modal-title" id="accSales-popupForm-staticBackdropLabel">بحث عن حساب</h5>
+            <button id="accSales-hideMe" type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body overflow-hidden operations-box">
+
+            <form id="accSales-popupForm" class="multi-inputs" style="border-bottom: 1px solid #ddd; padding-block-end:1rem" asp-action="Index" method="get">
+                @if (TempData.ContainsKey("error"))
+                {
+                    <div class="alert-danger">@TempData["error"]</div>
+                }
+                @if (TempData.ContainsKey("msg"))
+                {
+                    <div class="alert-success">@TempData["msg"]</div>
+                }
+                <div class="input-container">
+                    <label for="AccAccountCode">
+                        كود الحساب
+                    </label>
+                    <input name="AccAccountCode" id="accSales-code">
+                </div>
+                <div class="input-container span2">
+                    <label for="AccAccountName">
+                        اسم الحساب
+                    </label>
+                    <input name="AccAccountName" id="accSales-name">
+
+                </div>
+
+
+                <div class="buttons-container">
+                    <div class="buttons">
+
+                        <button type="submit" class="btn purple">@localization.GetCommonResource("search")</button>
+                    </div>
+                </div>
+            </form>
+
+
+            <div id="accSales-search-loading-indicator" class="spinner-border text-primary text-center generic-loadind-indicator" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+            <div id="accSales-popUpRes">
+                @if (Model != null && Model.Any())
+                {
+                    <div class="table-responsive">
+                        <table id="accSales-popUpResultTable" class="display table table-bordered">
+                            <thead>
+                                <tr class="light-blue">
+                                    <th scope="col">رقم الحساب</th>
+                                    <th scope="col">إسم الحساب</th>
+                                    @*<th scope="col">@Html.DisplayNameFor(model=>model.AccAccountName)</th>*@
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model)
+                                {
+                                    <tr class="accSales-testClk" data-rwid="@item.AccAccountId">
+                                        <td id="accSales-code-@item.AccAccountId" data-rwvalue="@item.AccAccountCode" scope="row">@item.AccAccountCode</td>
+                                        @if (session.GetData<int>("language") == 1)
+                                        {
+                                            <td id="accSales-name-@item.AccAccountId" data-rwvalue="@item.AccAccountName"> @item.AccAccountName</td>
+                                        }
+                                        else
+                                        {
+                                            <td id="accSales-name-@item.AccAccountId" data-rwvalue="@item.AccAccountName2"> @item.AccAccountName2</td>
+
+                                        }
+                                        <td style="display:none;" id="accSales-id-@item.AccAccountId" data-rwvalue="@item.AccAccountId">@item.AccAccountId</td>
+
+                                    </tr>
+                                }
+
+
+
+
+                            </tbody>
+                        </table>
+                    </div>
+
+                }
+                else
+                {
+                    @* <div class="alert alert-info"> No Data Found ...</div>*@
+                }
+            </div>
+
+
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        console.log("==== in account popUp ========")
+        $('#accSales-popupForm').submit(function (event) {
+            // Prevent the form from submitting normally
+            event.preventDefault();
+            $('#accSales-search-loading-indicator').show(); // Show the spinner when the button is clicked
+            //$('#accSales-popUpRes').html('');
+            // Get the form data
+            const formData = $(this).serialize();
+
+            // Send the form data using AJAX
+            $.ajax({
+                type: 'GET',
+                url: '/OPM/OpmServicesTypes/GetSalesAccountsPopUp',
+                data: formData,
+                success: function (response) {
+                    // Handle the successful response
+                    $('#accSales-search-loading-indicator').hide();
+                    $('#accSales-staticBackdrop').modal('hide');
+                    $('#accSales-popup-container').html(response);
+                    $('#accSales-staticBackdrop').modal('show');
+                },
+                error: function () {
+                    // Handle the error
+                    console.log('Error submitting form');
+                    $('#accSales-search-loading-indicator').hide();
+                }
+            });
+        });
+
+        $('#accSales-popup-id').on('dblclick', function () {
+            // Perform the action on double-click
+            console.log('Input field was double-clicked');
+            $('#accSales-staticBackdrop').modal('show');
+        });
+
+        $('#accSales-hideMe').on('click', function () {
+            // Perform the action on double-click
+            console.log('hide me btn clicked');
+            $('#accSales-staticBackdrop').modal('hide');
+        });
+
+
+        $('#accSales-popup-id').on('blur', function () {
+            //$('#search-loading-indicator-1').show();
+            var idVal = $(this).val();
+            $.ajax({
+                url: '/OPM/OpmServicesTypes/GetSalesAccountNameById?code=' + idVal,
+                type: 'GET',
+                success: function (res) {
+                    console.log('------------- Succes in ajax ---------------', res);
+                    $('#accSales-popup-name').val(res);
+                    // $('#search-loading-indicator-1').hide();
+                },
+                error: function () {
+                    console.log('------------- Error in ajax ---------------');
+                    // $('#search-loading-indicator-1').hide();
+                }
+            });
+        });//===================== end of on blur function to get name ==========================
+
+
+        //----------------------------- this script for accounts table click to get name -----------------------
+        $('.accSales-testClk').on('click', function () {
+            // Perform the action on double-click
+            console.log("====--=", this)
+
+            var trid = $(this).data('rwid');
+            var code = $('#accSales-code-' + trid).data('rwvalue');
+            var name = $('#accSales-name-' + trid).data('rwvalue');
+            var id = $('#accSales-id-' + trid).data('rwvalue');
+
+            $('#accSales-popup-id').val(code);
+            $('#accSales-popup-name').val(name);
+            $('#accSales-popup-code').val(id);
+            console.log("======RWID: ", trid);
+            console.log("======Code: ", code);
+            console.log("======Name: ", name);
+            $('#accSales-staticBackdrop').modal('hide');
+        });
+
+    });
+
+</script>
+
+
+

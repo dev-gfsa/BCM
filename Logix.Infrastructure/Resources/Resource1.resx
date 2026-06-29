@@ -1,0 +1,432 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AccountCodeNumberOnly" xml:space="preserve">
+    <value>كود الحساب لا بد ان يكون رقماً</value>
+  </data>
+  <data name="AccountDigitsOnly" xml:space="preserve">
+    <value>رقم الحساب لابد ان يكون رقما</value>
+  </data>
+  <data name="AccountExists" xml:space="preserve">
+    <value>تم تقييد الحساب مسبقاً</value>
+  </data>
+  <data name="AccountNotExsists" xml:space="preserve">
+    <value>رقم الحساب غير موجود فضلاً تأكد من الرقم الصحيح</value>
+  </data>
+  <data name="ActionSuccess" xml:space="preserve">
+    <value>تم تنفيذ العملية بنجاح</value>
+  </data>
+  <data name="AddError" xml:space="preserve">
+    <value>حدث خطاء اثناء عملية الإضافة</value>
+  </data>
+  <data name="AddItemsInFirst" xml:space="preserve">
+    <value>قم بإضافة الأصناف اولاً</value>
+  </data>
+  <data name="AddItemSuccess" xml:space="preserve">
+    <value>تم إضافة الصنف للفاتورة بنجاح</value>
+  </data>
+  <data name="AddSuccess" xml:space="preserve">
+    <value>تمت عملية الاضافه بنجاح</value>
+  </data>
+  <data name="AddTargetFail" xml:space="preserve">
+    <value>لم تتم عملية الاضافة يرجى ادخال جميع المستهدفات</value>
+  </data>
+  <data name="AddTaskError" xml:space="preserve">
+    <value>حدث خطاء اثناء تنفيذ المهمة</value>
+  </data>
+  <data name="AddTaskSuccess" xml:space="preserve">
+    <value>تم اضافة المهمة بنجاح</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>الكل</value>
+  </data>
+  <data name="AppointmentsAddBefore" xml:space="preserve">
+    <value>تم   إضافة مواعيد هذا الموظف من قبل</value>
+  </data>
+  <data name="Barnch" xml:space="preserve">
+    <value>فرع</value>
+  </data>
+  <data name="BondDelFail" xml:space="preserve">
+    <value>لايمكن حذف السند وذلك لترحيله</value>
+  </data>
+  <data name="BondNoConvert" xml:space="preserve">
+    <value>لايمكنك تحويل السند من نوع حساب مؤثر على الحسابات الى سند للطباعة فقط</value>
+  </data>
+  <data name="BondUpdateFail" xml:space="preserve">
+    <value>لايمكن تعديل السند وذلك لترحيله</value>
+  </data>
+  <data name="Cash" xml:space="preserve">
+    <value>نقدا</value>
+  </data>
+  <data name="Check" xml:space="preserve">
+    <value>شيك</value>
+  </data>
+  <data name="Choose" xml:space="preserve">
+    <value>اختر</value>
+  </data>
+  <data name="CompanyName" xml:space="preserve">
+    <value>مكتب إبراهيم الحيدر محامون ومستشارون</value>
+  </data>
+  <data name="Convert" xml:space="preserve">
+    <value>تحويل</value>
+  </data>
+  <data name="CostcenterCodeNumberOnly" xml:space="preserve">
+    <value>كود مركز التكلفة لابد أن يكون رقماً</value>
+  </data>
+  <data name="CostCenterNotExsists" xml:space="preserve">
+    <value>رقم مركز التكلفة غير موجود في قائمة مراكز التكلفة فضلاً تأكد من الرقم الصحيح</value>
+  </data>
+  <data name="CreateSuccess" xml:space="preserve">
+    <value>تم انشاء السجل بنجاح</value>
+  </data>
+  <data name="CustomerCode" xml:space="preserve">
+    <value>يجب ادخال كود العميل </value>
+  </data>
+  <data name="CustomerNotExsists" xml:space="preserve">
+    <value>رقم العميل غير موجود في قائمة العملاء فضلاً تأكد من الرقم الصحيح</value>
+  </data>
+  <data name="DataUnreachable" xml:space="preserve">
+    <value>لم يتمكن من الوصول للبيانات</value>
+  </data>
+  <data name="DateBy" xml:space="preserve">
+    <value>بتاريخ</value>
+  </data>
+  <data name="DateIsWrong" xml:space="preserve">
+    <value>التاريخ المدخل غير صحيح</value>
+  </data>
+  <data name="DateOutOfPERIOD" xml:space="preserve">
+    <value>التاريخ خارج إطار الفترة</value>
+  </data>
+  <data name="DateRetrieveError" xml:space="preserve">
+    <value>حدث خطاء اثناء جلب البيانات</value>
+  </data>
+  <data name="DebitNotEqualCredit" xml:space="preserve">
+    <value>الدائن لا يساوي المدين</value>
+  </data>
+  <data name="DeleteFail" xml:space="preserve">
+    <value>لم تتم عملية الحذف</value>
+  </data>
+  <data name="DeleteSuccess" xml:space="preserve">
+    <value>تم حذف السجل</value>
+  </data>
+  <data name="DiscountRate" xml:space="preserve">
+    <value>نسبة الخصم المدخلة أكبر من النسبة المسموح بها </value>
+  </data>
+  <data name="EmployeeIsNumber" xml:space="preserve">
+    <value>قم بإدخال رقم الموظف</value>
+  </data>
+  <data name="EmployeeNotFound" xml:space="preserve">
+    <value>الموظف غير موجود في قائمة الموظفين</value>
+  </data>
+  <data name="EnterCredOrDebt" xml:space="preserve">
+    <value>أدخل احدى الجانبين الدائن أو المدين</value>
+  </data>
+  <data name="EnterOneFields" xml:space="preserve">
+    <value>قم بإدخال إحدى حقول البحث</value>
+  </data>
+  <data name="Enterthecode" xml:space="preserve">
+    <value>يجب ادخال كود الصنف</value>
+  </data>
+  <data name="ErrorOccurred" xml:space="preserve">
+    <value>حدث خطأ</value>
+  </data>
+  <data name="ErrorOccurredDuring" xml:space="preserve">
+    <value>حدث خطاء اثناء تنفيذ العملية</value>
+  </data>
+  <data name="EvaluationAlreadyDone" xml:space="preserve">
+    <value>تم تسجيل تقييم للموظف لهذا الشهر مسبقاً</value>
+  </data>
+  <data name="Field_Required" xml:space="preserve">
+    <value>الحقل مطلوب</value>
+  </data>
+  <data name="GroupLinkUsers" xml:space="preserve">
+    <value>لايمكن حذف المجموعة وذلك لارتباطها بالمستخدمين</value>
+  </data>
+  <data name="IdentityExist" xml:space="preserve">
+    <value>رقم الهوية موجودة مسبقاً</value>
+  </data>
+  <data name="ImageFormat" xml:space="preserve">
+    <value>صيغة الصورة غير صالحة الصيغ المسموح بها هي .gif,.png,.jepg,.jpg</value>
+  </data>
+  <data name="InstallmentMorePayable" xml:space="preserve">
+    <value>القيمة المدفوعة للقسط اكثر من المستحقة</value>
+  </data>
+  <data name="InstallmentNotEqual" xml:space="preserve">
+    <value>اجمالي الأقساط المسددة لا يساوي مبلغ السداد</value>
+  </data>
+  <data name="InstallmentRegBefore" xml:space="preserve">
+    <value>تم تسجيل القسط مسبقا وفي حال اردت تعديل المبلغ يرجى حذف القسط وتسديده من جديد</value>
+  </data>
+  <data name="InvoiceNumberUpdate" xml:space="preserve">
+    <value>تعديل رقم الفاتورة</value>
+  </data>
+  <data name="ItemCode" xml:space="preserve">
+    <value>يجب إدخال كود الصنف</value>
+  </data>
+  <data name="LoginAttendance" xml:space="preserve">
+    <value>دخول</value>
+  </data>
+  <data name="LogoutAttendance" xml:space="preserve">
+    <value>خروج</value>
+  </data>
+  <data name="MainItem" xml:space="preserve">
+    <value>رئيسي</value>
+  </data>
+  <data name="MarketingManNotExists" xml:space="preserve">
+    <value>مندوب التسويق غير موجود في قائمة الموظفين</value>
+  </data>
+  <data name="NoData" xml:space="preserve">
+    <value>لايوجد بيانات </value>
+  </data>
+  <data name="NosearchResult" xml:space="preserve">
+    <value>لا تتوفر نتائج للبحث</value>
+  </data>
+  <data name="NotAbleAnyAction" xml:space="preserve">
+    <value>لا يمكن عمل اي حركة وذلك لترحيله</value>
+  </data>
+  <data name="NotableClosingDate" xml:space="preserve">
+    <value>لايمكن تعديل السجل وذلك لأن تاريخ السجل في فترة مغلقة</value>
+  </data>
+  <data name="NotAbleDelete" xml:space="preserve">
+    <value>لم يتمكن من عملية الحذف</value>
+  </data>
+  <data name="NotAbleDeleteApprove" xml:space="preserve">
+    <value>لايمكن حذف القيد وذلك لترحيلها</value>
+  </data>
+  <data name="NotablePrintingOnly" xml:space="preserve">
+    <value>لايمكنك تحويل السند من نوع حساب مؤثر على الحسابات الى سند للطباعة فقط</value>
+  </data>
+  <data name="NotAbleShowResults" xml:space="preserve">
+    <value>لم يتمكن من اظهار النتائج</value>
+  </data>
+  <data name="NotCoverBond" xml:space="preserve">
+    <value>رصيد المستثمر لا يغطى السند</value>
+  </data>
+  <data name="NotgetAmount" xml:space="preserve">
+    <value>لاتتوفر كمية للبيع من الصنف</value>
+  </data>
+  <data name="NotSelected" xml:space="preserve">
+    <value>غير محدد</value>
+  </data>
+  <data name="NumberExists" xml:space="preserve">
+    <value>الرقم موجود مسبقا</value>
+  </data>
+  <data name="Payee" xml:space="preserve">
+    <value>المستفيد</value>
+  </data>
+  <data name="Post" xml:space="preserve">
+    <value>قيدا</value>
+  </data>
+  <data name="PostingFail" xml:space="preserve">
+    <value>لا يوجد  بيانات للترحيل</value>
+  </data>
+  <data name="QtySchGreater" xml:space="preserve">
+    <value>الكمية المراد جدولتها اكبر من كمية التعميد</value>
+  </data>
+  <data name="QuantityAvailab" xml:space="preserve">
+    <value>الكمية المتوفرة في المخزن  </value>
+  </data>
+  <data name="QutaConvertToInvoice" xml:space="preserve">
+    <value>تم تحويل عرض السعر الى فاتورة رقم</value>
+  </data>
+  <data name="QutaConvertToSalesOrder" xml:space="preserve">
+    <value>تم تحويل عرض السعر الى امر بيع رقم</value>
+  </data>
+  <data name="RecodeExists" xml:space="preserve">
+    <value>تم اضافة هذا السجل مسبقاً</value>
+  </data>
+  <data name="RecordUpdateFail" xml:space="preserve">
+    <value>لايمكن تعديل السجل وذلك لأن تاريخ السجل في فترة مغلقة</value>
+  </data>
+  <data name="ReplyFail" xml:space="preserve">
+    <value>حدث خطاء اثناء الرد</value>
+  </data>
+  <data name="ReplySuccess" xml:space="preserve">
+    <value>تم الرد بنجاح</value>
+  </data>
+  <data name="RowColorNotAbleApproce" xml:space="preserve">
+    <value>الصفوف الملونة لايمكن ترحيلها لعدم توازن القيد</value>
+  </data>
+  <data name="SalesManNotExists" xml:space="preserve">
+    <value>مندوب المبيعات غير موجود في قائمة الموظفين</value>
+  </data>
+  <data name="SalesOrderConvertToSalesOrder" xml:space="preserve">
+    <value>تم تحويل امر البيع الى فااتورة رقم </value>
+  </data>
+  <data name="SaveError" xml:space="preserve">
+    <value>لم تتم عملية الحفظ</value>
+  </data>
+  <data name="SaveSuccess" xml:space="preserve">
+    <value>تمت عملية الحفظ بنجاح</value>
+  </data>
+  <data name="SelectBranch" xml:space="preserve">
+    <value>حدد الفرع</value>
+  </data>
+  <data name="SelectCustomerInFrist" xml:space="preserve">
+    <value>قم باختيار عميل أولاً</value>
+  </data>
+  <data name="SelectOneFromDDl" xml:space="preserve">
+    <value>اختر</value>
+  </data>
+  <data name="SelectRecord" xml:space="preserve">
+    <value>قم بتحديد العمليات المراد ترحيلها</value>
+  </data>
+  <data name="SelectRecordDeleted" xml:space="preserve">
+    <value>قم باختيار الحساب المراد حذفة</value>
+  </data>
+  <data name="SelectRecordModify" xml:space="preserve">
+    <value>قم باختيار الحساب المراد تعديله</value>
+  </data>
+  <data name="SheetAlreadyExtract" xml:space="preserve">
+    <value>تم استخراج هذا المسير مسبقاً</value>
+  </data>
+  <data name="SupplierCode" xml:space="preserve">
+    <value>يجب إدخال كود المورد</value>
+  </data>
+  <data name="TargetAlreadyDone" xml:space="preserve">
+    <value>تم تسجيل المستهدف للموظف مسبقا</value>
+  </data>
+  <data name="TitleCode" xml:space="preserve">
+    <value>رقم</value>
+  </data>
+  <data name="TitleName" xml:space="preserve">
+    <value>اسم</value>
+  </data>
+  <data name="Total" xml:space="preserve">
+    <value>المجموع</value>
+  </data>
+  <data name="UpdateError" xml:space="preserve">
+    <value>حدث الأخطاء اثناء عملية التعديل</value>
+  </data>
+  <data name="UpdateSuccess" xml:space="preserve">
+    <value>تم تعديل السجل بنجاح</value>
+  </data>
+  <data name="UserExist" xml:space="preserve">
+    <value>تمت اضافة المستخدم من قبل</value>
+  </data>
+  <data name="Value_Numeric" xml:space="preserve">
+    <value>القيمة غير رقمية</value>
+  </data>
+  <data name="WriteNotice" xml:space="preserve">
+    <value>قم بكتابة الشروط في خانة الملاحظات</value>
+  </data>
+  <data name="YourRequestIsSend" xml:space="preserve">
+    <value>تم ارسال طلبك بنجاح </value>
+  </data>
+</root>

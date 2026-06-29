@@ -1,0 +1,184 @@
+﻿@using Logix.Application.DTOs.Main;
+@model List<SysCustomerDto>
+@inject ISessionHelper session
+@inject ILocalizationService localization
+<div id="Customer-popup-container">
+    <div class="modal" id="Customer-staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="Customer-staticBackdropLabel" aria-hidden="true">
+        <div class="modal-header">
+            <h5 class="modal-title" id="Customer-staticBackdropLabel">بحث عن جهة</h5>
+            <button id="Customer-hideMe" type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body overflow-hidden operations-box">
+            <form id="Customer-popupForm" class="multi-inputs" style="border-bottom: 1px solid #ddd; padding-block-end:1rem" asp-action="Index" method="get">
+                @if (TempData.ContainsKey("error"))
+                {
+                    <div class="alert-danger">@TempData["error"]</div>
+                }
+                @if (TempData.ContainsKey("msg"))
+                {
+                    <div class="alert-success">@TempData["msg"]</div>
+                }
+
+
+                <div class="input-container">
+                    <label for="AccAccountCode">
+                        الرقم
+                    </label>
+                    <input name="Code" id="Customer-code">
+                </div>
+                <div class="input-container span2">
+                    <label for="Name">
+                        الاسم
+                    </label>
+                    <input name="Name" id="Customer-name">
+                    <input type="hidden" name="IdType" id="Customer-IdType">
+                </div>
+
+
+                <div class="buttons-container">
+                    <div class="buttons">
+
+                        <button type="submit" class="btn purple">@localization.GetCommonResource("search")</button>
+                    </div>
+                </div>
+            </form>
+
+
+            <div id="Customer-search-loading-indicator" class="spinner-border text-primary text-center" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+            <div id="Customer-popUpRes" class="table-container">
+                @if (Model != null && Model.Any())
+                {
+                    <div class="table-responsive">
+                        <table id="Customer-popUpResultTable" class="table table-responsive table-bordered">
+                            <thead>
+                                <tr class="light-blue">
+                                    <th scope="col">الرقم</th>
+                                    <th scope="col">الاسم</th>
+                                    <th style="display:none ;" scope="col">اخرى</th>
+                                    <th scope="col">اخرى</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model)
+                                {
+                                    <tr class="Customer-testClk" data-rwid="@item.Id">
+
+                                        <td id="Customer-code-@item.Id" data-rwvalue="@item.Code" scope="row">@item.Code</td>
+                                        <td id="Customer-name-@item.Id" data-rwvalue="@item.Name">@item.Name</td>
+                                        <td style="display:none;" id="Customer-id-@item.Id" data-rwvalue="@item.Id">@item.Id</td>
+                                        <td>@item.Name2</td>
+                                    </tr>
+                                }
+
+
+
+
+                            </tbody>
+                        </table>
+
+                    </div>
+
+                }
+                else
+                {
+                    @* <div class="alert alert-info"> No Data Found ...</div>*@
+                }
+            </div>
+
+
+
+        </div>
+    </div>
+</div>
+<script>
+    $(document).ready(function () {
+
+        console.log("==== in employee popUp ========")
+
+        $('#Customer-popupForm').submit(function (event) {
+            // Prevent the form from submitting normally
+            event.preventDefault();
+            var selectedValue = $("#Customer-selected-type").val();
+            // Update the hidden input with the selected value
+            $("#Customer-IdType").val(selectedValue);
+
+            $('#Customer-search-loading-indicator').show(); // Show the spinner when the button is clicked
+            //$('#Customer-popUpRes').html('');
+            // Get the form data
+            const formData = $(this).serialize();
+
+            // Send the form data using AJAX
+            $.ajax({
+                type: 'GET',
+                url: '/Popup/GetCustomersPopUp',
+                data: formData,
+                success: function (response) {
+                    // Handle the successful response
+                    $('#Customer-search-loading-indicator').hide();
+                    $('#Customer-staticBackdrop').modal('hide');
+                    $('#Customer-popup-container').html(response);
+                    $('#Customer-staticBackdrop').modal('show');
+                },
+                error: function () {
+                    // Handle the error
+                    console.log('Error submitting form');
+                    $('#Customer-search-loading-indicator').hide();
+                }
+            });
+        }); // =============== end of on send search form =========================
+
+        $('#Customer-popup-id').on('dblclick', function () {
+            // Perform the action on double-click
+            console.log('Input field was double-clicked');
+            $('#Customer-staticBackdrop').modal('show');
+        });//==================== end of on dbkclick function =====================
+
+        $('#Customer-hideMe').on('click', function () {
+            // Perform the action on double-click
+            console.log('hide me btn clicked');
+            $('#Customer-staticBackdrop').modal('hide');
+        }); //===================== end of on hide clicked function =============================
+
+
+        $('#Customer-popup-id').on('blur', function () {
+            var selectedValue = $("#Customer-selected-type").val();
+            //$('#search-loading-indicator-1').show();
+            var idVal = $(this).val();
+            $.ajax({
+                url: '/Popup/GetCustomersById?code=' + idVal + '&idType=' + selectedValue,
+                type: 'GET',
+                success: function (res) {
+                    console.log('------------- Succes in ajax ---------------', res);
+                    $('#Customer-popup-name').val(res);
+                    // $('#search-loading-indicator-1').hide();
+                },
+                error: function () {
+                    console.log('------------- Error in ajax ---------------');
+                    // $('#search-loading-indicator-1').hide();
+                }
+            });
+        });//===================== end of on blur function to get name ==========================
+
+
+
+             $('.Customer-testClk').on('click', function () {
+            // Perform the action on double-click
+            console.log("====--=", this)
+
+            var trid = $(this).data('rwid');
+            var code = $('#Customer-code-' + trid).data('rwvalue');
+            var name = $('#Customer-name-' + trid).data('rwvalue');
+            var id = $('#Customer-id-' + trid).data('rwvalue');
+            $('#Customer-popup-id').val(code).trigger('cusIdChange');
+            $('#Customer-popup-Code').val(id);
+            $('#Customer-popup-name').val(name);
+            console.log("======RWID: ", trid);
+            console.log("======Code: ", code);
+            console.log("======Name: ", name);
+            console.log("======Id: ", id);
+            $('#Customer-staticBackdrop').modal('hide');
+        });
+    });
+</script>  

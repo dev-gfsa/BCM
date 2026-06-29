@@ -1,0 +1,169 @@
+﻿
+
+@model AccAccountEditDto
+@inject ILocalizationService localization
+@{
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+    var errorHelper = ViewData["ERRORS"] as ErrorsHelper;
+    ViewData["Title"] = @localization.GetAccResource("NewItems");
+}
+@{
+    Layout = null;
+}
+<div class="widget-body">
+    <div class="m-1 p-1">
+        @await Html.PartialAsync("_MessagesView")
+    </div>
+    <div class="widget-main">
+        <form id="edit-Account-form" asp-action="EditPartial" method="post" enctype="multipart/form-data" class="multi-inputs  three-inputs">
+
+            <div class="input-container">
+                <input type="hidden" asp-for="AccAccountId" />
+                
+                <label asp-for="AccGroupId">
+                </label>
+                <select name="AccGroupId" ID="AccGroupId" asp-items="@ddlHelper.GetSelectList("ddGroupList")">
+                </select>
+            </div>
+            <div class="input-container">
+                <label asp-for="AccAccountParentId">
+                </label>
+                <select name="AccAccountParentId" ID="AccAccountParentId" asp-items="@ddlHelper.GetSelectList("ddParentList")">
+                </select>
+            </div>
+              <div class="input-container">
+                <label asp-for="CcId">
+                </label>
+                <select name="CcId" ID="CcId" asp-items="@ddlHelper.GetSelectList("ddCostCenterList")">
+                </select>
+            </div>
+            <div class="input-container">
+                <label asp-for="AccAccountCode">
+
+                </label>
+                <input asp-for="AccAccountCode" readonly="readonly" id="AccAccountCode" />
+            </div>
+
+            <div class="input-container">
+                @if (errorHelper.HasError("AccAccountName"))
+                {
+                    <span class="text-danger"> * </span>
+                }
+                <label asp-for="AccAccountName">
+
+
+                </label>
+
+                <input asp-for="AccAccountName" id="AccAccountName">
+            </div>
+            <div class="input-container">
+                @if (errorHelper.HasError("AccAccountName2"))
+                {
+                    <span class="text-danger"> * </span>
+                }
+                <label asp-for="AccAccountName2">
+
+
+                </label>
+
+                <input asp-for="AccAccountName2" id="AccAccountName2">
+            </div>
+         
+
+            <div class="input-container">
+                <label asp-for="AccountCloseTypeId">
+                </label>
+                <select name="AccountCloseTypeId" ID="AccountCloseTypeId" asp-items="@ddlHelper.GetSelectList("ddAccountCloseList")">
+                </select>
+            </div>
+            <div class="input-container">
+                <label asp-for="AccountLevel">
+
+                </label>
+                <input asp-for="AccountLevel"  readonly="readonly" />
+            </div>
+
+            <div class="input-container">
+                <label asp-for="IsActive">
+
+                </label>
+                <select asp-for="IsActive">
+                    <option value='true'>@localization.GetCommonResource("active")</option>
+                    <option value='false'>@localization.GetCommonResource("inactive") </option>
+
+                </select>
+            </div>
+            <div class="input-container">
+                <label asp-for="CurrencyId">
+                </label>
+                <select name="CurrencyId" ID="CurrencyId" asp-items="@ddlHelper.GetSelectList("ddCurrencysList")">
+                </select>
+            </div>
+
+            <div class="input-container">
+                <div class="check-container">
+                    <input type="checkbox" ID="IsSub" asp-for="IsSub">
+                    <label asp-for="IsSub">
+
+                    </label>
+                </div>
+            </div>
+
+            <div class="input-container">
+                <div class="check-container">
+                    <input type="checkbox" ID="IsHelpAccount" asp-for="IsHelpAccount">
+                    <label asp-for="IsHelpAccount">
+
+                    </label>
+                </div>
+            </div>
+
+          
+            <div class="buttons-container">
+                <div class="buttons">
+                    <button type="submit" form="edit-Account-form" asp-action="EditPartial" class="btn purple">@localization.GetCommonResource("save")</button>
+
+                    <a onclick="confirmDelete(event,'/ACC/AccAccount/Delete/@Model.AccAccountId')" class="btn orange">@localization.GetCommonResource("delete")</a>
+
+                </div>
+            </div>
+
+            <div class="text-danger" asp-validation-summary="All"></div>
+        </form>
+
+    </div>
+
+</div>  @*------- end of edit account*@
+<script>
+    $(document).ready(function () {
+
+        // --------------------------- start edit subitems account -------------------------------
+        $('#edit-Account-form').submit(function (event) {
+            event.preventDefault(); // Prevent the form from submitting normally
+            var frm = $('#edit-Account-form');
+            // Construct the FormData object
+            var formData = new FormData(frm[0]);
+
+            //$('#accounts-view').html('');
+
+            $.ajax({
+                url: '/ACC/AccAccount/EditPartial',
+                type: 'POST',
+                dataType: 'html',
+                data: formData,
+                contentType: false,
+                processData: false,
+                success: function (data) {
+                    $('#accounts-view').html(data); // Update the page with the retrieved data
+                    //$('#loading-indicator').hide(); // Hide the spinner once the request is complete
+                },
+                error: function () {
+                    alert('An error occurred while retrieving data.'); // Handle errors
+                    //$('#loading-indicator').hide(); // Hide the spinner on error as well
+                }
+            });
+        });
+        // --------------------------- End of edit subitems account -------------------------------
+
+    });
+</script>

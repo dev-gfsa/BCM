@@ -1,0 +1,428 @@
+﻿
+@model IEnumerable<SysAnnouncementVw>
+@inject IDDListHelper listHelper
+@inject IMainServiceManager serviceManager
+@{
+    var ddTypeList = await listHelper.GetList(313);
+    var locations = await serviceManager.SysAnnouncementService.GetSysAnnouncementLocationVw();
+    var ddLocationList = listHelper.GetFromList<long>(locations.Data.Select(s=> new DDListItem<long> {Name=s.LocationName, Value= s.Id.Value}));
+
+}
+
+ <div class="widget-header">
+                        <h4>
+                          خيارات البحث
+                        </h4>
+    <a asp-action="Add" class="btn btn-primary">
+        سجل جديد
+       
+    </a>
+
+                        <span class="widget-toolbar">
+                            <a href="#" data-action="collapse">
+                                <i class="icon-chevron-up"></i>
+                            </a>
+                            <a href="#" data-action="close">
+                                <i class="icon-remove"></i>
+                            </a>
+                        </span>
+                    </div>
+
+<div class="widget-body">
+    <div class="widget-main">
+        <div class="row-fluid">
+        
+                        <table style="width: 100%;">
+                            <tr>
+                                <td colspan="8">
+                                       @if (TempData.ContainsKey("error"))
+                {
+                    <div class="alert-danger">@TempData["error"]</div>
+                }
+                @if (TempData.ContainsKey("msg"))
+                {
+                    <div class="alert-success">@TempData["msg"]</div>
+                }
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td class="tdcell">
+                                   الموضوع
+                                </td>
+                    <td >
+                        <input type="text" name="name" id="name" placeholder="" class="form-control">
+                                </td>
+
+                                <td class="tdcell">
+                                  النوع
+                                </td>
+                                <td>
+                        <select class="form-select" name="type" asp-items='@ddTypeList'> </select>
+                                </td>
+
+                                <td class="tdcell">
+                                    مكان الظهور	
+                                </td>
+                                <td>
+                        <select class="form-select" name="ddLocation" asp-items='@ddLocationList'> </select>
+                                </td>
+
+                                <td class="tdcell">
+                        الحالة
+                                </td>
+                    <td style="width:250px">
+                        <select class="form-select" name="DDlIsActive"  > 
+                            <option value=1>فعال</option>
+                            <option value=0>غير فعال</option>
+
+                        </select>
+                            
+                                </td>
+
+
+
+                            </tr>
+                            <tr>
+                                <td class="tdcell">
+                        <label >من تأريخ </label>
+                    </td>
+                                <td >
+                        <input type="date" name="name" id="date" class="form-control popupDatepicker">
+                                 
+                                </td>
+                                <td class="tdcell">
+                           <label >الى تأريخ </label>                   
+                           </td>
+                                <td>
+                        <input type="text" name="name" id="date" class="form-control popupDatepicker">
+                                   
+                                </td>
+                                <td class="tdcell">
+                        الفرع
+                                </td>
+                                <td>
+                        <select class="form-select" name="DrpBranch">
+                         
+
+                        </select>
+                                </td>
+                                <td class="tdcell">
+                        الموقع / المشروع
+                                </td>
+                                <td>
+                        <select class="form-select" ID="DDLDepartment_Location_ID" >
+                        </select>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="tdcell">
+                الادارة / القسم
+                </td>
+                                <td>
+                        <select class="form-select" ID="DrpDepartment">
+                        </select>
+                                </td>
+                                <td></td>
+
+                                <td >
+                        <button type="submit" class="btn btn-primary">
+                            بحث
+                            <i class="fa-regular fa-magnifying-glass"></i>
+                        </button>
+
+                                </td>
+                                <td colspan="4"></td>
+                         
+                            </tr>
+
+                        </table>
+               
+        </div>
+    </div>
+</div>
+
+<div class="widget-box">
+    <div class="widget-header">
+        <h4>
+            <span class="widget-title">نتائج البحث <span class="num">(15)</span></span>
+      
+        </h4>
+        <button class="btn light-navy">
+            طباعة
+            <i class="fa-solid fa-print"></i>
+        </button>
+        <button class="btn navy">
+            تصدير
+            <i class="fa-solid fa-upload"></i>
+        </button>
+
+        <span class="widget-toolbar">
+            <a href="#" data-action="collapse">
+                <i class="icon-chevron-up"></i>
+            </a>
+            <a href="#" data-action="close">
+                <i class="icon-remove"></i>
+            </a>
+        </span>
+    </div>
+    <div class="widget-body">
+        <div class="widget-main">
+            <div class="row-fluid">
+
+                <!-- =============== Start DataTable =====================-->
+
+                <table id="myTable" class="display table table-striped table-bordered table-hover" data-action="GetData" data-controller="Announcement1" data-useserver="true" style="width:99%;border-collapse:collapse;">
+                    <thead>
+                       @* <tr>
+                            <th data-column="id" data-searchable="true" data-orderable="true" data-filtertype="number">Id</th>
+                            <th data-column="name" data-searchable="true" data-orderable="true" data-filtertype="text">Name</th>
+                          
+                            <th data-column="createdDate" data-searchable="true" data-orderable="true" data-filtertype="date">Date</th>
+                            <th data-column="custome" data-searchable="true" data-orderable="true" data-filtertype="dropdown" data-filteroptions="aa,b,c">Custome</th>
+                        </tr>*@
+                        <tr class="thead">
+                                <th data-column="typeName" data-searchable="true" data-orderable="true" data-filtertype="dropdown" data-filteroptions="أ,ب,ت,ل" scope="col">النوع </th>
+                                <th data-column="subject" data-searchable="true" data-orderable="false" data-filtertype="text" scope="col">الموضوع</th>
+                                <th data-column="braName" data-searchable="true" data-orderable="false" data-filtertype="dropdown" data-filteroptions="أ,ب,ت,ل" scope="col">الفرع</th>
+                                <th data-column="deptLocationName" data-searchable="true" data-orderable="false" data-filtertype="dropdown" data-filteroptions="أ,ب,ت,ل" scope="col">الادارة / القسم</th>
+                                <th data-column="deptLocationName" data-searchable="true" data-orderable="false" data-filtertype="dropdown" data-filteroptions="aa,b,c" scope="col">الموقع / المشروع</th>
+                                <th data-column="startDate" data-searchable="true" data-orderable="false" data-filtertype="text" scope="col">من تاريخ</th>
+                                <th data-column="endDate" data-searchable="true" data-orderable="false" data-filtertype="text" scope="col">الى تاريخ</th>
+                                <th data-column="isActive" data-searchable="true" data-orderable="false" data-filtertype="dropdown" data-filteroptions="أ,ب,ت,ل" scope="col">الحالة</th>
+                                <th data-column="locationName" data-searchable="true" data-orderable="false" data-filtertype="dropdown" data-filteroptions="aa,b,c" scope="col">مكان الظهور</th>
+
+                                @*<th data-column="" data-searchable="false" data-orderable="false" data-filtertype="text" scope="col">العمليات</th>*@
+                            </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+
+                <!-- =============== End DataTable =====================-->
+
+
+
+
+                   @if (Model is not null && Model.Any() && 1!=1)
+                {
+                    <table class="table table-striped table-bordered table-hover" style="width:99%;border-collapse:collapse;">
+                        <thead>
+                            <tr class="thead">
+                                <th scope="col">النوع </th>
+                                <th scope="col">الموضوع</th>
+                                <th scope="col">الفرع</th>
+                                <th scope="col">الادارة / القسم</th>
+                                <th scope="col">الموقع / المشروع</th>
+                                <th scope="col">من تاريخ</th>
+                                <th scope="col">الى تاريخ</th>
+                                <th scope="col">الحالة</th>
+                                <th scope="col">مكان الظهور</th>
+
+                                <th scope="col">العمليات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <th >  @item.TypeName </th>
+                                    <th >  @item.Subject </th>
+                                    <th >  @item.BraName </th>
+                                    <th >  @item.DepartmentName </th>
+                                    <th >  @item.DeptLocationName </th>
+                                    <th >  @item.StartDate </th>
+                                    <th >  @item.EndDate </th>
+                                    <th >  @item.IsActive </th>
+                                    <th >  @item.LocationName </th>
+
+                                    <td>
+                                        <a asp-action="Edit" class="btn btn-mini btn-info" title="تعديل">
+                                            <i class="icon-edit bigger-120"></i>
+                                        </a>
+                                        <a asp-action="Delete" class="btn btn-mini btn-danger" title="حذف">
+                                            <i class="icon-trash bigger-120"></i>
+                                        </a>
+
+                                       @* <div class="edit-delete">
+                                            <span class="btn btn-mini btn-info">
+                                                <i class="fa-regular fa-pen-to-square"></i>
+                                            </span>
+
+                                            <span class="delete light-red">
+                                                <i class="fa-solid fa-trash"></i>
+                                            </span>
+                                        </div>*@
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+
+                }
+
+        
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script>
+        $(document).ready(function() {
+            var tableId = '#myTable';
+            var actionName = $(tableId).data('action');
+            var controllerName = $(tableId).data('controller');
+            var useServer = $(tableId).data('useserver');
+            var curl = '/' + controllerName + '/' + actionName ;
+            var countUrl = '/' + controllerName + '/GetCount' ;
+            var allUrl = '/' + controllerName + '/GetAll' ;
+            var tableConfig = {};
+
+            $.ajax({
+                url: countUrl,
+                type: 'GET',
+                success: function(count){
+                    if (count > 3) {
+                // Server-side DataTables configuration
+                console.log("===== data count: ", count);
+                tableConfig.processing = true;
+                tableConfig.serverSide = true;
+                tableConfig.lengthMenu= [[5, 10, 25, 50, 100, -1], [5, 10, 25, 50, 100, "All"]];
+                tableConfig.pageLength= 10;
+                tableConfig.pagingType= "full_numbers";
+                tableConfig.ajax = {
+                    url: curl,
+                    type: 'POST'
+                   
+                   // contentType: "application/json",
+                   // dataType: "json",
+                    //data: function (d) {return JSON.stringify(d);}
+                };
+                tableConfig.columns = generateColumnDefinitions();
+                tableConfig.initComplete = function() {
+                    applySearchFilters();
+                };
+
+                console.log("===Server Config: ", tableConfig);
+            $(tableId).DataTable(tableConfig);
+            } else {
+                var cdata={};
+                $.ajax({
+                    url: allUrl,
+                    type: 'GET',
+                    success: function(allData){
+                        cdata.dt =allData;
+                       // tableConfig.dataType = 'json';
+                       // tableConfig.contentType= "application/json"
+                      // tableConfig.dataSrc= 'data';
+                        tableConfig.paging = true;
+                        tableConfig.lengthMenu= [[5, 10, 25, 50, 100, -1], [5, 10, 25, 50, 100, "All"]];
+                        tableConfig.pageLength= 10;
+                        tableConfig.pagingType= "full_numbers";
+
+                       tableConfig.columns = generateColumnDefinitions();
+                tableConfig.initComplete = function() {
+                    applySearchFilters();
+                };
+
+               // console.log("===Client Config: ", tableConfig);
+           var tbl = $(tableId).DataTable(tableConfig);
+           $.each(cdata.dt, function(i, row){
+           //    console.log("===rowww: ", row);
+               tbl.row.add(row);//.draw();
+           });
+        //   console.log("===cdata: ", cdata.dt);
+         //  console.log("===tbl: ", tbl);
+           tbl.draw();
+                    }
+                });
+                // Client-side DataTables configuration
+               // tableConfig = {
+                    // Add your client-side configuration here
+                //};
+                
+            } // end else     
+
+            
+                }
+            });
+            
+
+            
+
+            function generateColumnDefinitions() {
+                var columnDefs = [];
+
+                // Retrieve the table headers
+                var headers = $(tableId + ' thead tr th');
+
+                headers.each(function(index) {
+                    var columnName = $(this).attr('data-column');
+                    var isSearchable = $(this).data('searchable');
+                    var isOrderable = $(this).data('orderable');
+
+                    var columnDef = { data: columnName, searchable: isSearchable, orderable: isOrderable };
+
+                    columnDef.render = function(data, type, row, meta) { return data;};
+
+                    columnDefs.push(columnDef);
+                });
+
+                return columnDefs;
+            }
+
+            function applySearchFilters() {
+                var table = $(tableId).DataTable();
+
+                // Apply search filters for each column
+                table.columns().every(function() {
+                    var column = this;
+                    var columnIndex = column.index();
+                    var isSearchable = column.settings()[0].aoColumns[columnIndex].bSearchable;
+
+                    if (isSearchable) {
+                        var columnHeader = $(column.header());
+                        console.log("===columnHeader: ", columnHeader);
+                        var filterType = columnHeader.data('filtertype');
+                        console.log("===columnHeader. Data: ", filterType);
+                        var filterInput = generateFilterInput(filterType, columnHeader);
+                        filterInput.on('keyup change', function() {
+                            if (column.search() !== this.value) {
+                                column
+                                    .search(this.value)
+                                    .draw();
+                            }
+                        });
+
+                        columnHeader.append(filterInput);
+                    }
+                });
+            }
+
+            function generateFilterInput(filterType, columnHeader) {
+                if (filterType === 'text') {
+                    return $('<input type="text" class="form-control" placeholder="Search">');
+                } else if (filterType === 'number') {
+                    return $('<input type="number" class="form-control" placeholder="Search">');
+                } else if (filterType === 'date') {
+                    return $('<input type="date" class="form-control" placeholder="Search">');
+                } else if (filterType === 'dropdown') {
+                    var filterOptions = columnHeader.data('filteroptions').split(',');
+                    var select = $('<select class="form-control"><option value=""></option></select>');
+
+                    filterOptions.forEach(function(option) {
+                        select.append($('<option value="' + option + '">' + option + '</option>'));
+                    });
+
+                    return select;
+                } else {
+                    // Default to text input if filter type is not recognized
+                    return $('<input type="text" class="form-control" placeholder="Search">');
+                }
+            }
+        });
+    </script>
+}
+
+
+

@@ -1,0 +1,39 @@
+USE [Logix_X_2022]
+GO
+
+/****** Object:  Table [dbo].[Opm_Services_Types]    Script Date: 11/27/2023 2:40:17 PM ******/
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+CREATE TABLE [dbo].[Opm_Services_Types](
+	[ID] [bigint] IDENTITY(1,1) NOT NULL,
+	[Code] [bigint] NULL,
+	[Service_Name] [nvarchar](2500) NULL,
+	[Service_Name2] [nvarchar](2500) NULL,
+	[Status_Id] [int] NULL,
+	[Facility_ID] [bigint] NULL,
+	[Revenue_Account_ID] [bigint] NULL,
+	[Expense_Account_ID] [bigint] NULL,
+	[Discount_Account_ID] [bigint] NULL,
+	[Discount_Credit_Account_ID] [bigint] NULL,
+	[Sales_Returns_Account_ID] [bigint] NULL,
+	[CreatedBy] [bigint] NULL,
+	[CreatedOn] [datetime] NULL,
+	[ModifiedBy] [bigint] NULL,
+	[ModifiedOn] [datetime] NULL,
+	[IsDeleted] [bit] NULL,
+	[Parent_ID] [bigint] NULL,
+ CONSTRAINT [PK_Opm_Services_Types] PRIMARY KEY CLUSTERED 
+(
+	[ID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+
+ALTER TABLE [dbo].[Opm_Services_Types] ADD  CONSTRAINT [DF_Opm_Services_Types_IsDeleted]  DEFAULT ((0)) FOR [IsDeleted]
+GO
+
+

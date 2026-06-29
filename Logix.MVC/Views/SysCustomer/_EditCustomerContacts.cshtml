@@ -1,0 +1,246 @@
+﻿@model SysCustomerContactDto;
+@inject ISessionHelper session
+@inject ILocalizationService localization
+@{
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+    var errorHelper = ViewData["ERRORS"] as ErrorsHelper;
+
+    var contacts = session.GetData<List<SysCustomerContactDto>>(SessionKeys.EditCustomerContacts);
+    if (contacts == null)
+    {
+        contacts = new List<SysCustomerContactDto>();
+    }
+}
+
+<div class="widget-box operations-box">
+    <div class="widget-header">
+        <span class="widget-title">
+            @localization.GetPMResource("AnotherPersonToContactWith")
+        </span>
+    </div>
+    <div class="widget-body">
+        <div class="widget-main">
+            @if (TempData.ContainsKey("itemsError"))
+            {
+                <div class="alert alert-danger" role="alert">
+                    <strong>@TempData["itemsError"]</strong>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+
+            @if (TempData.ContainsKey("itemsSuccess"))
+            {
+                <div class="alert alert-success" role="alert">
+                    <strong>@TempData["itemsSuccess"]</strong>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+            <div id="addContactsForm">
+                <div class="multi-inputs">
+                    <div class="input-container">
+
+                        <div class="d-flex gap-1 w-100">
+                            <input type="hidden" asp-for="CusId">
+                            <label asp-for="IdNo">
+
+                            </label>
+                            @if (errorHelper.HasError("IdNo"))
+                            {
+                                <span class="text-danger"> * </span>
+                            }
+                        </div>
+                        <input data-val="false" asp-for="IdNo" id="IdNo">
+                    </div>
+                    <div class="input-container">
+                        <div class="d-flex gap-1 w-100">
+                            <label asp-for="Name">
+
+                            </label>
+                            @if (errorHelper.HasError("Name"))
+                            {
+                                <span class="text-danger"> * </span>
+                            }
+                        </div>
+
+                        <input data-val="false" asp-for="Name" id="Name">
+                    </div>
+                    <div class="input-container">
+                        <div class="d-flex gap-1 w-100">
+                            <label asp-for="JobName">
+
+                            </label>
+                            @if (errorHelper.HasError("JobName"))
+                            {
+                                <span class="text-danger"> * </span>
+                            }
+                        </div>
+                        <input data-val="false" asp-for="JobName" id="JobName">
+                    </div>
+                    <div class="input-container">
+                        <label asp-for="JobAddress">
+
+                        </label>
+                        <input data-val="false" asp-for="JobAddress" id="JobAddress">
+                    </div>
+                    <div class="input-container">
+                        <label asp-for="Phone">
+
+                        </label>
+                        <input asp-for="Phone" id="Phone">
+                    </div>
+                    <div class="input-container">
+                        <div class="d-flex gap-1 w-100">
+                            <label asp-for="Mobile">
+
+                            </label>
+                            @if (errorHelper.HasError("Mobile"))
+                            {
+                                <span class="text-danger"> * </span>
+                            }
+                        </div>
+                        <input data-val="false" asp-for="Mobile" id="Mobile2">
+                    </div>
+                    <div class="input-container">
+                        <label asp-for="Email">
+
+                        </label>
+                        <input asp-for="Email" id="Email">
+                    </div>
+                    <div class="buttons-container">
+                        <div class="buttons">
+                            <button type="button" id="addContactsBtn" class="btn purple">  @localization.GetCommonResource("add")</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            @if (contacts.Any())
+            {
+                <table id="custom-table" class="table table-striped table-bordered table-hover" style="width:99%;border-collapse:collapse;">
+                    <thead>
+
+
+                        <tr class="thead">
+                            <th scope="col">@localization.GetPMResource("IDNo") </th>
+                            <th scope="col"> @localization.GetCommonResource("name") </th>
+                            <th scope="col">@localization.GetCommonResource("mobile") </th>
+                            <th scope="col">@localization.GetCommonResource("email") </th>
+
+
+                            <th scope="col">@localization.GetCommonResource("phone") </th>
+                            <th scope="col">@localization.GetPMResource("JobName") </th>
+                            <th scope="col">@localization.GetPMResource("WorkPlace") </th>
+                            <th scope="col"> @localization.GetAccResource("transactions")</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in contacts)
+                        {
+                            <tr>
+                                <td>  @item.IdNo </td>
+                                <td>  @item.Name </td>
+                                <td>  @item.Mobile </td>
+                                <td>  @item.Email </td>
+                                <td>  @item.Phone </td>
+                                <td>  @item.JobName </td>
+                                <td>  @item.JobAddress </td>
+
+
+                                <td>
+                                    <button type="button" data-itemNo="@item.Id" class="btn btn-mini btn-danger deleteItems" title="@localization.GetCommonResource("delete")">
+                                        <i class="icon-trash bigger-120"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+
+            }
+
+        </div>
+    </div>
+</div>
+<script>
+        $(document).ready(function () {
+        $('#addContactsBtn').click(function (event) {
+            var formDiv = $('#addContactsForm');
+            var formData = new FormData();
+
+            // Get all input elements within the formDiv
+            var inputs = formDiv.find('input, select, textarea');
+
+            // Loop through each input element and add its name-value pair to the formData object
+            inputs.each(function() {
+              var input = $(this);
+              var name = input.attr('name');
+              var value = input.val();
+              formData.append(name, value);
+            });
+            //event.preventDefault(); // Prevent the form from submitting normally
+            //var frm = $('#addItemsForm');
+            // var formData = new FormData(frm[0]);
+            //for (var pair of formData.entries()) {
+            //   console.log(pair[0] + ' -> ' + pair[1]);
+            // }
+            // console.log("------ form data: ",formData);
+            // $('#add-details-view').html('');
+            $.ajax({
+                url: '/SysCustomer/AddContacts',
+                type: 'POST',
+                dataType: 'html',
+                data: formData,
+                contentType: false,
+                processData: false,
+                success: function (data) {
+                    $('#add-contacts-view').html(data); // Update the page with the retrieved data
+                    //$('#JobCatagoriesId').val('');
+                   // $('#NationalityId').val('');
+                   // $('#GenderId').val('');
+                    //$('#Qty').val('');
+                    //$('#WorkHours').val('');
+                    //$('#WorkDays').val('');
+                    //$('#Salary').val('');
+                    //$('#DiscRate').val('');
+                    //$('#DiscountAmount').val('');
+                    //$('#Vat').val('');
+                    //$('#VatAmount').val('');
+                    //$('#OverTimePolicy').val('');
+                    //$('#AbsencePolicy').val('');
+                   // $('#Description').val('');
+                },
+                error: function () {
+                    alert('An error occurred while retrieving data.'); // Handle errors
+                }
+            });
+        });
+
+
+        //-------------------- this is for show details partial view -----------------------------
+
+        // ====================== delete item function =============================================================
+        $('button.deleteItems').click(function (event) {
+            var itemNo = $(this).data('itemno');
+            var customerId = $('#currentCustomerId').val();
+            var formData = new FormData();
+            formData.append('Id', itemNo);
+            formData.append('customerId', customerId);
+            $.ajax({
+                url: '/SysCustomer/DeleteContacts',
+                type: 'POST',
+                dataType: 'html',
+                data: formData,
+                contentType: false,
+                processData: false,
+                success: function (data) {
+                    $('#add-contacts-view').html(data); // Update the page with the retrieved data
+
+                },
+                error: function () {
+                    alert('An error occurred while retrieving data.'); // Handle errors
+                    //     $('#show-details-loading-indicator').hide(); // Hide the spinner on error as well
+                }
+            });
+        });
+
+    });
+</script>

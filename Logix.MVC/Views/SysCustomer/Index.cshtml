@@ -1,0 +1,285 @@
+﻿@using Logix.Application.DTOs.Main;
+@*@model SysCustomerDto;*@
+@model SearchVM<SysCustomerDto, SysCustomerVw>
+@{
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+    var errorHelper = ViewData["ERRORS"] as ErrorsHelper;
+}
+@inject ILocalizationService localization
+@{
+    ViewData["Title"] = @localization.GetPMResource("Customers");
+}
+<div class="widget-box operations-box">
+    <div class="widget-header">
+        <span class="widget-title">
+            @localization.GetCommonResource("search_options")
+        </span>
+        <div class="btn-group">
+            <a asp-action="Add" class="btn purple">
+                @localization.GetPMResource("NewCustomer")
+            </a>
+           @* <button data-toggle="dropdown" class="btn purple dropdown-toggle">
+                <span class="caret"></span>
+            </button>
+            <ul class="dropdown-menu">
+                <li>
+                    <a asp-action="ImportCustomer">
+                        @localization.GetCommonResource("importfromexcel")
+                    </a>
+                </li>
+            </ul>*@
+        </div>
+    </div>
+    <div class="widget-body">
+        <div class="widget-main">
+            <form id="myForm" asp-action="Index" method="POST" class="multi-inputs five-inputs">
+
+                <div class="input-container">
+                    <label>
+                        @localization.GetPMResource("CustomerNo")
+                    </label>
+                    <input name="Code" value="@Model.SearchModel.Code" id="Code">
+                </div>
+
+                <div class="input-container">
+                    <label>
+                        @localization.GetSALResource("CustomerName")
+                    </label>
+                    <input name="Name" value="@Model.SearchModel.Name" id="Name">
+                </div>
+
+                <div class="input-container">
+                    <label asp-for="SearchModel.Mobile">
+                    </label>
+                    <input name="Mobile" value="@Model.SearchModel.Mobile" id="Mobile">
+                </div>
+
+                <div class="input-container">
+                    <label asp-for="SearchModel.IdNo">
+                    </label>
+                    <input name="IdNo" value="@Model.SearchModel.IdNo" id="IdNo">
+                </div>
+
+                <div class="input-container">
+                    <label asp-for="SearchModel.Enable">
+                    </label>
+                    <select name="Enable" value="@Model.SearchModel.Enable" asp-items="@ddlHelper.GetSelectList("ddEnable")">
+                    </select>
+                </div>
+
+                <div class="input-container">
+                    <label asp-for="SearchModel.BranchId">
+                    </label>
+                    <select name="BranchId" value="@Model.SearchModel.BranchId" asp-items="@ddlHelper.GetSelectList("ddBranchesList")">
+                    </select>
+                </div>
+
+                <div class="input-container">
+                    <label asp-for="SearchModel.ComanyType">
+                    </label>
+                    <select name="ComanyType" value="@Model.SearchModel.ComanyType" asp-items="@ddlHelper.GetSelectList("DDLCoType")">
+                    </select>
+                </div>
+
+                <div class="input-container">
+                    <label asp-for="SearchModel.GroupId">
+                    </label>
+                    <select name="GroupId" value="@Model.SearchModel.GroupId" asp-items="@ddlHelper.GetSelectList("DDLGroup")">
+                    </select>
+                </div>
+
+                <div class="input-container">
+                    <label asp-for="SearchModel.IndustryId">
+                    </label>
+                    <select name="IndustryId" value="@Model.SearchModel.IndustryId" asp-items="@ddlHelper.GetSelectList("DDLIndustry")">
+                    </select>
+                </div>
+
+                <div class="input-container">
+                    <label asp-for="SearchModel.CityId">
+                    </label>
+                    <select name="CityId" id="CityId" value="@Model.SearchModel.CityId" asp-items="@ddlHelper.GetSelectList("DDLCity")">
+                    </select>
+                </div>
+
+                <div class="input-container">
+                    <label asp-for="SearchModel.BankId">
+                    </label>
+                    <select name="BankId" value="@Model.SearchModel.BankId" asp-items="@ddlHelper.GetSelectList("DDLbanks")">
+                    </select>
+                </div>
+
+                <div class="input-container">
+                    <label asp-for="SearchModel.BankAccount">
+                    </label>
+                    <input name="BankAccount" value="@Model.SearchModel.BankAccount" id="BankAccount">
+                </div>
+
+                <div class="input-container">
+                    <label asp-for="SearchModel.CurrencyId">
+                    </label>
+                    <select name="CurrencyId" value="@Model.SearchModel.CurrencyId" asp-items="@ddlHelper.GetSelectList("DDLCurrencys")">
+                    </select>
+                </div>
+
+                <div class="input-container">
+                    <label asp-for="SearchModel.SalesType">
+                    </label>
+                    <select name="SalesType" value="@Model.SearchModel.SalesType" asp-items="@ddlHelper.GetSelectList("DDLSalesType")">
+                    </select>
+                </div>
+
+                <div class="input-container">
+                    <label asp-for="SearchModel.ItemPriceMId">
+                    </label>
+                    <select name="ItemPriceMId" value="@Model.SearchModel.ItemPriceMId" asp-items="@ddlHelper.GetSelectList("DDLGroupPrices")">
+                    </select>
+                </div>
+
+                <div class="input-container">
+                    <label asp-for="SearchModel.PaymentType">
+                    </label>
+                    <select name="PaymentType" value="@Model.SearchModel.PaymentType" asp-items="@ddlHelper.GetSelectList("ddPaymentType")">
+                    </select>
+                </div>
+
+                <div class="input-container">
+                    <label asp-for="SearchModel.EmpId">
+                    </label>
+                    <select name="EmpId" id="EmpId" value="@Model.SearchModel.EmpId" asp-items="@ddlHelper.GetSelectList("DDLEmp")">
+                    </select>
+                </div>
+
+                <div class="buttons-container">
+                    <div class="buttons">
+                        <button type="submit" asp-action="Index" class="btn purple">
+                            @localization.GetCommonResource("search")
+                        </button>
+                        <div class="d-flex align-items-center gap-2">
+                            <span>
+                                @localization.GetCommonResource("search_results")
+                            </span>
+                            <span class="num">@Model.ListModel.Count()</span>
+                        </div>
+                    </div>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+<div class="widget-box operations-box">
+    <div class="widget-header">
+        <span class="widget-title">
+            @localization.GetCommonResource("search_results")
+        </span>
+
+        <div class="buttons">
+           @* <div class="btn-group">
+                <a asp-action="Print" class="btn purple">
+                    <i class="icon-print"></i>
+                    @localization.GetCommonResource("print")
+
+                </a>
+                <button data-toggle="dropdown" class="btn purple dropdown-toggle">
+                    <span class="caret"></span>
+                </button>
+                <ul class="dropdown-menu">
+                    <li>
+                        <a asp-action="Print" class="btn purple">
+                            <i class="icon-print"></i>
+                            @localization.GetSALResource("printGroupbyArea")
+
+                        </a>
+
+                    </li>
+                </ul>
+            </div>*@
+            <button onclick="submitForm('ExportExcel' , 'SysCustomer')" class="btn purple">
+                <i class="fa-solid fa-upload"></i>
+                @localization.GetCommonResource("export")
+
+            </button>
+
+
+        </div>
+    </div>
+    <div class="widget-body">
+        <div class="widget-main">
+
+            <table id="custom-table" class="table table-striped table-bordered table-hover" style="width:99%;border-collapse:collapse;">
+                <thead>
+                    <tr class="thead">
+                        <th scope="col">@Html.DisplayNameFor(model => model.SearchModel.Code) </th>
+                        <th scope="col">@Html.DisplayNameFor(model => model.SearchModel.IdNo) </th>
+                        <th scope="col">@Html.DisplayNameFor(model => model.SearchModel.Name) </th>
+                        <th scope="col">@Html.DisplayNameFor(model => model.SearchModel.Name2) </th>
+
+
+                        <th scope="col">@Html.DisplayNameFor(model => model.SearchModel.Mobile) </th>
+                        <th scope="col">@Html.DisplayNameFor(model => model.SearchModel.Phone) </th>
+                        <th scope="col">@Html.DisplayNameFor(model => model.SearchModel.Email) </th>
+                        <th scope="col" style="width:150px ">@Html.DisplayNameFor(model => model.SearchModel.CreatedDate) </th>
+
+
+                        <th scope="col"> @localization.GetAccResource("transactions")</th>
+                    </tr>
+                </thead>
+                @if (Model is not null && Model.ListModel.Any())
+                {
+                    <tbody>
+                        @foreach (var item in Model.ListModel)
+                        {
+                            <tr>
+                                <td>  @item.Code </td>
+                                <td>  @item.IdNo </td>
+                                <td>  @item.Name </td>
+                                <td>  @item.Name2 </td>
+                                <td>  @item.Mobile </td>
+                                <td>  @item.Phone </td>
+                                <td>  @item.Email </td>
+                                <td>  @item.CreatedDate </td>
+
+                                <td style="width:50px ">
+                                    @*@if (await permission.HasPermission(242, PermissionType.Edit))
+                                        {
+
+                                        }*@
+
+                                    <a class="btn dropdown-toggle color-purple light-purple" href="#" role="button"
+                               id="dropdownoprations" data-bs-toggle="dropdown" aria-expanded="false">
+                                        <i class="fa-duotone fa-gear"></i>
+                                    </a>
+                                    <ul class="dropdown-menu dropdown-menu-end operations"
+                                aria-labelledby="dropdownoprations">
+                                        <a onclick="confirmDelete(event, '/SysCustomer/Delete/@item.Id')" class="btn delete color-red light-red" title="@localization.GetCommonResource("delete")">
+                                            <i class="fa-solid fa-trash"></i>
+                                        </a>
+                                        <a asp-action="Edit" asp-route-encId="@EncryptionHelper.Encrypt(@item.Id)" class="btn edit color-purple light-purple" title="@localization.GetCommonResource("edit")">
+                                            <i class="fa-solid fa-pen-to-square"></i>
+                                        </a>
+
+                                       @* <a asp-action="BranchAccount" asp-route-encId="@EncryptionHelper.Encrypt(@item.Id)" class="btn color-purple light-purple" title="tفروع العميل">
+                                            <i class="icon-credit-card"></i>
+                                        </a>*@
+                                    </ul>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                }
+            </table>
+
+
+        </div>
+    </div>
+</div>
+@section scripts {
+<script>
+    function submitForm(action, controller) {
+        var form = document.getElementById("myForm");
+        form.action = '/' + controller + '/' + action;
+        form.submit();
+    }
+</script>
+    }

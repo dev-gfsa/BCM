@@ -1,0 +1,98 @@
+﻿@using Logix.Application.DTOs.HR
+@inject IDDListHelper listHelper
+@inject ILocalizationService localization
+@model HrTrainingBagDto
+@{
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+    var errorHelper = ViewData["ERRORS"] as ErrorsHelper;
+}
+@{
+    ViewData["Title"] = @localization.GetMainResource("AddFacilityLicense");
+}
+<div class="widget-box operations-box">
+    <div class="widget-header">
+        <span class="widget-title">
+            @localization.GetMainResource("إضافة حقيبة تدريبية")
+        </span>
+    </div>
+    <div class="widget-body">
+        <div class="widget-main">
+            <form id="myForm" asp-action="Add" method="post" class="multi-inputs" enctype="multipart/form-data">
+                <div class="input-container">
+                    <label  asp-for="Name"> 
+                        @localization.GetMainResource("ar_name")
+                        @if (errorHelper.HasError("Name"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                    </label>
+                    <input asp-for="Name" name="Name" />
+                </div>
+                <div class="input-container">
+                    <label  asp-for="Name2" >
+                        @localization.GetCommonResource("en_name")
+                        @if (errorHelper.HasError("Name2"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                    </label>
+                    <input asp-for="Name2" name="Name2" />
+                </div>
+                 <div class="input-container">
+                            <label asp-for="TypeId" >
+                                نوع الحقيبة
+                                 @if (errorHelper.HasError("TypeId"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                              
+                            </label>
+                           <select asp-for="TypeId" name="TypeId"></select>  
+                        </div>
+                <div class="input-container">
+                    <label asp-for="IsActive">
+                        <input  type="checkbox" @*asp-for="IsActive" name="IsActive"*@/>
+                         @localization.GetMainResource("Active")
+                    </label>
+                    
+                </div>
+                <div class="input-container span4">
+                    <label asp-for="Note">
+                       @localization.GetHrResource("Note")
+                    </label>
+                    <textarea asp-for="Note" type="Note"></textarea>
+                    
+                </div>
+               
+                <h3> @localization.GetMainResource("Attachment")</h3>
+                     
+                       
+                                  <div class="input-container span4" >
+                                     
+                                    <input  type="file" />
+                                    
+                                    
+                                </div>
+                         
+                
+             
+               
+
+               
+
+               
+
+               
+                
+                <div class="buttons-container">
+                    <div class="buttons">
+                        <button type="submit" class="btn purple ">
+                            @localization.GetCommonResource("add")
+                        </button>
+                    </div>
+                </div>
+            </form>
+            <div class="text-danger input-container" asp-validation-summary="All"></div>
+        </div>
+    </div>
+</div>

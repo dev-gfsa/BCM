@@ -1,0 +1,504 @@
+﻿@using Logix.Application.DTOs.HR
+@using Logix.Application.DTOs.Main;
+@using Logix.Application.DTOs.ACC;
+@using Logix.Domain.ACC;
+@model SysCustomerEditDto;
+@{
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+    //var errorHelper = ViewData["ERRORS"] as ErrorsHelper;
+}
+@inject ILocalizationService localization
+@{
+    ViewData["Title"] = @localization.GetPMResource("ViewEditCustomer");
+}
+<form id="EditCustomerForm" enctype="multipart/form-data" method="post" asp-action="Edit">
+    <input type="hidden" asp-for="Id" id="currentCustomerId">
+    <input asp-for="CusTypeId" hidden>
+    <div class="widget-box operations-box">
+        <div class="widget-header">
+            <span class="widget-title">
+                @localization.GetPMResource("CustomerData")
+            </span>
+        </div>
+        <div class="widget-body">
+            <div class="widget-main">
+                <div class="multi-inputs">
+                    <div class="input-container">
+                        <label asp-for="Code">
+                        </label>
+                        <input asp-for="Code" id="Code" readonly="readonly" PlaceHolder=@localization.GetPMResource("AutoAfterSaved")>
+                    </div>
+
+                    <div class="input-container">
+                        <div class="d-flex gap-1 w-100">
+                            <label asp-for="BranchId">
+                            </label>
+                            <span asp-validation-for="BranchId" class="text-danger"></span>
+                        </div>
+                        <select asp-for="BranchId" asp-items="@ddlHelper.GetSelectList("ddBranchesList")">
+                        </select>
+                    </div>
+
+                    <div class="input-container">
+                        <div class="d-flex gap-1 w-100">
+                            <label asp-for="Name">
+
+                            </label>
+                            <span asp-validation-for="Name" class="text-danger"></span>
+                        </div>
+                        <input asp-for="Name" id="Name">
+                    </div>
+
+                    <div class="input-container">
+                        <div class="d-flex gap-1 w-100">
+                            <label asp-for="Name2">
+                            </label>
+                            <span asp-validation-for="Name2" class="text-danger"></span>
+                        </div>
+                        <input asp-for="Name2" id="Name2">
+                    </div>
+
+                    <div class="input-container">
+                        <div class="d-flex gap-1 w-100">
+                            <label asp-for="IdType">
+                            </label>
+                            <span asp-validation-for="IdType" class="text-danger"></span>
+                        </div>
+                        <select asp-for="IdType">
+                            <option value='-1'>@localization.GetResource1("Choose")</option>
+                            <option value='0'>@localization.GetSALResource("IDCard")</option>
+                            <option value='1'> @localization.GetSALResource("Iqama") </option>
+                            <option value='2'>@localization.GetSALResource("passport")</option>
+                            <option value='3'> @localization.GetSALResource("TaxNumber") </option>
+                            <option value='4'>@localization.GetSALResource("CommercialRecord")</option>
+                            <option value='5'> @localization.GetSALResource("MomraLicense") </option>
+                            <option value='6'>@localization.GetSALResource("700Number")</option>
+                            <option value='7'> @localization.GetSALResource("MLSDLicense") </option>
+                            <option value='8'>@localization.GetSALResource("SagiaLicense")</option>
+                            <option value='9'> @localization.GetSALResource("GCCID") </option>
+                            <option value='10'>@localization.GetSALResource("DrivingLicense")</option>
+                            <option value='11'> @localization.GetHrResource("Other") </option>
+                        </select>
+                    </div>
+
+                    <div class="input-container">
+                        <div class="d-flex gap-1 w-100">
+                            <label asp-for="IdNo">
+                            </label>
+                            <span asp-validation-for="IdNo" class="text-danger"></span>
+                        </div>
+                        <input asp-for="IdNo" id="IdNo">
+                    </div>
+
+                    <div class="input-container">
+                        <label asp-for="IdDate">
+                        </label>
+                        <input asp-for="IdDate" id="IdDate" class="popupDatepicker">
+                    </div>
+
+                    <div class="input-container">
+                        <label asp-for="IdIssuer">
+
+                        </label>
+                        <input asp-for="IdIssuer" id="IdIssuer">
+                    </div>
+
+                    <div class="input-container">
+                        <label asp-for="ComanyType">
+                        </label>
+                        <select asp-for="ComanyType" asp-items="@ddlHelper.GetSelectList("DDLCoType")">
+                        </select>
+                    </div>
+
+                    <div class="input-container">
+                        <div class="d-flex gap-1 w-100">
+                            <label asp-for="GroupId">
+                            </label>
+                            <span asp-validation-for="GroupId" class="text-danger"></span>
+                        </div>
+                        <select asp-for="GroupId" asp-items="@ddlHelper.GetSelectList("DDLGroup")">
+                        </select>
+                    </div>
+
+                    <div class="input-container">
+                        <div class="d-flex gap-1 w-100">
+                            <label asp-for="IndustryId">
+                            </label>
+                            <span asp-validation-for="IndustryId" class="text-danger"></span>
+                        </div>
+                        <select asp-for="IndustryId" asp-items="@ddlHelper.GetSelectList("DDLIndustry")">
+                        </select>
+                    </div>
+
+                    <div class="input-container">
+                        <div class="d-flex gap-1 w-100">
+                            <label asp-for="Enable">
+                            </label>
+                            <span asp-validation-for="Enable" class="text-danger"></span>
+                        </div>
+                        <select asp-for="Enable" asp-items="@ddlHelper.GetSelectList("ddEnable")">
+                        </select>
+                    </div>
+
+                    <div class="input-container">
+                        <div class="d-flex gap-1 w-100">
+                            <label asp-for="NationalityId">
+                            </label>
+                            <span asp-validation-for="NationalityId" class="text-danger"></span>
+                        </div>
+                        <select asp-for="NationalityId" asp-items="@ddlHelper.GetSelectList("ddNationality")">
+                        </select>
+                    </div>
+
+                    <div class="input-container">
+                        <label asp-for="EmpCode">
+                        </label>
+                        <div class="two-inputs">
+                            <input asp-for="EmpCode" id="emp-popup-id" placeholder="@localization.GetHrResource("EmpNo")">
+                            <input asp-for="EmpName" id="emp-popup-name" readonly="readonly" placeholder="@localization.GetHrResource("EmpName")">
+                        </div>
+                    </div>
+
+                    <div class="input-container">
+                        <label asp-for="CreatedDate">
+                        </label>
+                        <input asp-for="CreatedDate" id="CreatedDate" class="popupDatepicker">
+                    </div>
+
+                    <div class="input-container">
+                        <label asp-for="CityId">
+                        </label>
+                        <select asp-for="CityId" asp-items="@ddlHelper.GetSelectList("DDLCity")">
+                        </select>
+                    </div>
+
+                    <div class="input-container">
+                        <div class="d-flex gap-1 w-100">
+                            <label asp-for="SafetyPeriodDays">
+                            </label>
+                            <span asp-validation-for="SafetyPeriodDays" class="text-danger"></span>
+                        </div>
+                        <input asp-for="SafetyPeriodDays" id="SafetyPeriodDays" inputmode="numeric">
+                    </div>
+
+                    <div class="input-container">
+                        <div class="d-flex gap-1 w-100">
+                            <label asp-for="DuePeriodDays">
+                            </label>
+                            <span asp-validation-for="DuePeriodDays" class="text-danger"></span>
+                        </div>
+                        <input asp-for="DuePeriodDays" id="DuePeriodDays" inputmode="numeric">
+                    </div>
+
+                    <div class="input-container">
+                        <div class="d-flex gap-1 w-100">
+                            <label asp-for="CreditLimit">
+                            </label>
+                            <span asp-validation-for="CreditLimit" class="text-danger"></span>
+                        </div>
+                        <input asp-for="CreditLimit" id="CreditLimit" data-val="false">
+                    </div>
+
+                    <div class="input-container">
+                        <label asp-for="SourceId">
+                        </label>
+                        <select asp-for="SourceId" asp-items="@ddlHelper.GetSelectList("ddSource")">
+                        </select>
+                    </div>
+
+                    <div class="input-container">
+                        <div class="d-flex gap-1 w-100">
+                            <label asp-for="RegionName">
+                            </label>
+                            <span asp-validation-for="RegionName" class="text-danger"></span>
+                        </div>
+                        <input asp-for="RegionName" id="RegionName">
+                    </div>
+
+                    <div class="input-container">
+                        <div class="d-flex gap-1 w-100">
+                            <label asp-for="StreetName">
+                            </label>
+                            <span asp-validation-for="StreetName" class="text-danger"></span>
+                        </div>
+                        <input asp-for="StreetName" id="StreetName">
+                    </div>
+
+                    <div class="input-container">
+                        <div class="d-flex gap-1 w-100">
+                            <label asp-for="DistrictName">
+                            </label>
+                            <span asp-validation-for="DistrictName" class="text-danger"></span>
+                        </div>
+                        <input asp-for="DistrictName" id="DistrictName">
+                    </div>
+
+                    <div class="input-container">
+                        <label asp-for="BuildingNumber">
+                        </label>
+                        <input asp-for="BuildingNumber" id="BuildingNumber">
+                    </div>
+                  
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="widget-box operations-box">
+        <div class="widget-header">
+            <span class="widget-title">
+                @localization.GetPMResource("CustomerContactData")
+            </span>
+        </div>
+        <div class="widget-body">
+            <div class="widget-main">
+                <div class="multi-inputs">
+
+                    <div class="input-container">
+                        <label asp-for="CustomerName">
+                        </label>
+                        <input asp-for="CustomerName" id="CustomerName">
+                    </div>
+
+                    <div class="input-container">
+                        <label asp-for="Phone">
+                        </label>
+                        <input asp-for="Phone" id="Phone">
+                    </div>
+
+                    <div class="input-container">
+                        <label asp-for="CustomerMobile">
+                        </label>
+                        <input asp-for="CustomerMobile" id="CustomerMobile">
+                    </div>
+
+                    <div class="input-container">
+                        <label asp-for="Address">
+                        </label>
+                        <input asp-for="Address" id="Address">
+                    </div>
+
+                    <div class="input-container">
+                        <div class="d-flex gap-1 w-100">
+                            <label asp-for="JobName">
+                            </label>
+                            <span asp-validation-for="JobName" class="text-danger"></span>
+                        </div>
+                        <input asp-for="JobName" id="JobName">
+                    </div>
+
+                    <div class="input-container">
+                        <div class="d-flex gap-1 w-100">
+                            <label asp-for="JobAddress">
+                            </label>
+                            <span asp-validation-for="JobAddress" class="text-danger"></span>
+                        </div>
+                        <input asp-for="JobAddress" id="JobAddress">
+                    </div>
+                    <div class="input-container">
+                        <label asp-for="Email">
+                        </label>
+                        <input asp-for="Email" id="Email">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="add-contacts-view">
+        @await Html.PartialAsync("_EditCustomerContacts", new SysCustomerContactDto{CusId = (int)(Model?.Id??0)})
+    </div>
+
+  
+
+    <div class="widget-box operations-box">
+        <div class="widget-header">
+            <span class="widget-title">
+                @localization.GetPMResource("FinancialInfo")
+            </span>
+        </div>
+        <div class="widget-body">
+            <div class="widget-main">
+                <div class="multi-inputs">
+
+                    <div class="input-container">
+                        <label asp-for="BankId">
+                        </label>
+                        <select asp-for="BankId" asp-items="@ddlHelper.GetSelectList("DDLbanks")">
+                        </select>
+                    </div>
+
+                    <div class="input-container">
+                        <label asp-for="BankAccount">
+                        </label>
+                        <input asp-for="BankAccount" id="BankAccount">
+                    </div>
+
+                    <div class="input-container span2">
+                        <div class="check-container">
+                            <input type="checkbox"> @localization.GetPMResource("CreateCustomerSeparateAccount")
+                            <label>
+                                @localization.GetPMResource("LinkWithChartOfAccounts")
+                            </label>
+                        </div>
+                        <label>
+                        </label>
+                        <div class="two-inputs">
+                            <input asp-for="AccAccountCode" name="AccAccountCode"  id="acc-popup-id" PlaceHolder=@localization.GetPMResource("AccountNo")>
+                            <input asp-for="AccAccountName" name="AccAccountName" id="acc-popup-name" readonly="readonly" PlaceHolder=@localization.GetPMResource("AccountName")>
+                        </div>
+                    </div>
+
+                    <div class="input-container">
+                        <div class="d-flex gap-1 w-100">
+                            <label asp-for="CurrencyId">
+                            </label>
+                            <span asp-validation-for="CurrencyId" class="text-danger"></span>
+                        </div>
+                        <select asp-for="CurrencyId" asp-items="@ddlHelper.GetSelectList("DDLCurrencys")">
+                        </select>
+                    </div>
+
+                    <div class="input-container">
+                        <label asp-for="ItemPriceMId">
+                        </label>
+                        <select asp-for="ItemPriceMId" asp-items="@ddlHelper.GetSelectList("DDLGroupPrices")">
+                        </select>
+                    </div>
+
+                    <div class="input-container">
+                        <div class="check-container">
+                            <input type="checkbox">
+                            <label asp-for="VatNumber">
+                            </label>
+                        </div>
+                        <input asp-for="VatNumber" id="VatNumber" PlaceHolder=@localization.GetPMResource("VATNo")>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="widget-box operations-box">
+        <div class="widget-header">
+            <span class="widget-title">
+                @localization.GetPMResource("AdditionalInfo")
+            </span>
+        </div>
+        <div class="widget-body">
+            <div class="widget-main">
+                <div class="multi-inputs">
+
+                    <div class="input-container">
+                        <label asp-for="Longitude">
+                        </label>
+                        <input asp-for="Longitude" id="longitude">
+                    </div>
+
+                    <div class="input-container">
+                        <label asp-for="Latitude">
+                        </label>
+                        <input asp-for="Latitude" id="latitude">
+                    </div>
+
+                    <div class="input-container">
+                        <label>
+                            @localization.GetSALResource("DirectLocationURL")
+                        </label>
+                        <div class="d-flex align-items-end gap-2">
+                            <input>
+                            <button id="btnGoToMap" onclick="GoToMap()" type="button"
+                                    class="btn purple px-5">
+                                Go
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="input-container">
+                        <label asp-for="SalesType">
+                        </label>
+                        <select asp-for="SalesType" asp-items="@ddlHelper.GetSelectList("DDLSalesType")">
+                        </select>
+                    </div>
+
+                    <div class="input-container">
+                        <label asp-for="PaymentType">
+                        </label>
+                        <select asp-for="PaymentType" asp-items="@ddlHelper.GetSelectList("ddPaymentType")">
+                        </select>
+                    </div>
+
+                    <div class="input-container">
+                        <label asp-for="PosId">
+                        </label>
+                        <select asp-for="PosId" asp-items="@ddlHelper.GetSelectList("DDLPOS")">
+                        </select>
+                    </div>
+
+                    <div class="input-container">
+                        <label asp-for="SalesArea">
+                        </label>
+                        <select asp-for="SalesArea" asp-items="@ddlHelper.GetSelectList("DDLCity")">
+                        </select>
+                    </div>
+
+                    <div class="input-container span4">
+                        <label asp-for="DaysOfVisit">
+                        </label>
+                    </div>
+                    @if (Model.AttDays != null)
+                    {
+                        for (int i = 0; i < Model.AttDays.Count; i++)
+                        {
+                            <div class="input-container">
+                                <div class="check-container d-flex gap-2 align-items-center">
+
+                                    <input asp-for="AttDays[i].DayNo" type="hidden">
+                                    <input asp-for="AttDays[i].DayName" type="hidden">
+                                    <input asp-for="AttDays[i].Selected" type="checkbox">@Model.AttDays[i].DayName
+                                </div>
+                            </div>
+                        }
+                    }
+
+                    <div class="input-container span4">
+                        <label asp-for="Note">
+                        </label>
+                        <textarea asp-for="Note" id="Note" cols="30" rows="2"></textarea>
+                    </div>
+                    <button id="EditCustomerBtn" form="EditCustomerForm" type="submit" class="btn purple d-block my-3">  @localization.GetCommonResource("save")</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</form>
+
+@await Html.PartialAsync("PartialFiles/_AddCustomerFiles", model:1)
+
+@await Html.PartialAsync("PopUps/Employees/_EmployeesPopUp", model:new List<HrEmployeeDto>())
+@await Html.PartialAsync("PopUps/Accounts/_AccountsPopUp", new List<AccAccountsSubHelpeVw>())
+@await Html.PartialAsync("PopUps/GoogleMap/_GoogleMapPopUp")
+
+<script>
+    $(document).ready(function () {
+        $('#EditCustomerBtn').click(function (event) {
+            $('EditCustomerForm').submit();
+        });
+    });
+</script>
+@section scripts {
+<script>
+    function confirmDelete(event, url) {
+        event.preventDefault();
+        console.log("===== event:", event.target)
+        if (confirm("Are you sure you want to delete this item?")) {
+            window.location.href = url;
+        }
+    }
+    $(document).ready(function () {
+        $('#confirm-delete').on('click', '#confirm', function (e) {
+            e.preventDefault();
+            window.location.href = $(this).attr('href');
+        });
+    });
+</script>
+}

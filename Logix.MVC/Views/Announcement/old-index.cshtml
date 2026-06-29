@@ -1,0 +1,277 @@
+﻿@using Logix.MVC.ViewModels
+
+@*@model List<SysAnnouncementVw>*@
+@model SearchVM<SysAnnouncementDto, SysAnnouncementVw>
+@inject IDDListHelper listHelper
+@inject IMainServiceManager serviceManager
+@*@{
+
+    var ddTypeList = await listHelper.GetList(313, Languages.Arabic);
+    var locations = await serviceManager.SysAnnouncementService.GetSysAnnouncementLocationVw();
+    var ddLocationList = listHelper.GetFromList<long>(locations.Data.Select(s=> new DDListItem<long> {Name=s.LocationName, Value= s.Id.Value}));
+
+    }*@
+@{
+    // var searchModel = new SysAnnouncementVw();
+    var ddTypeList = await listHelper.GetList(313, selectedValue: Model.SearchModel.Type ?? 0);
+    var locations = await serviceManager.SysAnnouncementService.GetSysAnnouncementLocationVw();
+    var allDepts = await serviceManager.SysDepartmentService.GetAll();
+    var allBranches = await serviceManager.SysSystemService.GetSysBranchVw();
+    var deptLocations = allDepts.Data.Where(d => d.TypeId == 2 && d.IsDeleted == false && d.StatusId == 1).OrderBy(d => d.Name);
+    var depts = allDepts.Data.Where(d => d.TypeId == 1 && d.IsDeleted == false && d.StatusId == 1);
+    var branches = allBranches.Data.Where(d => d.Isdel == false);
+
+    var ddAnnouncementLocationList = listHelper.GetFromList<long>(locations.Data.Select(s => new DDListItem<long> { Name = s.LocationName, Value = s.Id.Value }), selectedValue: (long)(Model.SearchModel.LocationId ?? 0));
+
+    var ddDeptLocationsList = listHelper.GetFromList<long>(deptLocations.Select(s => new DDListItem<long> { Name = s.Name, Value = s.Id }), selectedValue: (long)(Model.SearchModel.DeptLocationId ?? 0));
+
+    var ddDeptsList = listHelper.GetFromList<long>(depts.Select(s => new DDListItem<long> { Name = s.Name, Value = s.Id }), selectedValue: (long)(Model.SearchModel.DeptId ?? 0));
+    var ddBranchesList = listHelper.GetFromList<int>(branches.Select(s => new DDListItem<int> { Name = s.BraName, Value = s.BranchId }), selectedValue: (int)(Model.SearchModel.BranchId ?? 0));
+}
+
+<div class="widget-header">
+    <h4>
+        خيارات البحث
+    </h4>
+    <a asp-action="Add" class="btn btn-primary">
+        سجل جديد
+
+    </a>
+
+    <span class="widget-toolbar">
+        <a href="#" data-action="collapse">
+            <i class="icon-chevron-up"></i>
+        </a>
+        <a href="#" data-action="close">
+            <i class="icon-remove"></i>
+        </a>
+    </span>
+</div>
+
+<div class="widget-body">
+    <div class="widget-main">
+        <div class="row-fluid">
+            <form id="myForm" asp-action="Index" method="get">
+                <table style="width: 100%;">
+                    <tr>
+                        <td colspan="8">
+                            @if (TempData.ContainsKey("error"))
+                            {
+                                <div class="alert-danger">@TempData["error"]</div>
+                            }
+                            @if (TempData.ContainsKey("msg"))
+                            {
+                                <div class="alert-success">@TempData["msg"]</div>
+                            }
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="tdcell">
+                            الموضوع
+                        </td>
+                        <td>
+                            <input name="Subject" value="@Model.SearchModel.Subject" placeholder="" class="form-control" />
+                        </td>
+
+                        <td class="tdcell">
+                            النوع
+                        </td>
+                        <td>
+                            <select class="form-select" name="Type" asp-items='@ddTypeList'> </select>
+                        </td>
+
+                        <td class="tdcell">
+                            مكان الظهور
+                        </td>
+                        <td>
+                            <select class="form-select with-search" name="LocationId" asp-items='@ddAnnouncementLocationList'> </select>
+                        </td>
+
+                        <td class="tdcell">
+                            الحالة
+                        </td>
+                        <td style="width:250px">
+                            <select class="form-select" name="IsActive">
+                                <option value=1>فعال</option>
+                                <option value=0>غير فعال</option>
+
+                            </select>
+
+                        </td>
+
+
+
+                    </tr>
+                    <tr>
+                        <td class="tdcell">
+                            <label>من تأريخ </label>
+                        </td>
+                        <td>
+                            <input type="date" name="StartDate" value="@Model.SearchModel.StartDate" id="date" class="form-control popupDatepicker">
+
+                        </td>
+                        <td class="tdcell">
+                            <label>الى تأريخ </label>
+                        </td>
+                        <td>
+                            <input type="date" name="EndDate" value="@Model.SearchModel.StartDate" id="date" class="form-control popupDatepicker">
+
+                        </td>
+                        <td class="tdcell">
+                            الفرع
+                        </td>
+                        <td>
+                            <select class="form-select with-search" name="BranchId" asp-items="@ddBranchesList">
+                            </select>
+                        </td>
+                        <td class="tdcell">
+                            الموقع / المشروع
+                        </td>
+                        <td>
+                            <select class="form-select with-search" name="DeptLocationId" asp-items='@ddDeptLocationsList'>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="tdcell">
+                            الادارة / القسم
+                        </td>
+                        <td>
+                            <select class="form-select with-search" name="DeptId" asp-items='@ddDeptsList' ID="DrpDepartment">
+                            </select>
+                        </td>
+                        <td></td>
+
+                        <td>
+                            <button type="submit" class="btn btn-primary">
+                                بحث
+                                <i class="fa-regular fa-magnifying-glass"></i>
+                            </button>
+
+                        </td>
+                        <td colspan="4"></td>
+
+                    </tr>
+
+                </table>
+            </form>
+
+        </div>
+    </div>
+</div>
+
+<div class="widget-box">
+    <div class="widget-header">
+        <h4>
+            <span class="widget-title">نتائج البحث <span class="num">(@Model.ListModel.Count())</span></span>
+
+        </h4>
+        <button class="btn light-navy">
+            طباعة
+            <i class="fa-solid fa-print"></i>
+        </button>
+        <button onclick="submitForm('Search' , 'Announcement')" class="btn navy">
+            تصدير
+            <i class="fa-solid fa-upload"></i>
+        </button>
+
+        <span class="widget-toolbar">
+            <a href="#" data-action="collapse">
+                <i class="icon-chevron-up"></i>
+            </a>
+            <a href="#" data-action="close">
+                <i class="icon-remove"></i>
+            </a>
+        </span>
+    </div>
+    <div class="widget-body">
+        <div class="widget-main">
+            <div class="row-fluid">
+                @if (Model is not null && Model.ListModel.Any())
+                {
+                    <table id="myTable" class="display table table-striped table-bordered table-hover" style="width:99%;border-collapse:collapse;">
+                        <thead>
+                            <tr class="thead">
+                                <th scope="col">النوع </th>
+                                <th scope="col">الموضوع</th>
+                                <th scope="col">الفرع</th>
+                                <th scope="col">الادارة / القسم</th>
+                                <th scope="col">الموقع / المشروع</th>
+                                <th scope="col">من تاريخ</th>
+                                <th scope="col">الى تاريخ</th>
+                                <th scope="col">الحالة</th>
+                                <th scope="col">مكان الظهور</th>
+
+                                <th scope="col">العمليات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.ListModel)
+                            {
+                                <tr>
+                                    <th>  @item.TypeName </th>
+                                    <th>  @item.Subject </th>
+                                    <th>  @item.BraName </th>
+                                    <th>  @item.DepartmentName </th>
+                                    <th>  @item.DeptLocationName </th>
+                                    <th>  @item.StartDate </th>
+                                    <th>  @item.EndDate </th>
+                                    <th>  @item.IsActive </th>
+                                    <th>  @item.LocationName </th>
+
+                                    <td>
+                                        <a asp-action="Edit" class="btn btn-mini btn-info" title="تعديل">
+                                            <i class="icon-edit bigger-120"></i>
+                                        </a>
+                                        <a asp-action="Delete" class="btn btn-mini btn-danger" title="حذف">
+                                            <i class="icon-trash bigger-120"></i>
+                                        </a>
+
+                                        @* <div class="edit-delete">
+                                            <span class="btn btn-mini btn-info">
+                                            <i class="fa-regular fa-pen-to-square"></i>
+                                            </span>
+
+                                            <span class="delete light-red">
+                                            <i class="fa-solid fa-trash"></i>
+                                            </span>
+                                            </div>*@
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+
+                }
+
+
+            </div>
+        </div>
+    </div>
+</div>
+@section scripts {
+<script>
+        $(document).ready(function() {
+        var tableId = '#myTable';
+        var tableConfig = {};
+        tableConfig.paging = true;
+        tableConfig.lengthMenu= [[5, 10, 25, 50, 100, -1], [5, 10, 25, 50, 100, "All"]];
+        tableConfig.pageLength= 10;
+        tableConfig.pagingType= "full_numbers";
+        $(tableId).DataTable(tableConfig);
+        });
+
+
+       function submitForm(action, controller) {
+        var form = document.getElementById("myForm");
+        form.action = controller+ '/' + action;
+        //form.controller = controller;
+        form.submit();
+    }
+</script>
+
+}
+
+
+

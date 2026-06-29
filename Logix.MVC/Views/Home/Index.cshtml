@@ -1,0 +1,44 @@
+﻿
+@{
+    ViewData["SysId"] = 1;
+}
+
+@model List<SysSystemDto>
+@inject ISessionHelper session
+@inject ILocalizationService localization
+@{
+    int lang = session.Language;
+    ViewData["Title"] = localization.GetCommonResource("welcome_to_logix");
+}
+<div class="items">
+
+    @if (Model is not null && Model.Any())
+    {
+        @foreach (var item in Model)
+        {
+            @*<a asp-area="@item.Area" asp-controller="@item.Controller" asp-action="@item.Action">*@
+            <a href="@item.DefaultPage">
+
+                <div class="item light-@item.ColorCss">
+                   @* <span class="badge badge-important">21</span>*@
+                    @if (lang ==1)
+                    {
+                        <h5>@item.SystemName</h5>
+                        <p>@item.Desc1 </p>
+                    }
+                    else
+                    {
+                        <h5>@item.SystemName2</h5>
+                    <p>@item.Desc2 </p>
+                    }
+                    <div class="icon-wrapper @item.ColorCss">
+                        <i class="@item.IconCss"></i>
+                    </div>
+                </div>
+            </a>
+        }
+    }
+
+ 
+</div>
+

@@ -1,0 +1,156 @@
+﻿@using Logix.Application.DTOs.HR
+@using Logix.Domain.HR
+@model SearchVM<HrEmployeeDto,HrEmployeeVw>
+
+@inject IDDListHelper listHelper
+@inject ILocalizationService localization
+@inject ISessionHelper session
+@*@model HrEmployee*@
+@{
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+    var errorHelper = ViewData["ERRORS"] as ErrorsHelper;
+}
+@{
+    ViewData["Title"] = @localization.GetHrResource("EmployeesList");
+}
+
+<div class="widget-box operations-box">
+    <div class="widget-header">
+        <span class="widget-title">
+            @localization.GetCommonResource("search_options")
+        </span>
+        <div class="buttons">
+            <a asp-action="Add" class="btn purple">
+                @localization.GetHrResource("NewEmp")
+            </a>
+        </div>
+    </div>
+    <div class="widget-body">
+         @if (TempData.ContainsKey("error"))
+        {
+            <div class="alert alert-danger">
+                @TempData["error"]
+            </div>
+        }
+        @if (TempData.ContainsKey("msg"))
+        {
+            <div class="alert alert-success">
+                @TempData["msg"]
+            </div>
+        }
+        <div class="widget-main">
+            <form asp-action="Index" method="post" class="multi-inputs">
+                <div class="input-container">
+                    <label>
+                        @localization.GetCommonResource("branch")
+                    </label>
+                    <select name="BranchId" asp-for="SearchModel.BranchId" asp-items="@ddlHelper.GetSelectList("ddBranchesList")"></select>
+                </div>
+                <div class="input-container">
+                    <label>
+                        @localization.GetCommonResource("name")
+                    </label>
+                    <input name="EmpName" asp-for="SearchModel.EmpName"  />
+                    @* <asp:TextBox ID="TxtFullname" onkeyup="SetContextKey()" runat="server">
+                        </asp:TextBox>
+                        <AjaxControlToolkit:AutoCompleteExtender ID="TxtEmp_Name_AutoCompleteExtender"
+                        runat="server" CompletionInterval="100"
+                        CompletionListCssClass="autocomplete_completionListElement"
+                        CompletionListHighlightedItemCssClass="autocomplete_highlightedListItem"
+                        CompletionListItemCssClass="autocomplete_listItem" DelimiterCharacters=""
+                        EnableCaching="False" Enabled="True" MinimumPrefixLength="2"
+                        ServiceMethod="GetEmp_NameList" ServicePath="~/AutoComplete.asmx"
+                        TargetControlID="TxtFullname">
+                        </AjaxControlToolkit:AutoCompleteExtender>*@
+                </div>
+                <div class="input-container">
+                    <label>
+                        @localization.GetHrResource("EmpNo")
+                    </label>
+                    <input name="EmpId" asp-for="SearchModel.EmpId" />
+                </div>
+
+                <div class="buttons-container">
+                    <div class="buttons">
+                        <button type="submit" class="btn purple">
+                            @localization.GetCommonResource("search")
+                        </button>
+
+                        <div class="d-flex align-items-center gap-2">
+                            @localization.GetCommonResource("search_results")
+                            <label>@Model.ListModel.Count()</label>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="widget-box operations-box">
+        <div class="widget-header">
+            <span class="widget-title">
+                @localization.GetCommonResource("search_results")
+            </span>
+        </div>
+        <div class="widget-body">
+            <div class="widget-main">
+                <table id="custom-table" class="table table-striped table-bordered table-hover" style="width:99%;border-collapse:collapse;">
+                    <thead>
+                        <tr class="thead">
+                            <th scope="col">#</th>
+                            <th scope="col">@localization.GetHrResource("EmpNo")</th>
+                            <th scope="col">@localization.GetHrResource("EmpArName")</th>
+                            <th scope="col">@localization.GetHrResource("EmpEnName")</th>
+                            <th scope="col">@localization.GetCommonResource("branch")</th>
+                            <th scope="col">@localization.GetHrResource("Actions")</th>
+                        </tr>
+                    </thead>
+
+                    @if (Model is not null && Model.ListModel.Any())
+                    {
+                        <tbody>
+                            @{
+                                int i = 0;
+                            }
+                            @foreach (var item in Model.ListModel)
+                            {
+                                ++i;
+                                <tr>
+                                    <td> @i </td>
+                                    <td> @item.EmpId </td>
+                                    <td> @item.EmpName </td>
+                                    <td> @item.EmpName2 </td>
+                                    <td>
+                                        @if (session.Language == 1)
+                                        {
+                                            @item.BraName
+                                        }
+                                        else
+                                        {
+                                            @item.BraName2
+                                        }
+                                    </td>
+                                    <td>
+                                        <a class="btn dropdown-toggle color-purple light-purple" href="#" role="button"
+                                   id="dropdownoprations" data-bs-toggle="dropdown" aria-expanded="false">
+                                            <i class="fa-duotone fa-gear"></i>
+                                        </a>
+                                        <ul class="dropdown-menu dropdown-menu-end operations"
+                                    aria-labelledby="dropdownoprations">
+                                            <a asp-action="Edit" asp-route-encId="@EncryptionHelper.Encrypt(@item.Id)" class="btn color-purple light-purple" title="@localization.GetCommonResource("view")">
+                                                <i class="fa-solid fa-pen-to-square"></i>
+                                            </a>
+                                            <a onclick="confirmDelete(event, '/HrEmployee/Delete/@item.Id')" class="btn delete color-red light-red" title="@localization.GetCommonResource("delete")">
+                                                <i class="fa-solid fa-trash"></i>
+                                            </a>
+                                        </ul>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    }
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

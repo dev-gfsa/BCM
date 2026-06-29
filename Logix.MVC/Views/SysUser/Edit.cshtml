@@ -1,0 +1,231 @@
+﻿@inject IDDListHelper listHelper
+@inject ILocalizationService localization
+@inject ISessionHelper session
+@model SysUser
+@{
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+      var errorHelper = ViewData["ERRORS"] as ErrorsHelper;
+}
+@{
+    ViewData["Title"] = @localization.GetMainResource("EditUser");
+}
+   <script language="javascript">
+
+            var riyal = '@localization.GetCommonResource("riyal")';
+            var halala = '@localization.GetCommonResource("halala")';
+
+            function ChkAll(ID) {
+                var n = 0;
+                var i;
+                var j = 'ContentPlaceHolder1_GridView1_'
+                var noofroow = document.getElementById('ContentPlaceHolder1_GridView1').getElementsByTagName("tr").length;
+                var chkhead
+                var chkitem
+                if (ID == 1) {
+                    chkhead = 'ChkSshow';
+                    chkitem = 'CheckBox2';
+                }
+                else if (ID == 2) {
+                    chkhead = 'ChkAdd';
+                    chkitem = 'CheckBox3';
+                }
+                else if (ID == 3) {
+                    chkhead = 'Chkdel';
+                    chkitem = 'CheckBox4';
+                }
+                else if (ID == 4) {
+                    chkhead = 'Chkedi';
+                    chkitem = 'CheckBox5';
+                }
+                else if (ID == 5) {
+                    chkhead = 'ChkView';
+                    chkitem = 'CheckBox6';
+                }
+                //----------------------------------------------------------------------------------
+                for (i = 0; i < noofroow - 1; i++) {
+                    if (document.getElementById('ContentPlaceHolder1_GridView1_' + chkhead).checked == true) {
+                        document.getElementById(j + chkitem + '_' + i).checked = true
+                    }
+                    else {
+                        document.getElementById(j + chkitem + '_' + i).checked = false
+                    }
+                }
+            }
+            function CheckAll2() //, state)
+            {
+                var chkBoxList = document.getElementById('ContentPlaceHolder1_ChkBranchlist');
+                var chkBoxCount = chkBoxList.getElementsByTagName("input");
+                var clicked = this;
+                var AllChecked = true; // Check the all box if all the options are now checked
+
+                for (var i = 0; i < chkBoxCount.length; i++) {
+                    chkBoxCount[i].checked = document.getElementById('ContentPlaceHolder1_ChkAll2').checked; // Set if so
+                }
+                return false;
+            }
+        </script>
+
+  
+        <div class="widget-box operations-box">
+            <div class="widget-header">
+                <span class="widget-title">
+                      @localization.GetMainResource("EmpPermissions")
+                   
+                </span>
+            </div>
+            <div class="widget-body">
+                <div class="widget-main">
+                      @if (TempData.ContainsKey("error"))
+            {
+                <div class="alert alert-danger">@TempData["error"]</div>
+            }
+            @if (TempData.ContainsKey("msg"))
+            {
+                <div class="alert alert-success">@TempData["msg"]</div>
+            }
+                    <asp:Label ID="labmsg" runat="server" EnableViewState="False"></asp:Label>
+                    <form class="multi-inputs three-inputs">
+                        <div class="input-container">
+                                        <label asp-for="FacilityId">
+                                             @localization.GetMainResource("CompanyFacility")
+                                              @if (errorHelper.HasError("FacilityId"))
+                                      {
+                                          <span class="text-danger"> * </span>
+                                                  }
+                                           
+                                        </label>
+                                       <select  asp-for="FacilityId" name="FacilityId"></select>
+                                    </div>
+                                  <div class="input-container">
+                                        <label asp-for="BranchsId">
+                                            @localization.GetCommonResource("branch")
+                                           @if (errorHelper.HasError("BranchsId"))
+                                      {
+                                          <span class="text-danger"> * </span>
+                                                  }
+                                               
+                                        </label>
+                                        <select asp-for="BranchsId" name="BranchsId"></select>
+                                    </div>
+                        <div class="input-container">
+                                        <label asp-for="EmpId">
+                                              @localization.GetMainResource("Emp")
+                                          @if (errorHelper.HasError("EmpId"))
+                                      {
+                                          <span class="text-danger"> * </span>
+                                                  }
+                                          
+                                                
+                                        </label>
+                                        <div class="two-inputs">
+                                            <input ID="TxtEmp_ID"  ondblclick="ListOfEmployee()"  asp-for="EmpId" name="EmpId" />
+                                            <input ID="TxtEmp_Name" />
+                                            
+                                        </div>
+                                    </div>
+                       <div class="input-container">
+                                        <label asp-for="Email">
+                                               @localization.GetCommonResource("email")
+                                          @if (errorHelper.HasError("Email"))
+                                      {
+                                          <span class="text-danger"> * </span>
+                                                  }
+                                            
+                                        </label>
+                                       <input asp-for="Email" name="Email" />
+                                    </div>
+                        <div class="input-container">
+                            <label>
+                             @localization.GetMainResource("Status")
+
+                             
+                            </label>
+                            <select>
+                                <option>  @localization.GetMainResource("Active")</option>
+                                <option>  @localization.GetMainResource("Inactive")</option>
+                            </select>
+                          
+                        </div>
+                         <div class="input-container">
+                                        <label asp-for="UserName">
+                                               @localization.GetMainResource("Username")
+                                                @if (errorHelper.HasError("UserName"))
+                                      {
+                                          <span class="text-danger"> * </span>
+                                                  }
+                                          
+                                        </label>
+                                      <input asp-for="UserName" name="UserName" />
+                                        
+                                    </div>
+                        <div class="input-container">
+                            <label asp-for="UserPassword">
+                                @localization.GetMainResource("Password")
+
+                              
+                            </label>
+                            <input asp-for="UserPassword" name="UserPassword" />
+                        </div>
+                        <div class="input-container">
+                                        <label asp-for="GroupsId">
+                                             @localization.GetMainResource("GGroup")
+                                              @if (errorHelper.HasError("GroupsId"))
+                                      {
+                                          <span class="text-danger"> * </span>
+                                                  }
+                                        </label>
+                                        <select asp-for="GroupsId" name="GroupsId"></select>
+                                    </div>
+                        <div class="input-container span3">
+                              @localization.GetMainResource("BranchesPermissions")
+                            <label>
+                          
+                                   <input  type="checkbox" ID="ChkAll2"  onclick="CheckAll2();" />
+                                
+                                             @localization.GetCommonResource("all")
+                               
+                            </label>
+                        
+                                
+                           
+                         @*   <input type="checkbox" ID="ChkBranchlist"   RepeatColumns="2"/>*@
+                        
+                        </div>
+                         <div class="text-danger" asp-validation-summary="All"></div>
+                                </form>
+                   
+                </div>
+            </div>
+        </div>
+        <div class="accordion accordion-flush" id="accordionFlushExample">
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="flush-headingOne">
+                    <button class="accordion-button collapsed fs-5 fw-bold" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#flush-collapseOne" aria-expanded="false" aria-controls="flush-collapseOne">
+                         @localization.GetMainResource("AdvancedOptions")
+                       
+                    </button>
+                </h2>
+                <div id="flush-collapseOne" class="accordion-collapse collapse" aria-labelledby="flush-headingOne"
+                    data-bs-parent="#accordionFlushExample">
+                    <div class="accordion-body">
+                        <form class="multi-inputs">
+                            <div class="input-container">
+                                <label asp-for="UserTypeId">
+                                     @localization.GetMainResource("UserType")
+                                    
+                                </label>
+                              <select asp-for="UserTypeId" name="UserTypeId"></select>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="buttons-container span3">
+                            <div class="buttons">
+                                <button class="btn purple"> @localization.GetCommonResource("save")</button>
+                            
+                            </div>
+     </div>

@@ -1,0 +1,168 @@
+﻿@using Logix.Domain.OPM;
+@using Logix.Application.DTOs.OPM;
+@using Logix.Application.DTOs.HR;
+@using Logix.Application.DTOs.Main;
+@using Logix.MVC.ViewModels;
+@model SearchVM<OpmContractDto,OpmContractVw>
+@{
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+    var errorHelper = ViewData["ERRORS"] as ErrorsHelper;
+}
+@inject ILocalizationService localization
+@{
+    ViewData["Title"] = "  تقرير عقود التشغيل";
+}
+<div class="widget-box operations-box">
+    <div class="widget-header">
+        <span class="widget-title">
+            @localization.GetCommonResource("search_options")
+        </span>
+    </div>
+    <div class="widget-body">
+        <div class="widget-main">
+            <form id="OpmContract" asp-action="ContractReport" method="POST" class="multi-inputs">
+
+                <div class="input-container">
+                    <label asp-for="SearchModel.Code">
+                    </label>
+                    <input name="Code" value="@Model.SearchModel.Code" id="Code">
+                </div>
+
+                <div class="input-container">
+                    <label asp-for="SearchModel.BranchId">
+                    </label>
+                    <select name="BranchId" value="@Model.SearchModel.BranchId" asp-items="@ddlHelper.GetSelectList("DDLBranches")">
+                    </select>
+                </div>
+
+                <div class="input-container">
+                    <label>
+                        @localization.GetCommonResource("FromDate")
+                    </label>
+                    <input name="FromDate" value="@Model.SearchModel.FromDate" class="popupDatepicker">
+                </div>
+                <div class="input-container">
+                    <label>
+                        @localization.GetCommonResource("ToDate")
+                    </label>
+                    <input name="ToDate" value="@Model.SearchModel.ToDate" class="popupDatepicker">
+                </div>
+
+                <div class="input-container span">
+                    <label asp-for="SearchModel.Empid">
+                    </label>
+                    <div class="two-inputs">
+                        <input name="EmpCode" id="emp-popup-id" value="@Model.SearchModel.EmpCode" placeholder="@localization.GetHrResource("EmpNo")" />
+                        <input name="EmpName" id="emp-popup-name" readonly="readonly" value="@Model.SearchModel.EmpName" placeholder="@localization.GetHrResource("EmpName")" />
+                    </div>
+                </div>
+
+                <div class="input-container span">
+                    <label asp-for="SearchModel.CustomerId">
+                    </label>
+                    <div class="two-inputs">
+                        <input type="text" name="CustomerCode" id="Customer-popup-id" value="@Model.SearchModel.CustomerCode" placeholder="@localization.GetSALResource("CustomerNo")">
+                        <input type="text" name="CustomerName" id="Customer-popup-name" value="@Model.SearchModel.CustomerName" placeholder="@localization.GetSALResource("CustomerName")">
+                        <input id="Customer-selected-type" value="2" hidden />
+                    </div>
+                </div>
+
+                <div class="buttons-container">
+                    <div class="buttons">
+                        <button type="submit" asp-action="ContractReport" class="btn purple">
+                            @localization.GetCommonResource("search")
+                        </button>
+                        <div class="d-flex align-items-center gap-2">
+                            <span>
+                                @localization.GetCommonResource("search_results")
+                            </span>
+                            <span class="num">@Model.ListModel.Count()</span>
+                        </div>
+                    </div>
+                </div>
+
+
+            </form>
+        </div>
+    </div>
+</div>
+<div class="widget-box operations-box">
+    <div class="widget-header">
+        <span class="widget-title">
+            @localization.GetCommonResource("search_results")
+        </span>
+
+        <div class="buttons">
+            <a href="#" onclick="Print(event)" class="btn purple">
+                <i class="icon-print"></i>
+                @localization.GetCommonResource("print")
+            </a>
+            <button onclick="submitForm('OpmContract' , '/OPM/OPMContract/ContractExportExcel')" class="btn purple">
+                <i class="fa-solid fa-upload"></i>
+                @localization.GetCommonResource("export")
+            </button>
+        </div>
+    </div>
+    <div class="widget-body">
+        <div class="widget-main">
+            <table id="custom-table" class="table table-striped table-bordered table-hover" style="width:99%;border-collapse:collapse;">
+                <thead>
+                    <tr class="thead">
+                        <th scope="col">@Html.DisplayNameFor(model => model.SearchModel.Code) </th>
+                        <th scope="col">@Html.DisplayNameFor(model => model.SearchModel.ContractDate) </th>
+                        <th scope="col">@Html.DisplayNameFor(model => model.SearchModel.Name) </th>
+                        <th scope="col">@Html.DisplayNameFor(model => model.SearchModel.QuotationCode) </th>
+                        <th scope="col">@Html.DisplayNameFor(model => model.SearchModel.CustomerName) </th>
+
+                        <th scope="col">@Html.DisplayNameFor(model => model.SearchModel.BraName) </th>
+                        <th scope="col">@Html.DisplayNameFor(model => model.SearchModel.ContractAmount  ) </th>
+
+                        <th scope="col">@Html.DisplayNameFor(model => model.SearchModel.StartDate ) </th>
+                        <th scope="col">@Html.DisplayNameFor(model => model.SearchModel.EndDate  ) </th>
+
+                    </tr>
+                </thead>
+                @if (Model is not null && Model.ListModel.Any())
+                {
+                    <tbody>
+                        @foreach (var item in Model.ListModel)
+                        {
+                            <tr>
+                                <td>  @item.Code </td>
+                                <td>  @item.ContractDate  </td>
+                                <td>  @item.Name </td>
+                                <td>  @item.QuotationCode </td>
+                                <td>  @item.CustomerName </td>
+
+                                <td>  @item.BraName  </td>
+                                <td>  @item.ContractAmount  </td>
+
+                                <td>  @item.StartDate </td>
+                                <td>  @item.EndDate  </td>
+
+                            </tr>
+                        }
+                    </tbody>
+                }
+            </table>
+        </div>
+    </div>
+</div>
+@await Html.PartialAsync("PopUps/Employees/_EmployeesPopUp", new List<HrEmployeeDto>())
+@await Html.PartialAsync("PopUps/Customer/_CustomerPopUp", new List<SysCustomerDto>())
+
+
+<script>
+    function Print(event) {
+
+        event.preventDefault(); // Prevent the default action of the link
+
+        var form = document.getElementById("OpmContract"); // Get the form element
+        var formData = new FormData(form); // Create a FormData object with the form data
+
+        var url = "/OPM/OPMContract/PrintReportData?" + new URLSearchParams(formData).toString();
+        // Construct the new URL with the form data using URLSearchParams
+
+         window.open(url, "_blank"); // Navigate to the new URL
+    }
+</script>

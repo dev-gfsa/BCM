@@ -1,0 +1,81 @@
+﻿@using Logix.Application.DTOs.ACC;
+@using Logix.Infrastructure.Localization;
+@model AccGroupEditDto
+@inject ILocalizationService localization
+@{
+  
+    ViewData["Title"] = @localization.GetCoreResource("EditMainItems");
+
+}
+<div class="widget-box operations-box">
+    <div class="widget-header" id="headingOne">
+        <h4>
+            @localization.GetCoreResource("EditMainItems")
+        </h4>
+        <span class="widget-title">
+        </span>
+    </div>
+    <div class="widget-body">
+        <div class="widget-main">
+            <div>
+        
+            <form asp-action="edit" method="post" enctype="multipart/form-data" class="multi-inputs five-inputs">
+                <input type="hidden" asp-for="AccGroupId" />
+                    <div class="input-container">
+                        <div class="d-flex gap-1 w-100">
+                            <label asp-for="AccGroupCode">
+                            </label>
+
+                            <span asp-validation-for="AccGroupCode" class="text-danger">  </span>
+                        </div>
+                        <input asp-for="AccGroupCode" id="AccGroupCode">
+                    </div>
+                    <div class="input-container">
+                        <div class="d-flex gap-1 w-100">
+                            <label asp-for="AccGroupName">
+
+
+                            </label>
+                            <span asp-validation-for="AccGroupName" class="text-danger">  </span>
+
+                        </div>
+                        <input asp-for="AccGroupName" id="AccGroupName">
+                    </div>
+
+                    <div class="input-container">
+                        <div class="d-flex gap-1 w-100">
+                            <label asp-for="AccGroupName2">
+
+                            </label>
+                            <span asp-validation-for="AccGroupName2" class="text-danger">  </span>
+
+                        </div>
+                        <input asp-for="AccGroupName2" id="AccGroupName2">
+                    </div>
+                    <div class="input-container">
+                        <div class="d-flex gap-1 w-100">
+                            <label asp-for="NatureAccount">
+
+
+                            </label>
+                            <span asp-validation-for="NatureAccount" class="text-danger">  </span>
+
+                        </div>
+                        <select asp-for="NatureAccount">
+
+                            <option value="1">Credit</option>
+                            <option value="-1">Debit</option>
+                        </select>
+                    </div>
+                <div class="buttons-container">
+                    <div class="buttons">
+                        <button type="submit" class="btn purple">@localization.GetCommonResource("save")</button>
+                    </div>
+                </div>
+                       <div class="text-danger" asp-validation-summary="All"></div>
+            </form>
+     
+        </div>
+    </div>
+</div>
+</div>

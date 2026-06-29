@@ -1,0 +1,194 @@
+﻿@using Logix.Application.DTOs.WA
+@using Logix.Infrastructure.Localization
+@using Logix.MVC.ViewModels
+
+@*@model List<WaWhatsappSettingDto>*@
+@model SearchVM<WaTemplateMessageValueDto, WaTemplateMessageValueDto>
+
+@inject IPermissionHelper permission
+@inject ILocalizationService localization
+@{
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;   
+    ViewData["Title"] = "قوالب رسائل الواتس اب";
+}
+<div class="widget-box operations-box">
+    <div class="widget-header">
+        <span class="widget-title">
+            @localization.GetMainResource("search-options")
+        </span>
+        <div class="buttons">
+            <a asp-action="Add" class="btn purple">
+                @localization.GetMainResource("NewRecord")
+            </a>
+        </div>
+    </div>
+    <div class="widget-body">
+        <div class="widget-main">
+            <form id="myForm" asp-action="Index" method="get" class="multi-inputs">
+              
+
+                <div class="input-container">
+                    <label>
+                        @localization.GetMainResource("Facility")
+                    </label>
+                    <select name="FacilityId" value="@Model.SearchModel.FacilityId" asp-items="@ddlHelper.GetSelectList("facilityList")"></select>
+                </div>
+
+                <div class="input-container">
+                    <label>
+                        النظام
+                      @*  @localization.GetMainResource("Facility")*@
+                    </label>
+                    <select class="form-select with-search" name="SystemId" asp-items="@ddlHelper.GetSelectList("systemList")"> </select>
+                </div>
+
+             
+                 <div class="input-container">
+                    <label>
+                        الشاشة
+                       @* @localization.GetMainResource("Facility")*@
+                    </label>
+                    <select class="form-select with-search" name="ScreenId" asp-items="@ddlHelper.GetSelectList("screenList")"> </select>
+                </div>
+
+
+
+
+                <div class="buttons-container">
+                    <div class="buttons">
+                        <button type="submit" class="btn purple" asp-action="Index">
+                            @localization.GetCommonResource("search")
+                        </button>
+                 
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<div class="widget-box operations-box">
+    <div class="widget-header">
+        <span class="widget-title">
+            @localization.GetCommonResource("search_results")
+            <span class="num">(@Model.ListModel.Count())</span>
+        </span>
+    </div>
+
+    <div class="widget-body">
+        <div class="widget-main">
+             @if (Model is not null && Model.ListModel.Any())
+                {
+                    <table id="myTable" class="display table table-striped table-bordered table-hover" style="width:99%;border-collapse:collapse;">
+                        <thead>
+                            <tr class="thead">
+                                <th scope="col">Id </th>
+                                <th scope="col">الاسم </th>
+                                <th scope="col">نص الرسالة</th>
+                                <th scope="col">الشركة</th>
+                                <th scope="col">النظام</th>
+                                <th scope="col">الشاشة</th>
+                                <th scope="col">لدية مرفق</th>
+     
+                                <th scope="col">الحالة</th>
+                    
+
+                                <th scope="col">العمليات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                           @foreach (var item in Model.ListModel)
+                            {
+                                <tr>
+                                    <td>  @item.Id </td>
+                                    <td>  @item.Name </td>
+                                    <td>  @item.Message</td>
+                                    <td>  @item.FacilityId </td>
+                                    <td>  @item.SystemId </td>
+                                    <td>  @item.ScreenId </td>
+                              
+                                    <td>  @item.HasDocument </td>
+                                    <td>  @item.IsActive </td>
+                                 @*   <td>  @item.LocationName </td>*@
+
+                                 
+                                <td>
+                                    <a class="btn dropdown-toggle color-purple light-purple" href="#" role="button"
+                               id="dropdownoprations" data-bs-toggle="dropdown" aria-expanded="false">
+                                        <i class="fa-duotone fa-gear"></i>
+                                    </a>
+                                    <ul class="dropdown-menu dropdown-menu-end operations"
+                                aria-labelledby="dropdownoprations">
+                                        <a asp-action="Edit" asp-route-Id="@item.Id" class="btn color-purple light-purple" title="@localization.GetCommonResource("edit")">
+                                            <i class="fa-solid fa-pen-to-square"></i>
+                                        </a>
+
+                                        <a onclick="confirmDelete(event, '/WA/WaTemplateMessageValue/Delete/@item.Id')" class="btn btn-mini btn-danger"  title="@localization.GetCommonResource("delete")">
+                                            <i class="icon-trash bigger-120"></i>
+                                        </a>
+
+
+                                    </ul>
+                                </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+
+                }
+
+         
+              
+     
+        </div>
+    </div>
+</div>
+
+
+
+<!-- Modal -->
+@section scripts {
+<script>
+    function confirmDelete(event, url) {
+  event.preventDefault(); // prevent the link from navigating to its href
+  console.log("===== event:", event.target)
+  if (confirm("Are you sure you want to delete this item?")) {
+    // if the user clicks "OK" in the confirmation dialog, navigate to the delete page
+   // console.log("------====>");
+
+    window.location.href = url;
+   // window.location.href = event.target.href;
+  }
+}
+        $(document).ready(function() {
+
+             $('#confirm-delete').on('click', '#confirm', function(e) {
+    e.preventDefault();
+    window.location.href = $(this).attr('href');
+  });
+
+
+        var tableId = '#myTable';
+        var tableConfig = {};
+        tableConfig.paging = true;
+        tableConfig.lengthChange = false;
+        tableConfig.searching = false;
+        tableConfig.lengthMenu= [[5, 10, 25, 50, 100, -1], [5, 10, 25, 50, 100, "All"]];
+        tableConfig.pageLength= 10;
+        tableConfig.pagingType= "full_numbers";
+        $(tableId).DataTable(tableConfig);
+        });
+
+
+       function submitForm(action, controller) {
+        var form = document.getElementById("myForm");
+        //form.url= '/'+ controller+ '/' + action;
+        form.action = '/'+ controller+ '/' + action;
+        //form.controller = controller;
+        form.submit();
+    }
+</script>
+
+}
+
+
+

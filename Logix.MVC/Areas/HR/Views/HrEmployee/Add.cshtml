@@ -1,0 +1,661 @@
+﻿@using Logix.Application.DTOs.Main;
+@using Logix.MVC.ViewModels;
+@using Logix.Application.DTOs.HR;
+@model HrEmployeeDto
+@inject IPermissionHelper permission
+
+@inject ILocalizationService localization
+@{
+    var errorHelper = ViewData["ERRORS"] as ErrorsHelper;
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+    ViewData["Title"] = @localization.GetHrResource("AddNewEmpData");
+
+} 
+    <script type="text/javascript">AddNewEmpData
+            function Clac_Total() {
+                var Total, Net, salary, Housing_allowance, Transport_allowance, Mobile_allowance, Badalat_allowance, GOSI_Deduction;
+                salary = document.getElementById('ContentPlaceHolder1_TxtSalary').value;
+                Housing_allowance = document.getElementById('ContentPlaceHolder1_TxtHousing_allowance').value;
+                Transport_allowance = document.getElementById('ContentPlaceHolder1_txtTransport_allowance').value;
+                Mobile_allowance = document.getElementById('ContentPlaceHolder1_TxtMobile_allowance').value;
+                Badalat_allowance = document.getElementById('ContentPlaceHolder1_TxtBadalat_allowance').value;
+                GOSI_Deduction = document.getElementById('ContentPlaceHolder1_TxtGOSI_Deduction').value;
+                if (salary == '') {
+                    salary = 0;
+                }
+
+                if (Housing_allowance == '') {
+                    Housing_allowance = 0;
+                }
+                if (Transport_allowance == '') {
+                    Transport_allowance = 0;
+                }
+
+                if (Mobile_allowance == '') {
+                    Mobile_allowance = 0;
+                }
+
+                if (Badalat_allowance == '') {
+                    Badalat_allowance = 0;
+                }
+
+                if (GOSI_Deduction == '') {
+                    GOSI_Deduction = 0;
+                }
+
+                Total = parseFloat(salary) + parseFloat(Housing_allowance) + parseFloat(Transport_allowance) + parseFloat(Mobile_allowance) + parseFloat(Badalat_allowance);
+                Net = parseFloat(salary) + parseFloat(Housing_allowance) + parseFloat(Transport_allowance) + parseFloat(Mobile_allowance) + parseFloat(Badalat_allowance) - parseFloat(GOSI_Deduction);
+
+                document.getElementById('ContentPlaceHolder1_TxtTotalsalary').value = Total;
+                document.getElementById('ContentPlaceHolder1_TxtNetSalary').value = Net;
+            }
+            function Clac_Gosi() {
+                var Nationality = document.getElementById("ContentPlaceHolder1_DrpNationality");
+                var NationalityID = Nationality.options[Nationality.selectedIndex].value;
+                var salary, Housing_allowance, GOSI_Deduction;
+                salary = document.getElementById('ContentPlaceHolder1_TxtSalary').value;
+                Housing_allowance = document.getElementById('ContentPlaceHolder1_TxtHousing_allowance').value;
+                if (salary == '') {
+                    salary = 0;
+                }
+                if (Housing_allowance == '') {
+                    Housing_allowance = 0;
+                }
+                if (NationalityID == 1) {
+                    GOSI_Deduction = (parseFloat(salary) + parseFloat(Housing_allowance)) * (0.0975)
+
+                }
+                else {
+                    GOSI_Deduction = 0;
+                }
+                document.getElementById('ContentPlaceHolder1_TxtGOSI_Deduction').value = GOSI_Deduction;
+            }
+            function openHelperCostCenter() {
+                var win = window.open("?Code=ContentPlaceHolder1_TxtCostCenterCode&Name=ContentPlaceHolder1_TxtCostCenterName", null, "toolbar=no,location=no,titlebar=no,status=no,menubar=no,scrollbars=no,resizable=no,width=520,height=580,scrollbars=no");
+                win.focus();
+            } function ListOfEmployee() {
+                var win = window.open("?Code=ContentPlaceHolder1_TxtCostCenterCode&Name=ContentPlaceHolder1_TxtCostCenterName", null, "toolbar=no,location=no,titlebar=no,status=no,menubar=no,scrollbars=no,resizable=no,width=520,height=580,scrollbars=no");
+                win.focus();
+            }
+        </script>
+ <div class="widget-box operations-box">
+            <div class="widget-header">
+                <span class="widget-title">
+                    @localization.GetHrResource("AddNewEmpData")
+                   
+                   
+                </span>
+            </div>
+            <div class="widget-body">
+                  @if (TempData.ContainsKey("error"))
+        {
+            <div class="alert alert-danger">
+                @TempData["error"]
+            </div>
+        }
+        @if (TempData.ContainsKey("msg"))
+        {
+            <div class="alert alert-success">
+                @TempData["msg"]
+            </div>
+        }
+                <div class="widget-main">
+                    <label></label>
+                      
+        <form asp-action="Add"  method="post" enctype="multipart/form-data" class="multi-inputs ">
+                             
+             <div class="input-container">
+                            <div class="check-container">
+                                <label>
+                                    @localization.GetHrResource("NumbringType")
+                                   
+                                </label>
+                                <input  type="checkbox"  />
+                                <label>  @localization.GetHrResource("Automatic")</label>
+                               
+                            </div>
+                        </div>
+                        <div class="input-container">
+                            <label asp-for="EmpId" >
+                             @localization.GetHrResource("EmpID")          
+                              
+                            </label>
+                           <input asp-for="EmpId" name="EmpId" />    
+                       </div>
+
+
+                       <div class="input-container">
+                            <label asp-for="EmpName" >
+                             @localization.GetHrResource("EmpArName")          
+                             @if (errorHelper.HasError("EmpName"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                               
+                            </label>
+                           <input asp-for="EmpName" name="EmpName" />    
+                       </div>
+                        <div class="input-container">
+                            <label asp-for="EmpName2" >
+                             @localization.GetHrResource("EmpEnName")          
+                              
+                            </label>
+                           <input asp-for="EmpName2" name="EmpName2" />    
+                       </div>
+
+                       <div class="input-container">
+                            <label asp-for="FacilityId" >
+                             @localization.GetHrResource("FacilityCompany")          
+                               @if (errorHelper.HasError("FacilityId"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                            </label>
+                           <select asp-for="FacilityId" name="FacilityId" >    </select>
+                       </div>
+
+                         <div class="input-container">
+                            <label asp-for="BranchId" >
+                             @localization.GetCommonResource("branch")          
+                               @if (errorHelper.HasError("BranchId"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                            </label>
+                           <select asp-for="BranchId" name="BranchId" >    </select>
+                       </div>
+
+                        <div class="input-container">
+                            <label asp-for="JobCatagoriesId" >
+                             @localization.GetHrResource("JobName")          
+                               @if (errorHelper.HasError("JobCatagoriesId"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                            </label>
+                           <select asp-for="JobCatagoriesId" name="JobCatagoriesId" >    </select>
+                       </div>
+                       <div class="input-container">
+                            <label asp-for="JobCatagoriesId" >
+                             @localization.GetHrResource("JobCode")          
+                              
+                            </label>
+                           <select asp-for="JobId" name="JobId" >  </select>
+                       </div>
+
+                          <div class="input-container">
+                            <label asp-for="JobCatagoriesId" >
+                             @localization.GetHrResource("JobType")          
+                              
+                            </label>
+                            <div class=" radio dl-horizontal">
+                            <lable>  <input type="radio" value="1" /> 
+                                @localization.GetHrResource("Manager")          
+                              </lable>
+                           
+                            <lable> <input type="radio" value="2" />
+                                @localization.GetHrResource("Emp")          
+                              </lable>
+                            
+                           </div>
+                       </div>
+
+                        <div class="input-container">
+                            <label asp-for="IdNo" >
+                             @localization.GetHrResource("PersonID")          
+                               @if (errorHelper.HasError("IdNo"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                            </label>
+                           <input asp-for="IdNo" name="IdNo" />    
+                       </div>
+
+                      
+                        <div class="input-container">
+                            <label asp-for="NationalityId" >
+                             @localization.GetHrResource("Nationality")          
+                               @if (errorHelper.HasError("NationalityId"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                            </label>
+                           <select asp-for="NationalityId" name="NationalityId" >  </select> 
+                       </div>
+                        <div class="input-container">
+                            <label asp-for="Gender" >
+                             @localization.GetHrResource("Gender")          
+                               @if (errorHelper.HasError("Gender"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                            </label>
+                           <select asp-for="Gender" name="Gender" >  </select> 
+                       </div>
+
+                       <div class="input-container">
+                            <label asp-for="MaritalStatus" >
+                             @localization.GetHrResource("MaritalStatus")          
+                             @if (errorHelper.HasError("MaritalStatus"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                            </label>
+                           <select asp-for="MaritalStatus" name="MaritalStatus" >  </select> 
+                       </div>
+
+                        <div class="input-container">
+                            <label asp-for="ReligionId" >
+                             @localization.GetHrResource("Religion")          
+                            
+                            </label>
+                           <select asp-for="ReligionId" name="ReligionId" >  </select> 
+                       </div>
+
+                         <div class="input-container">
+                            <label asp-for="Mobile" >
+                             @localization.GetCommonResource("Mobile")          
+                             @if (errorHelper.HasError("Mobile"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                            </label>
+                           <input asp-for="Mobile" name="Mobile" /> 
+                       </div>
+                        <div class="input-container">
+                            <label asp-for="Doappointment" >
+                             @localization.GetHrResource("HiringDate")          
+                             @if (errorHelper.HasError("Doappointment"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                            </label>
+                           <input asp-for="Doappointment" name="Doappointment"  class="popupDatepicker" /> 
+                       </div>
+
+                        <div class="input-container">
+                            <label asp-for="DeptId" >
+                             @localization.GetHrResource("DeptSec")          
+                             @if (errorHelper.HasError("DeptId"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                            </label>
+                           <select asp-for="DeptId" name="DeptId"  > </select>
+                       </div>
+                        <div class="input-container">
+                            <label asp-for="Location" >
+                             @localization.GetHrResource("LocationProject")          
+                             @if (errorHelper.HasError("Location"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                            </label>
+                           <select asp-for="Location" name="Location"   > </select>
+                       </div>
+
+                          <div class="input-container">
+                            <label asp-for="ManagerId" >
+                             @localization.GetHrResource("DirectManagerNo")          
+                            
+                            </label>
+                           <input asp-for="ManagerId" name="ManagerId"   ondblclick="ListOfEmployee()" /> 
+                       </div>
+                        <div class="input-container">
+                            <label asp-for="ManagerId" >
+                             @localization.GetHrResource("DirectManagerName")          
+                            
+                            </label>
+                           <input asp-for="ManagerId" name="ManagerId"    /> 
+                       </div>
+
+                       <div class="input-container">
+                            <label asp-for="ManagerId" >
+                             @localization.GetHrResource("Email")          
+                            
+                            </label>
+                           <input asp-for="ManagerId" name="ManagerId"   /> 
+                       </div>
+                        <div class="input-container">
+                            <label asp-for="ProgramId" >
+                             @localization.GetHrResource("Program")          
+                            
+                            </label>
+                           <select asp-for="ProgramId" name="ProgramId"   > </select>
+                       </div>
+
+                      <h3 class="span4">
+                            @localization.GetHrResource("ContractInfo")     
+                         
+                        </h3>
+                      
+                         <div class="input-container">
+                            <label asp-for="ContractTypeId" >
+                             @localization.GetHrResource("ContractType")          
+                             @if (errorHelper.HasError("ContractTypeId"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                            </label>
+                           <select asp-for="ContractTypeId" name="ContractTypeId"   > </select>
+                       </div>
+                         <div class="input-container">
+                            <label >
+                             @localization.GetHrResource("Shift")          
+                            </label>
+                           <select></select>
+                       </div>
+
+                           <div class="input-container">
+                            <label asp-for="VacationDaysYear" >
+                             @localization.GetHrResource("AnnualLeave")          
+                             @if (errorHelper.HasError("VacationDaysYear"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                            </label>
+                              <div class="two-inputs">
+                                  <input asp-for="VacationDaysYear" name="VacationDaysYear"  placeholder=" @localization.GetHrResource("Normal") "  /> 
+                                  <input asp-for="VacationDaysYear" name="VacationDaysYear"  placeholder=" @localization.GetHrResource("Emergency") "  /> 
+                                
+                            
+                            </div>
+                     
+                       </div> 
+                       
+                       <div class="input-container">
+                            <label asp-for="VacationDaysYear" >
+                             @localization.GetHrResource("DailyWorkHours")          
+                             @if (errorHelper.HasError("DailyWorkingHours"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                            </label>
+                              
+                                  <input asp-for="VacationDaysYear" name="DailyWorkingHours" /> 
+                            
+                       </div> 
+                       <div class="input-container">
+                            <label asp-for="ContractData" >
+                             @localization.GetHrResource("ContractDate")          
+                             @if (errorHelper.HasError("ContractData"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                            </label>
+                              
+                                  <input asp-for="ContractData" name="ContractData"  class="popupDatepicker" /> 
+                            
+                       </div>
+                        <div class="input-container">
+                            <label asp-for="ContractExpiryDate" >
+                             @localization.GetHrResource("ContractExpiryDate")          
+                             @if (errorHelper.HasError("ContractExpiryDate"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                            </label>
+                              
+                                  <input asp-for="ContractExpiryDate" name="ContractExpiryDate"  class="popupDatepicker" /> 
+                            
+                       </div>
+
+                        <div class="input-container">
+                            <label asp-for="TrialExpiryDate" >
+                             @localization.GetHrResource("Probation")          
+                            
+                            </label>
+                              <div class="two-inputs">
+                                  <select asp-for="TrialExpiryDate" name="TrialExpiryDate" >
+                                      <option>   @localization.GetCommonResource("TSelect")       </option>
+                                      <option>   @localization.GetHrResource("ProbationMonth")       </option>
+                                      <option>   @localization.GetHrResource("ProbationWeek")       </option>
+                                      <option>   @localization.GetHrResource("ProbationDay")       </option>
+                                  </select>
+                                  <input asp-for="TrialExpiryDate" name="TrialExpiryDate"    /> 
+                                
+                            
+                            </div>
+                     
+                       </div> 
+
+                        <div class="input-container">
+                            <label asp-for="SalaryGroupId" >
+                             @localization.GetHrResource("SalaryGroup")          
+                             @if (errorHelper.HasError("SalaryGroupId"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                            </label>
+                           <select asp-for="SalaryGroupId" name="SalaryGroupId"   > </select>
+                       </div>
+                         <div class="input-container">
+                            <label asp-for="AttendanceType" >
+                             @localization.GetHrResource("AttendanceType")          
+                            
+                            </label>
+                           <select asp-for="AttendanceType" name="AttendanceType"   > </select>
+                       </div>
+
+                         <div class="input-container">
+                            <label >
+                             @localization.GetHrResource("CostCenter")          
+                            
+                            </label>
+                              <div class="two-inputs">
+                                  <input   ondblclick="openHelperCostCenter()" /> 
+                                  <input /> 
+                                
+                            
+                            </div>
+                     
+                       </div> 
+
+                        <h3 class="span4">
+                             @localization.GetHrResource("SalaryInfo")          
+                           
+                        </h3>
+                         <div class="input-container">
+                            <div class="check-container">
+                                <label asp-for="ApplySalaryLadder">
+                                      @localization.GetHrResource("CareerLadder")          
+                          
+                                </label>
+                                <input type="checkbox"   />
+                            </div>
+                        </div>
+
+                           <div class="input-container">
+                            <label asp-for="LevelId" >
+                             @localization.GetHrResource("Level")          
+                            
+                            </label>
+                           <select asp-for="LevelId" name="LevelId"   > </select>
+                       </div>
+
+                           <div class="input-container">
+                            <label asp-for="DegreeId" >
+                             @localization.GetHrResource("Degree")          
+                            
+                            </label>
+                           <select asp-for="DegreeId" name="DegreeId"   > </select>
+                       </div>
+
+                        <div class="input-container">
+                            <label asp-for="Salary" >
+                             @localization.GetHrResource("BasicSalary")          
+                             @if (errorHelper.HasError("Salary"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                            </label>
+                           <input asp-for="Salary" name="Salary"   onchange="Clac_Gosi();Clac_Total();"  /> 
+                       </div>
+
+                       <div class="input-container">
+                            <label asp-for="GosiHouseAllowance" >
+                             @localization.GetHrResource("HousingAllownce")          
+                             @if (errorHelper.HasError("GosiHouseAllowance"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                            </label>
+                           <input asp-for="GosiHouseAllowance" name="GosiHouseAllowance"   onchange="Clac_Gosi();Clac_Total();"  /> 
+                       </div>
+
+                        <div class="input-container">
+                            <label  >
+                             @localization.GetHrResource("TransportAllowance")          
+                           
+                            </label>
+                           <input   onchange="Clac_Total();"  /> 
+                       </div>
+
+                        <div class="input-container">
+                            <label  >
+                             @localization.GetHrResource("MobileAllowance")          
+                            
+                            </label>
+                           <input  onchange="Clac_Total();"  /> 
+                       </div>
+
+                        <div class="input-container">
+                            <label asp-for="GosiOtherAllowances" >
+                             @localization.GetHrResource("OtherAllownce")          
+                             
+                            </label>
+                           <input asp-for="GosiOtherAllowances" name="GosiOtherAllowances"   onchange="Clac_Total();"  /> 
+                       </div>
+
+                        <div class="input-container">
+                            <label  >
+                             @localization.GetHrResource("GOSI")          
+                            
+                            </label>
+                           <input  onchange="Clac_Total();"  /> 
+                       </div>
+
+                         <div class="input-container">
+                            <label  >
+                             @localization.GetHrResource("TotalSalary")          
+                            
+                            </label>
+                           <input  onchange="Clac_Gosi();Clac_Total();"  /> 
+                       </div>
+
+                        <div class="input-container">
+                            <label  >
+                             @localization.GetHrResource("NetSalary")          
+                           
+                            </label>
+                           <input    onchange="Clac_Gosi();Clac_Total();"  /> 
+                       </div>
+
+                       
+                        <div class="input-container">
+                            <label asp-for="PaymentTypeId" >
+                             @localization.GetHrResource("PaymentType")          
+                           
+                            </label>
+                           <select asp-for="PaymentTypeId" name="PaymentTypeId"   > </select>
+                       </div>
+
+                           <div class="input-container">
+                            <label asp-for="WagesProtection" >
+                             @localization.GetHrResource("WagesProtection")          
+                           
+                            </label>
+                           <select asp-for="WagesProtection" name="WagesProtection"   > </select>
+                       </div>
+
+                          <div class="input-container">
+                            <label asp-for="BankId" >
+                             @localization.GetHrResource("Bank")          
+                           
+                            </label>
+                           <select asp-for="BankId" name="BankId"   > </select>
+                       </div>
+
+                         <div class="input-container">
+                            <label asp-for="Iban" >
+                             @localization.GetHrResource("IBAN")          
+                            @if (errorHelper.HasError("Iban"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                            </label>
+                           <input asp-for="Iban" name="Iban"   /> 
+                       </div>
+                        <div class="input-container">
+                            <label asp-for="PassportNo" >
+                             @localization.GetHrResource("PassportID")          
+                          
+                            </label>
+                           <input asp-for="PassportNo" name="PassportNo"   /> 
+                       </div>
+
+                       <div class="input-container">
+                            <label asp-for="PassIssuerDate" >
+                             @localization.GetHrResource("PassportIssuedDate")          
+                          
+                            </label>
+                           <input asp-for="PassIssuerDate" name="PassIssuerDate" class="popupDatepicker"   /> 
+                       </div>
+                       <div>
+                            <label asp-for="PassExpireDate" >
+                             @localization.GetHrResource("PassportExpiryDate")          
+                          
+                            </label>
+                           <input asp-for="PassExpireDate" name="PassExpireDate" class="popupDatepicker"   /> 
+                       </div>
+                           <div>
+                            <label asp-for="BirthDate" >
+                             @localization.GetHrResource("BirthDate")          
+                          
+                            </label>
+                           <input asp-for="BirthDate" name="BirthDate" class="popupDatepicker"   /> 
+                       </div>
+
+
+                        <h3 class="span4">
+                               @localization.GetHrResource("LoginInfo")    
+                         
+                        </h3>
+                         <div class="input-container">
+                            <div class="check-container">
+                                <label>
+                                       @localization.GetHrResource("CreateEmpUser")    
+                         
+                                  
+                                </label>
+                                <input  type="checkbox"/> 
+                              
+                            </div>
+                        </div>
+
+                          <div class="input-container">
+                            <label  >
+                             @localization.GetHrResource("PermissonsGroup")          
+                           
+                            </label>
+                           <select    > </select>
+                       </div>
+
+                        <label class="text-warning">
+                            <i class="icon-warning-sign"></i>
+                             @localization.GetHrResource("EmpIDIsUsername")          
+                       
+                        </label>
+
+                        <div class="buttons-container">
+                <div class="buttons">
+                    <button type="submit" class="btn purple">  @localization.GetCommonResource("add")</button>
+                    <button type="submit" class="btn purple-outline">  @localization.GetCommonResource("cancel")</button>
+                </div>
+            </div>
+            <div class="text-danger" asp-validation-summary="All"></div>
+
+                    </form>
+                </div>
+            </div>
+        </div>

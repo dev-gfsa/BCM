@@ -1,0 +1,211 @@
+﻿@model SysScreenGrouopPermissionWM
+@inject ILocalizationService localization
+@inject ISessionHelper session
+@{
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+    var errorHelper = ViewData["ERRORS"] as ErrorsHelper;
+}
+@{
+    ViewData["Title"] = @localization.GetMainResource("EditGroup");
+}
+<div class="widget-box operations-box">
+    <div class="widget-header">
+        <span class="widget-title">
+            بيانات المجموعة
+        </span>
+    </div>
+    <div class="widget-body">
+        <div class="widget-main">
+            <form asp-action="EditBasicData" method="post" class="multi-inputs">
+                <input id="groupId" asp-for="SysGroupDto.GroupId" hidden />
+                <div class="input-container">
+                    <div class="d-flex gap-1 w-100">
+                        <label>
+                            @localization.GetMainResource("GroupName")
+                        </label>
+                        <span asp-validation-for="SysGroupDto.GroupName" class="text-danger"></span>
+                    </div>
+                    <input asp-for="SysGroupDto.GroupName" type="text" ID="Txtgroupname">
+                </div>
+                <div class="input-container">
+                    <div class="d-flex gap-1 w-100">
+                        <label>
+                            @localization.GetMainResource("System")
+                        </label>
+                        <span asp-validation-for="SysGroupDto.SystemId" class="text-danger"></span>
+                    </div>
+                    <select asp-for="SysGroupDto.SystemId" asp-items="@ddlHelper.GetSelectList("ddSystemsList")"></select>
+                </div>
+                <div class="input-container">
+                    <label>
+                        Dashboard Widget
+                    </label>
+
+                    <input type="checkbox">
+                </div>
+
+                <div class="buttons-container">
+                    <div class="buttons">
+                        <button type="submit" class="btn purple" Width="200px">  @localization.GetCommonResource("save")</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="widget-box operations-box">
+    <div class="widget-header">
+        <span class="widget-title">
+            الصلاحيات
+        </span>
+    </div>
+    <div class="widget-body">
+        <div class="widget-main">
+            <nav>
+                <div class="nav nav-tabs" id="nav-tab" role="tablist">
+                    <button class="nav-link active" id="AddPermission-tab" data-bs-toggle="tab"
+                            data-bs-target="#AddPermission" type="button" role="tab" aria-controls="AddPermission"
+                            aria-selected="true">
+                        @localization.GetMainResource("ScreenPermission")
+                    </button>
+                    @if (Model.HasAutomationSys)
+                    {
+                        <button class="nav-link" id="nav-profile-tab" data-bs-toggle="tab"
+                            data-bs-target="#nav-profile" type="button" role="tab" aria-controls="nav-profile"
+                            aria-selected="false">
+                            @localization.GetMainResource("FormPermission")
+                        </button>
+                    }
+                </div>
+            </nav>
+            <div class="tab-content" id="nav-tabContent">
+                <div class="tab-pane fade show active" id="AddPermission" role="tabpanel"
+                     aria-labelledby="AddPermission-tab" tabindex="0">
+                    <div class="operations-box">
+                        <div class="multi-inputs second-form">
+                            <div class="input-container">
+                                <label>
+                                    @localization.GetMainResource("System")
+                                </label>
+                                <select id="SystemId" asp-for="SystemIdDdl" asp-items="@ddlHelper.GetSelectList("ddSystemsList")"></select>
+                            </div>
+                            <div class="input-container">
+                                <label>
+                                    @localization.GetMainResource("Tab")
+                                </label>
+                                <select id="ScreenId" asp-for="ParentScreenIdDdl" asp-items="@ddlHelper.GetSelectList("ddScreensList")" multiple></select>
+                            </div>
+                        </div>
+
+                        <div id="partialDiv">
+                            @await Html.PartialAsync("_ScreensPermissions", Model.SysScreenPermissionDtos)
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="tab-pane fade" id="nav-profile" role="tabpanel" aria-labelledby="nav-profile-tab" tabindex="0">
+                    <div class="operations-box">
+                        <div class="multi-inputs second-form">
+                            <div class="input-container">
+                                <label>
+                                    @localization.GetMainResource("System")
+                                </label>
+                                <select id="SystemId2" asp-for="SystemIdDdl" asp-items="@ddlHelper.GetSelectList("ddSystemsList")"></select>
+                            </div>
+                            <div class="input-container">
+                                <label>
+                                    @localization.GetMainResource("Tab")
+                                </label>
+                                <select id="ScreenId2" asp-items="@ddlHelper.GetSelectList("ddFormsGroupList")" name="teamMembers[]" multiple></select>
+                            </div>
+                        </div>
+
+                        <div id="FormsPartialDiv">
+                            @await Html.PartialAsync("_FormsPermissions", Model.FormsPermissionDtos)
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            @*<button type="submit" class="btn purple d-block my-3" Width="200px">  @localization.GetMainResource("GrantPermissions")</button>
+            *@
+            <div class="text-danger" asp-validation-summary="All"></div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+    $(document).ready(function () {
+
+        $('#SystemId').change(function () {
+            var systemId = $(this).val();
+            $.ajax({
+                url: '/SysGroup/GetScreens',
+                type: 'GET',
+                data: { systemId: systemId },
+                success: function (response) {
+                    $('#ScreenId').empty();
+                    $.each(response.screens, function (index, screen) {
+                        $('#ScreenId').append($('<option></option>').val(screen.value).text(screen.text));
+                    });
+                }
+            });
+        });
+
+        $('#ScreenId').change(function () {
+            //get screenPermission when screens ddl change
+            var screensId = $(this).val();
+            var groupId = $('#groupId').val();
+            var systemId = $('#SystemId').val();
+
+            $.ajax({
+                url: '/SysGroup/RefillTable',
+                type: 'POST',
+                data: { screensId: screensId, groupId: groupId, systemId: systemId },
+                traditional: true,
+                success: function (response) {
+                    $('#partialDiv').html(response);
+                }
+            });
+        });
+
+        //للصلاحيات على النماذج
+        $('#SystemId2').change(function () {
+            var systemId = $(this).val();
+            $.ajax({
+                url: '/SysGroup/GetFormsGroup',
+                type: 'GET',
+                data: { systemId: systemId },
+                success: function (response) {
+                    $('#ScreenId2').empty();
+                    $.each(response.groups, function (index, group) {
+                        $('#ScreenId2').append($('<option></option>').val(group.value).text(group.text));
+                    });
+                }
+            });
+        });
+
+        $('#ScreenId2').change(function () {
+            //get Forms when forms Group ddl change
+            var groupsId = $(this).val();
+            var groupId = $('#groupId').val();
+            var systemId = $('#SystemId2').val();
+
+            $.ajax({
+                url: '/SysGroup/RefillTableWithForms',
+                type: 'POST',
+                data: { groupsId: groupsId, groupId: groupId, systemId: systemId },
+                traditional: true,
+                success: function (response) {
+                    $('#FormsPartialDiv').html(response);
+                }
+            });
+        });
+    });
+</script>
+}
+

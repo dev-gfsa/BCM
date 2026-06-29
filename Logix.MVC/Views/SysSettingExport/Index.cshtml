@@ -1,0 +1,169 @@
+﻿@inject IDDListHelper listHelper
+@inject ILocalizationService localization
+@inject ISessionHelper session
+@model SysSettingExport
+@{
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+}
+@{
+     var errorHelper = ViewData["ERRORS"] as ErrorsHelper;
+    ViewData["Title"] = @localization.GetMainResource("إعدادات تصدير البيانات");
+}
+
+
+ 
+        <div class="widget-box operations-box">
+            <div class="widget-header">
+                <span class="widget-title">
+                    @localization.GetMainResource("إعدادات تصدير البيانات")
+                  </span>
+            </div>
+            <div class="widget-body">
+                <div class="widget-main">
+                    <asp:Label ID="labmsg" runat="server" EnableViewState="False"></asp:Label>
+                    <form class="multi-inputs">
+                        <div class="input-container">
+                            <label asp-for="FacilityId">
+                                 @localization.GetHrResource("Facility")
+                              
+                            </label>
+                           <select disabled asp-for=" FacilityId" name="FacilityId"></select>
+                        </div>
+
+                        <div class="input-container">
+                             <div class="d-flex gap-1 w-100">
+                            <label asp-for="SystemId">
+                                  @localization.GetMainResource("System")
+                               </label>
+                       
+                        @if (errorHelper.HasError("SystemId"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                        </div>
+                            
+                                
+                            
+                         <select asp-for="SystemId" name="SystemId"></select>
+                        </div>
+                        <div class="input-container">
+                             <div class="d-flex gap-1 w-100">
+                            <label asp-for="ScreenId">
+                                  @localization.GetMainResource("إسم الشاشة")
+                                  </label>
+                                @if (errorHelper.HasError("ScreenId"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                        </div>
+                          
+                           <select asp-for="ScreenId" name="ScreenId"></select>
+                        </div>
+                        <div class="buttons-container">
+                            <div class="buttons">
+                                <button type="submit" class="btn purple">
+                            @localization.GetCommonResource("search")
+                        </button>
+                              
+                            </div>
+                        </div>
+                        <div class="text-danger" asp-validation-summary="All">
+
+                        </div>
+                    </form>
+                    <hr>
+                    <form class="multi-inputs three-inputs">
+                        <div class="input-container">
+                            <label>
+                                 @localization.GetCommonResource("نوع الملف ")
+                               
+                            </label>
+                            <select>
+                                <option>Excel</option>
+                                <option>CSV</option>
+                            </select>
+                           
+                        </div>
+                        <div class="input-container">
+                             <div class="d-flex gap-1 w-100">
+                            <label  asp-for="Name">
+                                 
+                                @localization.GetMainResource("الإسم عربي")                    
+                            </label>
+                             @if (errorHelper.HasError("Name"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                      
+                          </div>
+                                
+                        <input asp-for="Name" name="Name" />
+                        </div>
+                        <div class="input-container">
+                            <label>
+                                @localization.GetCommonResource("en_name")
+                               
+                            </label>
+                              <input />
+                        </div>
+                        <div class="input-container span3">
+                            <div class="d-flex gap-1 w-100">
+                            <label  asp-for="Query">
+                                @localization.GetMainResource("الإستعلام")
+                               </label>
+                                @if (errorHelper.HasError("Query"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                      
+                          </div>
+                           <textarea cols="20" rows="2" asp-for="Query" name="Query"> </textarea>
+                        </div>
+                       
+                    </form>
+
+                    <button type="submit" class="btn purple d-block my-4" width="150">
+                            @localization.GetCommonResource("add")
+                        </button>
+                  <table id="custom-table" class="table table-striped table-bordered table-hover" style="width:99%;border-collapse:collapse;">
+                <thead>
+                    <tr class="thead">
+                        <th scope="col"> </th>
+                        <th scope="col">@localization.GetMainResource("System")</th>
+                        <th scope="col">@localization.GetMainResource("الشاشة")</th>
+                        <th scope="col">@localization.GetMainResource("الإسم عربي")</th>
+                        <th scope="col"> @localization.GetCommonResource("en_name")</th>
+                         <th scope="col">@localization.GetMainResource("نوع الملف ")</th>
+                          <th scope="col">@localization.GetMainResource("الاستعلام")</th>
+                          <th></th>
+                  
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                      <td  updatText='@localization.GetCommonResource("save")' >@localization.GetCommonResource("edit")</td>
+                      
+                           @* <asp:CommandFiel  d ShowEditButton="True" EditText='<%$ Resources:CommonResources, edit %>'
+                                UpdateText='<%$ Resources:CommonResources, save %>'
+                                CancelText='<%$ Resources:CommonResources, cancel %>' ValidationGroup="Editsub" />*@
+                           
+                      <td></td>
+                      <td></td>
+                      <td</td>
+                      <td></td>
+                      <td></td>
+                      <td> </td>
+                            <td></td>
+                            <td>   <a  class ="btn btn-mini btn-danger" title="@localization.GetCommonResource("delete")"> <i class="icon-trash bigger-120"></i></a>
+</td>
+                    </tr>
+                </tbody>
+                </table>
+                    
+                      
+                                  
+                 
+                </div>
+            </div>
+        </div>
+ 

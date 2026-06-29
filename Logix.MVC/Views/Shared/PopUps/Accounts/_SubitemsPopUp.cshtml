@@ -1,0 +1,211 @@
+﻿@using Logix.Application.DTOs.ACC
+@using Logix.Domain.ACC;
+@model IEnumerable<AccAccountsSubHelpeVw>
+@inject ISessionHelper session 
+@inject ILocalizationService localization
+@{
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+
+}
+
+<div id="Sub-popup-container">
+    <div class="modal" id="Sub-staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="Sub-staticBackdropLabel" aria-hidden="true">
+        <div class="modal-header">
+            <h5 class="modal-title" id="Sub-staticBackdropLabel">بحث عن بند</h5>
+            <button id="Sub-hideMe" type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body overflow-hidden operations-box">
+            <form id="Sub-popupForm" class="multi-inputs second-form" style="border-bottom: 1px solid #ddd; padding-block-end:1rem" asp-action="Index" method="get">
+                @if (TempData.ContainsKey("error"))
+                {
+                    <div class="alert-danger">@TempData["error"]</div>
+                }
+                @if (TempData.ContainsKey("msg"))
+                {
+                    <div class="alert-success">@TempData["msg"]</div>
+                }
+
+             @*   <div class="input-container">
+                    <div class="d-flex gap-1 w-100">
+                        <label for="AccGroupId">
+                        </label>
+                    </div>
+                    <select  ID="AccGroupId"   asp-items="@ddlHelper.GetSelectList("ddGroupList")">
+                    </select>
+                </div>*@
+                <div class="input-container">
+                    <label for="AccAccountCode">
+                        @localization.GetAccResource("items_No")
+                    </label>
+                    <input name="AccAccountCode" id="Sub-code">
+                </div>
+                <div class="input-container span">
+                    <label for="AccAccountName">
+                        @localization.GetAccResource("itemsNameAr")
+                    </label>
+                    <input name="AccAccountName" id="Sub-name">
+                    <input type="hidden" name="AccGroupId"  id="Item-AccGroupId">
+
+                </div>
+
+
+                <div class="buttons-container">
+                    <div class="buttons">
+
+                        <button type="submit" class="btn purple">@localization.GetCommonResource("search")</button>
+                    </div>
+                </div>
+            </form>
+
+
+            <div id="Sub-search-loading-indicator" class="spinner-border text-primary text-center generic-loadind-indicator" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+            <div id="Sub-popUpRes" class="table-container">
+                @if (Model != null && Model.Any())
+                {
+                    <div class="table-responsive">
+                        <table id="Sub-popUpResultTable" class="display table table-bordered">
+                            <thead>
+                                <tr class="light-blue">
+                                    <th scope="col"> @localization.GetAccResource("items_No")</th>
+                                    <th scope="col"> @localization.GetAccResource("itemsNameAr")</th>
+                                    @*<th scope="col">@Html.DisplayNameFor(model=>model.AccAccountName)</th>*@
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model)
+                                {
+                                    <tr class="Sub-testClk" data-rwid="@item.AccAccountId">
+                                        <td id="Sub-code-@item.AccAccountId" data-rwvalue="@item.AccAccountCode" scope="row">@item.AccAccountCode</td>
+                                        @if (session.GetData<int>("language") == 1)
+                                        {
+                                            <td id="Sub-name-@item.AccAccountId" data-rwvalue="@item.AccAccountName"> @item.AccAccountName</td>
+                                        }
+                                        else
+                                        {
+                                            <td id="Sub-name-@item.AccAccountId" data-rwvalue="@item.AccAccountName2"> @item.AccAccountName2</td>
+
+                                        }
+
+                                    </tr>
+                                }
+
+
+
+
+                            </tbody>
+                        </table>
+                    </div>
+
+                }
+                else
+                {
+                    @* <div class="alert alert-info"> No Data Found ...</div>*@
+                }
+            </div>
+
+
+
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        console.log("==== in account popUp ========")
+            $('#Sub-popupForm').submit(function (event) {
+                // Prevent the form from submitting normally
+                event.preventDefault();
+            var selectedValue = $("#Item-selected-AccGroupId").val();
+           
+                $("#Item-AccGroupId").val(selectedValue);
+          
+            //// Update the hidden input with the selected value
+          
+                $('#Sub-search-loading-indicator').show(); // Show the spinner when the button is clicked
+                //$('#Sub-popUpRes').html('');
+                // Get the form data
+                const formData = $(this).serialize();
+
+                // Send the form data using AJAX
+                $.ajax({
+                    type: 'GET',
+                    url: '/Popup/GetSubitemsPopUp',
+                    data: formData,
+                    success: function (response) {
+                        // Handle the successful response
+                        $('#Sub-search-loading-indicator').hide();
+                        $('#Sub-staticBackdrop').modal('hide');
+                        $('#Sub-popup-container').html(response);
+                        $('#Sub-staticBackdrop').modal('show');
+                    },
+                    error: function () {
+                        // Handle the error
+                        console.log('Error submitting form');
+                        $('#Sub-search-loading-indicator').hide();
+                    }
+                });
+            });
+
+            $('#Sub-popup-id').on('dblclick', function () {
+                // Perform the action on double-click
+            
+                console.log('Input field was double-clicked');
+                $('#Sub-staticBackdrop').modal('show');
+            });
+
+            $('#Sub-hideMe').on('click', function () {
+                // Perform the action on double-click
+                console.log('hide me btn clicked');
+                $('#Sub-staticBackdrop').modal('hide');
+            });
+
+
+            $('#Sub-popup-id').on('blur', function () {
+            var selectedValue = $("#Item-selected-AccGroupId").val();
+
+              //$('#search-loading-indicator-1').show();
+              var idVal = $(this).val();
+              $.ajax({
+                url: '/Popup/GetSubitemsNameById?code=' + idVal + '&accGroupId=' + selectedValue,
+                  type: 'GET',
+                  success: function(res){
+                      console.log('------------- Succes in ajax ---------------', res);
+                        $('#Sub-popup-name').val(res);
+                    GetItemsValue(idVal);
+                     // $('#search-loading-indicator-1').hide();
+                  },
+                  error: function(){
+                      console.log('------------- Error in ajax ---------------');
+                     // $('#search-loading-indicator-1').hide();
+                  }
+              });
+          });//===================== end of on blur function to get name ==========================
+
+
+          //----------------------------- this script for accounts table click to get name -----------------------
+          $('.Sub-testClk').on('click', function() {
+          console.log("====--=", this)
+
+          var trid = $(this).data('rwid');
+          var code = $('#Sub-code-'+trid).data('rwvalue');
+          var name = $('#Sub-name-'+trid).data('rwvalue');
+         debugger;
+          $('#Sub-popup-id').val(code);
+          $('#Sub-popup-name').val(name);
+          console.log("======RWID: ", trid);
+          console.log("======Code: ", code);
+          console.log("======Name: ", name);
+
+        
+          $('#Sub-staticBackdrop').modal('hide');
+            console.log("code:", code);
+            GetItemsValue(code);
+
+        });
+
+
+        });
+   
+</script>

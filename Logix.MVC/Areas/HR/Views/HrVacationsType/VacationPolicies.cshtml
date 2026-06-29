@@ -1,0 +1,200 @@
+﻿@using Logix.Application.DTOs.Main;
+@using Logix.MVC.ViewModels;
+@using Logix.Application.DTOs.HR;
+@model HrVacationsTypeDto
+@inject IPermissionHelper permission
+
+@inject ILocalizationService localization
+@{
+     var errorHelper = ViewData["ERRORS"] as ErrorsHelper;
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+    ViewData["Title"] = @localization.GetHrResource("VacationPolicies");
+
+}
+<div class="widget-box">
+<div class="widget-header">
+                <span class="widget-title">
+                    @localization.GetHrResource("VacationPolicies")
+                    
+                </span>
+            </div>
+            <div class="widget-body">
+                    @if (TempData.ContainsKey("error"))
+        {
+            <div class="alert alert-danger">
+                @TempData["error"]
+            </div>
+        }
+        @if (TempData.ContainsKey("msg"))
+        {
+            <div class="alert alert-success">
+                @TempData["msg"]
+            </div>
+        }
+                     
+                <div class="widget-main">
+                    <label></label>
+
+
+                                  <form id="myForm"  class="multi-inputs main-inputs">
+
+                    
+                       
+                        <div class="input-container">
+                            <label asp-for="VacationTypeId">
+                                @localization.GetCommonResource("No")
+                               
+                               
+                            </label>
+                            <input  asp-for="VacationTypeId" name="VacationTypeId"  readonly="readonly"/>
+                           
+                              
+                        </div>
+                         <div class="input-container " >
+                            <label asp-for="VacationTypeName" >
+                             @localization.GetHrResource("TypeNameAr")          
+                            
+                               
+                            </label>
+                           <input asp-for="VacationTypeName" name="VacationTypeName" readonly="readonly" />    
+                       </div>
+                         <div class="input-container">
+                            <label asp-for="VacationTypeName2" >
+                             @localization.GetHrResource("TypeNameEn")          
+                            
+                               
+                            </label>
+                           <input asp-for="VacationTypeName2" name="VacationTypeName2" readonly="readonly" />    
+                       </div>
+                         <div class="input-container">
+                            <label >
+                             @localization.GetHrResource("MainVacationType")          
+                              
+                            </label>
+                           <select disabled ></select>  
+
+                       </div>
+                        <div class="input-container">
+                            <label asp-for="VacationTypeMinmam" >
+                             @localization.GetHrResource("MinVacationDays")          
+                            
+                               
+                            </label>
+                           <input asp-for="VacationTypeMinmam" name="VacationTypeMinmam"  readonly="readonly" />    
+                       </div>
+                        <div class="input-container">
+                            <label asp-for="VacationTypeMaxmam" >
+                             @localization.GetHrResource("MaxVacationDays")          
+                           
+                               
+                            </label>
+                           <input asp-for="VacationTypeMaxmam" name="VacationTypeMaxmam"  readonly="readonly"/>    
+                       </div>
+                       <div class="input-container">
+                            <label asp-for="RateType">
+                                 @localization.GetHrResource("RatioOf")    
+                                @if (errorHelper.HasError("RateType"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                            </label>
+                           <select  asp-for="RateType" name="RateType"></select>
+                        </div>
+
+                         <div class="input-container">
+                           
+                                <div class="check-container">
+                                    <input type="checkbox" />
+                                  <label>   @localization.GetHrResource("BasicSalary")    </label>
+                                       
+                               
+                            </div>
+                        </div>
+                       
+                    </form>
+                </div>
+            </div>
+            </div>
+ 
+        <div class="double-inputs">
+            <div class="widget-box operations-box">
+                <div class="widget-header">
+                    <span class="widget-title">
+                        @localization.GetHrResource("Allownce")
+                       
+                    </span>
+                </div>
+                <div class="widget-body">
+                      @if (TempData.ContainsKey("error"))
+        {
+            <div class="alert alert-danger">
+                @TempData["error"]
+            </div>
+        }
+        @if (TempData.ContainsKey("msg"))
+        {
+            <div class="alert alert-success">
+                @TempData["msg"]
+            </div>
+        }
+                    <div class="widget-main">
+                       
+                        <input  type="checkbox"/>
+                       
+                     
+                       
+                        
+                       
+                      
+                        
+                      
+                    </div>
+                </div>
+            </div>
+            <div class="widget-box operations-box">
+                <div class="widget-header">
+                    <span class="widget-title">
+                         @localization.GetHrResource("Deduction")
+                        
+                    </span>
+                </div>
+                <div class="widget-body">
+                      @if (TempData.ContainsKey("error"))
+        {
+            <div class="alert alert-danger">
+                @TempData["error"]
+            </div>
+        }
+        @if (TempData.ContainsKey("msg"))
+        {
+            <div class="alert alert-success">
+                @TempData["msg"]
+            </div>
+        }
+                    <div class="widget-main">
+                      
+
+                           <input  type="checkbox"/>
+
+                       
+                       
+                    
+                        
+                       
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="multi-inputs">
+            <div class="buttons-container">
+               
+                <div class="buttons">
+                      <button class="btn purple">
+
+                         @localization.GetCommonResource("save")
+                    </button>
+                   
+                </div>
+            </div>
+        </div>
+       

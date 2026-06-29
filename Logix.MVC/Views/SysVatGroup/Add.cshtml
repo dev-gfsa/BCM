@@ -1,0 +1,83 @@
+﻿@model SysVatGroupDto
+@inject ILocalizationService localization
+@{
+    ViewData["Title"] = @localization.GetAccResource("NewVATGroup");
+    var errorHelper = ViewData["ERRORS"] as ErrorsHelper;
+}
+
+
+        <div class="widget-box operations-box">
+            <div class="widget-header">
+                <span class="widget-title">
+            @localization.GetAccResource("VatData")
+              
+                </span>
+            </div>
+            <div class="widget-body">
+                <div class="widget-main">
+            @if (TempData.ContainsKey("error"))
+            {
+                <div class="alert-danger">@TempData["error"]</div>
+            }
+            @if (TempData.ContainsKey("msg"))
+            {
+                <div class="alert-success">@TempData["msg"]</div>
+            }
+            <form asp-action="Add" method="post" class="multi-inputs second-form">
+                        <div class="input-container">
+                    <label asp-for="VatName">
+                        @if (errorHelper.HasError("VatName"))
+                            {
+                                <span class="text-danger"> * </span>
+                        }
+                            </label>
+                    <input asp-for="VatName" id="VatName">
+                        </div>
+                        <div class="input-container">
+                    <label asp-for="VatRate">
+                        @if (errorHelper.HasError("VatRate"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                            </label>
+                    <input asp-for="VatRate" id="VatRate">
+                        </div>
+                        <div class="input-container">
+                    <label asp-for="SalesVatAccountId">
+                        @if (errorHelper.HasError("SalesVatAccountId"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                                
+                            </label>
+                            <div class="two-inputs">
+                        <input asp-for="SalesVatAccountId" placeholder="@localization.GetAccResource("Acc_No")">
+                        <input asp-for="SalesVatAccountId" placeholder="@localization.GetAccResource("Acc_Name")">
+                            
+                            </div>
+                        </div>
+                        <div class="input-container">
+                    <label asp-for="PurchasesVatAccountId">
+                        @if (errorHelper.HasError("PurchasesVatAccountId"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                            </label>
+                            <div class="two-inputs">
+                        <input asp-for="PurchasesVatAccountId"  placeholder="@localization.GetAccResource("Acc_No")">
+                        <input asp-for="PurchasesVatAccountId"  placeholder="@localization.GetAccResource("Acc_Name")">
+
+                            </div>
+                        </div>
+            </form>
+            <div class="multi-inputs">
+                        <div class="buttons-container">
+                            <div class="buttons">
+                        <button type="submit" class="btn purple">@localization.GetCommonResource("add")</button>
+                            </div>
+                        </div>
+                    </div>
+            <div class="text-danger" asp-validation-summary="All"></div>
+                </div>
+            </div>
+        </div>

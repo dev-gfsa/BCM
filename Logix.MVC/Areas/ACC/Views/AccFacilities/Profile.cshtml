@@ -1,0 +1,238 @@
+﻿@model AccFacilityEditProfileDto
+@inject ILocalizationService localization
+@{
+    ViewData["Title"] = @localization.GetMainResource("Profile");
+}
+@{
+    var errorHelper = ViewData["ERRORS"] as ErrorsHelper;
+}
+<style>
+    #CompanySealFileAr::before {
+        content: "اختيار صورة";
+        display: inline-block;
+        text-align:center;
+        padding: 6px 12px;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+
+    #CompanySealFileAr::-webkit-file-upload-button {
+        visibility: hidden;
+    }
+
+    #CompanySealFileEn::before {
+        content: "Choose a Picture";
+        display: inline-block;
+        padding: 6px 12px;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+
+    #CompanySealFileEn::-webkit-file-upload-button {
+        visibility: hidden;
+    }
+</style>
+<form id="myForm" asp-action="Profile" method="post" enctype="multipart/form-data">
+    <div class="widget-box operations-box">
+        <div class="widget-header">
+            <span class="widget-title">
+                @localization.GetMainResource("FacilityData")
+            </span>
+        </div>
+        <div class="widget-body">
+            <div class="widget-main">
+                <input asp-for="FacilityId" hidden>
+                <input asp-for="FacilityLogo" hidden>
+                <input asp-for="LogoPrint" hidden>
+                <input asp-for="ImgFooter" hidden>
+                @* <input asp-for="Stamp" hidden> *@
+                <div class="multi-inputs three-inputs">
+                    <div class="input-container span3">
+                        <label>
+                            @localization.GetMainResource("CompanyArName")
+                            @if (errorHelper.HasError("FacilityName"))
+                            {
+                                <span class="text-danger"> * </span>
+                            }
+                        </label>
+                        <input asp-for="FacilityName">
+                    </div>
+                    <div class="input-container span3">
+                        <label>
+                            @localization.GetMainResource("CompanyEnName")
+                            @if (errorHelper.HasError("FacilityName2"))
+                            {
+                                <span class="text-danger"> * </span>
+                            }
+                        </label>
+                        <input asp-for="FacilityName2">
+                    </div>
+                    <div class="input-container">
+                        <label>
+                            @localization.GetMainResource("CommissionerName")
+                            @if (errorHelper.HasError("CommissionerName"))
+                            {
+                                <span class="text-danger"> * </span>
+                            }
+                        </label>
+                        <input asp-for="CommissionerName">
+                    </div>
+                    <div class="input-container">
+                        <label>
+                            @localization.GetCommonResource("mobile")
+                            @if (errorHelper.HasError("FacilityMobile"))
+                            {
+                                <span class="text-danger"> * </span>
+                            }
+                        </label>
+                        <input asp-for="FacilityMobile">
+                    </div>
+                    <div class="input-container">
+                        <label>
+                            @localization.GetCommonResource("phone")
+                            @if (errorHelper.HasError("FacilityPhone"))
+                            {
+                                <span class="text-danger"> * </span>
+                            }
+                        </label>
+                        <input asp-for="FacilityPhone">
+                    </div>
+                    <div class="input-container">
+                        <label>
+                            @localization.GetCommonResource("website")
+                            @if (errorHelper.HasError("FacilitySite"))
+                            {
+                                <span class="text-danger"> * </span>
+                            }
+                        </label>
+                        <input asp-for="FacilitySite">
+                    </div>
+                    <div class="input-container">
+                        <label>
+                            @localization.GetCommonResource("email")
+                            @if (errorHelper.HasError("FacilityEmail"))
+                            {
+                                <span class="text-danger"> * </span>
+                            }
+                        </label>
+                        <input asp-for="FacilityEmail">
+                    </div>
+                    <div class="input-container">
+                        <label>
+                            @localization.GetCommonResource("identifier")
+                            @if (errorHelper.HasError("IdNumber"))
+                            {
+                                <span class="text-danger"> * </span>
+                            }
+                        </label>
+                        <input asp-for="IdNumber">
+                    </div>
+                    <div class="input-container">
+                        <label>
+                            @localization.GetMainResource("LaborOfficeFileNumber")
+                            @if (errorHelper.HasError("NoLabourOfficeFile"))
+                            {
+                                <span class="text-danger"> * </span>
+                            }
+                        </label>
+                        <input asp-for="NoLabourOfficeFile">
+                    </div>
+                    <div class="input-container">
+                        <label>
+                            @localization.GetMainResource("VATNumber")
+                        </label>
+                        <input asp-for="VatNumber">
+                    </div>
+                    <div class="input-container">
+                        <label>
+                            @localization.GetCommonResource("address")
+                            @if (errorHelper.HasError("FacilityAddress"))
+                            {
+                                <span class="text-danger"> * </span>
+                            }
+                        </label>
+                        <input asp-for="FacilityAddress">
+                    </div>
+                </div>
+                <div class="files">
+                    <div class="add-file">
+                        <div class="input-container">
+                            <label>
+                                @localization.GetAccResource("Logo")
+                            </label>
+                            @* <input asp-for="FacilityLogoUploaded" type="file"> *@
+                        </div>
+                        <div>
+                            <img class="img-container" src="~/@Model.FacilityLogo" alt="@localization.GetAccResource("NoLogoImage")" />
+                        </div>
+
+                    </div>
+                    <div class="add-file">
+                        <div class="input-container">
+                            <label>
+                                @localization.GetAccResource("PrintLogo")
+
+                            </label>
+                            @* <input asp-for="LogoPrintUploaded" type="file"> *@
+                        </div>
+
+                        <div>
+                            <img class="img-container" src="~/@Model.LogoPrint" alt="@localization.GetAccResource("NoReportImage")" />
+                        </div>
+                    </div>
+                    <div class="add-file">
+                        <div class="input-container">
+                            <label>
+                                @localization.GetAccResource("PrintFooter")
+                            </label>
+                            @* <input asp-for="ImgFooterUploaded" type="file"> *@
+                        </div>
+                        <div>
+                            <img class="img-container" src="~/@Model.ImgFooter" alt="@localization.GetAccResource("NoFooterImage")" />
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="widget-box operations-box">
+        <div class="widget-header">
+            <span class="widget-title">
+                @localization.GetMainResource("CompanySeal")
+            </span>
+        </div>
+        <div class="widget-body">
+            <div class="widget-main">
+
+                <div class="files">
+                    <div class="add-file">
+                        <div class="input-container">
+                            <label>
+                                @localization.GetMainResource("CompanySeal")
+                            </label>
+
+                        </div>
+                        <div>
+                            @* <img class="img-container" src="~/@Model.Stamp" /> *@
+                        </div>
+                        <div class="buttons-container">
+                            <div class="buttons">
+                                @* <input asp-for="StampUploaded" type="file" > *@
+                                <button type="submit" value="1" class="btn purple">
+                                    @localization.GetMainResource("UploadPic")
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <button type="submit" value="1" name="submitBtn" class="btn purple">
+        @localization.GetCommonResource("save")
+    </button>
+
+    <div class="text-danger" asp-validation-summary="All"></div>
+</form>

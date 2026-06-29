@@ -1,0 +1,371 @@
+﻿@using Logix.Application.DTOs.HR
+@using Logix.Application.DTOs.OPM
+@inject ILocalizationService localization
+@model OpmContractReplaceEmpDto
+@{
+    ViewData["Title"] = "إستبدال جديد";
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+}
+
+<div class="widget-box operations-box">
+    <div class="widget-header">
+        <span class="widget-title">
+            بيانات الإستبدال
+        </span>
+        <div class="buttons">
+
+            <div class="btn-group">
+                <a asp-action="PrintReplace" asp-route-encId="@EncryptionHelper.Encrypt(@Model.Id??0)" target="_blank" ID="btnPrint" class="btn purple">
+                    <i class="icon-print"></i>
+                    @localization.GetCommonResource("print")
+                </a>
+            </div>
+         
+    </div>
+    </div>
+    <div class="widget-body">
+        <div class="widget-main">
+            <form asp-action="Add" method="post" class="multi-inputs three-inputs">
+                <div class="input-container">
+                    <div class="d-flex gap-1 w-100">
+                        <label>
+                            النوع
+                        </label>
+                        <span asp-validation-for="TypeId" class="text-danger"></span>
+                    </div>
+                    <select asp-for="TypeId" id="type">
+                        <option value="0">اختر</option>
+                        <option value="1">إستبدال موظف</option>
+                        <option value="2">إخلاء موظف</option>
+                        <option value="3">نقل موظف</option>
+                    </select>
+                </div>
+                <div class="input-container">
+                    <label>
+                        رقم الإستبدال
+                    </label>
+                    <input asp-for="Id" readonly="readonly">
+                </div>
+                <div class="input-container">
+                    <div class="d-flex gap-1 w-100">
+                        <label>
+                            تاريخ الإستبدال
+                        </label>
+                        <span asp-validation-for="Date1" class="text-danger"></span>
+                    </div>
+                    <input asp-for="Date1" class="popupDatepicker">
+                </div>
+
+                <div class="input-container">
+                    <div class="d-flex gap-1 w-100">
+                        <label>
+                            الموظف
+                        </label>
+                        <span asp-validation-for="EmpId" class="text-danger"></span>
+                    </div>
+                    <div class="two-inputs">
+                        <input id="EmpId" asp-for="EmpId" placeholder="@localization.GetHrResource("EmpNo")">
+                        <input id="EmpName" asp-for="EmpName" readonly="readonly" placeholder="@localization.GetHrResource("EmpName")">
+                    </div>
+                </div>
+
+                <div class="input-container">
+                    <label>
+                        العقد
+                    </label>
+                    <div class="two-inputs">
+                        <input hidden value="1" id="Contract-selected-type" />
+
+                        <input id="ContractId" asp-for="ContractId" readonly="readonly" hidden />
+                        <input id="ContractCode" asp-for="ContractCode" readonly="readonly" placeholder="رقم العقد" />
+                        <input id="ContractName" asp-for="ContractName" readonly="readonly" placeholder="إسم العقد" />
+                   
+                    </div>
+                </div>
+
+                <div class="input-container">
+                    <label>
+                        العميل/المورد
+                    </label>
+                    <div class="two-inputs">
+                        <input id="CustomerId" asp-for="CustomerId" readonly="readonly" hidden />
+                        <input id="CustomerCode" asp-for="CustomerCode" readonly="readonly" placeholder="@localization.GetSALResource("CustomerNo")">
+                        <input id="CustomerName" asp-for="CustomerName" readonly="readonly" placeholder="@localization.GetSALResource("CustomerName")">
+                    </div>
+                </div>
+
+                <div class="input-container ">
+                    <div class="d-flex gap-1 w-100">
+                        <label>
+                            الموقع
+                        </label>
+                    </div>
+                    <select id="LocationId" asp-for="LocationId" disabled asp-items="@ddlHelper.GetSelectList("DDLLocations")"></select>
+                </div>
+
+                <div class="input-container">
+                    <div class="d-flex gap-1 w-100">
+                        <label>
+                            السبب
+                        </label>
+                        <span asp-validation-for="ReasonId" class="text-danger"></span>
+                    </div>
+                    <select asp-for="ReasonId" asp-items="@ddlHelper.GetSelectList("ddReasonsList")">
+                        
+                    </select>
+                </div>
+
+                <div id="replaceEmp">
+                    <div class="input-container">
+                        <div class="d-flex gap-1 w-100">
+                            <label>
+                                الموظف الجديد
+                            </label>
+                            <span asp-validation-for="EmpId2" class="text-danger"></span>
+                        </div>
+                        <div class="two-inputs">
+                            <input asp-for="EmpId2" id="emp-popup-id" placeholder="@localization.GetHrResource("EmpNo")">
+                            <input asp-for="NewEmpName" id="emp-popup-name" readonly="readonly" placeholder="@localization.GetHrResource("EmpName")">
+                        </div>
+                    </div>
+                </div>
+
+                <div id="freeEmp">
+                    <div class="input-container ">
+                        <div class="d-flex gap-1 w-100">
+                            <label>
+                                الموقع
+                            </label>
+                        </div>
+                        <select id="LocationId2" asp-for="LocationId2"></select>
+                    </div>
+                </div>
+
+                <div id="moveEmp">
+                    <div class="input-container">
+                        <div class="d-flex gap-1 w-100">
+                            <label>
+                                العقد الجديد
+                            </label>
+                        </div>
+                        <div class="two-inputs">
+                            <input asp-for="ContractCode2" id="contract-popup-id" placeholder="@localization.GetHrResource("رقم العقد")">
+                            <input asp-for="ContractName2" id="contract-popup-name" readonly="readonly" placeholder="@localization.GetHrResource("اسم العقد")">
+                        </div>
+                    </div>
+                </div>
+
+                <div id="divNewConLocation">
+                    <div class="input-container">
+                        <div class="d-flex gap-1 w-100">
+                            <label>
+                                مواقع العقد الجديد
+                            </label>
+                        </div>
+                        <select id="NewContractLocationId" asp-for="NewContractLocationId"></select>
+                    </div>
+                 @*   <div class="input-container">
+                        <div class="d-flex gap-1 w-100">
+                            <label>
+                                بنود العقد الجديد
+                            </label>
+                        </div>
+                        <select id="NewContractitemsId" asp-for="NewContractitemsId"></select>
+                    </div>*@
+                </div>
+
+                <div class="input-container span3">
+                    <label>
+                        اسباب الإستبدال
+                    </label>
+                    <textarea asp-for="ReasonsNotes" cols="30" rows="2"></textarea>
+                </div>
+
+                <div class="multi-inputs">
+                    <div class="buttons-container">
+                        <div class="buttons">
+                            <button type="submit" class="btn purple">@localization.GetCommonResource("add")</button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+@*@await Html.PartialAsync("PopUps/Employees/_EmployeesPopUp", model:new List<HrEmployeeDto>())*@
+@await Html.PartialAsync("PopUps/Contracts/_ContractsPopUp", model:new List<OpmContractDto>())
+
+@await Html.PartialAsync("_OldEmployeePopUp", model:new List<OpmContractEmpDto>())
+@await Html.PartialAsync("_NewEmployeePopUp", model:new List<HrEmployeeDto>())
+
+<script>
+    $(document).ready(function() {
+        var selectedOption = $('#type').val();
+            if (selectedOption === '1') {
+                $('#replaceEmp').show();
+                $('#moveEmp').hide();
+                $('#divNewConLocation').hide();
+                $('#freeEmp').hide();
+            }
+            else if (selectedOption === '2') {
+                $('#freeEmp').show();
+                $('#replaceEmp').hide();
+                $('#moveEmp').hide();
+                $('#divNewConLocation').hide();
+
+            }
+            else if (selectedOption === '3') {
+                $('#moveEmp').show();
+                $('#divNewConLocation').show();
+                $('#replaceEmp').hide();
+                $('#freeEmp').hide();
+            }
+            else {
+                $('#replaceEmp').hide();
+                $('#moveEmp').hide();
+                $('#freeEmp').hide();
+                $('#divNewConLocation').hide();
+            }
+        $('#type').on('change', function() {
+            var selectedOption = $(this).val();
+            if (selectedOption === '1') {
+                $('#replaceEmp').show();
+                $('#moveEmp').hide();
+                $('#freeEmp').hide();
+                $('#divNewConLocation').hide();
+                 $('#emp-popup-id').val('');
+
+            }
+            else if (selectedOption === '2') {
+                //تعبئة المواقع الخاصة بالسكن LocationId2
+                $('#freeEmp').show();
+                $('#replaceEmp').hide();
+                $('#moveEmp').hide();
+                $('#emp-popup-id').val('0');
+                $('#divNewConLocation').hide();
+            }
+            else if (selectedOption === '3') {
+                $('#moveEmp').show();
+                $('#divNewConLocation').show();
+                $('#replaceEmp').hide();
+                $('#freeEmp').hide();
+                $('#emp-popup-id').val('0');
+            }
+            else {
+                $('#replaceEmp').hide();
+                $('#moveEmp').hide();
+                $('#freeEmp').hide();
+                $('#divNewConLocation').hide();
+            }
+        });
+
+        $('#EmpId').on('blur', function() {
+            fillReadonlyInput();
+        });
+
+        $('#EmpId').on('empIdChange', function(event) {
+            fillReadonlyInput();
+        });
+        
+        //تعبئة مواقع العقد الجديد الذي سيتم نقل الموظف إليه
+        $('#contract-popup-id').on('contractCodeChange', function(event) {
+            fillLocation();
+            fillitems();
+        });
+        
+        $('#contract-popup-name').on('contractNameChange', function(event) {
+            fillLocation();
+            fillitems();
+        });
+
+        function fillLocation(){
+            $('#divNewConLocation').show();
+            var contractCode = $('#contract-popup-id').val();
+
+            $.ajax({
+                  url: '/OPM/OpmContractReplaceEmp/FillLocations',
+                  type: 'GET',
+                  data: { contractCode: contractCode },
+                  success: function(response) {
+                      $('#NewContractLocationId').empty();
+                      $.each(response.locations, function (index, location) {
+                        $('#NewContractLocationId').append($('<option></option>').val(location.value).text(location.text));
+                    });
+                      
+                  },
+                  error: function() {
+                      alert('error');
+                  }
+              });
+        }
+        function fillitems() {
+            $('#divNewConLocation').show();
+            var contractCode = $('#contract-popup-id').val();
+
+            $.ajax({
+                url: '/OPM/OpmContractReplaceEmp/FillItems',
+                type: 'GET',
+                data: { contractCode: contractCode },
+                success: function (response) {
+                    $('#NewContractitemsId').empty();
+                    $.each(response.items, function (index, Items) {
+                        $('#NewContractitemsId').append($('<option></option>').val(Items.value).text(Items.text));
+                    });
+
+                },
+                error: function () {
+                    alert('error');
+                }
+            });
+        }
+
+        function fillReadonlyInput(){
+              var EmpId = $('#EmpId').val();
+
+              $.ajax({
+                  url: '/OPM/OpmContractReplaceEmp/GetInitialData',
+                  type: 'GET',
+                  data: { EmpId: EmpId },
+                  success: function(replaceEmpVM) {
+                      // Update the other input elements with the student object data
+                      $('#ContractId').val(replaceEmpVM.contractId);
+                      $('#ContractCode').val(replaceEmpVM.contractCode);
+                      $('#ContractName').val(replaceEmpVM.contractName);
+
+                      var selectedOption = $('#LocationId option[value="' + replaceEmpVM.locationId + '"]');
+                      selectedOption.prependTo('#LocationId');
+                      $('#LocationId').val(replaceEmpVM.locationId);
+                      $('#EmpId').val(replaceEmpVM.empId);
+                      $('#EmpName').val(replaceEmpVM.empName);
+                      $('#CustomerId').val(replaceEmpVM.customerId).trigger('CustomerIdfill');
+                      $('#CustomerCode').val(replaceEmpVM.customerCode);
+                      $('#CustomerName').val(replaceEmpVM.customerName);
+                  },
+                  error: function() {
+                      alert('error');
+                  }
+              });
+          }
+
+          $('#CustomerId').on('CustomerIdfill', function(event) {
+            var customerId = $('#CustomerId').val();
+            //جلب مواقع السكن من أجل إخلاء الموظف
+            $.ajax({
+                  url: '/OPM/OpmContractReplaceEmp/GetResidenceLocations',
+                  type: 'GET',
+                  data: { customerId: customerId },
+                  success: function(response) {
+                      $('#LocationId2').empty();
+                      $.each(response.residenceLocations, function (index, residenceLocation) {
+                        $('#LocationId2').append($('<option></option>').val(residenceLocation.value).text(residenceLocation.text));
+                    });
+                      
+                  },
+                  error: function() {
+                      alert('error');
+                  }
+              });
+        });
+
+      });
+</script>

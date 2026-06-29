@@ -1,0 +1,49 @@
+﻿@model CopyGroupVM
+@inject ILocalizationService localization
+@{
+    ViewData["Title"] = @localization.GetMainResource("CopyFromGroup");
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+    var errorHelper = ViewData["ERRORS"] as ErrorsHelper;
+}
+
+<div class="widget-box operations-box">
+    <div class="widget-header">
+        <span class="widget-title">
+            @localization.GetMainResource("CopyFromGroup")
+        </span>
+    </div>
+    <div class="widget-body">
+        <div class="widget-main">
+            <form asp-action="Copy" method="post" class="multi-inputs">
+                <div class="input-container">
+                    <div class="d-flex gap-1 w-100">
+                        <label>
+                            @localization.GetMainResource("Group")
+                        </label>
+                        <span asp-validation-for="GroupId" class="text-danger"></span>
+                    </div>
+                    <select asp-for="GroupId" asp-items="@ddlHelper.GetSelectList("ddGroupsList1")">
+                    </select>
+                </div>
+
+                <div class="input-container">
+                    <div class="d-flex gap-1 w-100">
+                        <label>
+                            @localization.GetMainResource("CopyFromGroup")
+                        </label>
+                        <span asp-validation-for="GroupId2" class="text-danger"></span>
+                    </div>
+                    <select asp-for="GroupId2" asp-items="@ddlHelper.GetSelectList("ddGroupsList2")">
+                    </select>
+                </div>
+
+                <div class="buttons-container">
+                    <div class="buttons">
+                        <button type="submit" class="btn purple"> @localization.GetCommonResource("Copy")</button>
+                    </div>
+                </div>
+            </form>
+            <div class="text-danger" asp-validation-summary="All"></div>
+        </div>
+    </div>
+</div>

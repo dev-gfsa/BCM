@@ -1,0 +1,200 @@
+﻿@using Logix.Application.DTOs.WA
+@using Logix.Infrastructure.Localization
+@using Logix.MVC.ViewModels
+
+@*@model List<WaWhatsappSettingDto>*@
+@model SearchVM<WaWhatsappSettingDto, WaWhatsappSettingDto>
+
+@inject IPermissionHelper permission
+@inject ILocalizationService localization
+@{
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;   
+    ViewData["Title"] = "ضبط إعدادات الإتصال";
+}
+
+<div class="widget-box operations-box">
+    <div class="widget-header">
+        <span class="widget-title">
+            @localization.GetMainResource("search-options")
+        </span>
+        <div class="buttons">
+            <a asp-action="Add" class="btn purple">
+                  @* @localization.GetMainResource("new-record")*@
+                @localization.GetMainResource("NewRecord")
+            </a>
+        </div>
+    </div>
+    <div class="widget-body">
+        <div class="widget-main">
+            <div>
+                @if (TempData.ContainsKey("error"))
+                {
+                    <div class="alert alert-danger">
+                        @TempData["error"]
+                    </div>
+                }
+                @if (TempData.ContainsKey("msg"))
+                {
+                    <div class="alert alert-success">
+                        @TempData["msg"]
+                    </div>
+                }
+            </div>
+            <form id="myForm" asp-action="Index" method="get" class="multi-inputs">
+              
+                <div class="input-container">
+                    <label>
+                        @localization.GetMainResource("Facility")
+                    </label>
+                    <select name="FacilityId" value="@Model.SearchModel.FacilityId" asp-items="@ddlHelper.GetSelectList("facilityList")"></select>
+                </div>
+
+                <div class="buttons-container">
+                    <div class="buttons">
+                        <button type="submit" class="btn purple">
+                            @localization.GetCommonResource("search")
+                        </button>
+                 
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<div class="widget-box operations-box">
+    <div class="widget-header">
+        <span class="widget-title">
+            @localization.GetCommonResource("search_results")
+            <span class="num">(@Model.ListModel.Count())</span>
+        </span>
+    </div>
+
+    <div class="widget-body">
+        <div class="widget-main">
+         
+                <table id="custom-table" class="table table-striped table-bordered table-hover" style="width:99%;border-collapse:collapse;">
+                    <thead>
+                        <tr class="thead">
+                                <th scope="col">BusinessId رقم </th>
+                                <th scope="col">رقم Application Id</th>
+                                <th scope="col">phone number id</th>
+                                <th scope="col">phone number </th>
+                                <th scope="col"> base url  </th>
+                                <th scope="col">token  </th>
+                                <th scope="col">webhook url</th>
+                                <th scope="col">Webhook VerifyToken</th>
+                                <th scope="col">الحالة</th>
+                                  <th scope="col">العمليات</th>
+                        </tr>
+                    </thead>
+                    @if (Model is not null && Model.ListModel.Any())
+                    {
+
+                        <tbody>
+                            @foreach (var item in Model.ListModel)
+                            {
+                                <tr>
+                                <td>  @item.BusinessId </td>
+                                <td>  @item.ApplicationId </td>
+                                <td>  @item.PhoneNumberId </td>
+                                <td>  @item.PhoneNumber </td>
+                                <td>  @item.BaseUrl </td>
+                                <td>  @item.AccessToken </td>
+                                <td>  @item.WebhookUrl </td>
+                                <td>  @item.WebhookVerifyToken </td>
+                                <td>  @item.IsActive </td>
+                                    <td>
+                                        <a class="btn dropdown-toggle color-purple light-purple" href="#" role="button"
+                                   id="dropdownoprations" data-bs-toggle="dropdown" aria-expanded="false">
+                                            <i class="fa-duotone fa-gear"></i>
+                                        </a>
+                                        <ul class="dropdown-menu dropdown-menu-end operations"
+                                    aria-labelledby="dropdownoprations">
+
+                                        <a asp-action="Edit" asp-route-Id="@item.Id" class="btn color-purple light-purple" title="@localization.GetCommonResource("edit")">
+                                            <i class="fa-solid fa-pen-to-square"></i>
+                                        </a>
+                                           
+
+
+                                        <a onclick="confirmDelete(event, '/WhatsAppConfig/Delete/@EncryptionHelper.Encrypt(item.Id)')" class="btn delete color-red light-red" title="@localization.GetCommonResource("delete")">
+                                                <i class="fa-solid fa-trash"></i>
+                                            </a>
+                                         
+                                        </ul>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    }
+                </table>
+     
+        </div>
+    </div>
+</div>
+
+
+<!-- Modal -->
+<div class="modal fade" id="confirm-delete" tabindex="-1" role="alertdialog" aria-labelledby="myModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="myModalLabel">Confirm Delete</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        Are you sure you want to delete this item?
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+        <a href='/Announcement/Delete' id="confirm" class="btn btn-danger">Delete</a>
+      </div>
+    </div>
+  </div>
+</div>
+@section scripts {
+<script>
+    function confirmDelete(event, url) {
+  event.preventDefault(); // prevent the link from navigating to its href
+  console.log("===== event:", event.target)
+  if (confirm("Are you sure you want to delete this item?")) {
+    // if the user clicks "OK" in the confirmation dialog, navigate to the delete page
+    window.location.href = url;
+   // window.location.href = event.target.href;
+  }
+}
+        $(document).ready(function() {
+
+             $('#confirm-delete').on('click', '#confirm', function(e) {
+    e.preventDefault();
+    window.location.href = $(this).attr('href');
+  });
+
+
+        var tableId = '#myTable';
+        var tableConfig = {};
+        tableConfig.paging = true;
+        tableConfig.lengthChange = false;
+        tableConfig.searching = false;
+        tableConfig.lengthMenu= [[5, 10, 25, 50, 100, -1], [5, 10, 25, 50, 100, "All"]];
+        tableConfig.pageLength= 10;
+        tableConfig.pagingType= "full_numbers";
+        $(tableId).DataTable(tableConfig);
+        });
+
+
+       function submitForm(action, controller) {
+        var form = document.getElementById("myForm");
+        //form.url= '/'+ controller+ '/' + action;
+        form.action = '/'+ controller+ '/' + action;
+        //form.controller = controller;
+        form.submit();
+    }
+</script>
+
+}
+
+
+

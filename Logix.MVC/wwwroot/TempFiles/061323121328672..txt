@@ -1,0 +1,28 @@
+USE [Logix_X_2022]
+GO
+
+/****** Object:  View [dbo].[OPM_ContarctEmp_VW]    Script Date: 11/8/2023 6:47:45 PM ******/
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+ALTER VIEW [dbo].[OPM_ContarctEmp_VW]
+AS
+SELECT dbo.OPM_ContarctEmp.ID, dbo.OPM_ContarctEmp.Date1, dbo.OPM_ContarctEmp.ContractID, dbo.OPM_ContarctEmp.LocationId, dbo.OPM_ContarctEmp.DateJoin, dbo.OPM_ContarctEmp.EmpID, dbo.OPM_ContarctEmp.Notes, dbo.OPM_ContarctEmp.IsActive, 
+             dbo.OPM_ContarctEmp.CreatedBy, dbo.OPM_ContarctEmp.CreatedOn, dbo.OPM_ContarctEmp.ModifiedBy, dbo.OPM_ContarctEmp.ModifiedOn, dbo.OPM_ContarctEmp.IsDeleted, dbo.INVEST_Employee.Emp_ID AS Emp_Code, dbo.INVEST_Employee.Emp_name, 
+             dbo.INVEST_Employee.Emp_name2, dbo.Sys_Department.Name AS Location_Name, dbo.Sys_Department.Name2 AS Location_Name2, dbo.OPM_Contract_Items_VW.Salary, dbo.OPM_Contract_Items_VW.Qty, dbo.OPM_Contract_Items_VW.GenderID, 
+             dbo.OPM_Contract_Items_VW.Disc_rate, dbo.OPM_Contract_Items_VW.Discount_Amount, dbo.OPM_Contract_Items_VW.VAT, dbo.OPM_Contract_Items_VW.VAT_Amount, dbo.OPM_Contract_Items_VW.Total, dbo.OPM_Contract_Items_VW.Currency_ID, 
+             dbo.OPM_Contract_Items_VW.Exchange_Rate, dbo.OPM_Contract_Items_VW.WorkHours, dbo.OPM_Contract_Items_VW.WorkDays, dbo.OPM_Contract_Items_VW.OverTimePolicy, dbo.OPM_Contract_Items_VW.AbsencePolicy, dbo.OPM_Contract_Items_VW.Description, 
+             dbo.OPM_Contract_Items_VW.Account_ID, dbo.OPM_Contract_Items_VW.CC_ID, dbo.OPM_Contract_Items_VW.Sal_T_ID, dbo.OPM_Contract_Items_VW.Sal_P_ID, dbo.OPM_Contract_Items_VW.FacilityID, dbo.OPM_Contract_Items_VW.ContractCode, 
+             dbo.OPM_Contract_Items_VW.ContractDate, dbo.INVEST_Employee.DOAppointment, dbo.INVEST_Employee.Contract_expiry_Date, dbo.INVEST_Employee.Daily_Working_hours, dbo.INVEST_Employee.Job_Catagories_ID, dbo.INVEST_Employee.BRANCH_ID, 
+             dbo.INVEST_Employee.Dept_ID, dbo.INVEST_Employee.Bank_ID, dbo.INVEST_Employee.ID_Type, dbo.INVEST_Employee.Account_No, dbo.OPM_Contract_Items_VW.StartDate, dbo.OPM_Contract_Items_VW.ContractName, dbo.OPM_Contract_Items_VW.EndDate, 
+             dbo.OPM_ContarctEmp.ItemsId, dbo.OPM_Contract_Items_VW.TypeID, dbo.OPM_Contract_Items_VW.AccordingTo, dbo.INVEST_Employee.Salary AS HSalary, dbo.OPM_Contract_Items_VW.AbsenceTypeID, dbo.OPM_Contract_Items_VW.AbsenceAccordingTo
+FROM   dbo.OPM_ContarctEmp INNER JOIN
+             dbo.OPM_Contract_Items_VW ON dbo.OPM_ContarctEmp.ItemsId = dbo.OPM_Contract_Items_VW.ID LEFT OUTER JOIN
+             dbo.Sys_Department ON dbo.OPM_ContarctEmp.LocationId = dbo.Sys_Department.ID LEFT OUTER JOIN
+             dbo.INVEST_Employee ON dbo.OPM_ContarctEmp.EmpID = dbo.INVEST_Employee.ID
+GO
+
+

@@ -1,0 +1,83 @@
+﻿@using Logix.Application.DTOs.ACC;
+@using Logix.Infrastructure.Localization;
+@model AccFinancialYearDto
+@{
+    ViewData["Title"] = @localization.GetAccResource("AddFinYear");
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+    var errorHelper = ViewData["ERRORS"] as ErrorsHelper;
+}
+
+@inject ILocalizationService localization
+<div class="widget-box operations-box">
+    <div class="widget-body">
+        <div class="widget-main">
+            <div>
+                @if (TempData.ContainsKey("error"))
+                {
+                    <div class="alert-danger">@TempData["error"]</div>
+                }
+                @if (TempData.ContainsKey("msg"))
+                {
+                    <div class="alert-success">@TempData["msg"]</div>
+                }
+            </div>
+            <form asp-action="Add" method="post" enctype="multipart/form-data" class="multi-inputs five-inputs">
+                <div class="input-container">
+                   
+                    <label  asp-for="FinYearGregorian">
+                        @if (errorHelper.HasError("FinYearGregorian"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                    </label>
+                    <input asp-for="FinYearGregorian" id="FinYearGregorian">
+                </div>
+                <div class="input-container">
+                   
+                   
+                    <label  asp-for="StartDateGregorian">
+                      
+                        @if (errorHelper.HasError("StartDateGregorian"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                    </label>
+                    <input asp-for="StartDateGregorian" id="StartDateGregorian" class="popupDatepicker">
+                </div>
+
+                <div class="input-container">
+                   
+                    <label  asp-for="EndDateGregorian">
+                        @if (errorHelper.HasError("EndDateGregorian"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                    </label>
+                    <input asp-for="EndDateGregorian" id="EndDateGregorian" class="popupDatepicker">
+                </div>
+                <div class="input-container">
+                    <label  asp-for="FinState">
+                       
+                    </label>
+                       <div>
+                        <input type="radio" id="contactChoice1" value="1" asp-for="FinState" />
+                        <label for="contactChoice1">@localization.GetCommonResource("open")</label>
+
+                        <input type="radio" id="contactChoice2" value="2" asp-for="FinState" />
+                        <label for="contactChoice2">@localization.GetCommonResource("closed")</label>
+
+                        </div>
+                   @* <input asp-for="Fin_State" >*@
+
+                </div>
+                    <div class="buttons-container">
+                    <div class="buttons">
+                        <button type="submit" class="btn purple">@localization.GetCommonResource("add")</button>
+                    </div>
+                </div>
+                   
+                   </form>
+            <div class="text-danger" asp-validation-summary="All"></div>
+        </div>
+    </div>
+</div>

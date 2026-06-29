@@ -1,0 +1,45 @@
+﻿using System.ComponentModel.DataAnnotations.Schema;
+using Microsoft.EntityFrameworkCore;
+
+namespace Logix.Domain.BCM.OCP
+{
+    [Keyless]
+    public partial class BcmCopServiceProviderAssessmentChecklistVw
+    {
+        public long Id { get; set; }
+
+        public string? ChklistName { get; set; }
+
+        public long? CompanyName { get; set; }
+
+        public string? VendorName { get; set; }
+
+        public string? Address { get; set; }
+
+        public string? ContactPerson { get; set; }
+
+        public string? ContactJobTitle { get; set; }
+
+        public string? ContactPhoneNumber { get; set; }
+
+        public long? AutohirzedPerson { get; set; }
+
+        public string? PosName { get; set; }
+
+        public long? DepartmentId { get; set; }
+
+        public string? DepName { get; set; }
+
+        public string? AnswerdSupplierName { get; set; }
+
+        public string? AnswerdSupplierTitile { get; set; }
+
+        [Column(TypeName = "datetime")]
+        public DateTime? SupplySate { get; set; }
+
+        public string? Singnature { get; set; }
+
+        public bool? IsDeleted { get; set; }
+    }
+
+}

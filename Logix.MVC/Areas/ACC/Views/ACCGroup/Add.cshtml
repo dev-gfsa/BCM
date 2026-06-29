@@ -1,0 +1,77 @@
+﻿@using Logix.Application.DTOs.ACC;
+@using Logix.Infrastructure.Localization;
+@model AccGroupDto
+
+@inject ILocalizationService localization
+@{
+    ViewData["Title"] = @localization.GetAccResource("NewAccGroups");
+    var errorHelper = ViewData["ERRORS"] as ErrorsHelper;
+}
+<div class="widget-box operations-box">
+
+    <div class="widget-body">
+        <div class="widget-main">
+            <form asp-action="Add" method="post" enctype="multipart/form-data" class="multi-inputs five-inputs">
+                <div class="input-container">
+                    @if (errorHelper.HasError("AccGroupCode"))
+
+                        {
+                        <span class="text-danger"> * </span>
+                    }
+                    <label class="control-label" asp-for="AccGroupCode">
+                        
+                         
+                   
+                    </label>
+                    <input asp-for="AccGroupCode" id="AccGroupCode">
+                   
+                   
+                    
+                </div>
+                <div class="input-container">
+                  
+                    <label class="control-label" asp-for="AccGroupName">
+                      
+                        @if (errorHelper.HasError("AccGroupName"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                    </label>
+                    <input asp-for="AccGroupName" id="AccGroupName">
+                </div>
+
+                <div class="input-container">
+                    <label class="control-label" asp-for="AccGroupName2">
+                        @if (errorHelper.HasError("AccGroupName2"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                    </label>
+                    <input asp-for="AccGroupName2" id="AccGroupName2">
+                </div>
+                <div class="input-container">
+                  
+                    <label class="control-label" asp-for="NatureAccount">
+                        
+                        @if (errorHelper.HasError("AccGroupNatutal"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                    </label>
+                    <select class="span12 form-select with-search" asp-for="NatureAccount">
+
+                        <option value="1">@localization.GetAccResource("AccCredit")</option>
+                        <option value="-1">@localization.GetAccResource("AccDebit")</option>
+                    </select>
+                </div>
+                <div class="buttons-container">
+                    <div class="buttons">
+                        <button type="submit" class="btn purple"> @localization.GetCommonResource("add")</button>
+                    </div>
+                </div>
+
+            </form>
+            <div class="text-danger" asp-validation-summary="All"></div>
+        </div>
+    </div>
+</div>

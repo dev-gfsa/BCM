@@ -1,0 +1,98 @@
+﻿@using Logix.Application.DTOs.ACC;
+@using Logix.Infrastructure.Localization;
+@model AccCostCenterEditDto
+@inject IPermissionHelper permission
+@inject ILocalizationService localization
+@{
+    ViewData["Title"] = @localization.GetAccResource("EditCostCenter");
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+
+    var errorHelper = ViewData["ERRORS"] as ErrorsHelper;
+}
+<div class="widget-box operations-box">
+    <div class="widget-body">
+        <div class="widget-main">
+          
+            <form asp-action="Edit" method="post" enctype="multipart/form-data" class="multi-inputs second-form">
+
+
+
+                <div class="input-container">
+                    <label asp-for="FacilityId">
+
+                    </label>
+                    <select name="FacilityId" asp-items="@ddlHelper.GetSelectList("DrpFacilityId")">
+                    </select>
+                </div>
+                <div class="input-container">
+                    <div class="check-container">
+                        <input type="hidden" asp-for="CcId" />
+
+                        @if (errorHelper.HasError("CostCenterCode"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                        <label asp-for="CostCenterCode">
+
+
+                        </label>
+                    </div>
+                    <input asp-for="CostCenterCode" id="CostCenterCode" readonly="readonly">
+                </div>
+
+                <div class="input-container">
+                    @if (errorHelper.HasError("CostCenterName"))
+                    {
+                        <span class="text-danger"> * </span>
+                    }
+                    <label asp-for="CostCenterName">
+
+
+                    </label>
+
+                    <input asp-for="CostCenterName" id="CostCenterName">
+                </div>
+
+                <div class="input-container">
+                    @if (errorHelper.HasError("CostCenterName2"))
+                    {
+                        <span class="text-danger"> * </span>
+                    }
+                    <label asp-for="CostCenterName2">
+
+
+                    </label>
+
+                    <input asp-for="CostCenterName2" id="CostCenterName2">
+                </div>
+
+
+                <div class="input-container">
+
+                    <label asp-for="CcParentId">
+
+                    </label>
+                    <select name="CcParentId" asp-items="@ddlHelper.GetSelectList("DrpCcParentId")">
+                    </select>
+                </div>
+           
+
+                <div class="input-container">
+                    <div class="check-container">
+                        <input type="checkbox" name="IsParent" value="false" />
+                       <label asp-for="IsParent">
+
+
+                        </label>
+                    </div>
+                </div>
+                <div class="buttons-container">
+                    <div class="buttons">
+                        <button type="submit" class="btn purple">@localization.GetCommonResource("save")</button>
+                    </div>
+                </div>
+                <div class="text-danger" asp-validation-summary="All"></div>
+            </form>
+        </div>
+    </div>
+</div>

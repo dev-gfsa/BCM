@@ -1,0 +1,105 @@
+﻿@using Logix.MVC.Controllers
+@model List<MyModel>
+<style>
+    .edit-input {
+        display: none;
+    }
+    .save-button,
+    .cancel-button {
+        display: none;
+    }
+</style>
+<h2 class="text-center">TEST GRID INLINE EDIT FOR EACH ROW</h2>
+<table>
+    <tr>
+        <th>Property 1</th>
+        <th>Property 2</th>
+        <th>Property 3</th>
+        <th>Property 4</th>
+        <th></th>
+    </tr>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                <span class="display-mode">@item.Property1</span>
+                <input type="text" class="edit-input" value="@item.Property1" />
+            </td>
+            <td>
+                <span class="display-mode">@item.Property2</span>
+                <input type="text" class="edit-input" value="@item.Property2" />
+            </td>
+            <td>
+                <span class="display-mode">@item.Property3</span>
+                <input type="text" class="edit-input" value="@item.Property3" />
+            </td>
+            <td>
+                <span class="display-mode">@item.Property4</span>
+                <input type="text" class="edit-input" value="@item.Property4" />
+            </td>
+            <td>
+                <button class="edit-button">Edit</button>
+                <button class="save-button">Save</button>
+                @*<button class="cancel-button">Cancel</button>*@
+            </td>
+        </tr>
+    }
+</table>
+
+<script>
+    $(document).ready(function () {
+        $('.edit-button').click(function () {
+            var row = $(this).closest('tr');
+            var cells = row.find('td');
+            var isEditMode = row.hasClass('edit-mode');
+
+            if (isEditMode) {
+                // Cancel the edit and revert changes
+                cells.each(function () {
+                    var input = $(this).find('.edit-input');
+                    var displayMode = $(this).find('.display-mode');
+                    var originalValue = input.data('original-value');
+                    input.hide();
+                    displayMode.text(originalValue).show();
+                });
+                row.removeClass('edit-mode');
+                $(this).siblings('.save-button, .cancel-button').hide();
+                $(this).text('Edit');
+            } else {
+                // Exit edit mode for other rows
+                $('.edit-mode').each(function () {
+                    var editRow = $(this);
+                    var editCells = editRow.find('td');
+                    editCells.each(function () {
+                        var input = $(this).find('.edit-input');
+                        var displayMode = $(this).find('.display-mode');
+                        var originalValue = input.data('original-value');
+                        input.hide();
+                        displayMode.text(originalValue).show();
+                    });
+                    editRow.removeClass('edit-mode');
+                    editRow.find('.save-button, .cancel-button').hide();
+                    editRow.find('.edit-button').text('Edit');
+                });
+
+                // Enter edit mode for the selected row
+                cells.each(function () {
+                    var input = $(this).find('.edit-input');
+                    var displayMode = $(this).find('.display-mode');
+                    var value = displayMode.text();
+                    input.val(value).show();
+                    displayMode.hide();
+                    input.data('original-value', value);
+                });
+                row.addClass('edit-mode');
+                $(this).siblings('.save-button, .cancel-button').show();
+                $(this).text('Cancel');
+            }
+        });
+
+        $('.save-button, .cancel-button').click(function () {
+            var row = $(this).closest('tr');
+            row.find('.edit-button').click();
+        });
+    });
+</script>

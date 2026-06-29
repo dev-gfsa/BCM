@@ -1,0 +1,1 @@
+  ALTER TABLE OPM_ContarctEmp ADD ItemsId  bigint  NULL DEFAULT(0)

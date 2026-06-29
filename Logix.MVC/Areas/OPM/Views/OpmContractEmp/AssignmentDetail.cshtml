@@ -1,0 +1,223 @@
+﻿@using Logix.Application.DTOs.ACC;
+@using Logix.Application.DTOs.HR;
+@using Logix.Application.DTOs.OPM;
+@using Logix.Infrastructure.Localization;
+@model OpmContractAssignmentWithEmployeVM
+
+@inject IPermissionHelper permission
+@inject ILocalizationService localization
+@inject ISessionHelper session
+@{
+    var errorHelper = ViewData["ERRORS"] as ErrorsHelper;
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+    ViewData["Title"] = "تفاصيل إسناد موظفي العقود";
+
+
+
+
+}
+<div class="widget-box operations-box">
+    <div class="widget-header">
+        <span class="widget-title">
+           تفاصيل الإسناد
+        </span>
+        <div class="buttons">
+
+            <div class="btn-group">
+@*                 <a  target="_blank" ID="btnPrint" class="btn purple">
+ *@                <a asp-action="PrintAssignment" asp-route-AssignId="@EncryptionHelper.Encrypt(@Model.Assignment.Id)" target="_blank" ID="btnPrint" class="btn purple">
+                    <i class="icon-print"></i>
+                    @localization.GetCommonResource("print")
+                </a>
+            </div>
+
+        </div>
+    </div>
+    <div class="widget-body">
+
+
+        <div class="widget-main">
+            @if (TempData.ContainsKey("EmpError"))
+            {
+                <div class="alert alert-danger" role="alert">
+                    <strong>@TempData["EmpError"]</strong>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+            <form id="OpmContract" asp-action="Assignments" method="POST" class="multi-inputs">
+                @*                 <div class="input-container span">
+                <label>
+                @localization.GetHrResource("EmpNo")
+                </label>
+                <div class="two-inputs">
+                <input id="emp-popup-id" name="EmpCode" value="@Model.SearchModel.EmpCode" placeholder="@localization.GetHrResource("EmpNo")" />
+                <input id="emp-popup-name" readonly="readonly" name="EmpName" value="@Model.SearchModel.EmpName" placeholder="@localization.GetHrResource("EmpName")" />
+                </div>
+                </div>
+                *@
+                <div class="input-container">
+                    <label>
+                        @localization.GetCoreResource("ContractNo")
+                    </label>
+                    <input id="contract-popup-idd" name="ContractCode" readonly="readonly" value="@Model.Assignment.ContractCode" placeholder="@localization.GetCoreResource("ContractNo")" />
+                </div>
+                <div class="input-container">
+                    <label>
+                        @localization.GetCoreResource("ContractName")
+                    </label>
+                    <input id="contract-popup-name" readonly="readonly" name="ContractName" value="@Model.Assignment.ContractName" placeholder="@localization.GetCoreResource("ContractName")" />
+                </div>
+
+                <div class="input-container">
+                    <label>
+                        @localization.GetCoreResource("AssignmentsNo")
+                    </label>
+                    <input name="DateJoin" readonly="readonly" value="@Model.Assignment.Code" >
+                </div>
+
+                <div class="input-container">
+                    <label>
+                        @localization.GetCommonResource("تاريخ الاسناد")
+                    </label>
+                    <input name="DateJoin" readonly="readonly" value="@Model.Assignment.AssignDate" >
+                </div>
+
+               
+
+            </form>
+        </div>
+    </div>
+
+    @await Html.PartialAsync("PopUps/Contracts/_ContractsPopUp", new List<OpmContractDto>())
+
+
+
+</div>
+<div class="widget-box operations-box">
+    <div class="widget-header">
+        <span class="widget-title">
+            موظفين العقد
+        </span>
+        <div class="btn-group">
+        </div>
+    </div>
+    <div class="widget-body">
+
+
+        <div class="widget-main">
+
+            @if (Model.Employees != null && Model.Employees.Any())
+            {
+
+                <table id="custom-table" class="table table-striped table-bordered table-hover" style="width:99%;border-collapse:collapse;">
+                    <thead>
+                        <tr class="thead">
+                            <th scope="col">@localization.GetHrResource("EmpNo") </th>
+                            <th scope="col">@localization.GetHrResource("EmpName") </th>
+
+                            <th scope="col"> المهنة</th>
+                            <th scope="col">الجنسية </th>
+
+                            <th scope="col">@localization.GetCoreResource("ContractNo") </th>
+                            <th scope="col">@localization.GetCoreResource("ContractName") </th>
+                            <th scope="col">@localization.GetCommonResource("تاريخ الاسناد") </th>
+                            <th scope="col">@localization.GetCommonResource("تاريخ المباشرة") </th>
+                            <th scope="col">@localization.GetHrResource("Location")</th>
+
+                            @*<th scope="col"> @localization.GetAccResource("transactions")</th>*@
+                        </tr>
+                    </thead>
+                    @if (Model is not null && Model.Employees.Any())
+                    {
+                        <tbody>
+                            @foreach (var item in Model.Employees)
+                            {
+                                <tr>
+                                    <td>  @item.EmpCode </td>
+                                    <td>  @item.EmpName  </td>
+
+                                    <td>  @item.LookupJobCateName  </td>
+                                    <td>  @item.NationalityName  </td>
+
+                                    <td>  @item.ContractCode </td>
+                                    <td>  @item.ContractName </td>
+                                    <td>  @item.DateJoin </td>
+                                    <td>  @item.Date1 </td>
+                                    <td>  @item.LocationName  </td>
+
+                                    @*<td style="width:50px ">
+
+                        <a class="btn dropdown-toggle color-purple light-purple" href="#" role="button"
+                        id="dropdownoprations" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="fa-duotone fa-gear"></i>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end operations"
+                        aria-labelledby="dropdownoprations">
+                        <a onclick="confirmDelete(event, '/OPM/OpmContractEmp/Delete/@item.Id')" class="btn delete color-red light-red" title="@localization.GetCommonResource("delete")">
+                        <i class="fa-solid fa-trash"></i>
+                        </a>
+                        </ul>
+                        </td>*@
+                                </tr>
+                            }
+                        </tbody>
+                    }
+                </table>
+            }
+
+        </div>
+    </div>
+@*     @await Html.PartialAsync("_EditFiles",133)
+ *@
+</div>
+
+@section scripts {
+    <script>
+        $(document).ready(function () {
+            $('#send-main-form-btn').click(function () {
+                console.log("=== send-main-form-btn btn clicked");
+                var form = $('#main-add-form');
+                console.log("--- form: ", form);
+                form.submit();
+            });
+
+            $('#contract-popup-id').on('contractCodeChange', function (event) {
+                fillLocation();
+            });
+
+            $('#contract-popup-name').on('contractNameChange', function (event) {
+                fillLocation();
+            });
+
+            function fillLocation() {
+                var contractCode = $('#contract-popup-id').val();
+
+                $.ajax({
+                    url: '/OPM/OpmPayroll/FillLocations',
+                    type: 'GET',
+                    data: { contractCode: contractCode },
+                    success: function (response) {
+                        $('#NewContractLocationId').empty();
+                        $.each(response.locations, function (index, location) {
+                            $('#NewContractLocationId').append($('<option></option>').val(location.value).text(location.text));
+                        });
+
+                    },
+                    error: function () {
+                        alert('error');
+                    }
+                });
+            }
+        });
+    </script>
+    <script>
+        // wwwroot/js/genericScript.js// تم نقل دالة تأكيد الحذف و دالة ارسال الفورم للاكسل الى ملف جافاسكريب فيه الدوال العامه
+
+        $(document).ready(function () {
+
+        });
+
+
+
+    </script>
+    }

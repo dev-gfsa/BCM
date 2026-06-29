@@ -1,0 +1,161 @@
+﻿@using Logix.Application.DTOs.HR
+@using Logix.Application.DTOs.OPM
+@using Logix.Domain.OPM
+@inject ILocalizationService localization
+@model OpmContractReplaceEmpVw
+@{
+    ViewData["Title"] = "عرض بيانات الاستبدال";
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+    var errorHelper = ViewData["ERRORS"] as ErrorsHelper;
+}
+
+<div class="widget-box operations-box">
+    <div class="widget-header">
+        <span class="widget-title">
+            عرض بيانات الاستبدال
+        </span>
+        <div class="buttons">
+
+            <div class="btn-group">
+                <a asp-action="PrintReplaceEdit" asp-route-encId="@EncryptionHelper.Encrypt(@Model.Id)" target="_blank" ID="btnPrint" class="btn purple">
+                    <i class="icon-print"></i>
+                    @localization.GetCommonResource("print")
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+    <div class="widget-body">
+        <div class="widget-main">
+            <form class="multi-inputs three-inputs">
+                <div class="input-container">
+                    <label>
+                        رقم الإستبدال
+                    </label>
+                    <input asp-for="Id" readonly="readonly">
+                </div>
+                <div class="input-container">
+                    <label>
+                        تاريخ الإستبدال
+                    </label>
+                    <input asp-for="ReplacingDate" readonly="readonly" class="popupDatepicker">
+                </div>
+                
+                <div class="input-container">
+                    <label>
+                        النوع
+                    </label>
+                    <select asp-for="TypeId" disabled>
+                        <option value="1">إستبدال موظف</option>
+                        <option value="2">إخلاء موظف</option>
+                    </select>
+                </div>
+
+                <div class="input-container">
+                    <label>
+                        الموظف المستبدل
+                    </label>
+                    <div class="two-inputs">
+                        <input id="EmpId" asp-for="OldEmpCode" readonly="readonly" placeholder="@localization.GetHrResource("EmpNo")">
+                        <input id="EmpName" asp-for="OldEmpName" readonly="readonly" placeholder="@localization.GetHrResource("EmpName")">
+                    </div>
+                </div>
+                
+              @*  <div class="input-container">
+                    <label>
+                        تاريخ اسناد الموظف
+                    </label>
+                    <input asp-for="OldEmpJoin" readonly="readonly" class="popupDatepicker">
+                </div>
+                
+                <div class="input-container">
+                    <label>
+                        تاريخ مباشرة الموظف
+                    </label>
+                    <input asp-for="OldEmpDate1" readonly="readonly" class="popupDatepicker">
+                </div>*@
+                
+                 <div class="input-container">
+                    <label>
+                        العقد
+                    </label>
+                    <div class="two-inputs">
+
+                        <input id="ContractId" asp-for="ContractCode" readonly="readonly" placeholder="رقم العقد" />
+                        <input id="ContractName" asp-for="ContractName" readonly="readonly" placeholder="إسم العقد" />
+                        <input hidden value="1" id="Contract-selected-type" />
+
+                    </div>
+                </div>
+
+                <div class="input-container">
+                    <label>
+                        تاريخ بداية العقد
+                    </label>
+                    <input asp-for="StartDate" readonly="readonly" class="popupDatepicker">
+                </div>
+                
+                <div class="input-container">
+                    <label>
+                        تاريخ نهاية العقد
+                    </label>
+                    <input asp-for="EndDate" readonly="readonly" class="popupDatepicker">
+                </div>
+
+                <div class="input-container ">
+                    <div class="d-flex gap-1 w-100">
+                        <label>
+                            الموقع
+                        </label>
+                    </div>
+                    <select id="LocationId" asp-for="LocationId" disabled asp-items="@ddlHelper.GetSelectList("DDLLocations")"></select>
+                </div>
+
+                <div class="input-container">
+                    <label>
+                        العميل
+                    </label>
+                    <div class="two-inputs">
+                        <input id="CustomerId" asp-for="CustomerCode" readonly="readonly" placeholder="@localization.GetSALResource("CustomerNo")">
+                        <input id="CustomerName" asp-for="CustomerName" readonly="readonly" placeholder="@localization.GetSALResource("CustomerName")">
+                    </div>
+                </div>
+
+                <div class="input-container">
+                    <label>
+                        الموظف الجديد
+                    </label>
+                    <div class="two-inputs">
+                        <input asp-for="NewEmpCode" id="emp-popup-id" readonly="readonly" placeholder="@localization.GetHrResource("EmpNo")">
+                        <input asp-for="NewEmpName" id="emp-popup-name" readonly="readonly" placeholder="@localization.GetHrResource("EmpName")">
+                    </div>
+                </div>
+
+                <div class="input-container">
+                    <label>
+                        السبب
+                    </label>
+                    <select asp-for="ReasonId" disabled asp-items="@ddlHelper.GetSelectList("ddReasonsList")">
+                        
+                    </select>
+                </div>
+
+                <div class="input-container span3">
+                    <label>
+                        اسباب الإستبدال
+                    </label>
+                    <textarea asp-for="ReasonsNotes" readonly="readonly" cols="30" rows="2"></textarea>
+                </div>
+
+                <div class="multi-inputs">
+                    <div class="buttons-container">
+                        <div class="buttons">
+                            <a asp-action="Index" class="btn purple">@localization.GetCommonResource("رجوع")</a>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

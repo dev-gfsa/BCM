@@ -1,0 +1,147 @@
+﻿@using Logix.MVC.ViewModels;
+@model IEnumerable<AccCostCenterDto>
+@*@model IEnumerable<AccCostCenterDto>*@
+@{
+    Layout = null;
+}
+@inject IPermissionHelper permission
+@inject ILocalizationService localization
+@{
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+}
+
+
+<div class="widget-box operations-box">
+    <div class="widget-body">
+        <div class="widget-main">
+            <div>
+                @if (TempData.ContainsKey("error"))
+                {
+                    <div class="alert-danger">@TempData["error"]</div>
+                }
+                @if (TempData.ContainsKey("attention"))
+                {
+                    <div class="alert alert-warning">
+                        @TempData["attention"]
+                    </div>
+                }
+                @if (TempData.ContainsKey("msg"))
+                {
+                    <div class="alert-success">@TempData["msg"]</div>
+                }
+            </div>
+           
+        </div>
+    </div>
+</div>
+<div class="widget-box operations-box">
+   
+    <div class="widget-body">
+        <div class="widget-main">
+
+            @*@if (Model is not null && Model.ListModel.Any())
+            {*@
+            <table id="myTable" class="table table-striped table-bordered table-hover" style="width:99%;border-collapse:collapse;">
+                <thead>
+                    <tr class="thead">
+                        <th scope="col">@Html.DisplayNameFor(model => model.CostCenterCode) </th>
+                        <th scope="col">@Html.DisplayNameFor(model => model.CostCenterName)</th>
+                        <th scope="col">@Html.DisplayNameFor(model => model.CostCenterLevel)</th>
+                        <th scope="col">@Html.DisplayNameFor(model => model.IsParent)</th>
+                        <th scope="col">@Html.DisplayNameFor(model => model.CostCenterNameParent)  </th>
+                        <th scope="col">@Html.DisplayNameFor(model => model.CostCenterCodeParent) </th>
+                        
+                        @*<th scope="col"> @localization.GetAccResource("transactions")</th>*@
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>  @item.CostCenterCode </td>
+                            <td>  @item.CostCenterName </td>
+                            <td>  @item.CostCenterLevel </td>
+                            <td>  @item.IsParent </td>
+                             <td>  @item.CostCenterNameParent </td>
+                            <td>  @item.CostCenterCodeParent </td>
+                           
+
+                           @* <td>
+                                @if (await permission.HasPermission(658, PermissionType.Edit) && await permission.HasPermission(658, PermissionType.Delete))
+                                {
+
+                                
+
+                                <a class="btn dropdown-toggle color-purple light-purple" href="#" role="button"
+                                   id="dropdownoprations" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <i class="fa-duotone fa-gear"></i>
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-end operations"
+                                    aria-labelledby="dropdownoprations">
+                                    @if (await permission.HasPermission(658, PermissionType.Edit))
+                                    { 
+                                    <a onclick="confirmDelete(event, '/ACC/ACCCostCenter/Delete/@item.CcId')" class="btn delete color-red light-red" title="@localization.GetCommonResource("delete")">
+                                        <i class="fa-solid fa-trash"></i>
+                                    </a>
+                                    }
+                                    @if (await permission.HasPermission(658, PermissionType.Delete))
+                                    {
+                                        <a asp-action="Edit" asp-route-encId="@EncryptionHelper.Encrypt(@item.CcId)" class="btn edit color-purple light-purple" title="@localization.GetCommonResource("edit")">
+                                            <i class="fa-solid fa-pen-to-square"></i>
+                                        </a>
+
+
+                                    }
+                                   
+
+                                </ul>
+                                }
+                            </td>*@
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+            @*}*@
+
+        </div>
+    </div>
+
+
+
+</div>
+
+@section scripts {
+    <script>
+        function confirmDelete(event, url) {
+            event.preventDefault(); // prevent the link from navigating to its href
+            console.log("===== event:", event.target)
+            if (confirm("Are you sure you want to delete this item?")) {
+                // if the user clicks "OK" in the confirmation dialog, navigate to the delete page
+                window.location.href = url;
+                // window.location.href = event.target.href;
+            }
+        }
+        $(document).ready(function () {
+
+            $('#confirm-delete').on('click', '#confirm', function (e) {
+                e.preventDefault();
+                window.location.href = $(this).attr('href');
+            });
+
+
+            var tableId = '#myTable';
+            var tableConfig = {};
+            tableConfig.paging = true;
+            tableConfig.lengthChange = false;
+            tableConfig.searching = false;
+            tableConfig.lengthMenu = [[5, 10, 25, 50, 100, -1], [5, 10, 25, 50, 100, "All"]];
+            tableConfig.pageLength = 10;
+            tableConfig.pagingType = "full_numbers";
+            $(tableId).DataTable(tableConfig);
+        });
+
+
+ 
+    </script>
+    }

@@ -1,0 +1,164 @@
+﻿@using Logix.Application.DTOs.HR
+@using Logix.Application.DTOs.Main
+@using Logix.Application.DTOs.OPM
+@inject ISessionHelper session
+@inject ILocalizationService localization
+@model OpmContarctEmpVm
+@*@{
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+    }*@
+
+@if (TempData.ContainsKey("NoEmpRes"))
+{
+    <div class="alert alert-success" role="alert">
+        <strong>@TempData["NoEmpRes"]</strong>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+@if (TempData.ContainsKey("EmpError"))
+{
+    <div class="alert alert-danger" role="alert">
+        <strong>@TempData["EmpError"]</strong>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+@inject ILocalizationService localization
+@{
+
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+    var errorHelper = ViewData["ERRORS"] as ErrorsHelper;
+    var items = session.GetData<List<InvestEmployeeDto>>(SessionKeys.InvestEmployee);
+
+
+}
+
+@if (items != null && items.Any())
+{
+    <div class="d-flex align-items-center gap-2">
+        <span>
+            @localization.GetCommonResource("search_results")
+        </span>
+        <span class="num">@items.Count()</span>
+    </div>
+
+    <table id="custom-table2" class="table table-striped table-bordered table-hover" style="width:99%;border-collapse:collapse;">
+        <thead>
+            <tr class="thead">
+                <th scope="col"><input id="checkAll" class="checkbox" type="checkbox">تحديد الكل </th>
+                <th scope="col">رقم الموظف </th>
+                <th scope="col">إسم الموظف </th>
+                <th scope="col">المسمى الوظيفي </th>
+                <th scope="col">الفرع </th>
+                <th scope="col">الإدارة </th>
+                <th scope="col">الموقع </th>
+                <th scope="col">الجنسية </th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in items)
+
+            {
+                <tr>
+                    <td> <input asp-for="@item.IsSelected" type="checkbox" class="checkbox" /></td>
+
+                    <td> @item.EmpId</td>
+                    <td>
+                        <input data-detailNo="@item.IncreasId" hidden>
+                        @if (session.Language == 1)
+                        {
+                            @item.EmpName
+                        }
+                        else
+                        {
+                            @item.EmpName2
+                        }
+                    </td>
+                    <td><input asp-for="@item.JobCatagoriesId" hidden /> @item.CatName</td>
+                    <td> <input asp-for=@item.BranchId hidden /> @item.BraName</td>
+                    <td> <input asp-for="@item.DeptId" hidden /> @item.DepName</td>
+                    <td><input asp-for="@item.Location" hidden /> @item.LocName</td>
+                    <td>
+                        <input asp-for="@item.NationalityId" hidden />
+                        <input asp-for="@item.NationalityName" hidden />
+                        @item.NationalityName
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+
+
+@*@await Html.PartialAsync("PopUps/Employees/_EmployeesPopUp", new List<HrEmployeeDto>())
+*@
+
+<script>
+    $(document).ready(function () {
+        // تحديد عنصر التحكم checkAll
+        $('#checkAll').change(function () {
+            var isChecked = this.checked;
+            // تحديث حالة جميع عناصر الـ checkbox الأخرى
+            $('.checkbox').not(this).prop('checked', isChecked);
+            $.ajax({
+                url: '/OPM/OpmContractEmp/DetailevalueAll',
+                type: 'GET',
+                data: {
+                    value: isChecked
+
+                },
+                success: function (response) {
+                    // تعامل مع الاستجابة الناجحة هنا إذا لزم الأمر
+                },
+                error: function (xhr, status, error) {
+                    // تعامل مع الأخطاء هنا إذا لزم الأمر
+                }
+            });
+        });
+
+        $('.checkbox').not('#checkAll').change(function () {
+            // Uncheck the "All" checkbox if any other checkbox is unchecked
+            if (!this.checked) {
+                $('#checkAll').prop('checked', false);
+            }
+            var isChecked = this.checked;
+
+            var Id = $(this).closest('tr').find('input[data-detailNo]').data('detailno');
+
+            // إرسال القيمة المحدثة إلى وحدة التحكم
+            $.ajax({
+                url: '/OPM/OpmContractEmp/Detailevalue',
+                type: 'GET',
+                data: {
+                    value: isChecked,
+                    Id: Id
+                },
+                success: function (response) {
+                    // تعامل مع الاستجابة الناجحة هنا إذا لزم الأمر
+                },
+                error: function (xhr, status, error) {
+                    // تعامل مع الأخطاء هنا إذا لزم الأمر
+                }
+            });
+        });
+    });
+</script>
+
+          
+
+    <script>
+
+    $(document).ready(function () {
+        var customTableId = '#custom-table2';
+        var customTableConfig = {};
+        customTableConfig.paging = true;
+        customTableConfig.lengthChange = false;
+        customTableConfig.searching = false;
+        customTableConfig.lengthMenu = [[5, 10, 25, 50, 100, -1], [5, 10, 25, 50, 100, "All"]];
+        customTableConfig.pageLength = 20;
+        //tableConfig.pagingType= "full_numbers";
+        $(customTableId).DataTable(customTableConfig);
+    });
+
+
+</script>

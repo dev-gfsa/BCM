@@ -1,0 +1,76 @@
+﻿@model SysExchangeRateEditDto
+@inject ILocalizationService localization
+@inject ISessionHelper session
+@{
+    var errorHelper = ViewData["ERRORS"] as ErrorsHelper;
+}
+@{
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+}
+@{
+    ViewData["Title"] = @localization.GetMainResource("EditExchangeRate");
+}
+
+<div class="widget-box operations-box">
+    <div class="widget-header">
+        <span class="widget-title">
+            @localization.GetMainResource("EditExchangeRate")
+        </span>
+    </div>
+    <div class="widget-body">
+        <div class="widget-main">
+            <form asp-action="Edit" method="post" class="multi-inputs five-inputs">
+                <input asp-for="Id" hidden />
+                <div class="input-container">
+                    <label>
+                        @localization.GetMainResource("FFrom")
+                        @if (errorHelper.HasError("CurrencyFromID"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                    </label>
+                    <select asp-for="CurrencyFromID" asp-items="@ddlHelper.GetSelectList("ddCurrenciesList")"></select>
+                </div>
+                <div class="input-container">
+                    <label>
+                        @localization.GetMainResource("TTo")
+                        @if (errorHelper.HasError("CurrencyToID"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                    </label>
+                    <select asp-for="CurrencyToID" asp-items="@ddlHelper.GetSelectList("ddCurrenciesList")"></select>
+                </div>
+                <div class="input-container">
+                    <label>
+                        @localization.GetCommonResource("Tdate")
+                        @if (errorHelper.HasError("ExchangeDate"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                    </label>
+                    <input asp-for="ExchangeDate" class="popupDatepicker">
+                </div>
+                <div class="input-container">
+                    <label>
+                        @localization.GetMainResource("Value")
+                        @if (errorHelper.HasError("ExchangeRate"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                    </label>
+                    <input asp-for="ExchangeRate">
+                </div>
+                <div class="buttons-container">
+                    <div class="buttons">
+                        <button type="submit" class="btn purple">
+                            @localization.GetCommonResource("save")
+                        </button>
+
+                    </div>
+                </div>
+            </form>
+            <div class="text-danger" asp-validation-summary="All"></div>
+        </div>
+    </div>
+</div>

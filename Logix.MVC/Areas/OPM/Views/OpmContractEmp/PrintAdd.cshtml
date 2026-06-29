@@ -1,0 +1,136 @@
+﻿@using Logix.Application.DTOs.OPM;
+@using Logix.Domain.OPM
+@using Logix.MVC.ViewModels
+
+@model OpmContractAssignmentWithEmployeVM
+@inject ILocalizationService localization
+@{
+    var Facilitys = ViewBag.Facility as AccFacilityDto;
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
+
+    <title>.</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Rubik:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet" />
+
+    <link href="~/css/reportStyle.css" type="text/css" rel="stylesheet" />
+
+    <style>
+        .custom-table {
+            border-collapse: collapse;
+            width: 100%;
+            table-layout: fixed;
+        }
+
+            .custom-table td {
+                width: 33.33%;
+                padding: 10px;
+                text-align: center;
+            }
+    </style>
+</head>
+
+<body>
+
+    <table class="bg-white custom-table">
+        <tr>
+            <td style="text-align:right; border: none;">
+                <span style="font-size:larger;">@Facilitys.FacilityName</span><br />
+                <span style="font-size:larger;">@Facilitys.FacilityMobile</span><br />
+                <span style="font-size:larger;">@Facilitys.FacilityAddress</span><br />
+            </td>
+            <td style="text-align:center; border: none; background-color:#d5dde5">
+                <b><u><span class="center" style="font-size:larger;">موظفي الإسناد</span></u></b>
+            </td>
+            <td style="text-align:left; border: none;">
+                <img src="@Facilitys.LogoPrint" width="200px" height="120px" alt="شعار الشركة" />
+            </td>
+        </tr>
+    </table>
+
+    <br />
+    <br />
+    <div>
+        <table class="bg-white custom-table" border="0" style=" border: none;">
+            <tr style=" border: none;">
+                <th style=" border: none;"> <strong> @localization.GetCoreResource("ContractNo"):</strong></th>
+
+                <td style=" border: none;">
+                    @Model.Assignment.ContractCode
+                </td>
+                <th style=" border: none;">
+                    <strong>@localization.GetCoreResource("ContractName"):</strong>
+                </th>
+                <td style=" border: none;">
+                    @Model.Assignment.ContractName
+                </td>
+
+            </tr>
+            <tr>
+                <th style=" border: none;">
+                    <strong>@localization.GetCoreResource("AssignmentsNo"):</strong>
+                </th>
+                <td style=" border: none;">
+                    @Model.Assignment.Code
+                </td>
+                <th style=" border: none;">
+                    <strong>@localization.GetCommonResource("تاريخ الاسناد"):</strong>
+                </th>
+                <td style=" border: none;">
+                    @Model.Assignment.AssignDate
+                </td>
+            </tr>
+        </table>
+    </div>
+    <br />
+    <br />
+    <div>
+        <table class="datatables-users table border bg-white">
+            <thead style="background-color:#d5dde5">
+                <tr>
+                    <th rowspan="2">@localization.GetHrResource("EmpNo") </th>
+                    <th rowspan="2">@localization.GetHrResource("EmpName") </th>
+                    <th rowspan="2"> المهنة</th>
+                    <th rowspan="2">الجنسية </th>
+                    <th rowspan="2">@localization.GetCoreResource("ContractNo") </th>
+                    <th rowspan="2">@localization.GetCoreResource("ContractName") </th>
+                    <th rowspan="2">@localization.GetCommonResource("تاريخ الاسناد") </th>
+                    <th rowspan="2">@localization.GetCommonResource("تاريخ المباشرة") </th>
+                    <th rowspan="2">@localization.GetHrResource("Location")</th>
+                </tr>
+
+            </thead>
+            <tbody>
+                @if (Model.Employees.Any())
+                {
+                    @foreach (var item in Model.Employees)
+                    {
+                        <tr>
+                            <td>  @item.EmpCode </td>
+                            <td>  @item.EmpName  </td>
+                            <td>  @item.LookupJobCateName  </td>
+                            <td>  @item.NationalityName  </td>
+                            <td>  @item.ContractCode </td>
+                            <td>  @item.ContractName </td>
+                            <td>  @item.DateJoin </td>
+                            <td>  @item.Date1 </td>
+                            <td>  @item.LocationName  </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
+<script>
+    window.print();
+</script>

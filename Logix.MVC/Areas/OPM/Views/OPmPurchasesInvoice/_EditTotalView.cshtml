@@ -1,0 +1,69 @@
+﻿@using Logix.Application.DTOs.OPM
+@using Logix.Application.DTOs.PUR;
+@model PURTransactionsEditDto
+
+@inject ISessionHelper session
+@inject ILocalizationService localization
+@{
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+    var errorHelper = ViewData["ERRORS"] as ErrorsHelper;
+    var items = session.GetData<List<OpmPURTransactionsDetailsDto>>(SessionKeys.EditOPmPurchasesInvoiceitems);
+    var total = 0.00m;
+    var totalVat = 0.00m;
+    var subTotal = 0.00m;
+    if (items != null && items.Where(x=>x.IsDeleted==false).Count() > 0)
+    {
+        total = items.Sum(s => s.Total) ?? 0.00m;
+        totalVat = items.Sum(s => s.VatAmount) ?? 0.00m;
+        subTotal = (total + totalVat);
+    }
+}
+@if (items != null && items.Count() > 0)
+{
+    <div class="widget-box operations-box">
+        <div class="widget-header">
+            <span class="widget-title">@localization.GetCommonResource("total")</span>
+        </div>
+        <div class="widget-body">
+            <div class="widget-main">
+
+                <div id="TblTotal">
+
+                    <div class="multi-inputs" style="padding-inline-start: 4rem">
+                        <div class="input-container grid-column-1">
+                            <label asp-for="Total">
+
+                            </label>
+                            <input type="text" ID="Total" asp-for="Total" value="@total" readonly="readonly">
+                        </div>
+                        <div class="input-container grid-column-1">
+                            <label asp-for="DiscountRate">
+                                @* نسبة الخصم %*@
+                            </label>
+                            <input type="text" ID="MDiscountRate" asp-for="DiscountRate" onchange="GetTotalDiscountRate()">
+                        </div>
+                        <div class="input-container grid-column-1">
+                            <label asp-for="DiscountAmount">
+
+                            </label>
+                            <input type="text" ID="MDiscountAmount" asp-for="DiscountAmount" onchange="GetTotal()">
+                        </div>
+                        <div class="input-container grid-column-1">
+                            <label asp-for="VatAmount">
+
+                            </label>
+                            <input type="text" ID="MVatAmount" asp-for="VatAmount" value="@totalVat" readonly="readonly">
+                        </div>
+                        <div class="input-container grid-column-1">
+                            <label asp-for="Subtotal">
+
+                            </label>
+                            <input type="text" ID="Subtotal" asp-for="Subtotal" value="@subTotal" readonly="readonly">
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+}

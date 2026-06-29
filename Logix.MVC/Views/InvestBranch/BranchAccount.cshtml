@@ -1,0 +1,100 @@
+﻿@using Logix.Application.DTOs.ACC
+@model List<AccBranchAccountsVwsDto>
+@inject IDDListHelper listHelper
+@inject ILocalizationService localization
+@{
+    ViewData["Title"] = @localization.GetMainResource("BranchesAccountsSettings");
+}
+@{
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+}
+
+<div class="widget-box">
+    <div class="widget-header">
+        <h4>
+            @localization.GetMainResource("BranchesAccountsSettings")
+        </h4>
+        <span class="widget-toolbar">
+            <a href="#" data-action="collapse">
+                <i class="icon-chevron-up"></i>
+            </a>
+
+            <a href="#" data-action="close">
+                <i class="icon-remove"></i>
+            </a>
+        </span>
+    </div>
+    <div class="widget-body">
+        <div class="widget-main">
+            <table style="width: 100%;" cellpadding="3">
+                <tr>
+                    <td colspan="6">
+                    </td>
+                </tr>
+                <tr>
+                    <td class="tdcell">
+                        @localization.GetCommonResource("branch")
+                    </td>
+                    <td>
+                        <select asp-items="@ddlHelper.GetSelectList("ddBranchesList")" disabled></select>
+                    </td>
+                    <td class="tdcell" colspan="4"></td>
+                </tr>
+                <tr>
+                    <td colspan="6">
+                        <hr />
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="6">
+                        @if (Model.Any() && Model != null)
+                        {
+                            <table class="table table-striped table-bordered table-hover" style="width:100%;border-collapse:collapse;">
+                                <thead>
+                                    <tr class="thead">
+                                        <th>@localization.GetMainResource("AccountType")</th>
+                                        <th>@localization.GetMainResource("AccountNo")</th>
+                                        <th>@localization.GetMainResource("Account")</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <form asp-action="BranchAccount" method="post" class="multi-inputs">
+                                        <input id="rowIndex" readonly hidden>
+                                        @for (int i = 0; i < Model.Count; i++)
+                                        {
+                                        <tr>
+                                            <td>
+                                                    @Html.HiddenFor(m => m[i].BranchId)
+                                                    @Html.HiddenFor(m => m[i].BrAccTypeId)
+                                                    @Html.DisplayFor(m => m[i].Name)
+                                            </td>
+                                            <td>@Html.TextBoxFor(m => m[i].AccAccountCode, new { id ="acc-popup-id-"+@i, @class="acc-popup-class", data_index = @i})</td>
+                                            <td>@Html.TextBoxFor(m => m[i].AccAccountName, new { id ="acc-popup-name-"+@i, @readonly = "readonly"})</td>
+                                        </tr>
+                                        }
+                                    </form>
+                                </tbody>
+                            </table>
+                        }
+                    </td>
+                </tr>
+                <tr>
+                    <td class="tdcell">
+                        &nbsp;
+                    </td>
+                    <td colspan="5">
+                        <button type="submit" class="btn purple">
+                            @localization.GetCommonResource("save")
+                        </button>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="6">
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </div>
+</div>
+
+@await Html.PartialAsync("PopUps/Accounts/_AccountsPopUpWithClass",  new List<AccAccountDto>())

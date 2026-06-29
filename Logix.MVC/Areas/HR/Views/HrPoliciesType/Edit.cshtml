@@ -1,0 +1,102 @@
+﻿@using Logix.Application.DTOs
+@using Logix.Application.DTOs.Main;
+@using Logix.MVC.ViewModels;
+@using Logix.Application.DTOs.HR;
+@model HrPoliciesTypeEditDto
+@inject IPermissionHelper permission
+
+@inject ILocalizationService localization
+@{
+        var errorHelper = ViewData["ERRORS"] as ErrorsHelper;
+
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+    ViewData["Title"] = @localization.GetHrResource("PoliciesCalculation");
+
+}
+ <div class="widget-box operations-box">
+            <div class="widget-header">
+                <span class="widget-title">
+                    @localization.GetHrResource("PoliciesCalculation")                    
+                   
+                </span>
+            </div>
+            <div class="widget-body">
+                  @if (TempData.ContainsKey("error"))
+        {
+            <div class="alert alert-danger">
+                @TempData["error"]
+            </div>
+        }
+        @if (TempData.ContainsKey("msg"))
+        {
+            <div class="alert alert-success">
+                @TempData["msg"]
+            </div>
+        }
+                <div class="widget-main">
+                    <label></label>
+                      
+        <form asp-action="Edit" id="main-Edit-form" method="post" enctype="multipart/form-data" class="multi-inputs three-inputs">
+           
+                       <div class="input-container">
+                            <label asp-for="TypeId" >
+                             @localization.GetCommonResource("No")          
+                             @if (errorHelper.HasError("TypeId"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                               
+                            </label>
+                           <input asp-for="TypeId" name="TypeId" readonly="readonly" />    
+                       </div>  
+                       <div class="input-container">
+                            <label asp-for="TypeName" >
+                             @localization.GetCommonResource("name")          
+                            
+                               
+                            </label>
+                           <input asp-for="TypeName" name="TypeName" readonly="readonly" />    
+                       </div>
+                       <div class="input-container">
+                            <label asp-for="TypeId" >
+                             @localization.GetCommonResource("No")          
+                             @if (errorHelper.HasError("TypeId"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                               
+                            </label>
+                           <input asp-for="TypeId" name="TypeId" readonly="readonly" />    
+                       </div> 
+                       <div class="input-container">
+                            <label asp-for="TypeName2" >
+                             @localization.GetCommonResource("en_name")          
+                             @if (errorHelper.HasError("TypeId"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                               
+                            </label>
+                           <input asp-for="TypeName2" name="TypeName2" readonly="readonly" />    
+                       </div>
+                       <div class="input-container">
+                            <label  >
+                             @localization.GetHrResource("RatioOf")          
+                            
+                            </label>
+                           <select></select> 
+                       </div>
+
+                      
+                      
+                        <div class="buttons-container">
+                <div class="buttons">
+                    <button type="submit" class="btn purple">  @localization.GetCommonResource("save")</button>
+                </div>
+            </div>
+            <div class="text-danger" asp-validation-summary="All"></div>
+
+                    </form>
+                </div>
+            </div>
+        </div>

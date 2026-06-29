@@ -1,0 +1,198 @@
+﻿@using Logix.Application.DTOs.PUR;
+@using Logix.Application.DTOs.SAL;
+@using Logix.Application.DTOs.OPM;
+@using Logix.Application.DTOs.HR;
+@using Logix.Application.DTOs.Main
+@using Logix.MVC.ViewModels;
+@inject ISessionHelper session
+@inject ILocalizationService localization
+@model PURTransactionsEditDto
+@{
+
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+    var errorHelper = ViewData["ERRORS"] as ErrorsHelper;
+    ViewData["Title"] = @localization.GetPUResource("EditPurchasesBill");
+}
+
+<form asp-action="Edit" id="IDFormMain" method="post" enctype="multipart/form-data">
+    <div class="widget-box operations-box">
+        <div class="widget-header">
+            <span class="widget-title">
+                @localization.GetPUResource("BillData")
+            </span>
+            <div class="buttons">
+
+                <div class="btn-group">
+                   @* <button ID="btnPrint" class="btn purple">
+                        <i class="icon-print"></i>
+                        @localization.GetCommonResource("print")
+                    </button>*@
+                </div>
+            </div>
+        </div>
+        <div class="widget-body">
+            <div class="widget-main">
+
+                <div class="multi-inputs three-inputs">
+                    <div class="input-container">
+                        <input type="text" ID="Id" hidden asp-for="Id" ReadOnly="ReadOnly">
+
+                        <label asp-for="Code"></label>
+                        <input type="text" ID="Code" asp-for="Code" ReadOnly="ReadOnly">
+                    </div>
+                    <div class="input-container">
+                        <label asp-for="JID">
+                        </label>
+                        <input type="text" ID="JID" asp-for="JID" ReadOnly="ReadOnly">
+                    </div>
+                    <div class="input-container">
+                        <div class="d-flex gap-1 w-100">
+                            <label asp-for="PeriodId"></label>
+
+                        </div>
+                        <select asp-for="PeriodId" Id="PeriodId" asp-items="@ddlHelper.GetSelectList("DDLPeriods")">
+                        </select>
+
+                    </div>
+                    
+                    <div class="input-container">
+                        <div class="d-flex gap-1 w-100">
+                            <label asp-for="Date1"> </label>
+                            <span class="text-danger validation-error" asp-validation-for="Date1"></span>
+                        </div>
+                        <input asp-for="Date1" id="Date1" class="popupDatepicker">
+                    </div>
+                    <div class="input-container">
+
+                        <div class="d-flex gap-1 w-100">
+                            <label asp-for="DeliveryDate"></label>
+                            <span class="text-danger validation-error" asp-validation-for="DeliveryDate"></span>
+                        </div>
+                        <input type="text" asp-for="DeliveryDate" class="popupDatepicker">
+                    </div>
+                    <div class="input-container span">
+                        <div class="d-flex gap-1 w-100">
+                            <label asp-for="SupplierName"></label>
+                            <span class="text-danger validation-error" asp-validation-for="SupplierCode"></span>
+                        </div>
+                        <div class="two-inputs">
+                            <input hidden id="Customer-selected-type" value="1" />
+                            <input ID="Customer-popup-id" asp-for="SupplierCode" placeholder="@localization.GetAccResource("SupplierNo")">
+                            <input ID="Customer-popup-name" asp-for="SupplierName" placeholder="@localization.GetAccResource("SupplierName")">
+                        </div>
+                    </div>
+                    <div class="input-container">
+                        <div class="d-flex gap-1 w-100">
+                            <label asp-for="BranchId"></label>
+                            <span class="text-danger validation-error" asp-validation-for="BranchId"></span>
+                        </div>
+                        <select asp-for="BranchId" Id="BranchId" asp-items="@ddlHelper.GetSelectList("DDLBranches")">
+                        </select>
+                    </div>
+                    <div class="input-container">
+                        <div class="d-flex gap-1 w-100">
+                            <label asp-for="PaymentTermsId"></label>
+                            <span class="text-danger validation-error" asp-validation-for="PaymentTermsId"></span>
+                        </div>
+                        <select asp-for="PaymentTermsId" Id="PaymentTermsId" asp-items="@ddlHelper.GetSelectList("DDLPaymentTerm")">
+                        </select>
+                    </div>
+
+                    <div class="input-container span">
+                        <div class="d-flex gap-1 w-100">
+                            <label asp-for="CurrencyId"></label>
+                            <span class="text-danger validation-error" asp-validation-for="CurrencyId"></span>
+                        </div>
+                        <div class="double-inputs m-0">
+                            <select name="CurrencyId" ID="IDCurrency2" asp-for="CurrencyId" asp-items="@ddlHelper.GetSelectList("DDLCurrencys")">
+                            </select>
+                            <input asp-for="ExchangeRate" id="ExchangeRate2" readonly="readonly" placeholder=@localization.GetAccResource("ExchangeRate")>
+                        </div>
+                    </div>
+                    <div id="RowCashOrBank">
+                        <div class="input-container">
+                            <div class="d-flex gap-1 w-100">
+                                <label asp-for="AccAccountCash">
+                                </label>
+                            </div>
+                            <select asp-for="AccAccountCash" id="AccAccountCash" asp-items="@ddlHelper.GetSelectList("DDLCashOnhand")">
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="add-details-view">
+        @await Html.PartialAsync("_EditItems", new OpmPURTransactionsDetailsDto())
+    </div>
+    <div id="show-total-view">
+        @await Html.PartialAsync("_EditTotalView",Model)
+    </div>
+
+
+</form>
+<button id="btnSendMain" form="IDFormMain" class="btn purple d-block my-3" width="200">@localization.GetCommonResource("save")</button>
+@await Html.PartialAsync("PopUps/Customer/_CustomerPopUp", new List<SysCustomerDto>())
+
+
+@section scripts {
+<script>
+
+    $(document).ready(function () {
+        $('#btnSendMain').click(function () {
+            var form = document.getElementById("IDFormMain");
+            form.submit();
+        });
+
+
+
+        // wwwroot/js/popUpScript.js // تم نقل دالة تغيير سعر الصرف على حسب العمله الى ملف جافا سكريبت خارجي خاص بالبوب اب
+
+    });
+
+    function GetTotal() {
+        var Total = document.getElementById("Total").value;
+        var VatAmount = document.getElementById("MVatAmount").value;
+        var DiscountAmount = document.getElementById("MDiscountAmount").value;
+        if (VatAmount == "") {
+            VatAmount = 0;
+        }
+        if (Total == "") {
+            Total = 0;
+        }
+        var Subtotal = $('#Subtotal');
+        Subtotal.val(parseFloat(Total) + parseFloat(VatAmount) - DiscountAmount);
+    }
+
+    function GetTotalDiscountRate() {
+        debugger;
+        var Total = document.getElementById("Total").value;
+        var VatAmount = document.getElementById("MVatAmount").value;
+        var DiscountAmount = $('#MDiscountAmount');
+        var DiscountRate = document.getElementById("MDiscountRate").value;
+        if (VatAmount == "") {
+            VatAmount = 0;
+        }
+        if (Total == "") {
+            Total = 0;
+        }
+
+        var Discount = parseFloat(Total) * parseFloat(DiscountRate) / 100;
+
+        DiscountAmount.val(parseFloat(Discount));
+
+        var Subtotal = $('#Subtotal');
+        Subtotal.val(parseFloat(Total) + parseFloat(VatAmount) - Discount);
+    }
+</script>
+
+<script type="text/javascript">
+    function ChAll(source) {
+        checkboxes = document.getElementsByClassName('chk');
+        for (var i = 0, n = checkboxes.length; i < n; i++) {
+            checkboxes[i].checked = source.checked;
+        }
+    }
+</script>
+    }

@@ -1,0 +1,243 @@
+﻿
+@using Logix.Application.DTOs.ACC;
+@using Logix.MVC.ViewModels;
+@using Logix.Application.DTOs.GB;
+@using Logix.Domain.GB;
+
+@model SearchVM<BudgTransactionDto,BudgTransactionVw>
+
+@inject IPermissionHelper permission
+
+@inject ILocalizationService localization
+@inject ISessionHelper session
+@{
+    var errorHelper = ViewData["ERRORS"] as ErrorsHelper;
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+    ViewData["Title"] = @localization.GetAccResource("InitialCredits");
+   
+
+
+}
+
+<div class="widget-box operations-box">
+    <div class="widget-header">
+        <span class="widget-title">
+            @localization.GetMainResource("search-options")
+        </span>
+        <div class="btn-group">
+            @if (await permission.HasPermission(1930, PermissionType.Add))
+                {
+                    <a asp-action="Add" class="btn purple">
+                        @localization.GetMainResource("new-record")
+                    </a>
+            <button data-toggle="dropdown" class="btn purple dropdown-toggle">
+                <span class="caret"></span>
+            </button>
+            <ul class="dropdown-menu">
+                <li>
+                        <a asp-action="ImportExcel" class="dropdown-item">
+                        @localization.GetCommonResource("importfromexcel")
+                    </a>
+                </li>
+            </ul>
+            }
+        </div>
+    </div>
+    <div class="widget-body">
+        <div class="widget-main">
+           
+            <form id="Budg-form" asp-action="Index" method="POST" enctype="multipart/form-data" class="multi-inputs">
+                
+       
+
+                <div class="input-container span">
+                    <label asp-for="@Model.SearchModel.AccAccountCode">
+
+                    </label>
+
+                    <div class="two-inputs">
+                        <input asp-for="@Model.SearchModel.AccAccountCode" name="AccAccountCode" id="SubS-popup-id" />
+                        <input asp-for="@Model.SearchModel.AccAccountName" readonly="readonly" name="AccAccountName" id="SubS-popup-name" placeholder="@localization.GetAccResource("itemsNameAr")" />
+                    </div>
+                </div>
+
+
+           
+              
+                    <div class="input-container">
+                    <label asp-for="@Model.SearchModel.Code">
+                        @localization.GetCommonResource("FromNo")
+                    </label>
+                    <input name="Code" asp-for="@Model.SearchModel.Code" />
+                </div>
+                <div class="input-container">
+                    <label asp-for="@Model.SearchModel.Code2">
+                        @localization.GetCommonResource("ToNo")
+                    </label>
+                    <input name="Code2" asp-for="@Model.SearchModel.Code2" />
+                </div>
+                <div class="input-container">
+                    <label asp-for="@Model.SearchModel.Description">
+
+                    </label>
+                    <input name="Description" asp-for="@Model.SearchModel.Description" />
+                </div>
+
+                <div class="input-container">
+                    <label asp-for="SearchModel.StartDate">
+
+                    </label>
+                    <input name="StartDate" value="@Model.SearchModel.StartDate" class="popupDatepicker">
+                </div>
+                <div class="input-container">
+                    <label asp-for="SearchModel.EndDate">
+
+                    </label>
+                    <input name="EndDate" value="@Model.SearchModel.EndDate" class="popupDatepicker">
+                </div>
+
+
+              
+                <div class="buttons-container">
+                    <div class="buttons">
+                        <button type="submit" asp-action="Index" class="btn purple">
+                            @localization.GetCommonResource("search")
+                        </button>
+                    </div>
+                </div>
+            </form>
+       </div>
+    </div>
+</div>
+<div class="widget-box operations-box">
+    <div class="widget-header">
+        <span class="widget-title">
+            @localization.GetCommonResource("search_results")
+            <span class="num">(@Model.ListModel.Count())</span>
+        </span>
+
+
+
+        <div class="buttons">
+
+            <a href="#" onclick="Print(event)" class="btn purple">
+                <i class="icon-print"></i>
+                @localization.GetCommonResource("print")
+            </a>
+
+            <button onclick="submitForm('Budg-form' ,'/GB/InitialCredits/ExportExcel')" class="btn purple">
+                    @localization.GetCommonResource("export")
+                    <i class="icon-table"></i>
+                </button>
+       
+
+
+            </div>
+
+       
+
+    </div>
+    <div class="widget-body">
+        <div class="widget-main">
+            @*  @if (Model is not null && Model.ListModel.Any())
+            {*@
+            <table id="custom-table" class="table table-striped table-bordered table-hover" style="width:99%;border-collapse:collapse;">
+                <thead>
+                    <tr class="thead">
+                        <th scope="col">@Html.DisplayNameFor(model => model.SearchModel.Code)</th>
+                        <th scope="col">@Html.DisplayNameFor(model => model.SearchModel.DateGregorian)</th>
+                        <th scope="col">@Html.DisplayNameFor(model => model.SearchModel.DocTypeName)</th>
+                        <th scope="col">@Html.DisplayNameFor(model => model.SearchModel.Description)</th>
+
+                        <th scope="col">  @localization.GetAccResource("transactions")</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.ListModel)
+                    {
+                        <tr>
+                            <td>  @item.Code </td>
+                            <td>  @item.DateGregorian </td>
+                           
+                            @if (session.Language == 1)
+                            {
+                                <td>  @item.DocTypeName </td>
+                            }
+                            else
+                            {
+                                <td>  @item.DocTypeName2 </td>
+                            }
+                            <td>  @item.Description </td>
+
+
+                            <td>
+                                @if (await permission.HasPermission(1930, PermissionType.Edit) && await permission.HasPermission(1930, PermissionType.Delete))
+                                {
+
+
+
+                                    <a class="btn dropdown-toggle color-purple light-purple" href="#" role="button"
+                                       id="dropdownoprations" data-bs-toggle="dropdown" aria-expanded="false">
+                                        <i class="fa-duotone fa-gear"></i>
+                                    </a>
+                                    <ul class="dropdown-menu dropdown-menu-end operations"
+                                        aria-labelledby="dropdownoprations">
+                                        @if (await permission.HasPermission(1930, PermissionType.Edit))
+                                        {
+                                            <a onclick="confirmDelete(event, '/GB/InitialCredits/Delete/@item.Id')" class="btn delete color-red light-red" title="@localization.GetCommonResource("delete")">
+                                                <i class="fa-solid fa-trash"></i>
+                                            </a>
+                                        }
+                                        @if (await permission.HasPermission(1930, PermissionType.Delete))
+                                        {
+                                            <a asp-action="Edit" asp-route-encId="@EncryptionHelper.Encrypt(@item.Id)" class="btn edit color-purple light-purple" title="@localization.GetCommonResource("edit")">
+                                                <i class="fa-solid fa-pen-to-square"></i>
+                                            </a>
+
+
+                                        }
+
+
+                                    </ul>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+
+            @*  }*@
+
+        </div>
+    </div>
+   
+</div>
+@await Html.PartialAsync("PopUps/Accounts/_SubitemsPopUpSearch", new List<AccAccountsSubHelpeVw>())
+
+@section scripts {
+    <script>
+        // wwwroot/js/genericScript.js// تم نقل دالة تأكيد الحذف و دالة ارسال الفورم للاكسل الى ملف جافاسكريب فيه الدوال العامه
+
+        $(document).ready(function () {
+
+        });
+
+
+
+    </script>
+    <script>
+        function Print(event) {
+
+            event.preventDefault(); // Prevent the default action of the link
+
+            var form = document.getElementById("Budg-form"); // Get the form element
+            var formData = new FormData(form); // Create a FormData object with the form data
+
+            var url = "/GB/InitialCredits/PrintIndex?" + new URLSearchParams(formData).toString();
+            // Construct the new URL with the form data using URLSearchParams
+
+            window.open(url, "_blank"); // Navigate to the new URL
+        }
+    </script>
+}

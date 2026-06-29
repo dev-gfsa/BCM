@@ -1,0 +1,147 @@
+﻿@using Logix.Application.DTOs.HR
+@using Logix.Application.DTOs.OPM
+@{
+    //Layout = "_popUpLayout";
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+}
+@inject ILocalizationService localization
+@model List<OpmContractEmpDto>
+<div id="second-emp-popup-container">
+    <div class="modal" id="second-emp-staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="second-emp-staticBackdropLabel" aria-hidden="true">
+        <div class="modal-header">
+            <h5 class="modal-title" id="second-emp-staticBackdropLabel">بحث عن موظف</h5>
+            <button id="second-emp-hideMe" type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body overflow-hidden operations-box">
+            <form id="second-emp-popupForm" class="multi-inputs" style="border-bottom: 1px solid #ddd; padding-block-end:1rem" asp-action="Index" method="get">
+                @if (TempData.ContainsKey("error"))
+                {
+                    <div class="alert-danger">@TempData["error"]</div>
+                }
+                @if (TempData.ContainsKey("msg"))
+                {
+                    <div class="alert-success">@TempData["msg"]</div>
+                }
+
+                <div class="input-container">
+                    <label for="ContractCode">
+                        رقم العقد
+                    </label>
+                    <input name="ContractCode">
+                </div>
+
+                <div class="input-container">
+                    <label for="EmpCode">
+                        رقم الموظف
+                    </label>
+                    <input name="EmpCode" id="EmpCode">
+                </div>
+
+                <div class="input-container">
+                    <label for="EmpName">
+                        اسم الموظف
+                    </label>
+                    <input name="EmpName" id="emp-name">
+                </div>
+
+                <div class="buttons-container">
+                    <div class="buttons">
+                        <button type="submit" class="btn purple">@localization.GetCommonResource("search")</button>
+                    </div>
+                </div>
+            </form>
+
+            <div id="emp-popUpRes" class="table-container">
+                @if (Model != null && Model.Any())
+                {
+                    <div class="table-responsive">
+                        <table id="emp-popUpResultTable" class="table table-responsive table-bordered">
+                            <thead>
+                                <tr class="light-blue">
+                                    <th scope="col">الرقم</th>
+                                    <th scope="col">الاسم</th>
+                                    <th scope="col">رقم العقد</th>
+                                    <th scope="col">اسم العقد</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model)
+                                {
+                                    <tr class="old-emp-testClk" data-rwid="@item.EmpCode">
+                                        <td id="emp-code-@item.EmpCode" data-rwvalue="@item.EmpCode" scope="row">@item.EmpCode</td>
+                                        <td id="emp-name-@item.EmpCode" data-rwvalue="@item.EmpName">@item.EmpName</td>
+                                        <td id="emp-Contract-@item.ContractCode" data-rwvalue="@item.ContractCode">@item.ContractCode</td>
+                                        <td id="emp-ContractName-@item.ContractName" data-rwvalue="@item.ContractName">@item.ContractName</td>
+
+                                      
+
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    @*<div class="alert alert-info"> No Data Found ...</div>*@
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+
+            $('#second-emp-popupForm').submit(function (event) {
+                // Prevent the form from submitting normally
+                event.preventDefault();
+
+                const formData = $(this).serialize();
+
+                // Send the form data using AJAX
+                $.ajax({
+                    type: 'GET',
+                    url: '/OPM/OpmContractReplaceEmp/GetEmployeesPopUp',
+                    data: formData,
+                    success: function (response) {
+                        // Handle the successful response
+                        $('#second-emp-staticBackdrop').modal('hide');
+                        $('#second-emp-popup-container').html(response);
+                        $('#second-emp-staticBackdrop').modal('show');
+                    },
+                    error: function () {
+                        // Handle the error
+                        console.log('Error submitting form');
+                    }
+                });
+            }); // =============== end of on send search form =========================
+
+            $('#EmpId').on('dblclick', function() {
+                // Perform the action on double-click
+                console.log('Input field was double-clicked');
+                $('#second-emp-staticBackdrop').modal('show');
+            });//==================== end of on dbkclick function =====================
+
+            $('#second-emp-hideMe').on('click', function () {
+                // Perform the action on double-click
+                console.log('hide me btn clicked');
+                $('#second-emp-staticBackdrop').modal('hide');
+            }); //===================== end of on hide clicked function =============================
+
+
+          //------------------- this is for popup result after merge the files -------------------
+          $('.old-emp-testClk').on('click', function() {
+          // Perform the action on double-click
+
+          var tridsecond = $(this).data('rwid');
+          var codesecond = $('#emp-code-'+tridsecond).data('rwvalue');
+          var namesecond = $('#emp-name-'+tridsecond).data('rwvalue');
+
+          $('#EmpId').val(codesecond).trigger('empIdChange');
+          $('#EmpName').val(namesecond);
+
+          $('#second-emp-staticBackdrop').modal('hide');
+        });
+        });
+</script>

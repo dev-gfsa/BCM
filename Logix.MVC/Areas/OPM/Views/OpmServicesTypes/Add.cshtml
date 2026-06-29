@@ -1,0 +1,150 @@
+﻿@using Logix.Application.DTOs.SAL;
+@using Logix.Application.DTOs.OPM;
+@using Logix.Application.DTOs.HR;
+@using Logix.Application.DTOs.Main
+@using Logix.MVC.ViewModels;
+@inject ISessionHelper session
+@inject ILocalizationService localization
+@model OpmServicesTypesDto
+@{
+
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+    var errorHelper = ViewData["ERRORS"] as ErrorsHelper;
+    ViewData["Title"] = @localization.GetCoreResource("TypesServices");
+}
+
+<div class="widget-box operations-box">
+    <div class="widget-header">
+        <span class="widget-title">
+            @localization.GetCoreResource("TypesServices")
+        </span>
+    </div>
+
+    <div class="widget-body">
+        <div class="widget-main">
+
+            <form asp-action="Add" id="main-add-form" method="post" enctype="multipart/form-data" class="three-inputs second-form">
+                <div class="input-container">
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="ParentId">
+
+                        </label>
+                        <span asp-validation-for="ParentId" class="text-danger"></span>
+                    </div>
+                    <select asp-for="ParentId" Id="ParentId" asp-items="@ddlHelper.GetSelectList("DDLParentID")">
+                    </select>
+
+                </div>
+                <div class="input-container">
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="Code">
+
+                        </label>
+                        <span asp-validation-for="Code" class="text-danger"></span>
+                    </div>
+                    <input asp-for="Code" id="Code" readonly="readonly">
+                </div>
+                <div class="input-container">
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="ServiceName">
+
+                        </label>
+                        <span asp-validation-for="ServiceName" class="text-danger"></span>
+                    </div>
+                    <input asp-for="ServiceName" id="ServiceName">
+                </div>
+             
+                <div class="input-container span">
+                    <span class="text-danger validation-error" asp-validation-for="RevenueAccountCode"></span>
+
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="RevenueAccountName" ></label>
+
+                    </div>
+                    <div class="two-inputs">
+                        <input ID="acc-popup-id" asp-for="RevenueAccountCode">
+                        <input ID="acc-popup-name" asp-for="RevenueAccountName">
+
+                    </div>
+
+                </div>
+                <div class="input-container span">
+                    <span class="text-danger validation-error" asp-validation-for="ExpenseAccountCode"></span>
+
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="ExpenseAccountCode"></label>
+
+                    </div>
+                    <div class="two-inputs">
+                        <input ID="accExpense-popup-id" asp-for="ExpenseAccountCode">
+                        <input ID="accExpense-popup-name" asp-for="ExpenseAccountName">
+
+                    </div>
+
+                </div>
+                <div class="input-container span">
+                    <span class="text-danger validation-error" asp-validation-for="DiscountAccountCode"></span>
+
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="DiscountAccountName"></label>
+
+                    </div>
+                    <div class="two-inputs">
+                        <input ID="accDiscount-popup-id" asp-for="DiscountAccountCode">
+                        <input ID="accDiscount-popup-name" asp-for="DiscountAccountName">
+
+                    </div>
+
+                </div>
+                <div class="input-container span">
+                    <span class="text-danger validation-error" asp-validation-for="DiscountCreditAccountCode"></span>
+
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="DiscountCreditAccountName"></label>
+
+                    </div>
+                    <div class="two-inputs">
+                        <input ID="accDiscountCredit-popup-id" asp-for="DiscountCreditAccountCode">
+                        <input ID="accDiscountCredit-popup-name" asp-for="DiscountCreditAccountName">
+
+                    </div>
+
+                </div>
+
+                <div class="input-container span">
+                    <span class="text-danger validation-error" asp-validation-for="SalesReturnsAccountCode"></span>
+
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="SalesReturnsAccountName"></label>
+
+                    </div>
+                    <div class="two-inputs">
+
+                        <input ID="accSales-popup-id" asp-for="SalesReturnsAccountCode">
+                        <input ID="accSales-popup-name" asp-for="SalesReturnsAccountName">
+
+                    </div>
+
+                </div>
+
+                <div class="buttons-container">
+                    <div class="buttons">
+
+                        <button type="submit"  class="btn purple">@localization.GetCommonResource("add")</button>
+                    </div>
+                </div>
+                <div class="input-container span4">
+
+                    <div class="text-danger" asp-validation-summary="All"></div>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>
+@await Html.PartialAsync("PopUps/Accounts/_AccountsPopUp", new List<AccAccountsSubHelpeVw>())
+@await Html.PartialAsync("_ExpenseAccountsPopUp", model:new List<AccAccountsSubHelpeVw>())
+@await Html.PartialAsync("_DiscountAccountsPopUp", model:new List<AccAccountsSubHelpeVw>())
+@await Html.PartialAsync("_DiscountCreditAccountsPopUp", model:new List<AccAccountsSubHelpeVw>())
+@await Html.PartialAsync("_SalesAccountsPopUp", model:new List<AccAccountsSubHelpeVw>())
+

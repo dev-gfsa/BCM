@@ -1,0 +1,118 @@
+﻿@using Logix.Application.DTOs.ACC;
+@using Logix.Infrastructure.Localization;
+@model AccCostCenterDto
+@inject IPermissionHelper permission
+@inject ILocalizationService localization
+@{
+    ViewData["Title"] = @localization.GetAccResource("NewCostcenter");
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+
+    var errorHelper = ViewData["ERRORS"] as ErrorsHelper;
+}
+
+<div class="widget-box operations-box">
+    <div class="widget-body">
+        <div class="widget-main">
+            <div>
+                @if (TempData.ContainsKey("error"))
+                {
+                    <div class="alert-danger">@TempData["error"]</div>
+                }
+                @if (TempData.ContainsKey("msg"))
+                {
+                    <div class="alert-success">@TempData["msg"]</div>
+                }
+            </div>
+            <form asp-action="Add" method="post" enctype="multipart/form-data" class="multi-inputs second-form">
+                <div class="input-container">
+                    <div class="check-container">
+                        <input type="checkbox" id="myCheckbox" onchange="toggleInput()" />
+
+                        <label>
+                            @localization.GetAccResource("NumbringType")
+                        </label>
+                    </div>
+                   
+                    <input type="text" asp-for="CostCenterCode" readonly ="readonly" id="CostCenterCode" placeholder=@localization.GetAccResource("Cc_No")>
+                </div>
+              
+                   
+               
+
+              
+                <div class="input-container">
+                     @if (errorHelper.HasError("CostCenterName"))
+                    {
+                    <span class="text-danger"> * </span>
+                    }
+                    <label asp-for="CostCenterName">
+                      
+
+                    </label>
+
+                    <input asp-for="CostCenterName" id="CostCenterName">
+                </div>
+
+                <div class="input-container">
+                    @if (errorHelper.HasError("CostCenterName2"))
+                    {
+                    <span class="text-danger"> * </span>
+                    }
+                    <label asp-for="CostCenterName2">
+                       
+
+                    </label>
+
+                    <input asp-for="CostCenterName2" id="CostCenterName2">
+                </div>
+
+                
+                <div class="input-container">
+
+                    <label asp-for="CcParentId">
+                     
+                    </label>
+                    <select name="CcParentId" asp-items="@ddlHelper.GetSelectList("DrpCcParentId")">
+                    </select>
+                </div>
+                <div class="input-container">
+                    <div class="check-container">
+                        <input type="checkbox" name="IsParent" />
+                        <label asp-for="IsParent">
+
+
+                        </label>
+                    </div>
+                </div>
+                  <div class="buttons-container">
+                    <div class="buttons">
+                        <button type="submit" class="btn purple">@localization.GetCommonResource("add")</button>
+                    </div>
+                </div>
+
+          
+            </form>
+
+            <div class="text-danger" asp-validation-summary="All"></div>
+
+        </div>
+    </div>
+</div>
+@section scripts {
+<script>
+    function toggleInput() {
+        debugger;
+        var checkbox = document.getElementById("myCheckbox");
+            var input = document.getElementById("CostCenterCode");
+
+        if (checkbox.checked) {
+            input.readOnly = true;
+            input.style.backgroundColor='#F5F5F5'
+               
+        } else {
+            input.readOnly = false;
+                input.style.backgroundColor = '#ffff'
+        }
+    }
+</script>
+}

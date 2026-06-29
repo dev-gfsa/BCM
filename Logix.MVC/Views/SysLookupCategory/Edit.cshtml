@@ -1,0 +1,55 @@
+﻿@model SysLookupCategoryEditDto
+@inject ILocalizationService localization
+@inject ISessionHelper session
+@{
+    var errorHelper = ViewData["ERRORS"] as ErrorsHelper;
+}
+@{
+    ViewData["Title"] = @localization.GetMainResource("EditMainCategory");
+}
+
+<div class="widget-box operations-box">
+    <div class="widget-header">
+        <span class="widget-title">
+            @localization.GetMainResource("EditMainCategory")
+        </span>
+    </div>
+    <div class="widget-body">
+        <div class="widget-main">
+            <form asp-action="Edit" method="post" class="multi-inputs">
+                <input asp-for="IsEditable" hidden />
+                <div class="input-container">
+                    <label>
+                        @localization.GetMainResource("CategoryNo")
+                        @if (errorHelper.HasError("CatagoriesId"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                    </label>
+                    <input asp-for="CatagoriesId" readonly="readonly">
+                </div>
+                <div class="input-container">
+                    <label>
+                        @localization.GetMainResource("CategoryName")
+                        @if (errorHelper.HasError("CatagoriesName"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                    </label>
+                    <input asp-for="CatagoriesName">
+                </div>
+                <div class="buttons-container">
+                    <div class="buttons">
+                        <button type="submit" class="btn purple">
+                            @localization.GetCommonResource("save")
+                        </button>
+                        <a asp-action="Index" class="btn purple">
+                            @localization.GetCommonResource("cancel")
+                        </a>
+                    </div>
+                </div>
+            </form>
+            <div class="text-danger" asp-validation-summary="All"></div>
+        </div>
+    </div>
+</div>

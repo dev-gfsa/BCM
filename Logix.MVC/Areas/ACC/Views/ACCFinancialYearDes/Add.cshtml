@@ -1,0 +1,71 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+
+<div class="widget-box operations-box">
+    <div class="widget-body">
+        <div class="widget-main">
+            <div>
+                @if (TempData.ContainsKey("error"))
+                {
+                    <div class="alert-danger">@TempData["error"]</div>
+                }
+                @if (TempData.ContainsKey("msg"))
+                {
+                    <div class="alert-success">@TempData["msg"]</div>
+                }
+            </div>
+            <form asp-action="Add" method="post" enctype="multipart/form-data" class="multi-inputs five-inputs">
+                <div class="input-container">
+                    <label >
+                        السنة المالية    
+                       @* <span class="text-danger" asp-validation-for="Fin_year_Gregorian"></span>*@
+                    </label>
+                    <input  >
+                   @* <input asp-for="Fin_year_Gregorian" >*@
+                </div>
+                <div class="input-container">
+                    <label >
+                        تاريخ بدايه السنة
+                      @*  <span class="text-danger" asp-validation-for="Start_Date_Gregorian"></span>*@
+                    </label>
+                   @* <input asp-for="Start_Date_Gregorian" class="popupDatepicker">*@
+                    <input  class="popupDatepicker">
+                </div>
+
+                <div class="input-container">
+                    <label >
+                        تاريخ نهاية السنه
+                      @*  <span class="text-danger" asp-validation-for="End_Date_Gregorian"></span>*@
+                    </label>
+                    <input   class="popupDatepicker">
+                  @*  <input asp-for="End_Date_Gregorian" id="date" class="popupDatepicker">*@
+                </div>
+                <div class="input-container">
+                    <label >
+                        حالة السنة
+                    </label>
+                       <div>
+                            <input type="radio" id="contactChoice1" name="contact" value="1" />
+                        <label for="contactChoice1">مفتوحة</label>
+
+                            <input type="radio" id="contactChoice2" name="contact" value="2" />
+                        <label for="contactChoice2">مغلقة</label>
+
+                        </div>
+                   @* <input asp-for="Fin_State" >*@
+
+                </div>
+                    <div class="buttons-container">
+                    <div class="buttons">
+                        <button type="submit" class="btn purple">إضافة</button>
+                    </div>
+                </div>
+                   
+                   </form>
+            <div class="text-danger" asp-validation-summary="All"></div>
+        </div>
+    </div>
+</div>

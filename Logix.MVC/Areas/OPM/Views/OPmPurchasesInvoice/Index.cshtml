@@ -1,0 +1,219 @@
+﻿@using Logix.Application.DTOs.PUR;
+@using Logix.Domain.PUR
+@using Logix.Application.DTOs.HR;
+@using Logix.Application.DTOs.Main;
+@using Logix.MVC.ViewModels
+
+@model SearchVM<PURTransactionsDto,PURTransactionsVw>
+@inject ISessionHelper session
+@{
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+    var errorHelper = ViewData["ERRORS"] as ErrorsHelper;
+}
+@inject ILocalizationService localization
+@inject IPermissionHelper permission
+
+@{
+    ViewData["Title"] = @localization.GetPUResource("PurchasesBill");
+
+}
+<div class="widget-box operations-box">
+    <div class="widget-header">
+        <span class="widget-title">
+            @localization.GetCommonResource("search_options")
+        </span>
+        @if (await permission.HasPermission(1987, PermissionType.Add))
+        {
+            <a asp-action="Add" class="btn purple">
+                @localization.GetPUResource("PurchasesBill")
+            </a>
+        }
+    </div>
+
+    <div class="widget-body">
+        <div class="widget-main">
+        
+            <form id="PURTransForm" asp-action="Index" method="POST" class="multi-inputs">
+
+                <div class="input-container">
+                    <label asp-for="SearchModel.Code">
+                  
+                    </label>
+                    <input name="Code" value="@Model.SearchModel.Code" id="Code">
+                </div>
+                <div class="input-container">
+                    <label asp-for="SearchModel.BranchId">
+
+                    </label>
+
+                    <select name="BranchId" value="@Model.SearchModel.BranchId" asp-items="@ddlHelper.GetSelectList("DDLBranches")">
+                    </select>
+                </div>
+                 <div class="input-container">
+                    <label>
+                        @localization.GetCommonResource("FromDate")
+                    </label>
+                    <input name="FromDate" value="@Model.SearchModel.FromDate" class="popupDatepicker">
+                </div>
+                <div class="input-container">
+                    <label>
+                        @localization.GetCommonResource("ToDate")
+                    </label>
+                    <input name="ToDate" value="@Model.SearchModel.ToDate" class="popupDatepicker">
+                </div>
+            
+                <div class="input-container span">
+                    <label asp-for="SearchModel.VendorId">
+
+                    </label>
+                    <div class="two-inputs">
+                        <input name="SupplierCode" type="text" ID="Customer-popup-id" value="@Model.SearchModel.SupplierCode" placeholder="@localization.GetPUResource("SupplierNo")">
+                        <input name="SupplierName" type="text" ID="Customer-popup-name" value="@Model.SearchModel.SupplierName" placeholder="@localization.GetPUResource("SupplierName")">
+                        <input id="Customer-selected-type" value="2" hidden />
+                    </div>
+                </div>
+
+                <div class="buttons-container">
+                    <div class="buttons">
+
+                        <button type="submit" asp-action="Index" class="btn purple">
+                            @localization.GetCommonResource("search")
+                        </button>
+                        <div class="d-flex align-items-center gap-2">
+                            <span>
+                                @localization.GetCommonResource("search_results")
+                            </span>
+                            <span class="num">@Model.ListModel.Count()</span>
+                        </div>
+                    </div>
+                </div>
+
+
+            </form>
+        </div>
+    </div>
+</div>
+<div class="widget-box operations-box">
+    <div class="widget-header">
+        <span class="widget-title">
+            @localization.GetCommonResource("search_results")
+        </span>
+
+        <div class="buttons">
+            <a href="#" onclick="Print(event)" class="btn purple">
+                <i class="icon-print"></i>
+                @localization.GetCommonResource("print")
+            </a>
+
+            <button onclick="submitForm('PURTransForm' , '/OPM/OPmPurchasesInvoice/ExportExcel')" class="btn purple">
+                <i class="fa-solid fa-upload"></i>
+                @localization.GetCommonResource("export")
+
+            </button>
+
+
+        </div>
+    </div>
+    <div class="widget-body">
+        <div class="widget-main">
+            @if (Model is not null && Model.ListModel.Any())
+            {
+                <table id="custom-table" class="table table-striped table-bordered table-hover" style="width:99%;border-collapse:collapse;">
+                    <thead>
+                        <tr class="thead">
+                            <th scope="col"> @Html.DisplayNameFor(model => model.SearchModel.Code) </th>
+                            <th scope="col"> @Html.DisplayNameFor(model => model.SearchModel.Date1)</th>
+                            <th scope="col"> @Html.DisplayNameFor(model => model.SearchModel.PaymentTermsId)</th>
+                            <th scope="col"> @Html.DisplayNameFor(model => model.SearchModel.DeliveryDate) </th>
+                            <th scope="col">@Html.DisplayNameFor(model => model.SearchModel.SupplierName) </th>
+
+                            <th scope="col">@localization.GetSALResource("InvoiceValue")</th>
+                            <th scope="col">@localization.GetSALResource("TTax")</th>
+                            <th scope="col"> @localization.GetSALResource("Discount") </th>
+                            <th scope="col">@Html.DisplayNameFor(model => model.SearchModel.Total) </th>
+
+                            <th scope="col"> @localization.GetAccResource("transactions")</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.ListModel)
+                        {
+                            <tr>
+                                <td>  @item.Code </td>
+                                <td>  @item.Date1 </td>
+                                @if (session.Language == 1)
+                                {
+                                    <td>  @item.PaymentTerms </td>
+                                }
+                                else
+                                {
+                                    <td>  @item.PaymentTerms </td>
+                                }
+                                <td>  @item.DeliveryDate </td>
+                                <td>  @item.SupplierName </td>
+
+                                <td>  @item.Total </td>
+                                <td>  @item.VatAmount </td>
+                                <td>  @item.DiscountAmount </td>
+                                <td>  @item.Subtotal </td>
+
+
+
+                                <td>
+                                    @if (await permission.HasPermission(1987, PermissionType.Edit) && await permission.HasPermission(1987, PermissionType.Delete))
+                                    {
+
+
+
+                                        <a class="btn dropdown-toggle color-purple light-purple" href="#" role="button"
+                                           id="dropdownoprations" data-bs-toggle="dropdown" aria-expanded="false">
+                                            <i class="fa-duotone fa-gear"></i>
+                                        </a>
+                                        <ul class="dropdown-menu dropdown-menu-end operations"
+                                            aria-labelledby="dropdownoprations">
+                                            @if (await permission.HasPermission(1987, PermissionType.Edit))
+                                            {
+                                                <a onclick="confirmDelete(event, '/OPM/OpmInvoices/Delete/@item.Id')" class="btn delete color-red light-red" title="@localization.GetCommonResource("delete")">
+                                                    <i class="fa-solid fa-trash"></i>
+                                                </a>
+                                            }
+                                            @if (await permission.HasPermission(1987, PermissionType.Delete))
+                                            {
+                                                <a asp-action="Edit" asp-route-encId="@EncryptionHelper.Encrypt(@item.Id)" class="btn edit color-purple light-purple" title="@localization.GetCommonResource("edit")">
+                                                    <i class="fa-solid fa-pen-to-square"></i>
+                                                </a>
+
+
+                                            }
+
+
+                                        </ul>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+
+            }
+        </div>
+    </div>
+</div>
+@await Html.PartialAsync("PopUps/Employees/_EmployeesPopUp", new List<HrEmployeeDto>())
+@await Html.PartialAsync("PopUps/Customer/_CustomerPopUp", new List<SysCustomerDto>())
+
+
+<script>
+    function Print(event) {
+        
+        event.preventDefault(); // Prevent the default action of the link
+
+        var form = document.getElementById("PURTransForm"); // Get the form element
+        var formData = new FormData(form); // Create a FormData object with the form data
+
+        var url = "/OPM/OPmPurchasesInvoice/PrintIndex?" + new URLSearchParams(formData).toString();
+        // Construct the new URL with the form data using URLSearchParams
+
+         window.open(url, "_blank"); // Navigate to the new URL
+    }
+</script>

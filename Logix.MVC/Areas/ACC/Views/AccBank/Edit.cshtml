@@ -1,0 +1,198 @@
+﻿@model AccBankDto
+@inject ILocalizationService localization
+@{
+     var ddlHelper = ViewData["DDL"] as DDLViewModel;
+    var errorHelper = ViewData["ERRORS"] as ErrorsHelper;
+    ViewData["Title"] = @localization.GetAccResource("EditAccBanks");
+
+}
+<div class="widget-box operations-box"> 
+            <div class="widget-body">
+        <div>
+          @*  @if (TempData.ContainsKey("error"))
+            {
+                <div class="alert-danger">@TempData["error"]</div>
+            }*@
+            @*@if (TempData.ContainsKey("msg"))
+            {
+                <div class="alert-success">@TempData["msg"]</div>
+            }*@
+          </div>
+                  <form asp-action="Edit" method="post" enctype="multipart/form-data" class="multi-inputs"> 
+
+         <div class="input-container">
+                <label asp-for="BankName">
+                    @localization.GetAccResource("BankNameAr")
+                
+                </label>
+                <input name="BankName" />
+            </div>
+
+            <div class="input-container">
+                <label asp-for="BankName2">
+                    @localization.GetAccResource("BankName2")
+
+                   
+                </label>
+                <input name="BankName2" />
+            </div>
+
+             <div class="input-container">
+                <label >
+                    @localization.GetAccResource("Acc_No")
+                     
+                   
+                </label>
+                <input name="AccAccountId" asp-for="AccAccountId" />
+            </div>
+            <div class="input-container">
+                <label asp-for="BankId" >
+                    @localization.GetAccResource("Acc_Name")
+                     
+                   
+                </label>
+                <input name="BankId" asp-for="BankId" />
+            </div>
+
+
+             <div class="input-container">
+                <label asp-for="BranchId">
+                    @localization.GetCommonResource("branch")
+                    
+                   
+                </label>
+                      <select name="BranchId"></select>          
+                     </div>
+
+                    <div class="input-container">
+                <label asp-for="Bank">
+                    @localization.GetAccResource("Bank")
+                    
+                   
+                </label>
+                      <select name="Bank"></select>          
+                     </div>
+
+
+                     
+                    <div class="input-container">
+                <label asp-for="Bank">
+                    @localization.GetAccResource("BankBranch")
+                    
+                   
+                </label>
+                      <select name="BankBranch"></select>          
+                     </div>
+
+                     <div class="input-container">
+                <label asp-for="CurrencyId">
+                    @localization.GetAccResource("Currency")
+                    
+                   
+                </label>
+                      <select name="CurrencyId"></select>          
+                     </div>
+
+                     
+                     <div class="input-container">
+                <label asp-for="StatusId">
+                    @localization.GetAccResource("Status")
+                    
+                   
+                </label>
+                      <select name="StatusId"></select>          
+                     </div>
+
+                         <div class="input-container">
+                <label asp-for="BankAccountNo">
+                    @localization.GetAccResource("Bank_Acc_NO")
+                   
+                </label>
+                     <input name="BankAccountNo" />      
+                     </div>
+
+                        <div class="input-container">
+                <label asp-for="Iban">
+                    @localization.GetAccResource("IBAN")
+                    @* @if (errorHelper.HasError("Iban"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }*@
+                   
+                </label>
+                     <input name="Iban" />      
+                     </div>
+
+                            <div class="input-container">
+                <label asp-for="Note">
+                    @localization.GetAccResource("Note")
+                   
+                   
+                </label>
+                <textarea  asp-for="Note" class="span12"></textarea>
+                  @*   <input name="Note" />      *@
+                     </div>
+                      <div class="buttons-container">
+                <div class="buttons">
+                    <button type="submit" class="btn purple">@localization.GetCommonResource("save")</button>
+                </div>
+            </div>
+
+
+
+                      </form>
+                      
+        <div class="full-input">
+            <div class="text-danger" asp-validation-summary="All"></div>
+        </div>
+    </div>
+   </div>
+   <div class="widget-box">
+             <div class="widget-header">
+                 <span>
+                     @localization.GetCommonResource("chequeBooks")
+                 </span>
+                
+                <div class="buttons"  type="submit" class="btn purple">
+                      @localization.GetCommonResource("newChequeBook")</div>
+            </div> 
+
+           <div class="widget-body">
+                 <div class="widget-main">
+                    |<table id="custom-table" class="table table-striped table-bordered table-hover" style="width:99%;border-collapse:collapse;">
+                         <thead>
+                                <tr class="light-blue">
+                                    <th></th>
+                                    <th> @localization.GetCommonResource("FromNo")</th>
+                                    <th>  @localization.GetCommonResource("ToNo")</th>
+                                    <th> @localization.GetAccResource("chequesCount")</th>
+                                  <th> @localization.GetAccResource("transactions")</th>
+                                    <th> @localization.GetMainResource("Actions")</th>
+    
+    
+                                </tr>
+                                </thead>
+                              
+                               
+                                <tbody>
+                                    <tr>
+                                    <td> </td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+        
+                                    <td><a class="btn dropdown-toggle color-purple light-purple" href="#" role="button"
+                                        id="dropdownoprations" data-bs-toggle="dropdown" aria-expanded="false">
+                                        <i class="fa-duotone fa-gear"></i>
+                                    </a>
+                                    <ul class="dropdown-menu dropdown-menu-end operations" aria-labelledby="dropdownoprations">
+                                        <a  class ="btn color-red light-red" title="@localization.GetCommonResource("delete")"> <i class="fa-solid fa-trash"></i></a>
+                                        <a  class ="btn color-purple light-purple" title="@localization.GetCommonResource("edit")"> <i class="icon-eye-open bigger-120"></i> </a>
+                                       
+                                    </ul>
+                                </td>
+                    </table>
+                    </div>
+           </div>
+  </div>

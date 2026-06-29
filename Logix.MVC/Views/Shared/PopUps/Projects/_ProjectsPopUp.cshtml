@@ -1,0 +1,173 @@
+﻿@using Logix.Application.DTOs.PM.PmProjects
+@model List<PMProjectsDto>
+@inject ISessionHelper session
+@inject ILocalizationService localization
+<div id="project-popup-container">
+    <div class="modal" id="project-staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="project-staticBackdropLabel" aria-hidden="true">
+        <div class="modal-header">
+            <h5 class="modal-title" id="project-staticBackdropLabel">بحث عن مشروع</h5>
+            <button id="project-hideMe" type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body overflow-hidden operations-box">
+            <form id="project-popupForm" class="multi-inputs" style="border-bottom: 1px solid #ddd; padding-block-end:1rem" asp-action="Index" method="get">
+                @if (TempData.ContainsKey("error"))
+                {
+                    <div class="alert-danger">@TempData["error"]</div>
+                }
+                @if (TempData.ContainsKey("msg"))
+                {
+                    <div class="alert-success">@TempData["msg"]</div>
+                }
+
+                <div class="input-container">
+                    <label for="Code">
+                        رقم المشروع
+                    </label>
+                    <input name="Code" id="project-code">
+                </div>
+                <div class="input-container span2">
+                    <label for="Name">
+                        اسم المشروع
+                    </label>
+                    <input name="Name" id="project-name">
+
+                </div>
+
+
+                <div class="buttons-container">
+                    <div class="buttons">
+
+                        <button type="submit" class="btn purple">@localization.GetCommonResource("search")</button>
+                    </div>
+                </div>
+            </form>
+
+
+            <div id="project-search-loading-indicator" class="spinner-border text-primary text-center" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+            <div id="project-popUpRes" class="table-container">
+                @if (Model != null && Model.Any())
+                {
+                    <div class="table-responsive">
+                        <table id="project-popUpResultTable" class="table table-responsive table-bordered">
+                            <thead>
+                                <tr class="light-blue">
+                                    <th scope="col">الرقم</th>
+                                    <th scope="col">الاسم</th>
+                                    <th scope="col">اخرى</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model)
+                                {
+                                    <tr class="project-testClk" data-rwid="@item.Id">
+                                        <td id="project-code-@item.Id" data-rwvalue="@item.Code" scope="row">@item.Code</td>
+                                        <td id="project-name-@item.Id" data-rwvalue="@item.Name">@item.Name</td>
+                                        <td>@item.Name2</td>
+                                    </tr>
+                                }
+
+
+
+
+                            </tbody>
+                        </table>
+                    </div>
+
+                }
+                else
+                {
+                    @* <div class="alert alert-info"> No Data Found ...</div>*@
+                }
+            </div>
+
+
+
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        $('#project-search-loading-indicator').hide();
+        console.log("==== in employee popUp ========")
+            $('#project-popupForm').submit(function (event) {
+                // Prevent the form from submitting normally
+                event.preventDefault();
+                $('#project-search-loading-indicator').show(); // Show the spinner when the button is clicked
+                //$('#project-popUpRes').html('');
+                // Get the form data
+                const formData = $(this).serialize();
+
+                // Send the form data using AJAX
+                $.ajax({
+                    type: 'GET',
+                    url: '/Popup/GetprojectsPopUp',
+                    data: formData,
+                    success: function (response) {
+                        // Handle the successful response
+                        $('#project-search-loading-indicator').hide();
+                        $('#project-staticBackdrop').modal('hide');
+                        $('#project-popup-container').html(response);
+                        $('#project-staticBackdrop').modal('show');
+                    },
+                    error: function () {
+                        // Handle the error
+                        console.log('Error submitting form');
+                        $('#project-search-loading-indicator').hide();
+                    }
+                });
+            }); // =============== end of on send search form =========================
+
+            $('#project-popup-id').on('dblclick', function() {
+                // Perform the action on double-click
+                console.log('Input field was double-clicked');
+                $('#project-staticBackdrop').modal('show');
+            });//==================== end of on dbkclick function =====================
+
+            $('#project-hideMe').on('click', function () {
+                // Perform the action on double-click
+                console.log('hide me btn clicked');
+                $('#project-staticBackdrop').modal('hide');
+            }); //===================== end of on hide clicked function =============================
+
+
+            $('#project-popup-id').on('blur', function(){
+              //$('#search-loading-indicator-1').show();
+              var idVal = $(this).val();
+              $.ajax({
+                  url: '/Popup/GetprojectNameById?code='+idVal,
+                  type: 'GET',
+                  success: function(res){
+                      console.log('------------- Succes in ajax ---------------', res);
+                      $('#project-popup-name').val(res);
+                     // $('#search-loading-indicator-1').hide();
+                  },
+                  error: function(){
+                      console.log('------------- Error in ajax ---------------');
+                     // $('#search-loading-indicator-1').hide();
+                  }
+              });
+          });//===================== end of on blur function to get name ==========================
+
+
+          //----------------------------- this script for projects table click to get name -----------------------
+          $('.project-testClk').on('click', function() {
+          // Perform the action on double-click
+          console.log("====--=", this)
+
+          var trid = $(this).data('rwid');
+          var code = $('#project-code-'+trid).data('rwvalue');
+          var name = $('#project-name-'+trid).data('rwvalue');
+
+          $('#project-popup-id').val(code);
+          $('#project-popup-name').val(name);
+          console.log("======RWID: ", trid);
+          console.log("======Code: ", code);
+          console.log("======Name: ", name);
+          $('#project-staticBackdrop').modal('hide');
+        });
+
+        });
+</script>

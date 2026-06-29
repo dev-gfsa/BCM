@@ -1,0 +1,21 @@
+﻿table, th, td {
+    border: 1px solid;
+}
+table{
+    border-collapse: collapse;
+    width: 100%;
+    vertical-align: middle;
+}
+
+th {
+    text-align: center;
+    vertical-align:middle;
+    font-weight:bold;
+    padding: 4px 0px 4px 0px;
+}
+
+td {
+    text-align: center;
+    vertical-align: middle;
+    padding: 4px 0px 4px 0px;
+}

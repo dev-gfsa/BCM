@@ -1,0 +1,195 @@
+﻿@using Logix.Application.DTOs.HR
+@{
+    //Layout = "_popUpLayout";
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+}
+@inject ILocalizationService localization
+@model List<HrEmployeeDto>
+<div id="emp-popup-container">
+    <div class="modal" id="emp-staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="emp-staticBackdropLabel" aria-hidden="true">
+        <div class="modal-header">
+            <h5 class="modal-title" id="emp-staticBackdropLabel">بحث عن موظف</h5>
+            <button id="emp-hideMe" type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body overflow-hidden operations-box">
+            <form id="emp-popupForm" class="multi-inputs" style="border-bottom: 1px solid #ddd; padding-block-end:1rem" asp-action="Index" method="get">
+                @if (TempData.ContainsKey("error"))
+                {
+                    <div class="alert-danger">@TempData["error"]</div>
+                }
+                @if (TempData.ContainsKey("msg"))
+                {
+                    <div class="alert-success">@TempData["msg"]</div>
+                }
+
+                <div class="input-container">
+                    <label for="EmpName">
+                        اسم الموظف
+                    </label>
+                    <input name="EmpName" id="emp-name">
+                </div>
+
+                <div class="input-container span2">
+                    <label for="DeptId">
+                        الادارة/القسم
+                    </label>
+                    <select name="DeptId" asp-items="@ddlHelper.GetSelectList("ddDeptsList")">
+                    </select>
+
+                </div>
+                <div class="input-container">
+                    <label for="StatusId">
+                        الحاله
+                    </label>
+                    <select name="StatusId" asp-items="@ddlHelper.GetSelectList("ddStatusList")">
+                    </select>
+                </div>
+
+                <div class="buttons-container">
+                    <div class="buttons">
+
+                        <button type="submit" class="btn purple">@localization.GetCommonResource("search")</button>
+                    </div>
+                </div>
+            </form>
+
+            <div id="emp-search-loading-indicator" class="spinner-border text-primary text-center" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+            <div id="emp-popUpRes" class="table-container">
+                @if (Model != null && Model.Any())
+                {
+                    <div class="table-responsive">
+                        <table id="emp-popUpResultTable" class="table table-responsive table-bordered">
+                            <thead>
+                                <tr class="light-blue">
+                                    <th scope="col">الرقم</th>
+                                    <th scope="col">الاسم</th>
+                                    <th scope="col">اخرى</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model)
+                                {
+                                    <tr class="emp-testClk" data-rwid="@item.EmpId">
+                                        <td id="emp-code-@item.EmpId" data-rwvalue="@item.EmpId" scope="row">@item.EmpId</td>
+                                        <td id="emp-name-@item.EmpId" data-rwvalue="@item.EmpName">@item.EmpName</td>
+                                        <td>@item.EmpName2</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+
+                }
+                else
+                {
+                    @*<div class="alert alert-info"> No Data Found ...</div>*@
+                }
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+</div>
+<script>
+      $(document).ready(function () {
+
+
+          //function replaceDiv(data) {
+      // Get the parent element of #myDiv
+      //var parentElement = $('#emp-popup-container').parent();
+
+      // Remove the existing div
+
+
+      // Create a new div with the data
+      //var newDiv = $('<div id="myDiv">' + data + '</div>');
+
+      // Append the new div to the parent element
+      //parentElement.append(data);
+    //}
+
+          console.log("==== in employee popUp ========")
+              $('#emp-popupForm').submit(function (event) {
+                  // Prevent the form from submitting normally
+                  event.preventDefault();
+                  $('#emp-search-loading-indicator').show(); // Show the spinner when the button is clicked
+                  //$('#emp-popUpRes').html('');
+                  // Get the form data
+                  const formData = $(this).serialize();
+
+                  // Send the form data using AJAX
+                  $.ajax({
+                      type: 'GET',
+                      url: '/Popup/GetEmployeesPopUp',
+                      data: formData,
+                      success: function (response) {
+                          // Handle the successful response
+                          $('#emp-search-loading-indicator').hide();
+                          $('#emp-staticBackdrop').modal('hide');
+                          $('#emp-popup-container').html(response);
+                          $('#emp-staticBackdrop').modal('show');
+                      },
+                      error: function () {
+                          // Handle the error
+                          console.log('Error submitting form');
+                          $('#emp-search-loading-indicator').hide();
+                      }
+                  });
+              }); // =============== end of on send search form =========================
+
+              $('#emp-popup-id').on('dblclick', function() {
+                  // Perform the action on double-click
+                  console.log('Input field was double-clicked');
+                  $('#emp-staticBackdrop').modal('show');
+              });//==================== end of on dbkclick function =====================
+
+              $('#emp-hideMe').on('click', function () {
+                  // Perform the action on double-click
+                  console.log('hide me btn clicked');
+                  $('#emp-staticBackdrop').modal('hide');
+              }); //===================== end of on hide clicked function =============================
+
+
+              $('#emp-popup-id').on('blur', function(){
+                //$('#search-loading-indicator-1').show();
+                var idVal = $(this).val();
+                $.ajax({
+                    url: '/Popup/GetEmployeeNameById/'+idVal,
+                    type: 'GET',
+                    success: function(res){
+                        console.log('------------- Succes in ajax ---------------', res);
+                          $('#emp-popup-name').val(res);
+                       // $('#search-loading-indicator-1').hide();
+                    },
+                    error: function(){
+                        console.log('------------- Error in ajax ---------------');
+                       // $('#search-loading-indicator-1').hide();
+                    }
+                });
+            });//===================== end of on blur function to get name ==========================
+
+
+            //------------------- this is for popup result after merge the files -------------------
+            $('.emp-testClk').on('click', function() {
+            // Perform the action on double-click
+            console.log("====--=", this)
+
+            var trid = $(this).data('rwid');
+            var code = $('#emp-code-'+trid).data('rwvalue');
+            var name = $('#emp-name-'+trid).data('rwvalue');
+
+            $('#emp-popup-id').val(code);
+            $('#emp-popup-name').val(name);
+            console.log("======RWID: ", trid);
+            console.log("======Code: ", code);
+            console.log("======Name: ", name);
+            $('#emp-staticBackdrop').modal('hide');
+          });
+
+          });
+</script>

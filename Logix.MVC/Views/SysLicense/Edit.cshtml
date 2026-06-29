@@ -1,0 +1,128 @@
+﻿@inject ILocalizationService localization
+@model SysLicenseDto
+@{
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+    var errorHelper = ViewData["ERRORS"] as ErrorsHelper;
+}
+@{
+    ViewData["Title"] = @localization.GetMainResource("ViewEditLicense");
+}
+<div class="widget-box operations-box">
+    <div class="widget-header">
+        <span class="widget-title">
+            @localization.GetMainResource("LicenseData")
+        </span>
+    </div>
+    <div class="widget-body">
+        <div class="widget-main">
+            <form id="myForm" asp-action="Edit" method="post" class="multi-inputs" enctype="multipart/form-data">
+                <input asp-for="Id" hidden>
+                <div class="input-container">
+                    <label>
+                        @localization.GetMainResource("Facility")
+                        @if (errorHelper.HasError("FacilityId"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                    </label>
+                    <select asp-for="FacilityId" asp-items="@ddlHelper.GetSelectList("ddFacilitiesList")"></select>
+                </div>
+                <div class="input-container">
+                    <label>
+                        @localization.GetMainResource("LicenseType")
+                        @if (errorHelper.HasError("LicenseType"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                    </label>
+                    <select asp-for="LicenseType" asp-items="@ddlHelper.GetSelectList("ddLicenseTypeList")"></select>
+                </div>
+                <div class="input-container">
+                    <label>
+                        @localization.GetMainResource("LicenseNo")
+                    </label>
+                    <input asp-for="LicenseNo" type="number">
+                </div>
+                <div class="input-container">
+                    <label>
+                        @localization.GetMainResource("Activity")
+                        @if (errorHelper.HasError("JobCat"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                    </label>
+                    <select asp-for="JobCat" asp-items="@ddlHelper.GetSelectList("ddActivitiesList")"></select>
+                </div>
+
+                <div class="input-container">
+                    <label>
+                        @localization.GetMainResource("LicenseDate")
+                    </label>
+                    <input asp-for="IssuedDate" class="popupDatepicker">
+                </div>
+                <div class="input-container">
+                    <label>
+                        @localization.GetMainResource("RenewalDate")
+                    </label>
+                    <input asp-for="RenewalDate" class="popupDatepicker">
+                </div>
+                <div class="input-container">
+                    <label>
+                        @localization.GetMainResource("LicenseExpiryDate")
+                    </label>
+                    <input asp-for="ExpiryDate" class="popupDatepicker">
+                </div>
+
+                <div class="input-container">
+                    <label>
+                        @localization.GetMainResource("LicensePlace")
+                    </label>
+                    <input asp-for="LicenseFormerPlace" type="text">
+                </div>
+
+                <div class="input-container">
+                    <label>
+                        @localization.GetCommonResource("branch")
+                        @if (errorHelper.HasError("BranchId"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                    </label>
+                    <select asp-for="BranchId" asp-items="@ddlHelper.GetSelectList("ddBranchesList")"></select>
+                </div>
+
+                <div class="input-container">
+                    <label>
+                        @localization.GetMainResource("LicenseFile")
+                    </label>
+                    <input name="file" type="file">
+                </div>
+                @if (!string.IsNullOrEmpty(@Model.FileUrl))
+                {
+                    <div class="input-container">
+                        <label>
+
+                        </label>
+                        <a href="~/@Model.FileUrl" target="_blank">@Model.FileUrl</a>
+                    </div>
+                }
+
+                <div class="input-container span4">
+                    <label>
+                        @localization.GetCommonResource("notes")
+                    </label>
+                    <textarea asp-for="Note" class="span12"></textarea>
+                </div>
+
+                <div class="buttons-container">
+                    <div class="buttons">
+                        <button type="submit" class="btn purple">
+                            @localization.GetCommonResource("save")
+                        </button>
+                    </div>
+                </div>
+            </form>
+            <div class="text-danger input-container" asp-validation-summary="All"></div>
+        </div>
+    </div>
+</div>

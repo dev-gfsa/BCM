@@ -1,0 +1,15 @@
+﻿@using Logix.MVC.Areas.ACC.ViewModels
+@model List<AccountTreeViewModel>
+
+<ul>
+    @foreach (var account in Model)
+    {
+        <li>
+            @account.AccountName
+            @if (account.ChildAccounts.Any())
+            {
+                @Html.Partial("_TreeView", account.ChildAccounts)
+            }
+        </li>
+    }
+</ul>

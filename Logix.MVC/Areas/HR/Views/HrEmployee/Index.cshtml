@@ -1,0 +1,350 @@
+﻿
+@using Logix.Application.DTOs.HR;
+@using Logix.Domain.HR
+
+@inject IPermissionHelper permission
+
+@inject ILocalizationService localization
+@model SearchVM<HrEmployeeDto,HrEmployeeVw>
+@{
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+    ViewData["Title"] = @localization.GetHrResource("EmployeesList");
+
+}
+           <div class="widget-box">
+            <div class="widget-header">
+                <span class="widget-title">
+                   
+                    @localization.GetCommonResource("search_options")
+            
+                </span> <div class="btn-group"> 
+                    <button class="btn purple">
+
+                         @localization.GetHrResource("NewEmp")
+            
+                    </button>
+                    
+                    <button data-toggle="dropdown" style="height:32px;" class="btn purple dropdown-toggle">
+                        <span class="caret"></span>
+                    </button>
+                    <ul class="dropdown-menu">
+                        <li>
+                            <button  class="dropdown-item" >
+
+                         @localization.GetHrResource("QuickRegistration")
+            
+                    </button>
+                    
+                            
+                        </li>
+                        <li>
+                             <button  class="dropdown-item">
+
+                         @localization.GetHrResource("ImportFromExcel")
+            
+                    </button>
+                           
+                        </li>
+                    </ul>
+                </div>
+              
+            </div>
+
+            <div class="widget-body">
+                    @if (TempData.ContainsKey("error"))
+        {
+            <div class="alert alert-danger">
+                @TempData["error"]
+            </div>
+        }
+        @if (TempData.ContainsKey("msg"))
+        {
+            <div class="alert alert-success">
+                @TempData["msg"]
+            </div>
+        }
+                <div class="widget-main">
+                    <label></label>
+                     
+                        <form id="myForm" asp-action="Index" method="get" class="multi-inputs">
+                        <div class="input-container">
+                            <label asp-for="@Model.SearchModel.BranchId">
+                                @localization.GetCommonResource("branch")
+                             
+                            </label>
+                            <select asp-for="@Model.SearchModel.BranchId" name="BranchId"></select>
+
+                        </div>
+                        <div class="input-container">
+                            <label asp-for="@Model.SearchModel.EmpName">
+                                @localization.GetCommonResource("name")
+                             
+                            </label>
+                            <input asp-for="@Model.SearchModel.EmpName" name="EmpName"/>
+
+                        </div>
+                        <div class="input-container">
+                            <label asp-for="@Model.SearchModel.EmpId">
+                                @localization.GetHrResource("EmpNo")
+                             
+                            </label>
+                            <input asp-for="@Model.SearchModel.EmpId" name="EmpId"/>
+
+                        </div>
+                         <div class="input-container">
+                            <label asp-for="@Model.SearchModel.JobType">
+                                @localization.GetHrResource("JobType")
+                             
+                            </label>
+                            <select >
+                                <option value="1">  @localization.GetCommonResource("all")
+                             </option>
+                                <option value="2">  @localization.GetHrResource("Manager")
+                             </option>
+                                <option value="3">  @localization.GetHrResource("Emp")
+                             </option>
+                            </select>
+                           
+
+                        </div>
+
+                         <div class="input-container">
+                            <label asp-for="@Model.SearchModel.JobCatagoriesId">
+                                @localization.GetHrResource("JobName")
+                             
+                            </label>
+                            <select asp-for="@Model.SearchModel.JobCatagoriesId" name="JobCatagoriesId"></select>
+
+                        </div>
+                        <div class="input-container">
+                            <label asp-for="@Model.SearchModel.StatusId">
+                                @localization.GetHrResource("EmpStatus")
+                             
+                            </label>
+                            <select asp-for="@Model.SearchModel.StatusId" name="StatusId"></select>
+
+                        </div>
+                       <div class="input-container">
+                            <label asp-for="@Model.SearchModel.NationalityId">
+                                @localization.GetHrResource("Nationality")
+                             
+                            </label>
+                            <select asp-for="@Model.SearchModel.NationalityId" name="NationalityId"></select>
+
+                        </div>
+                        <div class="input-container">
+                            <label asp-for="@Model.SearchModel.DeptId">
+                                @localization.GetHrResource("DeptSec")
+                             
+                            </label>
+                            <select asp-for="@Model.SearchModel.DeptId" name="DeptId"></select>
+
+                        </div>
+                        <div class="input-container">
+                            <label asp-for="@Model.SearchModel.IdNo">
+                                @localization.GetHrResource("PersonID")
+                             
+                            </label>
+                            <input asp-for="@Model.SearchModel.IdNo" name="IdNo"/>
+
+                        </div>
+                         <div class="input-container">
+                            <label asp-for="@Model.SearchModel.PassportNo">
+                                @localization.GetHrResource("PassportID")
+                             
+                            </label>
+                            <input asp-for="@Model.SearchModel.PassportNo" name="PassportNo"/>
+
+                        </div>
+                        <div class="input-container">
+                            <label asp-for="@Model.SearchModel.EntryNo">
+                                @localization.GetHrResource("BorderID")
+                             
+                            </label>
+                            <input asp-for="@Model.SearchModel.EntryNo" name="EntryNo"/>
+
+                        </div>
+                         <div class="input-container">
+                            <label asp-for="@Model.SearchModel.Location">
+                                @localization.GetHrResource("LocationProject")
+                             
+                            </label>
+                            <select asp-for="@Model.SearchModel.Location" name="Location"></select>
+
+                        </div>
+                       
+                         <div class="input-container">
+                            <label asp-for="@Model.SearchModel.SponsorsId">
+                                @localization.GetHrResource("Sponser")
+                             
+                            </label>
+                            <select asp-for="@Model.SearchModel.SponsorsId" name="SponsorsId"></select>
+
+                        </div>
+                        <div class="input-container">
+                            <label asp-for="@Model.SearchModel.FacilityId">
+                                @localization.GetHrResource("Facility")
+                             
+                            </label>
+                            <select asp-for="@Model.SearchModel.FacilityId" name="FacilityId"></select>
+
+                        </div>
+                       <div class="input-container">
+                            <label asp-for="@Model.SearchModel.LevelId">
+                                @localization.GetHrResource("Level")
+                             
+                            </label>
+                            <select asp-for="@Model.SearchModel.LevelId" name="LevelId"></select>
+
+                        </div>
+                        <div class="input-container">
+                            <label asp-for="@Model.SearchModel.DegreeId">
+                                @localization.GetHrResource("Degree")
+                             
+                            </label>
+                            <select asp-for="@Model.SearchModel.DegreeId" name="DegreeId"></select>
+
+                        </div>
+                          <div class="input-container">
+                             <label asp-for="@Model.SearchModel.ContractTypeId">
+                                @localization.GetHrResource("ContractType")
+                             
+                            </label>
+                            <select asp-for="@Model.SearchModel.ContractTypeId" name="ContractTypeId"></select>
+
+                        </div>
+                          <div class="input-container">
+                             <label asp-for="@Model.SearchModel.WagesProtection">
+                                @localization.GetHrResource("WagesProtection")
+                             
+                            </label>
+                            <select asp-for="@Model.SearchModel.WagesProtection" name="WagesProtection"></select>
+
+                        </div>
+                        <div class="input-container">
+                             <label asp-for="@Model.SearchModel.EmpCode2">
+                                @localization.GetHrResource("PublicNumber")
+                             
+                            </label>
+                            <select asp-for="@Model.SearchModel.EmpCode2" name="EmpCode2"></select>
+
+                        </div>
+                       
+                        
+                        <div class="buttons-container">
+                            <div class="buttons">
+                                <button class="btn purple">
+                                    @localization.GetCommonResource("search")
+                                </button>
+                                
+                    <div class="d-flex align-items-center gap-2">
+                        @localization.GetCommonResource("search_results")
+
+                    </div>
+                                
+                            </div>
+                        </div>
+                                          
+
+                    </form>
+                </div>
+            </div>
+  </div>
+
+  <div class="widget-box operations-box">
+            <div class="widget-header">
+                <span class="widget-title">
+                     @localization.GetCommonResource("search_results")
+                   
+                </span>
+                <div class="buttons">
+                     <button class="btn purple">  <i class="icon-print"></i> @localization.GetCommonResource("print") </button>
+                    <div class="btn-group">
+                        <button class="btn purple">  <i class="icon-print"></i> @localization.GetCommonResource("export") </button>
+                        <button data-toggle="dropdown" style="height: 32px;" class="btn purple dropdown-toggle">
+                            <span class="caret"></span>
+                        </button>
+                        <ul class="dropdown-menu">
+                           
+                            
+                                    <li>
+                                        <button ID="BtnExportCustom" class="dropdown-item" >
+                                         تصدير مخصص للموظفين 
+                                          
+                                        </button>
+                                    </li>
+                             
+                          
+                        </ul>
+                        </div>
+
+                </div>
+            </div>
+            <div class="widget-body">
+                <div class="widget-main">
+                                         <table id="custom-table" class="table table-striped table-bordered table-hover" style="width:99%;border-collapse:collapse;">
+                                              <thead>
+                                <tr class="thead">
+                                    <th> #</th>   
+                                    <th> @localization.GetHrResource("EmpNo")</th>
+                                     <th> @localization.GetHrResource("EmpPhoto")</th>
+
+                                    <th> @localization.GetHrResource("PersonID")</th>
+                                    <th> @localization.GetHrResource("EmpArName")</th>
+                                    <th> @localization.GetHrResource("EmpEnName")</th>
+                                    <th> @localization.GetCommonResource("branch")</th>
+                                    <th> @localization.GetHrResource("DeptSec")</th>
+                                    <th> @localization.GetHrResource("LocationProject")</th>
+                                    <th> @localization.GetHrResource("JobName")</th>
+                                    <th> @localization.GetHrResource("HiringDate")</th>
+                                    <th> @localization.GetHrResource("ContractExpiryDate")</th>
+                                    <th> @localization.GetHrResource("EmpStatus")</th>
+                                    <th> @localization.GetHrResource("Actions")</th>
+                                   
+    
+    
+                                
+                               
+                                </tr>
+                                </thead>
+                              
+                               
+                                <tbody>
+                                    <tr>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                   
+                                   
+        
+                                    <td><a class="btn dropdown-toggle color-purple light-purple" href="#" role="button"
+                                        id="dropdownoprations" data-bs-toggle="dropdown" aria-expanded="false">
+                                        <i class="fa-duotone fa-gear"></i>
+                                    </a>
+                                    <ul class="dropdown-menu dropdown-menu-end operations" aria-labelledby="dropdownoprations">
+                                        <a  class ="btn color-red light-red" title="@localization.GetCommonResource("delete")"> <i class="fa-solid fa-trash"></i></a>
+                                        <a  class ="btn color-purple light-purple" title="@localization.GetCommonResource("edit")"><i class="fa-solid fa-pen-to-square"></i></a>
+                                       
+                                    </ul>
+                                </td>
+
+                                </tr>
+                                </tbody>
+
+                                             </table>
+
+
+               
+                </div>
+            </div>
+        </div>

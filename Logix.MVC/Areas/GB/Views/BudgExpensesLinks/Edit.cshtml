@@ -1,0 +1,258 @@
+﻿@using Logix.Application.DTOs.ACC
+@using Logix.Application.DTOs.GB
+@using Logix.Application.DTOs.Main;
+@using Logix.Domain.GB;
+@using Logix.MVC.ViewModels
+@inject ILocalizationService localization
+@inject ISessionHelper session
+@model BudgExpensesLinksEditDto
+@{
+
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+    var errorHelper = ViewData["ERRORS"] as ErrorsHelper;
+    ViewData["Title"] = @localization.GetCoreResource("EditExpenses");
+}
+
+<div class='widget-box operations-box'>
+    <div class="widget-header">
+        <span class='widget-title'>
+            @localization.GetCoreResource("ExpensesData");
+        </span>
+    </div>
+    <div class="widget-body">
+        <div class="widget-main">
+            @if (TempData.ContainsKey("testError"))
+            {
+                <div class="alert alert-danger" role="alert">
+                    <strong>@TempData["testError"]</strong>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+            <form asp-controller="BudgExpensesLinks" id="main-add-form" asp-action="Edit" method="post" enctype="multipart/form-data" class="multi-inputs">
+
+
+                <div class="input-container">
+                      <input  hidden asp-for="Id"/>
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="AppCode"> </label>
+                        @if (errorHelper.HasError("AppCode"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                    </div>
+                    <input asp-for="AppCode" id="AppCode" readonly="readonly" />
+
+                </div>
+
+                <div class="input-container">
+
+
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="AppDate"> </label>
+                        @if (errorHelper.HasError("AppDate"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                    </div>
+
+                    <input asp-for="AppDate" id="AppDate" readonly="readonly" />
+
+                </div>
+                <div class="input-container">
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="AccountCode"> </label>
+                        @if (errorHelper.HasError("AccountCode"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                    </div>
+                    <input type="text" asp-for="AccountCode" id="AccountCode" readonly="readonly" />
+
+                </div>
+                <div class="input-container">
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="AccountName"> </label>
+                        @if (errorHelper.HasError("AccountName"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                    </div>
+                    <input asp-for="AccountName" id="AccountName" readonly="readonly" />
+                </div>
+                <div class="input-container">
+                    <label asp-for="BranchId">
+                    </label>
+                    <select ID="BranchId" asp-for="BranchId" disabled asp-items=" @ddlHelper.GetSelectList("ddBranchIdist")">
+                    </select>
+                </div>
+                <div class="input-container">
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="RequestAmount"> </label>
+                        @if (errorHelper.HasError("RequestAmount"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                    </div>
+
+                    <input asp-for="RequestAmount" id="RequestAmount" required readonly="readonly" />
+                </div>
+                <div class="input-container">
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="ExRequestAmount"> </label>
+                        @if (errorHelper.HasError("ExRequestAmount"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                    </div>
+
+                    <input asp-for="ExRequestAmount" id="ExRequestAmount" required readonly="readonly" />
+                </div>
+                <div class="input-container">
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="ExRemainingِِAmount"> </label>
+                        @if (errorHelper.HasError("ExRemainingِِAmount"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                    </div>
+
+                    <input asp-for="ExRemainingِِAmount" id="ExRemainingِِAmount" required readonly="readonly" />
+                </div>
+                <div class="input-container">
+
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="LinkCode"> </label>
+                        @if (errorHelper.HasError("LinkCode"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                    </div>
+                    <input asp-for="LinkCode" id="Link-popup-id" required />
+                </div>
+                <div class="input-container">
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="LinkAmount"> </label>
+                        @if (errorHelper.HasError("LinkAmount"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                    </div>
+
+                    <input asp-for="LinkAmount" id="Link-popup-Amount" required readonly="readonly" />
+                </div>
+                <div class="input-container">
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="ExpensesAmount"> </label>
+                        @if (errorHelper.HasError("ExpensesAmount"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                    </div>
+
+                    <input asp-for="ExpensesAmount" id="ExpensesAmount" required readonly="readonly" />
+                </div>
+
+                <div class="input-container">
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="AmountTotal"> </label>
+                        @if (errorHelper.HasError("AmountTotal"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                    </div>
+
+                    <input asp-for="AmountTotal" id="AmountTotal" required readonly="readonly" />
+                </div>
+                <div class="input-container">
+                    <div class="d-flex gap-1 w-100">
+                        <input hidden asp-for="Amount" id="AmountPro" required readonly="readonly" />
+
+                        <label asp-for="Amount"> </label>
+                        @if (errorHelper.HasError("Amount"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                    </div>
+
+                    <input asp-for="Amount" id="Amount" />
+                    <span id="Masspan"></span>
+                </div>
+              
+
+
+            </form>
+            <div class="text-danger" asp-validation-summary="All"></div>
+                    <button type="submit" id="send-main-form-btn" class="btn purple" width="200"> @localization.GetCommonResource("save")</button>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+@await Html.PartialAsync("PopUps/Links/_LinksPopUp", new List<BudgTransactionDetailesVw>())
+@section scripts {
+    <script>
+        $(window).on('load', function () {
+            GetExpensesAmount($('#Link-popup-id').val());
+        });
+
+        $(document).on('change', '#Link-popup-id', function () {
+            var selectedValue = $(this).val();
+            GetExpensesAmount(selectedValue);
+        });
+    </script>
+
+    <script>
+        $(document).ready(function () {
+            $('#send-main-form-btn').click(function () {
+                console.log("=== send-main-form-btn btn clicked");
+                var form = document.getElementById("main-add-form");
+                console.log("--- form: ", form);
+                form.submit();
+            });
+
+            // Get the target element
+            const inputElement = document.getElementById('Amount');
+
+            // Add an input event listener
+            inputElement.addEventListener('input', function (event) {
+                // Event handling code
+                console.log('Input event triggered');
+                console.log('Input value:', event.target.value);
+                debugger;
+                var value1 = parseInt(event.target.value);
+                var value2 = parseInt($('#AmountTotal').val());
+                var value3 = parseInt($('#ExRemainingِِAmount').val());
+                var value4 = parseInt($('#AmountPro').val());
+
+                var difference = value1 - value3; // الفرق بين value1 و value3
+                if (value1 <= 0) {
+                    $('#Masspan').text(' لايمكن الاضافة المبلغ صفر');
+                    $('#Masspan').css('color', 'red');
+                    document.getElementById('send-main-form-btn').disabled = true;
+                    document.getElementById('send-main-form-btn').classList.add('read-only');
+
+                } else {
+                    document.getElementById('send-main-form-btn').disabled = false;
+                    document.getElementById('send-main-form-btn').classList.remove('read-only');
+                }
+                if (value1 - value4 > value3) {
+                    $(this).val('');
+                    $('#Masspan').text(' المبلغ أكبر من مبلغ الطلب المتاح');
+                    $('#Masspan').css('color', 'red');
+                } else if (value1 - value4 > value3) {
+                    $(this).val('');
+                    $('#Masspan').text(' المبلغ أكبر من مبلغ الارتباط المتاح');
+                    $('#Masspan').css('color', 'red');
+                } else if (value2 >= value1 - value4) {
+                    $(this).val(value1);
+                    $('#Masspan').text('');
+                } else if (value3 >= value1 - value4) {
+                    $(this).val(value1);
+                    $('#Masspan').text('');
+                }
+            });
+        });
+    </script>
+}
+

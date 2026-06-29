@@ -1,0 +1,47 @@
+﻿@using Logix.MVC.Areas.ACC.ViewModels;
+
+@model AccountVM
+
+
+    @inject IAccServiceManager AccServiceManager
+@{
+    var ddlParents = new List<AccountVM>();
+
+     var temp = await AccServiceManager.AccAccountService.GetAll();
+    if (Model.AccAccountParentId == Model.AccAccountId || Model.AccAccountParentId == null)
+    {
+        foreach (var item in temp.Data)
+        {
+            ddlParents.Add(new AccountVM { 
+                AccAccountId = item.AccAccountId,
+                AccAccountName=item.AccAccountName
+            
+            });
+        }
+      
+    }
+    
+}
+
+<h2>Update Account</h2>
+
+<form method="POST" action="@Url.Action("SaveAccount", "Account")">
+    <input type="hidden" asp-for="AccAccountId" />
+
+    <!-- Include input fields for the account details you want to update -->
+    <div>
+        <label class="form-label" asp-for="AccAccountName">Account Name:</label>
+        <input class="form-control" asp-for="AccAccountName" />
+    </div>
+    <br />
+    <div>
+        <label class="form-label" asp-for="AccAccountParentId">ParentAccount</label>
+        <select class="form-select" asp-for="AccAccountParentId" asp-items='@new SelectList(ddlParents,"AccAccountId", "AccAccountName")'>
+
+        </select>
+        @*<input class="form-control" asp-for="ParentAccountId" />*@
+    </div>
+    <br />
+
+    <button class="btn btn-primary" type="submit">Save Changes</button>
+</form>

@@ -1,0 +1,279 @@
+﻿@using Logix.Application.Common;
+@using Logix.Application.DTOs.ACC;
+@using Logix.Application.DTOs.HR;
+@using Logix.Application.DTOs.Main;
+@using Logix.Domain.OPM;
+@using Logix.MVC.Helpers;
+@using Logix.MVC.ViewModels;
+@using Logix.Application.DTOs.OPM;
+@model SearchVM<OPMPayrollDto,OPMPayrollDVW>
+
+@inject IPermissionHelper permission
+@inject ISessionHelper session
+
+@inject ILocalizationService localization
+@{
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+    ViewData["Title"] = @localization.GetCoreResource("ReportPayrolls");
+}
+
+<div class="widget-box operations-box">
+    <div class="widget-header">
+        <span class="widget-title">
+            @localization.GetMainResource("search-options")
+        </span>
+        <div class="btn-group">
+        </div>
+    </div>
+    <div class="widget-body">
+        <div class="widget-main">
+
+            <form id="Budg-form" asp-action="ReportPayroll" method="POST" class="multi-inputs three-inputs">
+                <div class="input-container">
+                    <label asp-for="@Model.SearchModel.FinancelYear">
+
+                    </label>
+                    <select name="FinancelYear" asp-for="SearchModel.FinancelYear" asp-items="@ddlHelper.GetSelectList("DrpFinYear")">
+                    </select>
+                </div>
+                <div class="input-container">
+
+                    <label asp-for="@Model.SearchModel.MsMonth">
+
+
+                    </label>
+                    <select name="MsMonth" asp-items="@ddlHelper.GetSelectList("DrpMonth")">
+                    </select>
+                </div>
+                <div class="input-container">
+                    <label asp-for="@Model.SearchModel.MsCode">
+
+                    </label>
+                    <input name="MsCode" value="@Model.SearchModel.MsCode">
+                </div>
+                <div class="input-container">
+
+                    <label asp-for="@Model.SearchModel.PayrollTypeId">
+
+
+                    </label>
+                    <select name="PayrollTypeId" asp-for="SearchModel.PayrollTypeId" asp-items="@ddlHelper.GetSelectList("ddPayrollTypeList")">
+                    </select>
+                </div>
+                <div class="input-container span">
+
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="SearchModel.ContractCodeS">
+
+                        </label>
+                    </div>
+                    <div class="two-inputs">
+
+                        <input id="contract-popup-id" asp-for="SearchModel.ContractCodeS" name="ContractCodeS" value="@Model.SearchModel.ContractCodeS" placeholder="@localization.GetCoreResource("ContractNo")" />
+                        <input id="contract-popup-name" asp-for="SearchModel.ContractName"   readonly="readonly" name="ContractName"     placeholder="@localization.GetCoreResource("ContractName")" />
+                        <input hidden value="1" id="Contract-selected-type" />
+
+                    </div>
+                </div>
+                <div class="input-container">
+                    <label asp-for="SearchModel.LocationId"></label>
+                    <select name="SearchModel.LocationId" asp-for="SearchModel.LocationId" id="NewContractLocationId" asp-items="@ddlHelper.GetSelectList("contractLocationsDDl")">
+                    </select>
+                </div>
+                <div class="input-container span">
+                    <label asp-for="SearchModel.EmpCode">
+
+                    </label>
+
+                    <div class="two-inputs">
+                        <input name="EmpCode" id="emp-popup-id" value="@Model.SearchModel.EmpCode" placeholder="@localization.GetHrResource("EmpNo")" />
+                        <input name="EmpName" id="emp-popup-name" readonly="readonly" value="@Model.SearchModel.EmpName" placeholder="@localization.GetHrResource("EmpName")" />
+                    </div>
+                </div>
+                <div class="buttons-container">
+                    <div class="buttons">
+                        <button type="submit" asp-action="ReportPayroll" class="btn purple">
+                            @localization.GetCommonResource("search")
+                        </button>
+                        <div class="d-flex align-items-center gap-2">
+                            <span>
+                                @localization.GetCommonResource("search_results")
+                            </span>
+                            <span class="num">@Model.ListModel.Count()</span>
+                         
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<div class="widget-box operations-box">
+    <div class="widget-header">
+        <span class="widget-title">
+            @localization.GetCommonResource("search_results")
+            <span class="num">(@Model.ListModel.Count())</span>
+        </span>
+        <div class="buttons">
+
+            <a asp-action="PrintPayroll" class="btn purple">
+            <i class="icon-print"></i>
+            @localization.GetCommonResource("print")
+
+            </a>
+
+            <button onclick="submitForm('Budg-form' , '/OPM/OpmPayroll/ExportExcelPayroll')" class="btn purple">
+                <i class="fa-solid fa-upload"></i>
+                @localization.GetCommonResource("export")
+
+            </button>
+
+
+        </div>
+
+    </div>
+    <div class="widget-body">
+        <div class="widget-main">
+            @*  @if (Model is not null && Model.ListModel.Any())
+            {*@
+            <table id="custom-table" class="table table-striped table-bordered table-hover" style="width:99%;border-collapse:collapse;">
+                <thead>
+                    <tr class="thead">
+                        <th scope="col">@Html.DisplayNameFor(model => model.SearchModel.EmpCode)</th>
+                        <th scope="col">@Html.DisplayNameFor(model => model.SearchModel.EmpName)</th>
+                        <th scope="col">@Html.DisplayNameFor(model => model.SearchModel.ContractCode)</th>
+                        <th scope="col">@localization.GetHrResource("OvertimeHours") </th>
+                        <th scope="col">@localization.GetHrResource("Overtime") </th>
+                        <th scope="col">@localization.GetHrResource("BasicSalary") </th>
+                        <th scope="col">@localization.GetHrResource("Attendance") </th>
+                        <th scope="col">@localization.GetHrResource("Absences") </th>
+                        <th scope="col">@localization.GetHrResource("AbsenceDeduction") </th>
+                        <th scope="col">@localization.GetHrResource("DelayDeduction") </th>
+                        <th scope="col">@localization.GetHrResource("Net") </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @{
+                        decimal? SumNet = 0;
+                        decimal? SumDelay = 0;
+                        decimal? SumAbsence = 0;
+                        decimal? SumCntAbsence = 0;
+                        decimal? SumCountDayWork = 0;
+                        decimal? SumSalary = 0;
+                        decimal? SumHOverTime = 0;
+                        decimal? SumOverTime = 0;
+                    }
+                    @foreach (var item in Model.ListModel)
+                    {
+                        SumNet += item.Net;
+                        SumDelay += item.Delay;
+                        SumAbsence += item.Absence;
+                        SumCntAbsence += item.CntAbsence;
+                        SumCountDayWork += item.CountDayWork;
+                        SumSalary += item.Salary;
+                        SumHOverTime += item.HOverTime;
+                        SumOverTime += item.OverTime;
+                        <tr>
+                            <td>  @item.EmpCode </td>
+                            @if (session.Language == 1)
+                            {
+                                <td>  @item.EmpName </td>
+                            }
+                            else
+                            {
+                                <td>  @item.EmpName </td>
+                            }
+                            <td>  @item.ContractCode </td>
+                            <td>  @item.HOverTime </td>
+                            <td>  @item.OverTime </td>
+                            <td>  @item.Salary </td>
+                            <td>  @item.CountDayWork </td>
+                            <td>  @item.CntAbsence </td>
+                            <td>  @item.Absence </td>
+                            <td>  @item.Delay </td>
+                            <td>  @item.Net </td>
+                        </tr>
+                    }
+                </tbody>
+                <tfoot style="background-color: #FFFFCC;">
+                    <tr>
+
+                        <td style="text-align: center;"> </td>
+                        <td style="text-align: center;"> </td>
+                        <td style="text-align: center;"> الاجمالي  </td>
+                        <td style="text-align: center;">
+                            @SumHOverTime
+                        </td>
+                        <td style="text-align: center;">
+
+
+                            @SumOverTime
+                        </td>
+                        <td style="text-align: center;">
+                            @SumSalary
+                        </td>
+                        <td style="text-align: center;">
+                            @SumCountDayWork
+                        </td>
+
+                        <td style="text-align: center;">
+                            @SumCntAbsence
+                        </td>
+                        <td style="text-align:center;">
+                            @SumAbsence
+                        </td>
+
+                        <td style="text-align: center;">
+                            @SumDelay
+                        </td>
+                        <td style="text-align: center;">
+                            @SumNet
+                        </td>
+
+                    </tr>
+                </tfoot>
+
+            </table>
+            @*  }*@
+        </div>
+    </div>
+</div>
+@await Html.PartialAsync("PopUps/Employees/_EmployeesPopUp", new List<HrEmployeeDto>())
+@await Html.PartialAsync("PopUps/Contracts/_ContractsPopUp", new List<OpmContractDto>())
+
+
+@section scripts {
+    <script>
+        $(document).ready(function () {
+
+            $('#contract-popup-id').on('contractCodeChange', function (event) {
+                fillLocation();
+            });
+
+            $('#contract-popup-name').on('contractNameChange', function (event) {
+                fillLocation();
+            });
+
+            function fillLocation() {
+                var contractCode = $('#contract-popup-id').val();
+
+                $.ajax({
+                    url: '/OPM/OpmPayroll/FillLocations',
+                    type: 'GET',
+                    data: { contractCode: contractCode },
+                    success: function (response) {
+                        $('#NewContractLocationId').empty();
+                        $.each(response.locations, function (index, location) {
+                            $('#NewContractLocationId').append($('<option></option>').val(location.value).text(location.text));
+                        });
+
+                    },
+                    error: function () {
+                        alert('error');
+                    }
+                });
+            }
+        });
+    </script>
+  
+    }

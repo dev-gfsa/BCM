@@ -1,0 +1,152 @@
+﻿
+@using Logix.Infrastructure.Localization;
+@inject ILocalizationService localization
+@{
+    ViewData["Title"] = "اضافة عقود العمال   ";
+
+}
+<div class="widget-box operations-box">
+    <div class="widget-header">
+        <span class="widget-title">
+            بيانات العقد 
+        </span>
+
+    </div>
+    <div class="widget-body">
+        <div class="widget-main">
+            <div>
+                @if (TempData.ContainsKey("error"))
+                {
+                    <div class="alert-danger">@TempData["error"]</div>
+                }
+                @if (TempData.ContainsKey("msg"))
+                {
+                    <div class="alert-success">@TempData["msg"]</div>
+                }
+            </div>
+            <div class="multi-inputs three-inputs">
+                <div class="input-container">
+                    <label>
+                        رقم العقد 
+                    </label>
+                    <input type="text" ID="TxtCode" ReadOnly="ReadOnly">
+                </div>
+                <div class="input-container">
+                    <label>
+                        تاريخ العقد
+                    </label>
+                    <input type="text" ID="Txt_Date" class="popupDatepicker">
+                </div>
+                <div class="input-container span">
+                    <label>
+                        الموظف 
+                    </label>
+                    @* <div class="two-inputs-reverse">*@
+                    <div class="two-inputs">
+                        <input type="text" ID="TxtEmp_ID">
+                        <input type="text" ID="TxtEmp_Name" readonly="readonly">
+
+                    </div>
+                </div>
+                 <div class="input-container">
+                    <label>
+                        رقم العقد الرئيسي 
+                    </label>
+                    <input type="text" ID="TxtCode" >
+                </div>
+                <div class="input-container span1">
+                    <label>
+                        العميل
+                    </label>
+                       
+                        <div class="two-inputs">
+                        <input type="text" ID="TxtCustomerCode" readonly="readonly">
+                            <input type="text" ID="TxtCustomerName"  readonly ="readonly">
+
+                        </div>
+                   
+                </div>
+                <div class="input-container span">
+                    <label>
+                        مكان العمل
+                    </label>
+                    @* <div class="two-inputs-reverse">*@
+                    <div class="two-inputs">
+                        <input type="text" ID="TxtEmp_ID">
+                        <input type="text" ID="TxtEmp_Name" readonly="readonly">
+
+                    </div>
+                </div>
+                  
+             
+                <div class="input-container">
+                      <label>
+                    العملة
+                    </label>
+                    <select  >
+                    </select>
+                </div>
+                  <div class="input-container">
+                    <label>
+                        التعادل  
+                    </label>
+                    <input type="text" ID="Txt_Due_Date" >
+                </div>
+                   <div class="input-container">
+                    <label>
+                        إجمالي قيمة العقد 
+                    </label>
+                    <input type="text" ID="Txt_Due_Date" >
+                </div>
+                <div class="input-container">
+                    <label>
+                        تاريخ بداية العقد
+                    </label>
+                    <input type="text" ID="Txt_Due_Date" class="popupDatepicker">
+                </div>
+                <div class="input-container">
+                    <label>
+                        تاريخ إنتهاء العقد
+                    </label>
+                    <input type="text" ID="Txt_Due_Date" class="popupDatepicker">
+                </div>
+                <div class="input-container">
+                    <label>
+                        مدة الإخطار قبل انتهاء العقد
+                    </label>
+                    <div class="two-inputs">
+                        <input type="text" ID="Txt_Due_Date">
+                        <div class="check-container ">
+
+                            <input type="checkbox">يجدد تلقائياً
+                        </div>
+                    </div>
+                </div>
+                  <div class="input-container">
+                      <label>
+                    الوظيفة
+                    </label>
+                    <select  >
+                    </select>
+                </div>
+                <div class="input-container">
+                    <label>
+                        سياسة الوظيفة
+                    </label>
+                    <select>
+                    </select>
+                </div>
+             
+                <div class="input-container span3">
+                    <label>
+                        الوصف 
+                    </label>
+                    <textarea id="txtDelivery_Term" cols="30" rows="2"></textarea>
+                </div>
+
+
+
+            </div>
+        </div>
+    </div>
+</div>

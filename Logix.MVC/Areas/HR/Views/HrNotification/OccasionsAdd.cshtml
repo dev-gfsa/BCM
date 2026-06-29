@@ -1,0 +1,114 @@
+﻿@using Logix.Application.DTOs.HR
+@using Logix.Domain.HR
+@inject IDDListHelper listHelper
+@inject ILocalizationService localization
+@model HrNotificationDto
+
+
+@{
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+    var errorHelper = ViewData["ERRORS"] as ErrorsHelper;
+}
+@{
+    ViewData["Title"] = @localization.GetHrResource("أضافة رسائل الاعياد والمناسبات ");
+}
+      
+          
+            <div class="widget-box operations-box">
+                <div class="widget-header">
+                    <span class="widget-title">
+                      بيانات الاعياد والمناسبات 
+                      
+                    </span>
+                </div>
+                <div class="widget-body">
+                    <div class="widget-main">
+                          @if (TempData.ContainsKey("error"))
+        {
+            <div class="alert alert-danger">
+                @TempData["error"]
+            </div>
+        }
+        @if (TempData.ContainsKey("msg"))
+        {
+            <div class="alert alert-success">
+                @TempData["msg"]
+            </div>
+        }
+                        <form asp-action="OccasionsAdd"  method="post" class="multi-inputs three-inputs">
+                             <div class="input-container">
+                            <label asp-for="Id" >
+                                @localization.GetCommonResource("No")
+                              
+                            </label>
+                           <input  asp-for="Id" name="Id" readonly="readonly"/>
+                        </div>
+                        <div class="input-container">
+                            <label asp-for="Subject">
+                               عنوان الرسالة
+                                 @if (errorHelper.HasError("Subject"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                            </label>
+                           <input asp-for="Subject" name="Subject"/>
+                        </div>
+                         <div class="input-container span2">
+                            <label>
+                                 @localization.GetHrResource("Nationality")
+                              
+                               
+                            </label>
+                            <select></select>
+                         
+                            
+                        </div>
+                         <div class="input-container">
+                            <label asp-for="NotificationDate">
+                                 @localization.GetMainResource("Date")
+                              
+                               
+                            </label>
+                           <input   asp-for="NotificationDate" name="NotificationDate"   class="popupDatepicker span12"/>
+                            
+                        </div>
+                        <div class="input-container">
+                            <label>
+                                 @localization.GetMainResource("Status")
+                              
+                               
+                            </label>
+                            <select>
+                                <option> @localization.GetMainResource("Active")</option>
+                                <option> @localization.GetMainResource("Inactive")</option>
+                            </select>
+                            
+                        </div>
+                        <div class="input-container span4">
+                            <label asp-for="Detailes">
+                              محتوى الرسالة
+                                 @if (errorHelper.HasError("Detailes"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                            </label>
+                           <textarea cols="40" row="2" asp-for="Detailes" name="Detailes"></textarea>
+                        </div>
+
+                            
+                            
+                       
+                        </form>
+                         <div class="text-danger input-container" asp-validation-summary="All"></div>
+                          <div class="buttons-container">
+                    <div class="buttons">
+                        <button type="submit" class="btn purple span4">
+                            @localization.GetCommonResource("add")
+                        </button>
+                    </div>
+                </div>
+                       
+                    </div>
+                </div>
+            </div>
+        

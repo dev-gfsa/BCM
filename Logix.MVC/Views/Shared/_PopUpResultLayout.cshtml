@@ -1,0 +1,22 @@
+﻿@inject IMainServiceManager serviceManager
+    <link rel="stylesheet" href="~/v2/css/all.min.css"> 
+    <link rel="stylesheet" href="~/v2/css/bootstrap.min.css">
+    <link href="~/lib/DataTables/datatables.min.css" rel="stylesheet"/>
+    <style>
+        .table-responsive {
+    max-height: 300px; /* Set the maximum height for the table */
+    overflow-y: auto; /* Enable vertical scroll when content exceeds the height */
+}
+    </style>
+
+            @RenderBody()
+
+  @*  <script src="~/lib/jquery/dist/jquery.min.js"></script>*@
+<script src="~/v2/js/jquery-3.6.0.min.js"></script>
+<script>
+            var jq2 = $.noConflict(true);
+            // Use jq2 instead of $ to reference jQuery v2
+</script>
+
+@await RenderSectionAsync("Scripts", required: false)
+@await RenderSectionAsync("ScriptsPop", required: false)

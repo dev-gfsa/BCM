@@ -1,0 +1,79 @@
+﻿@model AccCashOnHandDto
+@inject ILocalizationService localization
+@{
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+    ViewData["Title"] = @localization.GetAccResource("NewCash_on_hand");
+}
+
+    <div class="widget-box operations-box">
+
+    <div class="widget-header">
+        <span class="widget-title">
+            @localization.GetAccResource("Cash_on_handData")
+          
+        </span>
+    </div>
+    <div class="widget-body">
+        <div class="widget-main">
+            <div>
+                @if (TempData.ContainsKey("error"))
+                {
+                    <div class="alert-danger">@TempData["error"]</div>
+                }
+                @if (TempData.ContainsKey("msg"))
+                {
+                    <div class="alert-success">@TempData["msg"]</div>
+                }
+            </div>
+                 <form asp-action="Add" method="post"  class="multi-inputs">
+                <div class="input-container">
+                    <label asp-for="Code">
+
+                    </label>
+                    <input name="Code" />
+                </div>
+                <div class="input-container">
+                    <label asp-for="BranchId">
+
+                    </label>
+                     <select name="BranchId" asp-items="@ddlHelper.GetSelectList("ddBranchesList")">
+                    </select>
+                   @* <select name="BranchId">
+                    </select>*@
+                </div>
+
+                <div class="input-container">
+                    <label asp-for="Name">
+
+                    </label>
+                    <input name="Name" />
+                </div>
+                <div class="input-container">
+                    <label asp-for="Name2">
+
+                    </label>
+                    <input name="Name2" />
+                </div>
+
+               
+         
+                <div class="input-container span4">
+                    <label asp-for="Description">
+
+                    </label>
+                    <textarea asp-for="Description" id="Description" cols="30" rows="2" ></textarea>
+                  
+                   
+                </div>
+                <div class="buttons-container">
+                    <div class="buttons">
+                        <button type="submit" class="btn purple">@localization.GetCommonResource("add")</button>
+                   
+
+                    </div>
+                </div>
+            </form>
+            <div class="text-danger" asp-validation-summary="All"></div>
+        </div>
+    </div>
+    </div>

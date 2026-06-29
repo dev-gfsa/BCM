@@ -1,0 +1,84 @@
+﻿@model SysCurrencyDto
+@inject ILocalizationService localization
+@{
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+
+}
+@{
+    var errorHelper = ViewData["ERRORS"] as ErrorsHelper;
+}
+@{
+    ViewData["Title"] = @localization.GetMainResource("AddCurrency");
+}
+
+<div class="widget-box operations-box">
+    <div class="widget-header">
+        <span class="widget-title">
+            @localization.GetMainResource("AddCurrency")
+        </span>
+    </div>
+    <div class="widget-body">
+        <div class="widget-main">
+            <form asp-action="Add" method="post" class="multi-inputs five-inputs">
+                <div class="input-container">
+                    <label>
+                        @localization.GetMainResource("CurrencyCode")
+                        @if (errorHelper.HasError("Code"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                    </label>
+                    <input asp-for="Code" />
+                </div>
+                <div class="input-container">
+                    <label>
+                        @localization.GetMainResource("CurrencyName")
+                        @if (errorHelper.HasError("Name"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                    </label>
+                    <input asp-for="Name" />
+                </div>
+                <div class="input-container">
+                    <label>
+                        @localization.GetMainResource("CurrencyNameSubunit")
+                        @if (errorHelper.HasError("SubunitName"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                    </label>
+                    <input asp-for="SubunitName" />
+                </div>
+                <div class="input-container">
+                    <label>
+                        @localization.GetMainResource("CurrencyNameEn")
+                        @if (errorHelper.HasError("Name2"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                    </label>
+                    <input asp-for="Name2" />
+                </div>
+                <div class="input-container">
+                    <label>
+                        @localization.GetMainResource("CurrencyNameEnSubunit")
+                        @if (errorHelper.HasError("SubunitName2"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                    </label>
+                    <input asp-for="SubunitName2" />
+                </div>
+                <div class="buttons-container">
+                    <div class="buttons">
+                        <button type="submit" class="btn purple">
+                            @localization.GetCommonResource("save")
+                        </button>
+                    </div>
+                </div>
+            </form>
+            <div class="text-danger" asp-validation-summary="All"></div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,7 @@
+UPDATE [dbo].[Sys_Screen]
+   SET 
+      
+      [Color_Css] = 'orange'
+      
+ WHERE SCREEN_ID=1955
+

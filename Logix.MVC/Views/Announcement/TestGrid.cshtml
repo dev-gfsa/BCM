@@ -1,0 +1,46 @@
+﻿@using Logix.Application.DTOs.GB;
+@using Logix.Application.DTOs.Main;
+@using Logix.MVC.Controllers
+@model BudgTransactionDto
+@inject ILocalizationService localization
+@{
+    var errorHelper = ViewData["ERRORS"] as ErrorsHelper;
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+    ViewData["Title"] = localization.GetAccResource("NewInitialCredits");
+    var modelList = new List<MyModel>
+    {
+        new MyModel { Property1 = "Value 1", Property2 = "Value 2", Property3 = "Value 3", Property4 = "Value 4" },
+        new MyModel { Property1 = "Value 5", Property2 = "Value 6", Property3 = "Value 7", Property4 = "Value 8" },
+        new MyModel { Property1 = "Value 9", Property2 = "Value 10", Property3 = "Value 11", Property4 = "Value 12" },
+        new MyModel { Property1 = "Value 13", Property2 = "Value 14", Property3 = "Value 15", Property4 = "Value 16" },
+        new MyModel { Property1 = "Value 17", Property2 = "Value 18", Property3 = "Value 19", Property4 = "Value 20" }
+    };
+}
+
+<div class="widget-box operations-box">
+    <div class="widget-header">
+        <span class="widget-title">
+            @localization.GetCoreResource("Test Grids")
+        </span>
+    </div>
+    <div class="widget-body">
+        <div class="widget-main">
+
+             <div id="add-table-form">
+                @await Html.PartialAsync("_TableForm", modelList)
+            </div>
+            <br />
+            <br />
+
+            <div id="add-inline-edit">
+                @await Html.PartialAsync("_InlineEdit", modelList)
+            </div>
+
+             <br />
+            <br />
+            <div id="add-grid-add">
+                @await Html.PartialAsync("_GridAdd", new List<MyModel>())
+            </div>
+        </div>
+    </div>
+</div>

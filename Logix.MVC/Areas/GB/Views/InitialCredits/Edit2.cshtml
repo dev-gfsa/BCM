@@ -1,0 +1,141 @@
+﻿@using Logix.Application.DTOs.GB;
+
+@model BudgTransactionDto
+@inject ILocalizationService localization
+@{
+    var errorHelper = ViewData["ERRORS"] as ErrorsHelper;
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+    ViewData["Title"] = @localization.GetAccResource("NewInitialCredits");
+
+}
+
+<div class="widget-box operations-box">
+    <div class="widget-header">
+        <span class="widget-title">
+            @localization.GetCoreResource("InitialData")
+        </span>
+            <div class="buttons">
+                    <a asp-action="PrintEdit2" asp-route-encId="@EncryptionHelper.Encrypt(@Model.Id)" target="_blank" ID="btnPrint" class="btn purple">
+                        <i class="icon-print"></i>
+                        @localization.GetCommonResource("print")
+                    </a>
+                </div>
+    </div>
+    <div class="widget-body">
+        <div class="widget-main">
+
+            <form asp-action="Edit2" id="main-add-form" method="post" enctype="multipart/form-data" class="multi-inputs second-form">
+
+                <div class="input-container">
+                    <input type="hidden" asp-for="AccAccountType" value="0" />
+                    <input type="hidden" asp-for="CustomerId" value="0" />
+                    <label asp-for="Code">
+
+
+                    </label>
+
+
+                    <input asp-for="Code" id="Code" readonly="readonly">
+
+                </div>
+
+
+
+
+                <div class="input-container">
+
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="DateGregorian"> </label>
+
+                        <span asp-validation-for="DateGregorian" class="text-danger"></span>
+
+                    </div>
+
+                    <input asp-for="DateGregorian" id="DateGregorian" class="popupDatepicker">
+                </div>
+
+
+
+
+
+                <div class="input-container span2">
+                    <label asp-for="Description">
+
+                    </label>
+                    <textarea id="Description" asp-for="Description" cols="30" rows="2" placeholder="Note"></textarea>
+                </div>
+
+
+            </form>
+
+        </div>
+      @*  <div id="edit-files-view">
+            @await Html.PartialAsync("_AddFiles",125)
+        </div>*@
+      
+     
+    </div>
+</div>
+<div id="edit-details-view">
+    @await Html.PartialAsync("_EditDetaileCredits2", new BudgTransactionDetaileDto())
+</div>
+<div class="text-danger" asp-validation-summary="All"></div>
+<button type="submit" id="send-main-form-btn" class="btn purple d-block my-3" width="200">@localization.GetCommonResource("save")</button>
+
+@section scripts {
+    <script>
+
+        $(document).ready(function () {
+
+            $('#send-main-form-btn').click(function () {
+                console.log("=== send-main-form-btn btn clicked");
+                var form = document.getElementById("main-add-form");
+                console.log("--- form: ", form);
+                form.submit();
+            });
+
+            $('#Currency-selected-type').change(function () {
+
+                updateSecondSelect();
+            });
+
+            function updateSecondSelect() {
+
+                var selectedValue = $("#Currency-selected-type").val();
+                var dateValue = $("#DateGregorian").val();
+
+                var inputField = $('#ExchangeRate'); // استهداف الحقل النصي
+
+
+                // Get the selected value from the first select
+                //var selectedValue = firstSelect.val();
+
+                // Make an AJAX request to fetch the value for the input field
+                // Replace the URL with your actual endpoint URL
+                var url = '/GB/InitialCredits/GetExchangeRateValue';
+
+                $.ajax({
+                    url: url,
+                    type: 'GET',
+                    data: { ID: selectedValue, ExchangeDate: dateValue.toString() },
+
+                    dataType: 'json',
+                    success: function (data) {
+
+                        // Update the input field value
+                        inputField.val(data);
+
+                    },
+                    error: function (xhr, status, error) {
+                        console.error('Error:==<', error);
+                    }
+                });
+            }
+        });
+    </script>
+    }
+
+
+
+
+

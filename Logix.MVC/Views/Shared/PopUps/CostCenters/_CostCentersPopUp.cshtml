@@ -1,0 +1,173 @@
+﻿@using Logix.Application.DTOs.ACC
+@using Logix.Domain.ACC;
+@model List<AccCostCenteHelpVw>
+@inject ISessionHelper session
+@inject ILocalizationService localization
+<div id="costcenter-popup-container">
+    <div class="modal" id="costcenter-staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="costcenter-staticBackdropLabel" aria-hidden="true">
+        <div class="modal-header">
+            <h5 class="modal-title" id="costcenter-staticBackdropLabel">بحث عن مركز تكلفة</h5>
+            <button id="costcenter-hideMe" type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body overflow-hidden operations-box">
+            <form id="costcenter-popupForm" class="multi-inputs" style="border-bottom: 1px solid #ddd; padding-block-end:1rem" asp-action="Index" method="get">
+                @if (TempData.ContainsKey("error"))
+                {
+                    <div class="alert-danger">@TempData["error"]</div>
+                }
+                @if (TempData.ContainsKey("msg"))
+                {
+                    <div class="alert-success">@TempData["msg"]</div>
+                }
+
+                <div class="input-container">
+                    <label for="CostCenterCode">
+                        رقم مركز التكلفة
+                    </label>
+                    <input name="CostCenterCode" id="costcenter-code">
+                </div>
+                <div class="input-container span2">
+                    <label for="CostCenterName">
+                        اسم مركز التكلفة
+                    </label>
+                    <input name="CostCenterName" id="costcenter-name">
+
+                </div>
+
+
+                <div class="buttons-container">
+                    <div class="buttons">
+
+                        <button type="submit" class="btn purple">@localization.GetCommonResource("search")</button>
+                    </div>
+                </div>
+            </form>
+
+
+            <div id="costcenter-search-loading-indicator" class="spinner-border text-primary text-center" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+            <div id="costcenter-popUpRes" class="table-container">
+                @if (Model != null && Model.Any())
+                {
+                    <div class="table-responsive">
+                        <table id="costcenter-popUpResultTable" class="table table-responsive table-bordered">
+                            <thead>
+                                <tr class="light-blue">
+                                    <th scope="col">الرقم</th>
+                                    <th scope="col">الاسم</th>
+                                    <th scope="col">اخرى</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model)
+                                {
+                                    <tr class="costcenter-testClk" data-rwid="@item.CcId">
+                                        <td id="costcenter-code-@item.CcId" data-rwvalue="@item.CostCenterCode" scope="row">@item.CostCenterCode</td>
+                                        <td id="costcenter-name-@item.CcId" data-rwvalue="@item.CostCenterName">@item.CostCenterName</td>
+                                        <td>@item.CostCenterName2</td>
+                                    </tr>
+                                }
+
+
+
+
+                            </tbody>
+                        </table>
+                    </div>
+
+                }
+                else
+                {
+                    @* <div class="alert alert-info"> No Data Found ...</div>*@
+                }
+            </div>
+
+
+
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        console.log("==== in employee popUp ========")
+            $('#costcenter-popupForm').submit(function (event) {
+                // Prevent the form from submitting normally
+                event.preventDefault();
+                $('#costcenter-search-loading-indicator').show(); // Show the spinner when the button is clicked
+                //$('#costcenter-popUpRes').html('');
+                // Get the form data
+                const formData = $(this).serialize();
+
+                // Send the form data using AJAX
+                $.ajax({
+                    type: 'GET',
+                    url: '/Popup/GetCostCentersPopUp',
+                    data: formData,
+                    success: function (response) {
+                        // Handle the successful response
+                        $('#costcenter-search-loading-indicator').hide();
+                        $('#costcenter-staticBackdrop').modal('hide');
+                        $('#costcenter-popup-container').html(response);
+                        $('#costcenter-staticBackdrop').modal('show');
+                    },
+                    error: function () {
+                        // Handle the error
+                        console.log('Error submitting form');
+                        $('#costcenter-search-loading-indicator').hide();
+                    }
+                });
+            }); // =============== end of on send search form =========================
+
+            $('#costcenter-popup-id').on('dblclick', function() {
+                // Perform the action on double-click
+                console.log('Input field was double-clicked');
+                $('#costcenter-staticBackdrop').modal('show');
+            });//==================== end of on dbkclick function =====================
+
+            $('#costcenter-hideMe').on('click', function () {
+                // Perform the action on double-click
+                console.log('hide me btn clicked');
+                $('#costcenter-staticBackdrop').modal('hide');
+            }); //===================== end of on hide clicked function =============================
+
+
+            $('#costcenter-popup-id').on('blur', function(){
+              //$('#search-loading-indicator-1').show();
+              var idVal = $(this).val();
+              $.ajax({
+                  url: '/Popup/GetCostCenterNameById?code='+idVal,
+                  type: 'GET',
+                  success: function(res){
+                      console.log('------------- Succes in ajax ---------------', res);
+                      $('#costcenter-popup-name').val(res);
+                     // $('#search-loading-indicator-1').hide();
+                  },
+                  error: function(){
+                      console.log('------------- Error in ajax ---------------');
+                     // $('#search-loading-indicator-1').hide();
+                  }
+              });
+          });//===================== end of on blur function to get name ==========================
+
+
+          //----------------------------- this script for costcenters table click to get name -----------------------
+          $('.costcenter-testClk').on('click', function() {
+          // Perform the action on double-click
+          console.log("====--=", this)
+
+          var trid = $(this).data('rwid');
+          var code = $('#costcenter-code-'+trid).data('rwvalue');
+          var name = $('#costcenter-name-'+trid).data('rwvalue');
+
+          $('#costcenter-popup-id').val(code);
+          $('#costcenter-popup-name').val(name);
+          console.log("======RWID: ", trid);
+          console.log("======Code: ", code);
+          console.log("======Name: ", name);
+          $('#costcenter-staticBackdrop').modal('hide');
+        });
+
+        });
+</script>

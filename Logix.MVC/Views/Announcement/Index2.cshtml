@@ -1,0 +1,396 @@
+﻿
+@model SysAnnouncementDto
+
+@inject IDDListHelper listHelper
+@inject IMainServiceManager serviceManager
+@{
+    var ddTypeList = await listHelper.GetList(313);
+    var locations = await serviceManager.SysAnnouncementService.GetSysAnnouncementLocationVw();
+    var allDepts = await serviceManager.SysDepartmentService.GetAll();
+    var allBranches = await serviceManager.SysSystemService.GetSysBranchVw();
+    var deptLocations = allDepts.Data.Where(d => d.TypeId == 2 && d.IsDeleted == false && d.StatusId == 1).OrderBy(d => d.Name);
+    var depts = allDepts.Data.Where(d => d.TypeId == 1 && d.IsDeleted == false && d.StatusId == 1);
+     var branches = allBranches.Data.Where(d => d.Isdel == false);
+    var ddAnnouncementLocationList = listHelper.GetFromList<long>(locations.Data.Select(s => new DDListItem<long> { Name = s.LocationName, Value = s.Id.Value }));
+
+    var ddDeptLocationsList = listHelper.GetFromList<long>(deptLocations.Select(s => new DDListItem<long> { Name = s.Name, Value = s.Id }));
+
+    var ddDeptsList = listHelper.GetFromList<long>(depts.Select(s => new DDListItem<long> { Name = s.Name, Value = s.Id }));
+
+    var ddBranchesList = listHelper.GetFromList<int>(branches.Select(s => new DDListItem<int> { Name = s.BraName, Value = s.BranchId }), selectedValue: (int)(Model.BranchId ?? 0));
+}
+
+<div class="widget-box">
+    <div class="widget-header">
+        <h4>
+            بيانات الإعلان
+        </h4>
+        <span class="widget-toolbar">
+            <a href="#" data-action="collapse">
+                <i class="icon-chevron-up"></i>
+            </a>
+            <a href="#" data-action="close">
+                <i class="icon-remove"></i>
+            </a>
+        </span>
+    </div>
+    <div class="widget-body">
+        <div class="widget-main">
+            <div class="row-fluid">
+                <form asp-action="Add" method="post">
+
+                    <table style="width: 100%;">
+                        <tr>
+                            <td colspan=" 8">
+                                
+                                <div class="text-danger" asp-validation-summary="All"></div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="tdcell">
+                                <span class="text-danger" asp-validation-for="Type"></span>
+                                <label asp-for="Type">النوع </label>
+                            </td>
+                            <td>
+                                <select class="form-select with-search" asp-for="Type" asp-items="@ddTypeList">
+                                </select>
+                            </td>
+                            <td class="tdcell">
+                                <span class="text-danger" asp-validation-for="StartDate"></span>
+                                <label asp-for="StartDate">من تأريخ </label>
+                            </td>
+                            <td>
+                                <input type="date" placeholder="hhhh" asp-for="StartDate" id="date" class="form-control popupDatepicker">
+
+                            </td>
+                            <td class="tdcell">
+                                <span class="text-danger" asp-validation-for="EndDate"></span>
+                                <label asp-for="EndDate">الى تأريخ </label>
+                            </td>
+                            <td>
+                                <input asp-for="EndDate" type="date" id="date" class="form-control popupDatepicker">
+                            </td>
+
+                            <td class="tdcell">
+                                <span class="text-danger" asp-validation-for="BranchId"></span>
+                                <label asp-for="BranchId">الفرع </label>
+                            </td>
+                            <td>
+                                <select class="form-select with-search" asp-for="BranchId">
+                                    <option value="">اختر</option>
+                                    <option value="1">Default</option>
+                                </select>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="tdcell">
+                                <span class="text-danger" asp-validation-for="Subject"></span>
+                                <label asp-for="Subject">الموضوع</label>
+                            </td>
+                            <td colspan="7">
+                                <input asp-for="Subject" id="Subject" class="span12">
+                            </td>
+
+
+                        </tr>
+                        <tr>
+                            <td class="tdcell">
+                                <span class="text-danger" asp-validation-for="LocationId"></span>
+                                <label asp-for="LocationId">مكان الظهور </label>
+                            </td>
+                            <td>
+                                <select class="form-select with-search" asp-for="LocationId" asp-items='@ddAnnouncementLocationList'>
+                                </select>
+                            </td>
+                            <td class="tdcell">
+                                <span class="text-danger" asp-validation-for="DeptId"></span>
+                                <label asp-for="DeptId">الادارة/القسم </label>
+                            </td>
+                            <td>
+                                <select class="form-select with-search" asp-for="DeptId" asp-items='@ddDeptsList'>
+                                </select>
+                            </td>
+                            <td class="tdcell">
+                                <span class="text-danger" asp-validation-for="DeptLocationId"></span>
+                                <label asp-for="DeptLocationId">الموقع/المشروع </label>
+                            </td>
+                            <td>
+                                <select class="form-select with-search" asp-for="DeptLocationId" asp-items='@ddDeptLocationsList'>
+                                </select>
+                            </td>
+                            <td class="tdcell">
+                                <span class="text-danger" asp-validation-for="IsActive"></span>
+                                <label asp-for="IsActive">الحالة </label>
+                            </td>
+                            <td>
+                                <select class="form-select with-search" asp-for="IsActive">
+                                    <option value='true'>فعال</option>
+                                    <option value='false'>غير فعال</option>
+                                </select>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="tdcell">
+                                <span class="text-danger" asp-validation-for="Language"></span>
+                                <label asp-for="Language">اللغة </label>
+                            </td>
+                            <td>
+                                <select class="form-select with-search" asp-for="Language">
+                                    <option value="0">الكل</option>
+                                    <option value="1">عربي</option>
+                                    <option value="2">انجليزي</option>
+                                </select>
+                            </td>
+
+                            <td class="tdcell">
+                                <label for="code">المرفقات</label>
+                            </td>
+                            <td colspan="5">
+
+                                <input type="file" name="attachment" id="code">
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td class="tdcell">
+                                <span class="text-danger" asp-validation-for="Detailes"></span>
+                                <label asp-for="Detailes">المحتوى</label>
+                            </td>
+                            <td colspan="7">
+                                <textarea asp-for="Detailes" id="notes" cols="30" rows="2" placeholder="المحتوى"></textarea>
+
+
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>AnnId<input type="number" id="testSearch" name="annId" /></td>
+                            <td>AnnName<input type="text" id="testRes" name="annName" /></td>
+                        </tr>
+                        <tr>
+
+                            <td></td>
+                            <td>
+                                <button type="submit" class="btn btn-primary">إضافة</button>
+
+                            </td>
+                            <td colspan=" 6"></td>
+                        </tr>
+
+                    </table>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="modal" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="staticBackdropLabel">الإشعارات</h5>
+                    <button id="hideMe" type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="multi-forms">
+                        @*<div class="heading">
+                            <div class="form-title active" data-target="holidays">
+                            <div class="text">التنبيهات</div>
+                            <span class="sidebar-notification">2</span>
+                            </div>
+                            <div class="form-title" data-target="notifications">خيارات متقدمة</div>
+                            </div>*@
+
+                        <div class="forms">
+                            <div class="holidays">
+                                <div class="row-fluid">
+                                    <form id="myForm" asp-action="Index" method="get">
+                                        <table style="width: 100%;">
+                                            <tr>
+                                                <td colspan="8">
+                                                    @if (TempData.ContainsKey("error"))
+                                                    {
+                                                        <div class="alert-danger">@TempData["error"]</div>
+                                                    }
+                                                    @if (TempData.ContainsKey("msg"))
+                                                    {
+                                                        <div class="alert-success">@TempData["msg"]</div>
+                                                    }
+                                                </td>
+                                            </tr>
+
+                                            <tr>
+                                                <td class="tdcell">
+                                                    الموضوع
+                                                </td>
+                                                <td>
+                                                    <input name="Subject" placeholder="" class="form-control" />
+                                                </td>
+                                            </tr>
+
+
+                                            <tr>
+                                                <td class="tdcell">
+                                                    النوع
+                                                </td>
+                                                <td>
+                                                    <select class="form-select" name="Type" asp-items='@ddTypeList'> </select>
+                                                </td>
+
+                                                <td class="tdcell">
+                                                    مكان الظهور
+                                                </td>
+                                                <td>
+                                                    <select class="form-select with-search" name="LocationId" asp-items='@ddAnnouncementLocationList'> </select>
+                                                </td>
+
+                                                <td class="tdcell">
+                                                    الحالة
+                                                </td>
+                                                <td style="width:250px">
+                                                    <select class="form-select" name="IsActive">
+                                                        <option value=1>فعال</option>
+                                                        <option value=0>غير فعال</option>
+
+                                                    </select>
+
+                                                </td>
+                                                <td><button type="submit">Search</button></td>
+
+
+                                            </tr>
+
+
+                                        </table>
+                                    </form>
+
+                                </div>
+                                <div id="popUpRes" class="table-container">
+                                    
+                                </div>
+
+                                <div class="modal-footer">
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="checkbox" name="new-work" id="new-work">
+                                        <label class="form-check-label" for="new-work">تم الإطلاع على الإشعارات</label>
+                                    </div>
+
+                                    <a href="">عرض الكل</a>
+                                </div>
+                            </div>
+
+                            @* <div class="notifications">
+                                <div class="generalize">
+                                <div class="generalize-header">
+                                <h5>تعميم</h5>
+                                </div>
+
+                                <div class="generalize-body">
+                                <p>تعميم تجريبي تعميم تجريبي تعميم تجريبي تعميم تجريبي تعميم تجريبي تعميم تجريبي تعميم تجريبي تعميم تجريبي تعميم تجريبي تعميم تجريبي
+                                تعميم تجريبي تعميم تجريبي تعميم تجريبي تعميم تجريبي تعميم تجريبي تعميم تجريبي تعميم تجريبي تعميم تجريبي تعميم تجريبي
+                                تعميم تجريبي تعميم تجريبي تعميم تجريبي تعميم تجريبي تعميم تجريبي تعميم تجريبي تعميم تجريبي تعميم تجريبي تعميم تجريبي تعميم تجريبي
+                                تعميم تجريبي تعميم تجريبي تعميم تجريبي تعميم تجريبي تعميم تجريبي تعميم تجريبي تعميم تجريبي تعميم تجريبي تعميم تجريبي</p>
+                                </div>
+                                </div>
+
+                                <div class="generalize">
+                                <div class="generalize-header">
+                                <h5>كل عام وأنتم إلى الله أقرب</h5>
+                                </div>
+
+                                <div class="generalize-body">
+                                <img src="imgs/eid.png" alt="eid">
+                                </div>
+                                </div>
+                                </div>*@
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <button id="showMe">Show Modal</button>
+</div>
+@section Scripts{
+<script>
+    $(document).ready(function() {
+
+        $('#myForm').submit(function(event) {
+    // Prevent the form from submitting normally
+    event.preventDefault();
+    
+    // Get the form data
+    const formData = $(this).serialize();
+    
+    // Send the form data using AJAX
+    $.ajax({
+      type: 'GET',
+      url: '/Announcement/GetPopUpResult',
+      data: formData,
+      success: function(response) {
+        // Handle the successful response
+
+       var inn= $('#popUpRes').html(response) ;
+        console.log('', inn);
+        console.log('Form submitted successfully');
+      },
+      error: function() {
+        // Handle the error
+        console.log('Error submitting form');
+      }
+    });
+  });
+
+
+
+    $('#testSearch').on('blur', function(){
+        var idVal = $(this).val();
+        $.ajax({
+            url: '/Announcement/GetNameById/'+idVal,
+            type: 'GET',
+            success: function(res){
+                console.log('------------- Succes in ajax ---------------', res);
+                $('#testRes').val(res);
+            },
+            error: function(){
+                console.log('------------- Error in ajax ---------------');
+            }
+        });
+    });
+
+    $('#testSearch').on('dblclick', function() {
+      // Perform the action on double-click
+      console.log('Input field was double-clicked');
+      $('#staticBackdrop').modal('show');
+    });
+
+    $('#showMe').on('click', function() {
+      // Perform the action on double-click
+      console.log('show me btn clicked');
+      $('#staticBackdrop').modal('show');
+    });
+
+    $('#hideMe').on('click', function() {
+      // Perform the action on double-click
+      console.log('hide me btn clicked');
+      $('#staticBackdrop').modal('hide');
+    });
+
+    $('.testClk').on('click', function() {
+      // Perform the action on double-click
+      console.log("===@@@@@@@@@@@@@@@@@@@@@@@@@@@@==", this)
+
+      var trid = $(this).data('rwid');
+      var code = $('#code-'+trid).data('rwvalue');
+      var name = $('#name-'+trid).data('rwvalue');
+
+      $('#testSearch').val(code);
+      $('#testRes').val(name);
+      console.log("======RWID: ", trid);
+      console.log("======Code: ", code);
+      console.log("======Name: ", name);
+      $('#staticBackdrop').modal('hide');
+    });
+
+
+    
+    });
+</script>
+}

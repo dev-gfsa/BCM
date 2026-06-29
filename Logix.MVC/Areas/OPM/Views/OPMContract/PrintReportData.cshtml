@@ -1,0 +1,104 @@
+﻿@using Logix.Application.DTOs.OPM
+@using Logix.Domain.OPM
+@using Logix.Application.DTOs.HR
+@using Logix.Application.DTOs.Main
+@using Logix.MVC.ViewModels
+
+@model SearchVM<OpmContractDto,OpmContractVw>
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
+
+    <title>.</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Rubik:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet" />
+
+    <link href="~/css/reportStyle.css" type="text/css" rel="stylesheet" />
+
+    <style>
+        .custom-table {
+            border-collapse: collapse;
+            width: 100%;
+            table-layout: fixed;
+        }
+
+            .custom-table td {
+                width: 33.33%;
+                padding: 10px;
+                text-align: center;
+            }
+    </style>
+</head>
+
+<body>
+    <table class="bg-white custom-table">
+        <tr>
+            <td style="text-align:right; border: none;">
+                <span style="font-size:larger;">@Model.FacilityName</span><br />
+                <span style="font-size:larger;">@Model.FacilityMobile</span><br />
+                <span style="font-size:larger;">@Model.FacilityAddress</span><br />
+                <span style="font-size:larger;">@Model.UserName</span>
+            </td>
+            <td style="text-align:center; border: none;background-color:#d5dde5">
+                <b><u><span class="center" style="font-size:larger;">تقرير عقود التشغيل</span></u></b>
+            </td>
+            <td style="text-align:left; border: none;">
+                <img src="~/AllFiles/@Model.FacilityLogoPrint" width="200px" height="120px" alt="شعار الشركة" />
+            </td>
+        </tr>
+    </table>
+
+    <br />
+    <br />
+
+    <div>
+        <table class="datatables-users table border bg-white">
+            <thead style="background-color:#d5dde5">
+                <tr>
+                    <th rowspan="2">@Html.DisplayNameFor(model => model.SearchModel.Code) </th>
+                    <th rowspan="2">@Html.DisplayNameFor(model => model.SearchModel.Name) </th>
+                    <th rowspan="2">@Html.DisplayNameFor(model => model.SearchModel.ContractAmount) </th>
+                    <th rowspan="2">@Html.DisplayNameFor(model => model.SearchModel.ContractDate) </th>
+                    <th rowspan="2">@Html.DisplayNameFor(model => model.SearchModel.QuotationCode) </th>
+                    <th rowspan="2">@Html.DisplayNameFor(model => model.SearchModel.CustomerName) </th>
+                    <th rowspan="2">@Html.DisplayNameFor(model => model.SearchModel.BraName) </th>
+                    <th rowspan="2">@Html.DisplayNameFor(model => model.SearchModel.StartDate) </th>
+                    <th scope="col">@Html.DisplayNameFor(model => model.SearchModel.EndDate) </th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.ListModel.Any())
+                {
+
+                    @foreach (var item in Model.ListModel)
+                    {
+                        <tr>
+                            <td>@item.Code</td>
+                            <td>@item.Name</td>
+                            <td>@item.ContractAmount</td>
+                            <td>@item.ContractDate</td>
+                            <td>@item.QuotationCode</td>
+                            <td>@item.CustomerName</td>
+                            <td>@item.BraName</td>
+                            <td>@item.StartDate</td>
+                            <td>@item.EndDate</td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
+<script>
+    window.print();
+</script>

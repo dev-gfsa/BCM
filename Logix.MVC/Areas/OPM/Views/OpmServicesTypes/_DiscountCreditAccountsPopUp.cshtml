@@ -1,0 +1,181 @@
+﻿@using Logix.Application.DTOs.ACC
+@model IEnumerable<AccAccountsSubHelpeVw>
+@inject ISessionHelper session
+@inject ILocalizationService localization
+<div id="accDiscountCredit-popup-container">
+    <div class="modal" id="accDiscountCredit-staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="accDiscountCredit-staticBackdropLabel" aria-hidden="true">
+        <div class="modal-header">
+            <h5 class="modal-title" id="accDiscountCredit-popupForm-staticBackdropLabel">بحث عن حساب</h5>
+            <button id="accDiscountCredit-hideMe" type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body overflow-hidden operations-box">
+
+            <form id="accDiscountCredit-popupForm" class="multi-inputs" style="border-bottom: 1px solid #ddd; padding-block-end:1rem" asp-action="Index" method="get">
+                @if (TempData.ContainsKey("error"))
+                {
+                    <div class="alert-danger">@TempData["error"]</div>
+                }
+                @if (TempData.ContainsKey("msg"))
+                {
+                    <div class="alert-success">@TempData["msg"]</div>
+                }
+                <div class="input-container">
+                    <label for="AccAccountCode">
+                        كود الحساب
+                    </label>
+                    <input name="AccAccountCode" id="accDiscountCredit-code">
+                </div>
+                <div class="input-container span2">
+                    <label for="AccAccountName">
+                        اسم الحساب
+                    </label>
+                    <input name="AccAccountName" id="accDiscountCredit-name">
+
+                </div>
+
+
+                <div class="buttons-container">
+                    <div class="buttons">
+
+                        <button type="submit" class="btn purple">@localization.GetCommonResource("search")</button>
+                    </div>
+                </div>
+            </form>
+
+
+            <div id="accDiscountCredit-search-loading-indicator" class="spinner-border text-primary text-center generic-loadind-indicator" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+            <div id="accDiscountCredit-popUpRes">
+                @if (Model != null && Model.Any())
+                {
+                    <div class="table-responsive">
+                        <table id="accDiscountCredit-popUpResultTable" class="display table table-bordered">
+                            <thead>
+                                <tr class="light-blue">
+                                    <th scope="col">رقم الحساب</th>
+                                    <th scope="col">إسم الحساب</th>
+                                    @*<th scope="col">@Html.DisplayNameFor(model=>model.AccAccountName)</th>*@
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model)
+                                {
+                                    <tr class="accDiscountCredit-testClk" data-rwid="@item.AccAccountId">
+                                        <td id="accDiscountCredit-code-@item.AccAccountId" data-rwvalue="@item.AccAccountCode" scope="row">@item.AccAccountCode</td>
+                                        @if (session.GetData<int>("language") == 1)
+                                        {
+                                            <td id="accDiscountCredit-name-@item.AccAccountId" data-rwvalue="@item.AccAccountName"> @item.AccAccountName</td>
+                                        }
+                                        else
+                                        {
+                                            <td id="accDiscountCredit-name-@item.AccAccountId" data-rwvalue="@item.AccAccountName2"> @item.AccAccountName2</td>
+
+                                        }
+                                    </tr>
+                                }
+
+
+
+
+                            </tbody>
+                        </table>
+                    </div>
+
+                }
+                else
+                {
+                    @* <div class="alert alert-info"> No Data Found ...</div>*@
+                }
+            </div>
+
+
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        console.log("==== in account popUp ========")
+        $('#accDiscountCredit-popupForm').submit(function (event) {
+            // Prevent the form from submitting normally
+            event.preventDefault();
+            $('#accDiscountCredit-search-loading-indicator').show(); // Show the spinner when the button is clicked
+            //$('#accDiscountCredit-popUpRes').html('');
+            // Get the form data
+            const formData = $(this).serialize();
+
+            // Send the form data using AJAX
+            $.ajax({
+                type: 'GET',
+                url: '/OPM/OpmServicesTypes/GetDiscountCreditAccountsPopUp',
+                data: formData,
+                success: function (response) {
+                    // Handle the successful response
+                    $('#accDiscountCredit-search-loading-indicator').hide();
+                    $('#accDiscountCredit-staticBackdrop').modal('hide');
+                    $('#accDiscountCredit-popup-container').html(response);
+                    $('#accDiscountCredit-staticBackdrop').modal('show');
+                },
+                error: function () {
+                    // Handle the error
+                    console.log('Error submitting form');
+                    $('#accDiscountCredit-search-loading-indicator').hide();
+                }
+            });
+        });
+
+        $('#accDiscountCredit-popup-id').on('dblclick', function () {
+            // Perform the action on double-click
+            console.log('Input field was double-clicked');
+            $('#accDiscountCredit-staticBackdrop').modal('show');
+        });
+
+        $('#accDiscountCredit-hideMe').on('click', function () {
+            // Perform the action on double-click
+            console.log('hide me btn clicked');
+            $('#accDiscountCredit-staticBackdrop').modal('hide');
+        });
+
+
+        $('#accDiscountCredit-popup-id').on('blur', function () {
+            //$('#search-loading-indicator-1').show();
+            var idVal = $(this).val();
+            $.ajax({
+                url: '/OPM/OpmServicesTypes/GetDiscountCreditAccountNameById?code=' + idVal,
+                type: 'GET',
+                success: function (res) {
+                    console.log('------------- Succes in ajax ---------------', res);
+                    $('#accDiscountCredit-popup-name').val(res);
+                    // $('#search-loading-indicator-1').hide();
+                },
+                error: function () {
+                    console.log('------------- Error in ajax ---------------');
+                    // $('#search-loading-indicator-1').hide();
+                }
+            });
+        });//===================== end of on blur function to get name ==========================
+
+
+        //----------------------------- this script for accounts table click to get name -----------------------
+        $('.accDiscountCredit-testClk').on('click', function () {
+            // Perform the action on double-click
+            console.log("====--=", this)
+
+            var trid = $(this).data('rwid');
+            var code = $('#accDiscountCredit-code-' + trid).data('rwvalue');
+            var name = $('#accDiscountCredit-name-' + trid).data('rwvalue');
+
+            $('#accDiscountCredit-popup-id').val(code);
+            $('#accDiscountCredit-popup-name').val(name);
+            console.log("======RWID: ", trid);
+            console.log("======Code: ", code);
+            console.log("======Name: ", name);
+            $('#accDiscountCredit-staticBackdrop').modal('hide');
+        });
+
+    });
+
+</script>
+
+

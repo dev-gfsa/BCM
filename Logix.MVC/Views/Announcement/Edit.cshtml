@@ -1,0 +1,214 @@
+﻿@model SysAnnouncementEditDto
+
+@{
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+    var errorHelper = ViewData["ERRORS"] as ErrorsHelper; 
+}
+@inject ILocalizationService localization
+@{
+    ViewData["Title"] = @localization.GetMainResource("MCEditAnnouncement");
+}
+   <div class="widget-box operations-box">
+                <div class="widget-header">
+                    <span class="widget-title">
+           @localization.GetMainResource("MCEditAnnouncement")
+                    </span>
+                </div>
+                     <div class="widget-body">
+                    <div class="widget-main">
+          @* @await Html.PartialAsync("_MessagesView")*@
+            <form asp-action="Edit" method="post" enctype="multipart/form-data" class="multi-inputs">
+                <input type="hidden" asp-for="Id" />
+                <input type="hidden" asp-for="AttachFile" />
+
+                @*<input type="hidden" asp-for="UsersId" />
+                <input type="hidden" asp-for="GroupsId" />
+                <input type="hidden" asp-for="FacilityId" />*@
+              
+
+                <div class="input-container">
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="Type">
+
+                        </label>
+                        @if (errorHelper.HasError("Type"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                    </div>
+                    <select asp-for="Type" asp-items="@ddlHelper.GetSelectList("ddTypeList")">
+                    </select>
+                </div>
+
+                <div class="input-container">
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="StartDate">
+
+                        </label>
+                        @if (errorHelper.HasError("StartDate"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                    </div>
+                    <input asp-for="StartDate" id="date" class="popupDatepicker">
+                </div>
+                <div class="input-container">
+                       <div class="d-flex gap-1 w-100">
+                        <label asp-for="EndDate">
+
+                        </label>
+                        @if (errorHelper.HasError("EndDate"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                    </div>
+                    <input asp-for="EndDate" id="date" class="popupDatepicker">
+                </div>
+                <div class="input-container">
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="BranchId">
+
+                        </label>
+                        @if (errorHelper.HasError("BranchId"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                    </div>
+                    <select asp-for="BranchId" asp-items="@ddlHelper.GetSelectList("ddBranchesList")">
+                    </select>
+                </div>
+                <div class="input-container span4">
+                     <div class="d-flex gap-1 w-100">
+                        <label asp-for="Subject">
+
+                        </label>
+                        @if (errorHelper.HasError("Subject"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                    </div>
+                    <input asp-for="Subject" id="Subject">
+                </div>
+                <div class="input-container">
+                       <div class="d-flex gap-1 w-100">
+                        <label asp-for="LocationId">
+
+                        </label>
+                        @if (errorHelper.HasError("LocationId"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                    </div>
+                
+                    <select asp-for="LocationId" asp-items="@ddlHelper.GetSelectList("ddAnnouncementLocationList")">
+                    </select>
+                </div>
+                <div class="input-container">
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="DeptId">
+
+                        </label>
+                        @if (errorHelper.HasError("DeptId"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                    </div>
+                    <select asp-for="DeptId" asp-items="@ddlHelper.GetSelectList("ddDeptsList")">
+                    </select>
+                </div>
+                <div class="input-container">
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="DeptLocationId">
+
+                        </label>
+                        @if (errorHelper.HasError("DeptLocationId"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                    </div>
+                    <select asp-for="DeptLocationId" asp-items="@ddlHelper.GetSelectList("ddDeptLocationsList")">
+                    </select>
+                </div>
+
+                <div class="input-container">
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="IsActive">
+
+                        </label>
+                        @if (errorHelper.HasError("IsActive"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                    </div>
+                    <select asp-for="IsActive">
+                        <option value='true'>@localization.GetMainResource("Active")</option>
+                        <option value='false'> @localization.GetMainResource("Inactive") </option>
+                    </select>
+
+                </div>
+                <div class="input-container">
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="Language">
+
+                        </label>
+                        @if (errorHelper.HasError("Language"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                    </div>
+                    <select asp-for="Language">
+                        <option value="0">@localization.GetCommonResource("all")</option>
+                        <option value="1">@localization.GetMainResource("Arabic")</option>
+                        <option value="2">@localization.GetMainResource("English")</option>
+                    </select>
+                </div>
+               <div class="input-container">
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="AttachFile">
+
+                        </label>
+                        @if (errorHelper.HasError("AttachFile"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                    </div>
+                    @if (!string.IsNullOrEmpty(Model.AttachFile))
+                        {
+                            <small><a href="@Model.AttachFile" target="_blank">(@localization.GetMainResource("CurrentLink"))</a></small>
+                        }
+                    <input type="file" name="file" id="code">
+                </div>
+                <div class="input-container span4">
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="Detailes">
+
+                        </label>
+                        @if (errorHelper.HasError("Detailes"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                    </div>
+                    <textarea asp-for="Detailes" id="notes" cols="30" rows="2"></textarea>
+                </div>
+                <div class="buttons-container">
+                    <div class="buttons">
+
+                        <button type="submit" class="btn purple">@localization.GetCommonResource("edit")</button>
+                    </div>
+                </div>
+                <div class="input-container span4">
+
+                    <div class="text-danger" asp-validation-summary="All"></div>
+                </div>
+        
+            </form>
+
+        </div> 
+                        </div> 
+
+</div>
+@section Scripts{
+<script>
+    // add js code here
+</script>
+}

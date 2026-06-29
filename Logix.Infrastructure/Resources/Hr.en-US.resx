@@ -1,0 +1,4643 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AAnnualIncrement" xml:space="preserve">
+    <value>Annual Increment</value>
+  </data>
+  <data name="AAnnualLeave" xml:space="preserve">
+    <value>Annual Leave</value>
+  </data>
+  <data name="Absence" xml:space="preserve">
+    <value>Absence</value>
+  </data>
+  <data name="AbsenceDate" xml:space="preserve">
+    <value>Absence Date</value>
+  </data>
+  <data name="AbsenceDays" xml:space="preserve">
+    <value>Absence Days</value>
+  </data>
+  <data name="AbsenceDays0To30" xml:space="preserve">
+    <value>Absence Days Between  0 - 30</value>
+  </data>
+  <data name="AbsenceDeduction" xml:space="preserve">
+    <value>Absence Deduction</value>
+  </data>
+  <data name="Absences" xml:space="preserve">
+    <value>Absences</value>
+  </data>
+  <data name="Accommodation" xml:space="preserve">
+    <value>Accommodation</value>
+  </data>
+  <data name="Account" xml:space="preserve">
+    <value>Account</value>
+  </data>
+  <data name="AccountName" xml:space="preserve">
+    <value>Account Name</value>
+  </data>
+  <data name="AccountNo" xml:space="preserve">
+    <value>Account No</value>
+  </data>
+  <data name="AccountType" xml:space="preserve">
+    <value>Account Type</value>
+  </data>
+  <data name="AchievementsDuringPeriod" xml:space="preserve">
+    <value>Achievements During Period</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
+    <value>Actions</value>
+  </data>
+  <data name="Activate" xml:space="preserve">
+    <value>Activate</value>
+  </data>
+  <data name="ActualHours" xml:space="preserve">
+    <value>Actual Hours</value>
+  </data>
+  <data name="ActualQuantity" xml:space="preserve">
+    <value>Actual Quantity</value>
+  </data>
+  <data name="ActualTarget" xml:space="preserve">
+    <value>Target Investigator</value>
+  </data>
+  <data name="AddAdditionalJob" xml:space="preserve">
+    <value>Add Additional Job</value>
+  </data>
+  <data name="AddAndSend" xml:space="preserve">
+    <value>Add And Send</value>
+  </data>
+  <data name="AddAnnualAllowances" xml:space="preserve">
+    <value>Add Annual Allowances</value>
+  </data>
+  <data name="AddAnnualIncrement" xml:space="preserve">
+    <value>Add Annual Increment</value>
+  </data>
+  <data name="AddArchive" xml:space="preserve">
+    <value>Add Archive</value>
+  </data>
+  <data name="AddAttendancePermission" xml:space="preserve">
+    <value>Add Attendance Permission</value>
+  </data>
+  <data name="AddBalance" xml:space="preserve">
+    <value>Add Balance</value>
+  </data>
+  <data name="AddBonusIncrements" xml:space="preserve">
+    <value>Add Promotion / Change Salary</value>
+  </data>
+  <data name="AddCandidateEvaluation" xml:space="preserve">
+    <value>Add Candidate Evaluation</value>
+  </data>
+  <data name="AddCommissionPayrollPreparation" xml:space="preserve">
+    <value>Add Commission Payroll Preparation</value>
+  </data>
+  <data name="Addcompensatory" xml:space="preserve">
+    <value>Add compensatory Vacation</value>
+  </data>
+  <data name="AddCompetences" xml:space="preserve">
+    <value>Add Competences</value>
+  </data>
+  <data name="AddCompetencesToTemplate" xml:space="preserve">
+    <value>Add Competences To Template</value>
+  </data>
+  <data name="AddCompetenciesKPITemplates" xml:space="preserve">
+    <value>Add competencies and KPI to Templates</value>
+  </data>
+  <data name="AddContractRenewal" xml:space="preserve">
+    <value>Add Contrac</value>
+  </data>
+  <data name="AddCustody" xml:space="preserve">
+    <value>Add Custody</value>
+  </data>
+  <data name="AddDependent" xml:space="preserve">
+    <value>Add Dependent</value>
+  </data>
+  <data name="AddDeptLocation" xml:space="preserve">
+    <value>Add Department / Location</value>
+  </data>
+  <data name="AddedInsurance" xml:space="preserve">
+    <value>New Insurance</value>
+  </data>
+  <data name="AddEditCompetence" xml:space="preserve">
+    <value>Add / Edit Competence</value>
+  </data>
+  <data name="AddEditCompetenceCategory" xml:space="preserve">
+    <value>Add / Edit Competence Category</value>
+  </data>
+  <data name="AddEditDeptLocation" xml:space="preserve">
+    <value>Add / Edit Department / Location</value>
+  </data>
+  <data name="AddEditKPI" xml:space="preserve">
+    <value>Add / Edit KPI</value>
+  </data>
+  <data name="AddEditPerformanceAppraisalTemplate" xml:space="preserve">
+    <value>Add / Edit Performance Appraisal Template</value>
+  </data>
+  <data name="AddEmployeeCost" xml:space="preserve">
+    <value>Add Employee Cost</value>
+  </data>
+  <data name="AddEvaluation" xml:space="preserve">
+    <value>Add Evaluation</value>
+  </data>
+  <data name="AddFilter" xml:space="preserve">
+    <value>Add Filter</value>
+  </data>
+  <data name="AddGoalKPI" xml:space="preserve">
+    <value>Add Goal KPI</value>
+  </data>
+  <data name="AddGoalsPlan" xml:space="preserve">
+    <value>Add Goals Plan</value>
+  </data>
+  <data name="AddGOSIDue" xml:space="preserve">
+    <value>Add GOSI Due</value>
+  </data>
+  <data name="AddGroup" xml:space="preserve">
+    <value>Add Group</value>
+  </data>
+  <data name="AddHoliday" xml:space="preserve">
+    <value>Add Holiday</value>
+  </data>
+  <data name="AddInstallment" xml:space="preserve">
+    <value>Add Installment</value>
+  </data>
+  <data name="AddInsurancePolicies" xml:space="preserve">
+    <value>Add Insurance Policies</value>
+  </data>
+  <data name="AdditionalJobs" xml:space="preserve">
+    <value>Additional Jobs</value>
+  </data>
+  <data name="AddJob" xml:space="preserve">
+    <value>Add Job</value>
+  </data>
+  <data name="AddJobDegree" xml:space="preserve">
+    <value>Add Job Degree</value>
+  </data>
+  <data name="AddJobLevel" xml:space="preserve">
+    <value>Add Job Level</value>
+  </data>
+  <data name="AddKPI" xml:space="preserve">
+    <value>Add KPI</value>
+  </data>
+  <data name="AddLate" xml:space="preserve">
+    <value>Add Late</value>
+  </data>
+  <data name="AddLicense" xml:space="preserve">
+    <value>Add License</value>
+  </data>
+  <data name="AddLocation" xml:space="preserve">
+    <value>Add Location</value>
+  </data>
+  <data name="AddMandate" xml:space="preserve">
+    <value>Add Business Trip</value>
+  </data>
+  <data name="AddMedicalInsurance" xml:space="preserve">
+    <value>Add Medical Insurance</value>
+  </data>
+  <data name="AddMultipleDeductionsAndAllowances" xml:space="preserve">
+    <value>Add Multiple Deductions And Allowances</value>
+  </data>
+  <data name="AddNewCandidate" xml:space="preserve">
+    <value>Add New Candidate</value>
+  </data>
+  <data name="AddNewEmpData" xml:space="preserve">
+    <value>Add New Employee Data</value>
+  </data>
+  <data name="AddNewEmployeeCost" xml:space="preserve">
+    <value>Add New Employee Cost</value>
+  </data>
+  <data name="AddNewEmployeeCostType" xml:space="preserve">
+    <value>Add New EmployeeCostType</value>
+  </data>
+  <data name="AddNewEmployeeNote" xml:space="preserve">
+    <value>Add New Employee Note</value>
+  </data>
+  <data name="AddNewOvertimeDecision" xml:space="preserve">
+    <value>Add New Overtime Decision</value>
+  </data>
+  <data name="AddOtherDeductionsAndAllowances" xml:space="preserve">
+    <value>Add Other Deductions And Allowances</value>
+  </data>
+  <data name="AddOtherDeductionsAndAllowancesPeriod" xml:space="preserve">
+    <value>Add Other Deductions And Allowances For a Period</value>
+  </data>
+  <data name="AddOtherDuesPayroll" xml:space="preserve">
+    <value>Add Other Dues Payroll</value>
+  </data>
+  <data name="AddOvertime" xml:space="preserve">
+    <value>Add Overtime</value>
+  </data>
+  <data name="AddPayrollPreparation" xml:space="preserve">
+    <value>Add Payroll Preparation</value>
+  </data>
+  <data name="AddPlanGoal" xml:space="preserve">
+    <value>Add Plan Goal</value>
+  </data>
+  <data name="AddPromotion" xml:space="preserve">
+    <value>Add Promotion</value>
+  </data>
+  <data name="AddSalaryGroup" xml:space="preserve">
+    <value>Add Salary Group</value>
+  </data>
+  <data name="AddShift" xml:space="preserve">
+    <value>Add Shift</value>
+  </data>
+  <data name="AddStartWorkingRecord" xml:space="preserve">
+    <value>Add Start Working Record</value>
+  </data>
+  <data name="AddTicket" xml:space="preserve">
+    <value>Add Ticket</value>
+  </data>
+  <data name="AddToMonthPayroll" xml:space="preserve">
+    <value>Add To Monthly Payroll Of</value>
+  </data>
+  <data name="AddTrialPeriodEvaluations" xml:space="preserve">
+    <value>Add Trial Period Evaluations</value>
+  </data>
+  <data name="AddVacation" xml:space="preserve">
+    <value>Add Vacation</value>
+  </data>
+  <data name="AddVacationDuesClearance" xml:space="preserve">
+    <value>Add Vacation Dues Clearance</value>
+  </data>
+  <data name="AddVacationType" xml:space="preserve">
+    <value>Add Vacation Type</value>
+  </data>
+  <data name="AddVactionBalance" xml:space="preserve">
+    <value>Add Vaction Balance</value>
+  </data>
+  <data name="AddViolation" xml:space="preserve">
+    <value>Add Violation</value>
+  </data>
+  <data name="AddViolationPenalty" xml:space="preserve">
+    <value>Add Violation and Penalty</value>
+  </data>
+  <data name="AddVisa" xml:space="preserve">
+    <value>Add Visa</value>
+  </data>
+  <data name="AfterAllowedTime" xml:space="preserve">
+    <value>After Allowed Time</value>
+  </data>
+  <data name="Age" xml:space="preserve">
+    <value>Age</value>
+  </data>
+  <data name="AgeRangeFrom" xml:space="preserve">
+    <value>Age Range From</value>
+  </data>
+  <data name="Agree" xml:space="preserve">
+    <value>Agree</value>
+  </data>
+  <data name="Agreement" xml:space="preserve">
+    <value>Acknowledgment and commitment</value>
+  </data>
+  <data name="AlAhliBankCSV" xml:space="preserve">
+    <value>AlAhli Bank CSV</value>
+  </data>
+  <data name="AlAhliBankExcel" xml:space="preserve">
+    <value>AlAhli Bank Excel</value>
+  </data>
+  <data name="AllowanceDeduction" xml:space="preserve">
+    <value>Allowance / Deduction</value>
+  </data>
+  <data name="AllowanceFor" xml:space="preserve">
+    <value>Allowance For</value>
+  </data>
+  <data name="Allowances" xml:space="preserve">
+    <value>Allowances</value>
+  </data>
+  <data name="AllowancesOrDeductionsInfo" xml:space="preserve">
+    <value>Allowances or Deductions Info</value>
+  </data>
+  <data name="AllowedEntry" xml:space="preserve">
+    <value>Permission In</value>
+  </data>
+  <data name="AllowedEntryTime" xml:space="preserve">
+    <value>Allowed Entry Time</value>
+  </data>
+  <data name="AllowedExit" xml:space="preserve">
+    <value>Permission Out</value>
+  </data>
+  <data name="AllowedExitTime" xml:space="preserve">
+    <value>Allowed Exit Time</value>
+  </data>
+  <data name="AllowedHours" xml:space="preserve">
+    <value>Allowed Hours</value>
+  </data>
+  <data name="AllowedLateMinutes" xml:space="preserve">
+    <value>Allowed Late Minutes</value>
+  </data>
+  <data name="AllowedLeaveMinutes" xml:space="preserve">
+    <value>Allowed Leave Minutes</value>
+  </data>
+  <data name="AllowedTime" xml:space="preserve">
+    <value>Allowed Time</value>
+  </data>
+  <data name="Allownce" xml:space="preserve">
+    <value>Allowance</value>
+  </data>
+  <data name="AllownceExpenseAccount" xml:space="preserve">
+    <value>Allowance Expense Account</value>
+  </data>
+  <data name="AllowncesType" xml:space="preserve">
+    <value>Allowances Type</value>
+  </data>
+  <data name="AlrajhiTabadul" xml:space="preserve">
+    <value>Alrajhi Tabadul</value>
+  </data>
+  <data name="AlternateEmployeeMustbeSelected" xml:space="preserve">
+    <value>An alternate employee must be selected in order to be able to submit the application</value>
+  </data>
+  <data name="AlternativeEmployeeNotInEmployeeList" xml:space="preserve">
+    <value>The alternative employee is not in the employee list</value>
+  </data>
+  <data name="Amount" xml:space="preserve">
+    <value>Amount</value>
+  </data>
+  <data name="Amountpaid" xml:space="preserve">
+    <value>Amount paid</value>
+  </data>
+  <data name="ANBExcel" xml:space="preserve">
+    <value>ANB Excel</value>
+  </data>
+  <data name="Anerroroccurredwhilecalculatingtheleaveperiod" xml:space="preserve">
+    <value>An error occurred while calculating the leave period</value>
+  </data>
+  <data name="AnHourAnHourAndAHalf" xml:space="preserve">
+    <value>An Hour / An Hour And A Half</value>
+  </data>
+  <data name="AnnaulIncreaseMethod" xml:space="preserve">
+    <value>Annaul Increase Method</value>
+  </data>
+  <data name="AnnualAllowances" xml:space="preserve">
+    <value>Annual Allowances</value>
+  </data>
+  <data name="AnnualDue" xml:space="preserve">
+    <value>Annual Due</value>
+  </data>
+  <data name="AnnualIncrement" xml:space="preserve">
+    <value>Annual Increment</value>
+  </data>
+  <data name="AnnualIncrementByEvaluation" xml:space="preserve">
+    <value>Annual Increment By Evaluation</value>
+  </data>
+  <data name="AnnualIncrementByGrade" xml:space="preserve">
+    <value>Annual Increment By Grade</value>
+  </data>
+  <data name="AnnualLeave" xml:space="preserve">
+    <value>Annual Leave</value>
+  </data>
+  <data name="AnnualVacationDays" xml:space="preserve">
+    <value>Annual Vacation Days</value>
+  </data>
+  <data name="AppCode" xml:space="preserve">
+    <value>AppCode</value>
+  </data>
+  <data name="AppData" xml:space="preserve">
+    <value>App Date</value>
+  </data>
+  <data name="Applicant" xml:space="preserve">
+    <value>Applicant</value>
+  </data>
+  <data name="ApplicantNo" xml:space="preserve">
+    <value>Applicant No</value>
+  </data>
+  <data name="Applicants" xml:space="preserve">
+    <value>Applicant</value>
+  </data>
+  <data name="AppliedAction" xml:space="preserve">
+    <value>Applied Action</value>
+  </data>
+  <data name="Apply" xml:space="preserve">
+    <value>Apply</value>
+  </data>
+  <data name="ApplyAbsenceSanctions" xml:space="preserve">
+    <value>Apply Absence Penalties</value>
+  </data>
+  <data name="ApplyCostsForAllEmployees" xml:space="preserve">
+    <value>Apply Costs For All Employees</value>
+  </data>
+  <data name="ApplyDeduction" xml:space="preserve">
+    <value>Apply Deduction</value>
+  </data>
+  <data name="ApplyNow" xml:space="preserve">
+    <value>Apply now</value>
+  </data>
+  <data name="ApplyOnDate" xml:space="preserve">
+    <value>Apply on date</value>
+  </data>
+  <data name="ApplySanctions" xml:space="preserve">
+    <value>Apply Penalties</value>
+  </data>
+  <data name="ApplyType" xml:space="preserve">
+    <value>Apply Type</value>
+  </data>
+  <data name="AppNo" xml:space="preserve">
+    <value>App No</value>
+  </data>
+  <data name="ApprovalOfPayrollByFinancialManagement" xml:space="preserve">
+    <value>Payroll Approval By Financial Management</value>
+  </data>
+  <data name="ApprovalOfPayrollByGM" xml:space="preserve">
+    <value>Payroll Approval By General Manager</value>
+  </data>
+  <data name="ApprovalOfPayrollByHRManager" xml:space="preserve">
+    <value>Payroll Approval By HR Manager</value>
+  </data>
+  <data name="Approve" xml:space="preserve">
+    <value>Approve</value>
+  </data>
+  <data name="ApproveData" xml:space="preserve">
+    <value>Approve Data</value>
+  </data>
+  <data name="ApproveDate" xml:space="preserve">
+    <value>Approve Date</value>
+  </data>
+  <data name="ApprovedPayrollsByManager" xml:space="preserve">
+    <value>Approved Payrolls By Manager</value>
+  </data>
+  <data name="ApprovedTime" xml:space="preserve">
+    <value>Approved Time</value>
+  </data>
+  <data name="ApproveMethod" xml:space="preserve">
+    <value>Approve Method</value>
+  </data>
+  <data name="ApproveUnregisteredEmployeesAbsences" xml:space="preserve">
+    <value>Approve Unregistered Employees Absences</value>
+  </data>
+  <data name="AppStatus" xml:space="preserve">
+    <value>Application Status</value>
+  </data>
+  <data name="Archive" xml:space="preserve">
+    <value>Archive</value>
+  </data>
+  <data name="ArName" xml:space="preserve">
+    <value>Ar full Name</value>
+  </data>
+  <data name="ASOFDate" xml:space="preserve">
+    <value>Start Date</value>
+  </data>
+  <data name="AssetCustodians" xml:space="preserve">
+    <value>Asset Custodians</value>
+  </data>
+  <data name="Assign" xml:space="preserve">
+    <value>Assign</value>
+  </data>
+  <data name="AssignedEmpsToLocation" xml:space="preserve">
+    <value>Assigned Employees To Location</value>
+  </data>
+  <data name="AssignedTo" xml:space="preserve">
+    <value>Assigned To</value>
+  </data>
+  <data name="AssignLocationToEmps" xml:space="preserve">
+    <value>Assign Location To Employees</value>
+  </data>
+  <data name="Attachment" xml:space="preserve">
+    <value>Attachment</value>
+  </data>
+  <data name="Attend" xml:space="preserve">
+    <value>Attend</value>
+  </data>
+  <data name="Attendance" xml:space="preserve">
+    <value>Attendance</value>
+  </data>
+  <data name="AttendanceDaysCount" xml:space="preserve">
+    <value>Attendance Days Count</value>
+  </data>
+  <data name="AttendanceDelays" xml:space="preserve">
+    <value>Late</value>
+  </data>
+  <data name="Attendancee" xml:space="preserve">
+    <value>Attendance</value>
+  </data>
+  <data name="AttendanceHours" xml:space="preserve">
+    <value>Attendance Hours</value>
+  </data>
+  <data name="AttendanceLocations" xml:space="preserve">
+    <value>Attendance Locations</value>
+  </data>
+  <data name="AttendancePermission" xml:space="preserve">
+    <value>Attendance Permission</value>
+  </data>
+  <data name="AttendanceRecords" xml:space="preserve">
+    <value>Attendance Records</value>
+  </data>
+  <data name="AttendanceReportPerEmployee" xml:space="preserve">
+    <value>Attendance Report Per Employee</value>
+  </data>
+  <data name="AttendancesAndLeaves" xml:space="preserve">
+    <value>Attendances And Leaves</value>
+  </data>
+  <data name="AttendancesStatistics" xml:space="preserve">
+    <value>Attendances Statistics</value>
+  </data>
+  <data name="AttendanceSummaryThroughPeriod" xml:space="preserve">
+    <value>Attendance Summary Through A Period</value>
+  </data>
+  <data name="AttendanceType" xml:space="preserve">
+    <value>Attendance Type</value>
+  </data>
+  <data name="AttendendanceExclude" xml:space="preserve">
+    <value>Attendance Exclude</value>
+  </data>
+  <data name="Attending" xml:space="preserve">
+    <value>Attending</value>
+  </data>
+  <data name="AutoAfterSaved" xml:space="preserve">
+    <value>Auto After Saved</value>
+  </data>
+  <data name="Automatic" xml:space="preserve">
+    <value>Auto</value>
+  </data>
+  <data name="Balance" xml:space="preserve">
+    <value>Balance</value>
+  </data>
+  <data name="BalanceChecking" xml:space="preserve">
+    <value>Balance Checking</value>
+  </data>
+  <data name="BalanceFromCountingDate" xml:space="preserve">
+    <value>Balance From Counting Date</value>
+  </data>
+  <data name="BalanceValid" xml:space="preserve">
+    <value>Enter Numeric Balance</value>
+  </data>
+  <data name="Bank" xml:space="preserve">
+    <value>Bank</value>
+  </data>
+  <data name="BankAlbilad" xml:space="preserve">
+    <value>Bank Albilad</value>
+  </data>
+  <data name="BankAndSalaryInfo" xml:space="preserve">
+    <value>Bank And Salary Info</value>
+  </data>
+  <data name="Bank_Emps_Stat" xml:space="preserve">
+    <value>Employees statistics by bank</value>
+  </data>
+  <data name="Basic" xml:space="preserve">
+    <value>Basic</value>
+  </data>
+  <data name="BasicInfo" xml:space="preserve">
+    <value>Basic Info</value>
+  </data>
+  <data name="BasicSalary" xml:space="preserve">
+    <value>Basic Salary</value>
+  </data>
+  <data name="BasicSalaryForDutyDays" xml:space="preserve">
+    <value>Basic Salary For Duty Days</value>
+  </data>
+  <data name="BirthDate" xml:space="preserve">
+    <value>Birth Date</value>
+  </data>
+  <data name="BirthPlace" xml:space="preserve">
+    <value>Birth Place</value>
+  </data>
+  <data name="Bonuses" xml:space="preserve">
+    <value>Bonuses</value>
+  </data>
+  <data name="BonusesAllowance" xml:space="preserve">
+    <value>Bonuses Allowance</value>
+  </data>
+  <data name="BonusIncrements" xml:space="preserve">
+    <value>Bonus / Increments</value>
+  </data>
+  <data name="BorderID" xml:space="preserve">
+    <value>Border No</value>
+  </data>
+  <data name="Branch_Emps_Stat" xml:space="preserve">
+    <value>Employees statistics by branch</value>
+  </data>
+  <data name="Break" xml:space="preserve">
+    <value>Break</value>
+  </data>
+  <data name="BreakDaysCount" xml:space="preserve">
+    <value>Break Days Count</value>
+  </data>
+  <data name="By" xml:space="preserve">
+    <value>By</value>
+  </data>
+  <data name="CalcOvertimeFrom" xml:space="preserve">
+    <value>Calc Overtime From</value>
+  </data>
+  <data name="Calculat" xml:space="preserve">
+    <value>Calculate</value>
+  </data>
+  <data name="CalculationMethod" xml:space="preserve">
+    <value>Calculation Method</value>
+  </data>
+  <data name="CalculationPolicy" xml:space="preserve">
+    <value>Calculation Policy</value>
+  </data>
+  <data name="CalculationValue" xml:space="preserve">
+    <value>Calculation Value</value>
+  </data>
+  <data name="CandApplicantName" xml:space="preserve">
+    <value>Applicant Name</value>
+  </data>
+  <data name="Candidate" xml:space="preserve">
+    <value>Candidate</value>
+  </data>
+  <data name="CandidateEvaluation" xml:space="preserve">
+    <value>Candidate Evaluation</value>
+  </data>
+  <data name="CandidateName" xml:space="preserve">
+    <value>Candidate Name</value>
+  </data>
+  <data name="CandidateNo" xml:space="preserve">
+    <value>Candidate No</value>
+  </data>
+  <data name="Candidates" xml:space="preserve">
+    <value>Candidates</value>
+  </data>
+  <data name="CandidatesEvaluation" xml:space="preserve">
+    <value>Candidates Evaluation</value>
+  </data>
+  <data name="CanNotUpdateEmployee" xml:space="preserve">
+    <value>You will not be able to update the employee data because the employee is not on the job</value>
+  </data>
+  <data name="CardDesign" xml:space="preserve">
+    <value>Card Design</value>
+  </data>
+  <data name="CardDesignTemplates" xml:space="preserve">
+    <value>Card Design Templates</value>
+  </data>
+  <data name="CareerLadder" xml:space="preserve">
+    <value>Career Ladder</value>
+  </data>
+  <data name="CartoonNo" xml:space="preserve">
+    <value>Cartoon No</value>
+  </data>
+  <data name="Category" xml:space="preserve">
+    <value>Category</value>
+  </data>
+  <data name="Certificate" xml:space="preserve">
+    <value>Certificate</value>
+  </data>
+  <data name="ChamberOfCommerce" xml:space="preserve">
+    <value>Chamber Of Commerce</value>
+  </data>
+  <data name="ChangePassword" xml:space="preserve">
+    <value>Change Password</value>
+  </data>
+  <data name="ChangePasswordNow" xml:space="preserve">
+    <value>Change Password Now</value>
+  </data>
+  <data name="ChangeStatus" xml:space="preserve">
+    <value>ChangeStatus</value>
+  </data>
+  <data name="ChangeType" xml:space="preserve">
+    <value>ChangeType</value>
+  </data>
+  <data name="ChangingAllowancesAndDeductions" xml:space="preserve">
+    <value>Changing Allowances And Deductions</value>
+  </data>
+  <data name="CheckDevice" xml:space="preserve">
+    <value>It is mandatory to activate the fingerprint through the mobile in the application</value>
+    <comment>tt</comment>
+  </data>
+  <data name="CheckDeviceActive" xml:space="preserve">
+    <value>The fingerprint was activated through the mobile in the application</value>
+    <comment>tt</comment>
+  </data>
+  <data name="CheckVacationfromlist" xml:space="preserve">
+    <value>Please select the leave you want to join work</value>
+  </data>
+  <data name="Choose" xml:space="preserve">
+    <value>Choose</value>
+  </data>
+  <data name="ChooseImage" xml:space="preserve">
+    <value>Choose Image</value>
+  </data>
+  <data name="ChoosePhoto" xml:space="preserve">
+    <value>Choose Photo</value>
+  </data>
+  <data name="City" xml:space="preserve">
+    <value>City</value>
+  </data>
+  <data name="Clear" xml:space="preserve">
+    <value>Clear</value>
+  </data>
+  <data name="ClearanceSalaries" xml:space="preserve">
+    <value>Clearance Salaries</value>
+  </data>
+  <data name="Code" xml:space="preserve">
+    <value>Code</value>
+  </data>
+  <data name="CommercialRegister" xml:space="preserve">
+    <value>Commercial Register</value>
+  </data>
+  <data name="Commission" xml:space="preserve">
+    <value>Commission</value>
+  </data>
+  <data name="CommissionAccount" xml:space="preserve">
+    <value>Commission Expenses   Account</value>
+  </data>
+  <data name="CommissionAllowance" xml:space="preserve">
+    <value>Commission Allowance</value>
+  </data>
+  <data name="CommissionDueAccount" xml:space="preserve">
+    <value>Commission Due Account</value>
+  </data>
+  <data name="CommissionPayroll" xml:space="preserve">
+    <value>Commission Payroll</value>
+  </data>
+  <data name="CommissionPayrollPreparation" xml:space="preserve">
+    <value>Commission Payroll Preparation</value>
+  </data>
+  <data name="Company" xml:space="preserve">
+    <value>Company</value>
+  </data>
+  <data name="CompareEntries" xml:space="preserve">
+    <value>Compare Entries</value>
+  </data>
+  <data name="CompareLastMonthPayrollWithCurrent" xml:space="preserve">
+    <value>Compare Last Month Payroll With Current Month</value>
+  </data>
+  <data name="Compensation" xml:space="preserve">
+    <value>Compensation</value>
+  </data>
+  <data name="CompensationHours" xml:space="preserve">
+    <value>Compensation Hours</value>
+  </data>
+  <data name="CompensatoryVacations" xml:space="preserve">
+    <value>CompensatoryVacations</value>
+  </data>
+  <data name="CompetenceCategoryData" xml:space="preserve">
+    <value>Competence Category Data</value>
+  </data>
+  <data name="CompetenceData" xml:space="preserve">
+    <value>Competence Data</value>
+  </data>
+  <data name="Competences" xml:space="preserve">
+    <value>Competences</value>
+  </data>
+  <data name="Competences1" xml:space="preserve">
+    <value>Competences </value>
+  </data>
+  <data name="CompetencesCatagories" xml:space="preserve">
+    <value>Competences Catagories</value>
+  </data>
+  <data name="CompetencesWeight" xml:space="preserve">
+    <value>Competences Weight</value>
+  </data>
+  <data name="CompetencType" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="ComplationRate" xml:space="preserve">
+    <value>Complation Rate</value>
+  </data>
+  <data name="ComplationRatetio" xml:space="preserve">
+    <value>Complation Ratetio</value>
+  </data>
+  <data name="ConfirmNewPassword" xml:space="preserve">
+    <value>Confirm New Password</value>
+  </data>
+  <data name="ContactInfo" xml:space="preserve">
+    <value>Contact</value>
+  </data>
+  <data name="ContactMobile" xml:space="preserve">
+    <value>Contact Mobile</value>
+  </data>
+  <data name="ContactNumber" xml:space="preserve">
+    <value>Contact Number</value>
+  </data>
+  <data name="ContractDate" xml:space="preserve">
+    <value>Contract Date</value>
+  </data>
+  <data name="ContractDuration" xml:space="preserve">
+    <value>Contract Duration</value>
+  </data>
+  <data name="ContractExpiryDate" xml:space="preserve">
+    <value>Contract Expiry Date</value>
+  </data>
+  <data name="ContractInfo" xml:space="preserve">
+    <value>Contract Info</value>
+  </data>
+  <data name="ContractNotesTerms" xml:space="preserve">
+    <value>Contract Notes / Terms</value>
+  </data>
+  <data name="ContractRenewal" xml:space="preserve">
+    <value>Contract</value>
+  </data>
+  <data name="ContractType" xml:space="preserve">
+    <value>Contract Type</value>
+  </data>
+  <data name="ConvertToClearancePayroll" xml:space="preserve">
+    <value>Convert To Clearance Payroll</value>
+  </data>
+  <data name="ConvertToMandatePayroll" xml:space="preserve">
+    <value>Convert To Business Trip Payroll</value>
+  </data>
+  <data name="CostCenter" xml:space="preserve">
+    <value>Cost Center</value>
+  </data>
+  <data name="CostCenterNo" xml:space="preserve">
+    <value>CC Code</value>
+  </data>
+  <data name="CostingAmount" xml:space="preserve">
+    <value>Costing Amount</value>
+  </data>
+  <data name="CostingMethod" xml:space="preserve">
+    <value>Costing Method</value>
+  </data>
+  <data name="CostingType" xml:space="preserve">
+    <value>Costing Type</value>
+  </data>
+  <data name="CreateAbsenceNotAttendance" xml:space="preserve">
+    <value>Create Absence Not Attendance</value>
+  </data>
+  <data name="CreateDelayAll" xml:space="preserve">
+    <value>Delay for non-Checkout</value>
+  </data>
+  <data name="CreateDue" xml:space="preserve">
+    <value>Create Due</value>
+  </data>
+  <data name="CreateEmpUser" xml:space="preserve">
+    <value>Create Emp Username</value>
+  </data>
+  <data name="CreateNewOpeningBalance" xml:space="preserve">
+    <value>Create New Opening Balance</value>
+  </data>
+  <data name="CreateSalariesEntry" xml:space="preserve">
+    <value>Create Salaries Entry</value>
+  </data>
+  <data name="CreateTotalMonthlyDelay" xml:space="preserve">
+    <value>Create Total Monthly Delay</value>
+  </data>
+  <data name="CreateUsernameEachEMP" xml:space="preserve">
+    <value>Create Username Each EMP</value>
+  </data>
+  <data name="CreateUsernameEachEMP1" xml:space="preserve">
+    <value>Create Username Each EMP</value>
+  </data>
+  <data name="CreateUsers" xml:space="preserve">
+    <value>Create Users</value>
+  </data>
+  <data name="CreateUsers1" xml:space="preserve">
+    <value>Create Users</value>
+  </data>
+  <data name="CumulativeCalculation" xml:space="preserve">
+    <value>Cumulative Calculation</value>
+  </data>
+  <data name="CurrentAmount" xml:space="preserve">
+    <value>Current Amount</value>
+  </data>
+  <data name="CurrentBalance" xml:space="preserve">
+    <value>Current Balance</value>
+  </data>
+  <data name="CurrentBalanceForAllEmps" xml:space="preserve">
+    <value>Current Balance For All Employees</value>
+  </data>
+  <data name="CurrentBalanceForEmp" xml:space="preserve">
+    <value>Current Balance For An Employee</value>
+  </data>
+  <data name="CurrentGrade" xml:space="preserve">
+    <value>Current Grade</value>
+  </data>
+  <data name="CurrentLevel" xml:space="preserve">
+    <value>Current Level</value>
+  </data>
+  <data name="CurrentlySuspended" xml:space="preserve">
+    <value>Currently Suspended</value>
+  </data>
+  <data name="CurrentMonth" xml:space="preserve">
+    <value>Current Month</value>
+  </data>
+  <data name="CurrentPassword" xml:space="preserve">
+    <value>Current Password</value>
+  </data>
+  <data name="CurrentSalary" xml:space="preserve">
+    <value>Current Salary</value>
+  </data>
+  <data name="CurrentValue" xml:space="preserve">
+    <value>Current Value</value>
+  </data>
+  <data name="CustodyDate" xml:space="preserve">
+    <value>Custody Date</value>
+  </data>
+  <data name="CustodyInfo" xml:space="preserve">
+    <value>Custody Info</value>
+  </data>
+  <data name="CustodyNumber" xml:space="preserve">
+    <value>Custody Number</value>
+  </data>
+  <data name="CustodyReceiveDate" xml:space="preserve">
+    <value>Custody Receive Date</value>
+  </data>
+  <data name="CustodyReport" xml:space="preserve">
+    <value>Custody Report</value>
+  </data>
+  <data name="CustodyReturnDate" xml:space="preserve">
+    <value>Custody Return Date</value>
+  </data>
+  <data name="CustodyTransfer" xml:space="preserve">
+    <value>Custody Transfer</value>
+  </data>
+  <data name="CustomeReports" xml:space="preserve">
+    <value>Express reports</value>
+  </data>
+  <data name="Customreport" xml:space="preserve">
+    <value>Custom Report</value>
+  </data>
+  <data name="DailyAndMonthlyAttendancesReport" xml:space="preserve">
+    <value>Daily | Monthly Attendances Report</value>
+  </data>
+  <data name="DailyOvertimeHours" xml:space="preserve">
+    <value>Daily Overtime Hours</value>
+  </data>
+  <data name="DailyWorkHours" xml:space="preserve">
+    <value>Day Work Hours</value>
+  </data>
+  <data name="DateAndTime" xml:space="preserve">
+    <value>Date And Time</value>
+  </data>
+  <data name="DateJobOffer" xml:space="preserve">
+    <value>Date Job Offer</value>
+  </data>
+  <data name="DateStartCredit" xml:space="preserve">
+    <value>Date Start Credit</value>
+  </data>
+  <data name="Day" xml:space="preserve">
+    <value>Day</value>
+  </data>
+  <data name="Days" xml:space="preserve">
+    <value>Days</value>
+  </data>
+  <data name="DaysBalance" xml:space="preserve">
+    <value>Days Balance</value>
+  </data>
+  <data name="DaysDeductions" xml:space="preserve">
+    <value>Days Deductions</value>
+  </data>
+  <data name="DaysOfMonth" xml:space="preserve">
+    <value>Days Of Month</value>
+  </data>
+  <data name="DecisionDate" xml:space="preserve">
+    <value>Decision Date</value>
+  </data>
+  <data name="DecisionImage" xml:space="preserve">
+    <value>Decision Image</value>
+  </data>
+  <data name="DecisionInfo" xml:space="preserve">
+    <value>Decision Info</value>
+  </data>
+  <data name="DecisionNo" xml:space="preserve">
+    <value>Decision No</value>
+  </data>
+  <data name="Decisions" xml:space="preserve">
+    <value>Decisions</value>
+  </data>
+  <data name="DecisionTxt" xml:space="preserve">
+    <value>Decision</value>
+  </data>
+  <data name="DecisionType" xml:space="preserve">
+    <value>Decision Type</value>
+  </data>
+  <data name="DecreasingCalculation" xml:space="preserve">
+    <value>Decreasing Calculation</value>
+  </data>
+  <data name="Deducted_Balance_Vacation" xml:space="preserve">
+    <value>Deducted from Balance Vacation</value>
+  </data>
+  <data name="Deducted_Service_Period" xml:space="preserve">
+    <value>Deducted from Service Period</value>
+  </data>
+  <data name="Deduction" xml:space="preserve">
+    <value>Deduction</value>
+  </data>
+  <data name="DeductionAmount" xml:space="preserve">
+    <value>Deduction Amount</value>
+  </data>
+  <data name="DeductionIncomeAccount" xml:space="preserve">
+    <value>Deduction Income Account</value>
+  </data>
+  <data name="DeductionInfo" xml:space="preserve">
+    <value>Deduction Info</value>
+  </data>
+  <data name="DeductionMehtod" xml:space="preserve">
+    <value>Deduction Mehtod</value>
+  </data>
+  <data name="DeductionNet" xml:space="preserve">
+    <value>Net After Deduction</value>
+  </data>
+  <data name="DeductionRate" xml:space="preserve">
+    <value>Deduction Rate</value>
+  </data>
+  <data name="DeductionsType" xml:space="preserve">
+    <value>Deductions Type</value>
+  </data>
+  <data name="DeductionValue" xml:space="preserve">
+    <value>Deduction Value</value>
+  </data>
+  <data name="DefaultEntryTime" xml:space="preserve">
+    <value>Default Entry Time</value>
+  </data>
+  <data name="DefaultExitTime" xml:space="preserve">
+    <value>Default Exit Time</value>
+  </data>
+  <data name="DeficitsAndPettyCash" xml:space="preserve">
+    <value>Deficits And Petty Cash</value>
+  </data>
+  <data name="Degree" xml:space="preserve">
+    <value>Grade</value>
+  </data>
+  <data name="Delay" xml:space="preserve">
+    <value>Delay</value>
+  </data>
+  <data name="DelayAndLeaveEarly" xml:space="preserve">
+    <value>Delay And LeaveEarly</value>
+  </data>
+  <data name="DelayDeduction" xml:space="preserve">
+    <value>Late Deduction</value>
+  </data>
+  <data name="Delayed_Rate" xml:space="preserve">
+    <value>Delay Rate</value>
+  </data>
+  <data name="DelayMinutes" xml:space="preserve">
+    <value>Late Minutes</value>
+  </data>
+  <data name="DelaysInAttendanceAndLeave" xml:space="preserve">
+    <value>Late in Attendance and Leave</value>
+  </data>
+  <data name="DelayType" xml:space="preserve">
+    <value>Delay Type</value>
+  </data>
+  <data name="Department" xml:space="preserve">
+    <value>Department</value>
+  </data>
+  <data name="DependentName" xml:space="preserve">
+    <value>Dependent Name</value>
+  </data>
+  <data name="Dependents" xml:space="preserve">
+    <value>Dependents</value>
+  </data>
+  <data name="DeptDirector" xml:space="preserve">
+    <value>Departmental Director</value>
+  </data>
+  <data name="DeptLocationArName" xml:space="preserve">
+    <value>Department / Location Ar Name</value>
+  </data>
+  <data name="DeptLocationEnName" xml:space="preserve">
+    <value>Department / Location En Name</value>
+  </data>
+  <data name="DeptLocationName" xml:space="preserve">
+    <value>Department / Location Name</value>
+  </data>
+  <data name="DeptLocationNo" xml:space="preserve">
+    <value>Department / Location No</value>
+  </data>
+  <data name="DeptLocationProjectDirector" xml:space="preserve">
+    <value>Departmental / Location / Project / Director</value>
+  </data>
+  <data name="DeptLocations" xml:space="preserve">
+    <value>Department / Locations</value>
+  </data>
+  <data name="DeptLocationType" xml:space="preserve">
+    <value>Department / Location Type</value>
+  </data>
+  <data name="DeptSec" xml:space="preserve">
+    <value>Department</value>
+  </data>
+  <data name="Dept_Emps_Stat" xml:space="preserve">
+    <value>Employees statistics by department</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="Descriptions" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="DesignNewReport" xml:space="preserve">
+    <value>Design New Report</value>
+  </data>
+  <data name="DetailedSalariesReport" xml:space="preserve">
+    <value>Detailed Salaries Report</value>
+  </data>
+  <data name="Details" xml:space="preserve">
+    <value>Details</value>
+  </data>
+  <data name="Difference" xml:space="preserve">
+    <value>Difference</value>
+  </data>
+  <data name="DirectManager" xml:space="preserve">
+    <value>Direct Manager</value>
+  </data>
+  <data name="DirectManagerName" xml:space="preserve">
+    <value>Direct Manager Name</value>
+  </data>
+  <data name="DirectManagerNo" xml:space="preserve">
+    <value>Direct Manager No</value>
+  </data>
+  <data name="DisableEmpUser" xml:space="preserve">
+    <value>Disable Emp User</value>
+  </data>
+  <data name="Doc" xml:space="preserve">
+    <value>Document</value>
+  </data>
+  <data name="DoCompare" xml:space="preserve">
+    <value>Compare</value>
+  </data>
+  <data name="DocType" xml:space="preserve">
+    <value>Document Type</value>
+  </data>
+  <data name="DoEndOfService" xml:space="preserve">
+    <value>End Of Service</value>
+  </data>
+  <data name="DoneEditing" xml:space="preserve">
+    <value>Done editing</value>
+  </data>
+  <data name="Download" xml:space="preserve">
+    <value>Download</value>
+  </data>
+  <data name="DownloadTemplate" xml:space="preserve">
+    <value>Download Template</value>
+  </data>
+  <data name="DrawerNo" xml:space="preserve">
+    <value>Drawer No</value>
+  </data>
+  <data name="DroppingCustody" xml:space="preserve">
+    <value>Dropping Custody</value>
+  </data>
+  <data name="DroppingDate" xml:space="preserve">
+    <value>Dropping Date</value>
+  </data>
+  <data name="DroppingNumber" xml:space="preserve">
+    <value>Dropping Number</value>
+  </data>
+  <data name="Due" xml:space="preserve">
+    <value>Due</value>
+  </data>
+  <data name="DueAccount" xml:space="preserve">
+    <value>Due Account</value>
+  </data>
+  <data name="DueAmount" xml:space="preserve">
+    <value>Due Amount</value>
+  </data>
+  <data name="DueAnnualBonus" xml:space="preserve">
+    <value>Due Annual Bonus</value>
+  </data>
+  <data name="DueDate" xml:space="preserve">
+    <value>Due Date</value>
+  </data>
+  <data name="DueDegree" xml:space="preserve">
+    <value>Due Degree</value>
+  </data>
+  <data name="DueGOSISalary" xml:space="preserve">
+    <value> GOSI Salary</value>
+  </data>
+  <data name="DueLeaves" xml:space="preserve">
+    <value>Due Leaves</value>
+  </data>
+  <data name="Dues" xml:space="preserve">
+    <value>Dues</value>
+  </data>
+  <data name="DueSalary" xml:space="preserve">
+    <value>Due Salary</value>
+  </data>
+  <data name="DuesVacations" xml:space="preserve">
+    <value>Vacations Balance</value>
+  </data>
+  <data name="DueTickets" xml:space="preserve">
+    <value>Due Tickets</value>
+  </data>
+  <data name="DueTicketsAccount" xml:space="preserve">
+    <value>Due Tickets Account</value>
+  </data>
+  <data name="DueTicketsPayroll" xml:space="preserve">
+    <value>Due Tickets Payroll</value>
+  </data>
+  <data name="DurationLeaveDiffersDate" xml:space="preserve">
+    <value>The duration of the leave differs from the date entered, please do the calculation first</value>
+  </data>
+  <data name="durationleavemorethanleavedurationspecified" xml:space="preserve">
+    <value>The duration of the required leave is more than the leave duration specified for this type of leave</value>
+  </data>
+  <data name="DutyDays" xml:space="preserve">
+    <value>Duty Days</value>
+  </data>
+  <data name="DutyDays0To30" xml:space="preserve">
+    <value>Duty Days Between 0 - 30</value>
+  </data>
+  <data name="DutyDaysValid" xml:space="preserve">
+    <value>Duty Days Between 0 - 30</value>
+  </data>
+  <data name="EarlyAttendance" xml:space="preserve">
+    <value>Early Attendance</value>
+  </data>
+  <data name="EarlyLeave" xml:space="preserve">
+    <value>Early Leave</value>
+  </data>
+  <data name="EDate" xml:space="preserve">
+    <value>End Date</value>
+  </data>
+  <data name="EditAdditionalJob" xml:space="preserve">
+    <value>Edit Additiona lJob</value>
+  </data>
+  <data name="EditArchive" xml:space="preserve">
+    <value>Edit Archive</value>
+  </data>
+  <data name="EditAttendance" xml:space="preserve">
+    <value>Edit Attendance</value>
+  </data>
+  <data name="EditAttendancePermission" xml:space="preserve">
+    <value>Edit Attendance Permission</value>
+  </data>
+  <data name="EditBalance" xml:space="preserve">
+    <value>Edit Balance</value>
+  </data>
+  <data name="EditBonusIncrements" xml:space="preserve">
+    <value>New Promotion / Increments</value>
+  </data>
+  <data name="EditCommissionPayrollPreparation" xml:space="preserve">
+    <value>Edit Commission Payroll Preparation</value>
+  </data>
+  <data name="Editcompensatory" xml:space="preserve">
+    <value>Edit compensatory Vacation</value>
+  </data>
+  <data name="EditCustody" xml:space="preserve">
+    <value>Edit Custody</value>
+  </data>
+  <data name="EditDecision" xml:space="preserve">
+    <value>Edit Decision</value>
+  </data>
+  <data name="EditDependent" xml:space="preserve">
+    <value>Edit Dependent</value>
+  </data>
+  <data name="EditDeptLocation" xml:space="preserve">
+    <value>Edit Department / Location</value>
+  </data>
+  <data name="EditDroppingCustody" xml:space="preserve">
+    <value>Edit Dropping Custody</value>
+  </data>
+  <data name="EditEmpData" xml:space="preserve">
+    <value>Edit Employee Data</value>
+  </data>
+  <data name="EditEmployeeNote" xml:space="preserve">
+    <value>Edit Employee Note</value>
+  </data>
+  <data name="EditEndOfService" xml:space="preserve">
+    <value>Edit End Of Service</value>
+  </data>
+  <data name="EditEndofServiceAccrual" xml:space="preserve">
+    <value>Edit End of Service Accrual</value>
+  </data>
+  <data name="EditEvaluation" xml:space="preserve">
+    <value>Edit Evaluation</value>
+  </data>
+  <data name="EditEvaluationRequest" xml:space="preserve">
+    <value>Edit Evaluation Request</value>
+  </data>
+  <data name="EditGoalKPI" xml:space="preserve">
+    <value>Edit Goal KPI</value>
+  </data>
+  <data name="EditGoalsPlan" xml:space="preserve">
+    <value>Edit Goals Plan</value>
+  </data>
+  <data name="EditGroup" xml:space="preserve">
+    <value>Edit Group</value>
+  </data>
+  <data name="EditHoliday" xml:space="preserve">
+    <value>Edit Holiday</value>
+  </data>
+  <data name="EditInsurancePolicies" xml:space="preserve">
+    <value>Edit Insurance Policies</value>
+  </data>
+  <data name="EditLicense" xml:space="preserve">
+    <value>Edit License</value>
+  </data>
+  <data name="EditLoans" xml:space="preserve">
+    <value>Edit Loans</value>
+  </data>
+  <data name="EditLocation" xml:space="preserve">
+    <value>Edit Location</value>
+  </data>
+  <data name="EditMandate" xml:space="preserve">
+    <value>Edit Business Trip</value>
+  </data>
+  <data name="EditMedicalInsurance" xml:space="preserve">
+    <value>Edit Medical Insurance</value>
+  </data>
+  <data name="EditOtherDeductionsAndAllowances" xml:space="preserve">
+    <value>Edit Other Deductions And Allowances</value>
+  </data>
+  <data name="EditPayrollPreparation" xml:space="preserve">
+    <value>Edit Payroll Preparation</value>
+  </data>
+  <data name="EditPlanGoal" xml:space="preserve">
+    <value>Edit Plan Goal</value>
+  </data>
+  <data name="EditPromotion" xml:space="preserve">
+    <value>EditPromotion</value>
+  </data>
+  <data name="EditReport" xml:space="preserve">
+    <value>Edit report design</value>
+  </data>
+  <data name="EditSalaryGroup" xml:space="preserve">
+    <value>Edit Salary Group</value>
+  </data>
+  <data name="EditShift" xml:space="preserve">
+    <value>Edit Shift</value>
+  </data>
+  <data name="EditStartWorkingRecord" xml:space="preserve">
+    <value>Edit Start Working Record</value>
+  </data>
+  <data name="EditTicket" xml:space="preserve">
+    <value>Edit Ticket</value>
+  </data>
+  <data name="EditTicketAccrual" xml:space="preserve">
+    <value>Edit Ticket Accrual</value>
+  </data>
+  <data name="EditTransfer" xml:space="preserve">
+    <value>Edit Transfer</value>
+  </data>
+  <data name="EditTrialPeriodEvaluations" xml:space="preserve">
+    <value>Edit Trial Period Evaluations</value>
+  </data>
+  <data name="EditVacation" xml:space="preserve">
+    <value>Edit Vacation</value>
+  </data>
+  <data name="EditVacationAccrual" xml:space="preserve">
+    <value>Edit Vacation Accrual</value>
+  </data>
+  <data name="EditVacationDuesClearance" xml:space="preserve">
+    <value>Edit Vacation Dues Clearance</value>
+  </data>
+  <data name="EditVacationType" xml:space="preserve">
+    <value>Edit Vacation Type</value>
+  </data>
+  <data name="EditVactionBalance" xml:space="preserve">
+    <value>Edit Vaction Balance</value>
+  </data>
+  <data name="EditViewCandidate" xml:space="preserve">
+    <value>Edit | View Candidate</value>
+  </data>
+  <data name="EditViewCandidateEvaluation" xml:space="preserve">
+    <value>Edit | View Candidate Evaluation</value>
+  </data>
+  <data name="EditViewEmploymentApp" xml:space="preserve">
+    <value>Edit | View Employment Application</value>
+  </data>
+  <data name="EditViolation" xml:space="preserve">
+    <value>Edit Violation</value>
+  </data>
+  <data name="EditViolationPenalty" xml:space="preserve">
+    <value>Edit Violation and Penalty</value>
+  </data>
+  <data name="EditVisa" xml:space="preserve">
+    <value>Edit Visa</value>
+  </data>
+  <data name="Education" xml:space="preserve">
+    <value>Education</value>
+  </data>
+  <data name="EduYears" xml:space="preserve">
+    <value>Education Years</value>
+  </data>
+  <data name="Eligible" xml:space="preserve">
+    <value>Eligible</value>
+  </data>
+  <data name="Email" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="EmailSettings" xml:space="preserve">
+    <value>Email Settings</value>
+  </data>
+  <data name="Emergency" xml:space="preserve">
+    <value>Emergency</value>
+  </data>
+  <data name="EmergencyLeave" xml:space="preserve">
+    <value>Emergency Leave</value>
+  </data>
+  <data name="Emp" xml:space="preserve">
+    <value>Employee</value>
+  </data>
+  <data name="EmpArName" xml:space="preserve">
+    <value>Emp Ar Name</value>
+  </data>
+  <data name="EmpBasicInfo" xml:space="preserve">
+    <value>Employee Basic Info</value>
+  </data>
+  <data name="EmpCustodyReport" xml:space="preserve">
+    <value>Employees Custody Report</value>
+  </data>
+  <data name="EmpEnName" xml:space="preserve">
+    <value>Emp En Name</value>
+  </data>
+  <data name="EmpID" xml:space="preserve">
+    <value>Emp ID</value>
+  </data>
+  <data name="EmpIDIsUsername" xml:space="preserve">
+    <value>Note: Emp Username is his Emp ID and Password is his ID</value>
+  </data>
+  <data name="EMPKPI" xml:space="preserve">
+    <value>Employee KPI</value>
+  </data>
+  <data name="EmpLicenseExpiryDate" xml:space="preserve">
+    <value>License Expiry Date</value>
+  </data>
+  <data name="EmpLicenseType" xml:space="preserve">
+    <value>License Type</value>
+  </data>
+  <data name="EmployeeAccountStatementFromTo" xml:space="preserve">
+    <value>Employee Account Statement FromTo</value>
+  </data>
+  <data name="EmployeeArchive" xml:space="preserve">
+    <value>Employee Archive</value>
+  </data>
+  <data name="EmployeeCost" xml:space="preserve">
+    <value>Employee Cost</value>
+  </data>
+  <data name="EmployeeCostType" xml:space="preserve">
+    <value>Employee Cost Type</value>
+  </data>
+  <data name="EmployeeData" xml:space="preserve">
+    <value>Employee Data</value>
+  </data>
+  <data name="EmployeeDirectory" xml:space="preserve">
+    <value>Employee Directory</value>
+  </data>
+  <data name="EmployeeFiledata" xml:space="preserve">
+    <value>Employee Data</value>
+  </data>
+  <data name="Employees" xml:space="preserve">
+    <value>Employees</value>
+  </data>
+  <data name="EmployeesAttendances" xml:space="preserve">
+    <value>Employees Attendances</value>
+  </data>
+  <data name="EmployeesCostsReport" xml:space="preserve">
+    <value>Employees Costs Report</value>
+  </data>
+  <data name="EmployeesEndOfService" xml:space="preserve">
+    <value>Employees End Of Service</value>
+  </data>
+  <data name="EmployeesExcludedFromInsurance" xml:space="preserve">
+    <value>Employees Excluded From Insurance</value>
+  </data>
+  <data name="EmployeesList" xml:space="preserve">
+    <value>Employees List</value>
+  </data>
+  <data name="EmployeesLocations" xml:space="preserve">
+    <value>Employees Locations</value>
+  </data>
+  <data name="EmployeesNotes" xml:space="preserve">
+    <value>Employees Notes</value>
+  </data>
+  <data name="EmployeesOnVacationReport" xml:space="preserve">
+    <value>Employees On Vacation Report</value>
+  </data>
+  <data name="EmployeeStatus" xml:space="preserve">
+    <value>Employees Status</value>
+  </data>
+  <data name="EmployeesToAssign" xml:space="preserve">
+    <value>Employees to be Assigned to a New Direct Manager</value>
+  </data>
+  <data name="EmployeesToBeEvaluated" xml:space="preserve">
+    <value>Employees To Be Evaluated</value>
+  </data>
+  <data name="Employeestobeexcludedfrominsurance" xml:space="preserve">
+    <value>Employees to be excluded from insurance</value>
+  </data>
+  <data name="Employeeswhosesalarieshavechanged" xml:space="preserve">
+    <value>Employees whose salaries have changed in the current month from the last month</value>
+  </data>
+  <data name="EmploymentAppsVacancies" xml:space="preserve">
+    <value>Employment Applications (Vacancies)</value>
+  </data>
+  <data name="EmploymentType" xml:space="preserve">
+    <value>EmploymentType</value>
+  </data>
+  <data name="EmpName" xml:space="preserve">
+    <value>Emp Name</value>
+  </data>
+  <data name="EmpNo" xml:space="preserve">
+    <value>Emp ID</value>
+  </data>
+  <data name="EmpNo2" xml:space="preserve">
+    <value>Emp ID 2</value>
+  </data>
+  <data name="EmpNotActive" xml:space="preserve">
+    <value>The employee is not on the job, so you cannot make any transaction on him</value>
+  </data>
+  <data name="EmpPhoto" xml:space="preserve">
+    <value>Photo</value>
+  </data>
+  <data name="EmpProfile" xml:space="preserve">
+    <value>Employee Profile</value>
+  </data>
+  <data name="EmpsByBank" xml:space="preserve">
+    <value>Employees By Bank</value>
+  </data>
+  <data name="EmpsByBranch" xml:space="preserve">
+    <value>Employees By Branch</value>
+  </data>
+  <data name="EmpsByJob" xml:space="preserve">
+    <value>Employees By Job</value>
+  </data>
+  <data name="EmpsByLocation" xml:space="preserve">
+    <value>Employees By Location</value>
+  </data>
+  <data name="EmpsByManagement" xml:space="preserve">
+    <value>Employees By Management</value>
+  </data>
+  <data name="EmpsByMaritalStatus" xml:space="preserve">
+    <value>Employees By Marital Status</value>
+  </data>
+  <data name="EmpsByNationality" xml:space="preserve">
+    <value>Employees By Nationality</value>
+  </data>
+  <data name="EmpsByStatus" xml:space="preserve">
+    <value>Employees By Status</value>
+  </data>
+  <data name="EmpsContractsExpirationReport" xml:space="preserve">
+    <value>Employees Contracts Expiry Report</value>
+  </data>
+  <data name="EmpsEvaluation" xml:space="preserve">
+    <value>Employees Evaluation</value>
+  </data>
+  <data name="EmpsExemptedFromAttendanceReport" xml:space="preserve">
+    <value>Employees Exempted From Attendance Report</value>
+  </data>
+  <data name="EmpsExistCurrentMonthNotLastMonth" xml:space="preserve">
+    <value>Employees Exist Current  Month But Not Last Month</value>
+  </data>
+  <data name="EmpsExistLastMonthNotCurrentMonth" xml:space="preserve">
+    <value>Employees Exist Last Month But Not Current Month</value>
+  </data>
+  <data name="EmpsJoiningDateReport" xml:space="preserve">
+    <value>Employees Joining Date Report</value>
+  </data>
+  <data name="EmpsLicencesExpiryReport" xml:space="preserve">
+    <value>Employees Licences Expiry Report</value>
+  </data>
+  <data name="EmpsMDInsauranceExpiryReport" xml:space="preserve">
+    <value>Employees Medical Insaurance Expiry Report</value>
+  </data>
+  <data name="EmpsPassportExpirationReport" xml:space="preserve">
+    <value>Employees Passports Expiry Report</value>
+  </data>
+  <data name="EmpsPersonIDExpirationReport" xml:space="preserve">
+    <value>Employees IDs Expiration Report</value>
+  </data>
+  <data name="EmpsProfile" xml:space="preserve">
+    <value>Employees Profile</value>
+  </data>
+  <data name="EmpsReportByBank" xml:space="preserve">
+    <value>Employees Report By Bank</value>
+  </data>
+  <data name="EmpsResignationReport" xml:space="preserve">
+    <value>Employees Resignation Report</value>
+  </data>
+  <data name="EmpsSalarAllowDeducReport" xml:space="preserve">
+    <value>Employees Salaries, Allowances And Deductions Report</value>
+  </data>
+  <data name="EmpsSchedule" xml:space="preserve">
+    <value>Employees Timetable</value>
+  </data>
+  <data name="EmpStatus" xml:space="preserve">
+    <value>Employee Status</value>
+  </data>
+  <data name="EmpsToBeAssignedToGroup" xml:space="preserve">
+    <value>Employees To Be Assigned To Group</value>
+  </data>
+  <data name="EmpsToBeAssignedToLocation" xml:space="preserve">
+    <value>Employees To Be Assigned To Location</value>
+  </data>
+  <data name="EmpsVacactionsBalance" xml:space="preserve">
+    <value>Employees Vacactions Balance</value>
+  </data>
+  <data name="Emp_No_End" xml:space="preserve">
+    <value>Emp No End</value>
+  </data>
+  <data name="Emp_No_Start" xml:space="preserve">
+    <value>Emp No Start</value>
+  </data>
+  <data name="EndDate" xml:space="preserve">
+    <value>End Date</value>
+  </data>
+  <data name="Ending" xml:space="preserve">
+    <value>End</value>
+  </data>
+  <data name="EndofServiceAccrual" xml:space="preserve">
+    <value>End of Service Accrual</value>
+  </data>
+  <data name="EndofServiceAccrualdata" xml:space="preserve">
+    <value>End of Service Accrual data</value>
+  </data>
+  <data name="EndOfServiceAllowance" xml:space="preserve">
+    <value>End Of Service Allowance</value>
+  </data>
+  <data name="EndOfServiceCalc" xml:space="preserve">
+    <value>End Of Service Calculator</value>
+  </data>
+  <data name="EndOfServiceCompensation" xml:space="preserve">
+    <value>End Of Service Compensation</value>
+  </data>
+  <data name="EndOfServiceDate" xml:space="preserve">
+    <value>End Of Service Date</value>
+  </data>
+  <data name="EndOfServiceDue" xml:space="preserve">
+    <value>End Of Service Due</value>
+  </data>
+  <data name="EndOfServiceExpenseAccount" xml:space="preserve">
+    <value>End of Service Expense Account</value>
+  </data>
+  <data name="EndOfServiceProvisionAccount" xml:space="preserve">
+    <value>End of Service Provision Account</value>
+  </data>
+  <data name="EndOfServiceReason" xml:space="preserve">
+    <value>End Of Service Reason</value>
+  </data>
+  <data name="EndOfServiceReward" xml:space="preserve">
+    <value>End Of Service Reward</value>
+  </data>
+  <data name="EndOfServiceRewardProvision" xml:space="preserve">
+    <value>End Of Service Reward Provision</value>
+  </data>
+  <data name="EnName" xml:space="preserve">
+    <value>En Name</value>
+  </data>
+  <data name="EnterEmployeeTogetEmployeesInformation" xml:space="preserve">
+    <value>Enter the employee ID to get the employee's information</value>
+  </data>
+  <data name="Entry" xml:space="preserve">
+    <value>Entry</value>
+  </data>
+  <data name="EntryDate" xml:space="preserve">
+    <value>Entry Date</value>
+  </data>
+  <data name="EntryEnd" xml:space="preserve">
+    <value>Entry End</value>
+  </data>
+  <data name="EntryNote" xml:space="preserve">
+    <value>Entry Note</value>
+  </data>
+  <data name="EntryStart" xml:space="preserve">
+    <value>Entry Start</value>
+  </data>
+  <data name="EntryTime" xml:space="preserve">
+    <value>Entry Time</value>
+  </data>
+  <data name="EntryTransaction" xml:space="preserve">
+    <value>Check In</value>
+  </data>
+  <data name="Error_Occured_During" xml:space="preserve">
+    <value>Error_Occured_During </value>
+  </data>
+  <data name="Error_Occured_During_Fetch_Total" xml:space="preserve">
+    <value>Error Occured During Fetching Totals</value>
+  </data>
+  <data name="ESignature" xml:space="preserve">
+    <value>E Signature</value>
+  </data>
+  <data name="EvaDegree" xml:space="preserve">
+    <value>Evaluation Degree</value>
+  </data>
+  <data name="Evaluation" xml:space="preserve">
+    <value>Evaluation</value>
+  </data>
+  <data name="EvaluationAnnualIncreaseConfig" xml:space="preserve">
+    <value>Evaluation Annual Increase Config</value>
+  </data>
+  <data name="EvaluationDate" xml:space="preserve">
+    <value>Evaluation Date</value>
+  </data>
+  <data name="EvaluationDateFrom" xml:space="preserve">
+    <value>Evaluation Date From</value>
+  </data>
+  <data name="EvaluationDateTo" xml:space="preserve">
+    <value>Evaluation Date To</value>
+  </data>
+  <data name="EvaluationDegree" xml:space="preserve">
+    <value>Degree %</value>
+  </data>
+  <data name="EvaluationDetails" xml:space="preserve">
+    <value>Evaluation Details</value>
+  </data>
+  <data name="EvaluationFrom" xml:space="preserve">
+    <value>Evaluation From</value>
+  </data>
+  <data name="EvaluationItems" xml:space="preserve">
+    <value>Evaluation Items</value>
+  </data>
+  <data name="EvaluationMembers" xml:space="preserve">
+    <value>Evaluation Members</value>
+  </data>
+  <data name="EvaluationName" xml:space="preserve">
+    <value>Evaluation Name</value>
+  </data>
+  <data name="EvaluationPercentage" xml:space="preserve">
+    <value>Evaluation Percentage</value>
+  </data>
+  <data name="EvaluationRequest" xml:space="preserve">
+    <value>Evaluation Request</value>
+  </data>
+  <data name="EvaluationRequests" xml:space="preserve">
+    <value>Evaluation Requests</value>
+  </data>
+  <data name="EvaluationResult" xml:space="preserve">
+    <value>Evaluation Result</value>
+  </data>
+  <data name="EvaluationScore" xml:space="preserve">
+    <value>Evaluation Score</value>
+  </data>
+  <data name="EvaluationStatus" xml:space="preserve">
+    <value>Evaluation Status</value>
+  </data>
+  <data name="EvaluationTemplate" xml:space="preserve">
+    <value>Evaluation Template</value>
+  </data>
+  <data name="EvaluationTemplateName" xml:space="preserve">
+    <value>Evaluation Template Name</value>
+  </data>
+  <data name="EvaluationTo" xml:space="preserve">
+    <value>Evaluation To</value>
+  </data>
+  <data name="EvaluationType" xml:space="preserve">
+    <value>Evaluation Type</value>
+  </data>
+  <data name="EvaluationValue" xml:space="preserve">
+    <value>Evaluation Value</value>
+  </data>
+  <data name="Evaluator_Code" xml:space="preserve">
+    <value>Evaluator Code</value>
+  </data>
+  <data name="Evaluator_Name" xml:space="preserve">
+    <value>Evaluator Name</value>
+  </data>
+  <data name="EveningPeriodFrom" xml:space="preserve">
+    <value>Evening Period From</value>
+  </data>
+  <data name="EveningPeriodTo" xml:space="preserve">
+    <value>Evening Period To</value>
+  </data>
+  <data name="Example" xml:space="preserve">
+    <value>Example</value>
+  </data>
+  <data name="ExcelFilePath" xml:space="preserve">
+    <value>Excel File Path</value>
+  </data>
+  <data name="Exclude" xml:space="preserve">
+    <value>Exclude</value>
+  </data>
+  <data name="ExcludeInsurance" xml:space="preserve">
+    <value>Exclude from Insurance</value>
+  </data>
+  <data name="Exit" xml:space="preserve">
+    <value>Exit</value>
+  </data>
+  <data name="ExitEnd" xml:space="preserve">
+    <value>Exit End</value>
+  </data>
+  <data name="ExitNote" xml:space="preserve">
+    <value>Exit Note</value>
+  </data>
+  <data name="ExitStart" xml:space="preserve">
+    <value>Exit Start</value>
+  </data>
+  <data name="ExitTime" xml:space="preserve">
+    <value>Exit Time</value>
+  </data>
+  <data name="ExitTransaction" xml:space="preserve">
+    <value>Check Out</value>
+  </data>
+  <data name="ExpectedSalary" xml:space="preserve">
+    <value>Expected monthly salary</value>
+  </data>
+  <data name="ExpenseAccount" xml:space="preserve">
+    <value>Expense Account</value>
+  </data>
+  <data name="ExperienceYears" xml:space="preserve">
+    <value>Experience Years</value>
+  </data>
+  <data name="Expirydateofpreviouscontract" xml:space="preserve">
+    <value>Expiry date of previous contract</value>
+  </data>
+  <data name="ExportCSV" xml:space="preserve">
+    <value>Export CSV</value>
+  </data>
+  <data name="Extract" xml:space="preserve">
+    <value>Extract</value>
+  </data>
+  <data name="ExtractCommissionPayroll" xml:space="preserve">
+    <value>Create New Payroll</value>
+  </data>
+  <data name="ExtractManualPayroll" xml:space="preserve">
+    <value>Extract Manual Payroll</value>
+  </data>
+  <data name="ExtractNewPayroll" xml:space="preserve">
+    <value>Create New Payroll</value>
+  </data>
+  <data name="ExtractPayroll" xml:space="preserve">
+    <value>Create  Payroll</value>
+  </data>
+  <data name="ExtractPayrollSelected" xml:space="preserve">
+    <value>Extract Payroll for selected only</value>
+  </data>
+  <data name="ExtraExmple" xml:space="preserve">
+    <value>Example 1.5</value>
+  </data>
+  <data name="ExtraJob" xml:space="preserve">
+    <value>Additional Job</value>
+  </data>
+  <data name="ExtraTime" xml:space="preserve">
+    <value>Extra Time</value>
+  </data>
+  <data name="Facility" xml:space="preserve">
+    <value>Facility</value>
+  </data>
+  <data name="FacilityCompany" xml:space="preserve">
+    <value>Facility / Company</value>
+  </data>
+  <data name="FacilityGOSISalaryRate" xml:space="preserve">
+    <value>Facility GOSI Salary Rate</value>
+  </data>
+  <data name="FForm" xml:space="preserve">
+    <value>From</value>
+  </data>
+  <data name="FFrom" xml:space="preserve">
+    <value>From</value>
+  </data>
+  <data name="Field" xml:space="preserve">
+    <value>Field</value>
+  </data>
+  <data name="Fields" xml:space="preserve">
+    <value>Fields</value>
+  </data>
+  <data name="FileJobOffer" xml:space="preserve">
+    <value>File Job Offer</value>
+  </data>
+  <data name="FileLink" xml:space="preserve">
+    <value>File Link</value>
+  </data>
+  <data name="Files" xml:space="preserve">
+    <value>Files</value>
+  </data>
+  <data name="FilexablePayroll" xml:space="preserve">
+    <value>Flexible Payroll</value>
+  </data>
+  <data name="FillAppForm" xml:space="preserve">
+    <value>Fill Application Form</value>
+  </data>
+  <data name="FillFields" xml:space="preserve">
+    <value>Fill Fields</value>
+  </data>
+  <data name="FinalEvaluationResult" xml:space="preserve">
+    <value>Final Evaluation Result</value>
+  </data>
+  <data name="FinancialYear" xml:space="preserve">
+    <value>Financial Year</value>
+  </data>
+  <data name="FirstInstallmentDate" xml:space="preserve">
+    <value>First Installment Date</value>
+  </data>
+  <data name="FirstRepeat" xml:space="preserve">
+    <value>First Repeat</value>
+  </data>
+  <data name="FolderNo" xml:space="preserve">
+    <value>Folder No</value>
+  </data>
+  <data name="FollowedProcedure" xml:space="preserve">
+    <value>Followed Procedure</value>
+  </data>
+  <data name="Font" xml:space="preserve">
+    <value>Font</value>
+  </data>
+  <data name="FontColor" xml:space="preserve">
+    <value>Font Color</value>
+  </data>
+  <data name="FontSize" xml:space="preserve">
+    <value>Font Size</value>
+  </data>
+  <data name="FormNo1" xml:space="preserve">
+    <value>Form No 1</value>
+  </data>
+  <data name="FormNo2" xml:space="preserve">
+    <value>Form No 2</value>
+  </data>
+  <data name="FormNo3" xml:space="preserve">
+    <value>Form No 3</value>
+  </data>
+  <data name="FormNo4" xml:space="preserve">
+    <value>Form No 4</value>
+  </data>
+  <data name="FormNo5" xml:space="preserve">
+    <value>Form No 5</value>
+  </data>
+  <data name="FormNo5WithoutRounding" xml:space="preserve">
+    <value>Form No 5 Without Rounding</value>
+  </data>
+  <data name="ForMore" xml:space="preserve">
+    <value>For More</value>
+  </data>
+  <data name="FourthRepeat" xml:space="preserve">
+    <value>Fourth Repeat</value>
+  </data>
+  <data name="FreelanceDocument" xml:space="preserve">
+    <value>Freelance Document</value>
+  </data>
+  <data name="FromDeptOrSec" xml:space="preserve">
+    <value>From Deptartment or Section</value>
+  </data>
+  <data name="FromLocation" xml:space="preserve">
+    <value>From Location</value>
+  </data>
+  <data name="FromProjOrLoc" xml:space="preserve">
+    <value>From Project or Location</value>
+  </data>
+  <data name="FromSelectedHours" xml:space="preserve">
+    <value>From Selected Hours</value>
+  </data>
+  <data name="FromSelectedTime" xml:space="preserve">
+    <value>From Selected Time</value>
+  </data>
+  <data name="FromTime" xml:space="preserve">
+    <value>From Time</value>
+  </data>
+  <data name="FromTimeTableAllowTime" xml:space="preserve">
+    <value>From TimeTable Allow Time</value>
+  </data>
+  <data name="FullName" xml:space="preserve">
+    <value>Full Name</value>
+  </data>
+  <data name="FullTime" xml:space="preserve">
+    <value>Full Time</value>
+  </data>
+  <data name="Gender" xml:space="preserve">
+    <value>Gender</value>
+  </data>
+  <data name="GenerateInstallment" xml:space="preserve">
+    <value>Generate Installment</value>
+  </data>
+  <data name="GivenVacations" xml:space="preserve">
+    <value>Given Vacations</value>
+  </data>
+  <data name="GoalKPI" xml:space="preserve">
+    <value>Goal KPI</value>
+  </data>
+  <data name="Goals" xml:space="preserve">
+    <value>Goals</value>
+  </data>
+  <data name="GoalsDashboard" xml:space="preserve">
+    <value>Goals Dashboard</value>
+  </data>
+  <data name="GoalsPlans" xml:space="preserve">
+    <value>Goals Plans</value>
+  </data>
+  <data name="Good" xml:space="preserve">
+    <value>Good</value>
+  </data>
+  <data name="GOSI" xml:space="preserve">
+    <value>GOSI</value>
+  </data>
+  <data name="GOSIAccount" xml:space="preserve">
+    <value>Account Expanses GOSI </value>
+  </data>
+  <data name="GOSIAmountOnEmps" xml:space="preserve">
+    <value>GOSI Amount On Employees</value>
+  </data>
+  <data name="GOSIAmountOnFacility" xml:space="preserve">
+    <value>GOSI Amount On Facility</value>
+  </data>
+  <data name="GOSIDeduction" xml:space="preserve">
+    <value>GOSI Deduction</value>
+  </data>
+  <data name="GOSIDue" xml:space="preserve">
+    <value>GOSI Due</value>
+  </data>
+  <data name="GOSIDueAccount" xml:space="preserve">
+    <value>Account Due GOSI</value>
+  </data>
+  <data name="GOSIDUEReport" xml:space="preserve">
+    <value>GOSI DUE Report</value>
+  </data>
+  <data name="GOSIJoinDate" xml:space="preserve">
+    <value>GOSI Join Date</value>
+  </data>
+  <data name="GOSINo" xml:space="preserve">
+    <value>GOSI No</value>
+  </data>
+  <data name="GOSIOnEmp" xml:space="preserve">
+    <value>GOSI On Emp</value>
+  </data>
+  <data name="GOSIOnFacility" xml:space="preserve">
+    <value>GOSI On Facility</value>
+  </data>
+  <data name="GOSIReport" xml:space="preserve">
+    <value>GOSI Report</value>
+  </data>
+  <data name="GOSISalary" xml:space="preserve">
+    <value>GOSI Salary</value>
+  </data>
+  <data name="GOSIsNo" xml:space="preserve">
+    <value>GOSI No</value>
+  </data>
+  <data name="GOSIsSalary" xml:space="preserve">
+    <value>GOSI Salary</value>
+  </data>
+  <data name="GOSIsType" xml:space="preserve">
+    <value>GOSI Type</value>
+  </data>
+  <data name="GOSISubscriptionExpiryDate" xml:space="preserve">
+    <value>Gois Subscription Expiry Date</value>
+  </data>
+  <data name="GOSIType" xml:space="preserve">
+    <value>GOSI Type</value>
+  </data>
+  <data name="GrantPermissions" xml:space="preserve">
+    <value>Grant Permissions</value>
+  </data>
+  <data name="Group" xml:space="preserve">
+    <value>Group</value>
+  </data>
+  <data name="GroupBy" xml:space="preserve">
+    <value>Group By</value>
+  </data>
+  <data name="GroupName" xml:space="preserve">
+    <value>Group Name</value>
+  </data>
+  <data name="Groups" xml:space="preserve">
+    <value>Groups</value>
+  </data>
+  <data name="GroupsPermissions" xml:space="preserve">
+    <value>Groups Permissions</value>
+  </data>
+  <data name="GulfInternationalBank" xml:space="preserve">
+    <value>Gulf International Bank</value>
+  </data>
+  <data name="HasLoan" xml:space="preserve">
+    <value>Has Loan</value>
+  </data>
+  <data name="HasMedInsaurance" xml:space="preserve">
+    <value>Has Medical Insaurance</value>
+  </data>
+  <data name="HasPermission" xml:space="preserve">
+    <value>Has Permission</value>
+  </data>
+  <data name="HasTickets" xml:space="preserve">
+    <value>Has Tickets</value>
+  </data>
+  <data name="HelpMenu" xml:space="preserve">
+    <value>Help Menu</value>
+  </data>
+  <data name="HighestDegree" xml:space="preserve">
+    <value>Highest Degree</value>
+  </data>
+  <data name="HiringDate" xml:space="preserve">
+    <value>Date of Join</value>
+  </data>
+  <data name="HolidayName" xml:space="preserve">
+    <value>Holiday Name</value>
+  </data>
+  <data name="HomeCountryAddress" xml:space="preserve">
+    <value>Home Country Address</value>
+  </data>
+  <data name="HomeCountryPhone" xml:space="preserve">
+    <value>Home Country Phone</value>
+  </data>
+  <data name="HomePhone" xml:space="preserve">
+    <value>Home Phone</value>
+  </data>
+  <data name="Hour" xml:space="preserve">
+    <value>Hour</value>
+  </data>
+  <data name="HourCost" xml:space="preserve">
+    <value>Hour Cost</value>
+  </data>
+  <data name="HourPrice" xml:space="preserve">
+    <value>Hour Cost</value>
+  </data>
+  <data name="Hours" xml:space="preserve">
+    <value>Hours</value>
+  </data>
+  <data name="Housing" xml:space="preserve">
+    <value>Housing</value>
+  </data>
+  <data name="HousingAllowancePayroll" xml:space="preserve">
+    <value>Housing Allowance Payroll</value>
+  </data>
+  <data name="HousingAllownce" xml:space="preserve">
+    <value>Housing Allowance</value>
+  </data>
+  <data name="HousingDeduction" xml:space="preserve">
+    <value>Housing Deduction</value>
+  </data>
+  <data name="HRGeneralSettings" xml:space="preserve">
+    <value>HR - General Settings</value>
+  </data>
+  <data name="IBAN" xml:space="preserve">
+    <value>IBAN</value>
+  </data>
+  <data name="ID" xml:space="preserve">
+    <value>ID</value>
+  </data>
+  <data name="IDCardCopy" xml:space="preserve">
+    <value>ID Card Copy</value>
+  </data>
+  <data name="IDCardExpiryDate" xml:space="preserve">
+    <value>ID Card Expiry Date</value>
+  </data>
+  <data name="IDExpiryDate" xml:space="preserve">
+    <value>ID Expiry Date</value>
+  </data>
+  <data name="IDIssuedDate" xml:space="preserve">
+    <value>ID Issued Date</value>
+  </data>
+  <data name="Import" xml:space="preserve">
+    <value>Import</value>
+  </data>
+  <data name="ImportCommissionPayrollPreparationFromExcel" xml:space="preserve">
+    <value>Import Commission Payroll Preparation From Excel</value>
+  </data>
+  <data name="ImportDeductionsAndAllowancesFromExcel" xml:space="preserve">
+    <value>Import Deductions And Allowances From Excel</value>
+  </data>
+  <data name="ImportEmployeesFromExcel" xml:space="preserve">
+    <value>Import Employees From Excel</value>
+  </data>
+  <data name="ImportEmployeesFromExcel1" xml:space="preserve">
+    <value>Import Employees From Excel</value>
+  </data>
+  <data name="ImportFromAttendances" xml:space="preserve">
+    <value>Import From Attendances</value>
+  </data>
+  <data name="ImportFromExcel" xml:space="preserve">
+    <value>Import From Excel</value>
+  </data>
+  <data name="ImportKPI" xml:space="preserve">
+    <value>Import KPI</value>
+  </data>
+  <data name="ImportKPI1" xml:space="preserve">
+    <value>Import KPI</value>
+  </data>
+  <data name="ImportOvertimeFromExcel" xml:space="preserve">
+    <value>Import Overtime From Excel</value>
+  </data>
+  <data name="ImportPayrollFromExcel" xml:space="preserve">
+    <value>Import Payroll From Excel</value>
+  </data>
+  <data name="ImportVactionsFromExcel" xml:space="preserve">
+    <value>Import Vactions From Excel</value>
+  </data>
+  <data name="IncreaseAmount" xml:space="preserve">
+    <value>Increase Amount</value>
+  </data>
+  <data name="IncreasePercentage" xml:space="preserve">
+    <value>Increase Percentage</value>
+  </data>
+  <data name="increasesNote" xml:space="preserve">
+    <value>Please note that there are a number of employees who have bonuses and increases that have not been implemented during this month and they are in the following numbers</value>
+  </data>
+  <data name="Increment" xml:space="preserve">
+    <value>Increment</value>
+  </data>
+  <data name="IncrementDuringTime" xml:space="preserve">
+    <value>Increment During Time</value>
+  </data>
+  <data name="IndicatorDescription" xml:space="preserve">
+    <value>Indicator Description</value>
+  </data>
+  <data name="IndicatorDescription1" xml:space="preserve">
+    <value>Indicator Description</value>
+  </data>
+  <data name="IndicatorName" xml:space="preserve">
+    <value>Indicator Name</value>
+  </data>
+  <data name="IndicatorName1" xml:space="preserve">
+    <value>Indicator Name</value>
+  </data>
+  <data name="InfoOfTheEmployeeToBeEvaluated" xml:space="preserve">
+    <value>Info Of The Employee To Be Evaluated</value>
+  </data>
+  <data name="InitiativeActivity" xml:space="preserve">
+    <value>Goal</value>
+  </data>
+  <data name="InitiativeActivity1" xml:space="preserve">
+    <value>Initiative / Activity</value>
+  </data>
+  <data name="inmaExcel" xml:space="preserve">
+    <value>Alinma Excel</value>
+  </data>
+  <data name="InquireForEmpsSalaries" xml:space="preserve">
+    <value>Employees Salaries Inquiry</value>
+  </data>
+  <data name="InquireForEvaluation" xml:space="preserve">
+    <value>Evaluation Inquiry</value>
+  </data>
+  <data name="Insaurance" xml:space="preserve">
+    <value>Insaurance</value>
+  </data>
+  <data name="InsauranceCardNo" xml:space="preserve">
+    <value>Medical Insurance Membership Number</value>
+  </data>
+  <data name="Installment" xml:space="preserve">
+    <value>Installment</value>
+  </data>
+  <data name="InstallmentNo" xml:space="preserve">
+    <value>Installment No</value>
+  </data>
+  <data name="Installments" xml:space="preserve">
+    <value>Installments</value>
+  </data>
+  <data name="InstallmentsPercentageForBasicSalary" xml:space="preserve">
+    <value>Installments Percentage For Basic Salary</value>
+  </data>
+  <data name="InstallmentValue" xml:space="preserve">
+    <value>Installment Value</value>
+  </data>
+  <data name="InsuranceCategory" xml:space="preserve">
+    <value>Medical Insurance Class</value>
+  </data>
+  <data name="InsuranceCompany" xml:space="preserve">
+    <value>Medical Insurance Company</value>
+  </data>
+  <data name="Insurancepolicies" xml:space="preserve">
+    <value>Insurance policies</value>
+  </data>
+  <data name="InsuranceType" xml:space="preserve">
+    <value>Insurance Type</value>
+  </data>
+  <data name="InsuranceValidity" xml:space="preserve">
+    <value>Medical Insurance Expiry Date</value>
+  </data>
+  <data name="InternationalBusinessTrip" xml:space="preserve">
+    <value>International Business Trip</value>
+  </data>
+  <data name="InterviewDate" xml:space="preserve">
+    <value>Interview Date</value>
+  </data>
+  <data name="InterviewTime" xml:space="preserve">
+    <value>Interview Time</value>
+  </data>
+  <data name="Interview_DateNew" xml:space="preserve">
+    <value>Interview Date New</value>
+  </data>
+  <data name="Interview_Dates" xml:space="preserve">
+    <value>Interview Dates</value>
+  </data>
+  <data name="InvalidConfirmation" xml:space="preserve">
+    <value>Invalid Confirmation</value>
+  </data>
+  <data name="InvalidEmail" xml:space="preserve">
+    <value>Invalid Email</value>
+  </data>
+  <data name="InvestmentBank" xml:space="preserve">
+    <value>Investment Bank</value>
+  </data>
+  <data name="IssuedBy" xml:space="preserve">
+    <value>Issued By</value>
+  </data>
+  <data name="IssueJobOffer" xml:space="preserve">
+    <value>Issue a job offer</value>
+  </data>
+  <data name="IsThisJobRemote" xml:space="preserve">
+    <value>Is This Job Remote</value>
+  </data>
+  <data name="Item" xml:space="preserve">
+    <value>Item</value>
+  </data>
+  <data name="ItemName" xml:space="preserve">
+    <value>Category Name</value>
+  </data>
+  <data name="ItemNo" xml:space="preserve">
+    <value>Category No</value>
+  </data>
+  <data name="JEDate" xml:space="preserve">
+    <value>Entry Date</value>
+  </data>
+  <data name="JENo" xml:space="preserve">
+    <value>Entry No</value>
+  </data>
+  <data name="JJobCode" xml:space="preserve">
+    <value>Job Code</value>
+  </data>
+  <data name="JJobName" xml:space="preserve">
+    <value>Job Name</value>
+  </data>
+  <data name="Job" xml:space="preserve">
+    <value>Job</value>
+  </data>
+  <data name="JobAcceptance" xml:space="preserve">
+    <value>Acceptance</value>
+  </data>
+  <data name="JobAppForm" xml:space="preserve">
+    <value>Job Application Form</value>
+  </data>
+  <data name="JobCode" xml:space="preserve">
+    <value>Job Code</value>
+  </data>
+  <data name="JobDegree" xml:space="preserve">
+    <value>Job Degree</value>
+  </data>
+  <data name="JobDegreeName" xml:space="preserve">
+    <value>Job Degree Name</value>
+  </data>
+  <data name="JobDegreeNo" xml:space="preserve">
+    <value>Job Degree No</value>
+  </data>
+  <data name="JobDescription" xml:space="preserve">
+    <value>Job Description</value>
+  </data>
+  <data name="JobID" xml:space="preserve">
+    <value>Job ID</value>
+  </data>
+  <data name="JobInfo" xml:space="preserve">
+    <value>Job</value>
+  </data>
+  <data name="JobLevel" xml:space="preserve">
+    <value>Job Level</value>
+  </data>
+  <data name="JobLevelName" xml:space="preserve">
+    <value>Job Level Name</value>
+  </data>
+  <data name="JobLevelNo" xml:space="preserve">
+    <value>Job Level No</value>
+  </data>
+  <data name="JobLocation" xml:space="preserve">
+    <value>Job Location</value>
+  </data>
+  <data name="JobName" xml:space="preserve">
+    <value>Designation</value>
+  </data>
+  <data name="JobNo" xml:space="preserve">
+    <value>Job No</value>
+  </data>
+  <data name="JobOffer" xml:space="preserve">
+    <value>Job offer</value>
+  </data>
+  <data name="Jobs" xml:space="preserve">
+    <value>Jobs</value>
+  </data>
+  <data name="JobShortDesc" xml:space="preserve">
+    <value>Job Short Description</value>
+  </data>
+  <data name="JobType" xml:space="preserve">
+    <value>Job Type</value>
+  </data>
+  <data name="Job_Emps_Stat" xml:space="preserve">
+    <value>Employees statistics by job</value>
+  </data>
+  <data name="JoinDateAfterLeave" xml:space="preserve">
+    <value>Join date after leave</value>
+  </data>
+  <data name="KPIData" xml:space="preserve">
+    <value>KPI Data</value>
+  </data>
+  <data name="kpiformula" xml:space="preserve">
+    <value>KPI's</value>
+  </data>
+  <data name="KPIReport" xml:space="preserve">
+    <value>KPI Reports</value>
+  </data>
+  <data name="KPIStartDate" xml:space="preserve">
+    <value>KPI Start Date</value>
+  </data>
+  <data name="KPIWeight" xml:space="preserve">
+    <value>KPI Weight</value>
+  </data>
+  <data name="KPI_Instructions" xml:space="preserve">
+    <value>Performance Appraisal instructions</value>
+  </data>
+  <data name="LaborOfficeNo" xml:space="preserve">
+    <value>Labor Office No</value>
+  </data>
+  <data name="LaborOfficePenalty" xml:space="preserve">
+    <value>Penalty According to Labor Office</value>
+  </data>
+  <data name="LanguageName" xml:space="preserve">
+    <value>Language Name</value>
+  </data>
+  <data name="Languages" xml:space="preserve">
+    <value>Languages</value>
+  </data>
+  <data name="LastEvaluationDate" xml:space="preserve">
+    <value>Last Evaluation Date</value>
+  </data>
+  <data name="LastIncrementDate" xml:space="preserve">
+    <value>Last ncrement Date</value>
+  </data>
+  <data name="LastInstallmentDate" xml:space="preserve">
+    <value>Last Installment Date</value>
+  </data>
+  <data name="LastMonth" xml:space="preserve">
+    <value>Last Month</value>
+  </data>
+  <data name="LastPromotionDate" xml:space="preserve">
+    <value>Last Promotion Date</value>
+  </data>
+  <data name="LastRecievingDate" xml:space="preserve">
+    <value>Last Recieving Date</value>
+  </data>
+  <data name="LastSalaryDate" xml:space="preserve">
+    <value>Last Salary Date</value>
+  </data>
+  <data name="LastVacationDate" xml:space="preserve">
+    <value>Last Vacation Start Date</value>
+  </data>
+  <data name="LastVacationEDate" xml:space="preserve">
+    <value>Last Vacation End Date</value>
+  </data>
+  <data name="LastworkingDay" xml:space="preserve">
+    <value>Last working Day</value>
+  </data>
+  <data name="Late" xml:space="preserve">
+    <value>Attendance Late report</value>
+  </data>
+  <data name="LateAndLeaveEarly" xml:space="preserve">
+    <value>Late And Leave Early</value>
+  </data>
+  <data name="LateHours" xml:space="preserve">
+    <value>Late Hours</value>
+  </data>
+  <data name="LateLeave" xml:space="preserve">
+    <value>Late Leave</value>
+  </data>
+  <data name="LateOnly" xml:space="preserve">
+    <value>Late Only</value>
+  </data>
+  <data name="LateTime" xml:space="preserve">
+    <value>Late Time</value>
+  </data>
+  <data name="Latitude" xml:space="preserve">
+    <value>Latitude</value>
+  </data>
+  <data name="LeaveBalanceNotSufficient" xml:space="preserve">
+    <value>Leave balance is not sufficient</value>
+  </data>
+  <data name="LeaveEarlyOnly" xml:space="preserve">
+    <value>Leave Early Only</value>
+  </data>
+  <data name="Leaving" xml:space="preserve">
+    <value>Leaving</value>
+  </data>
+  <data name="LeavingTime" xml:space="preserve">
+    <value>Leaving Time</value>
+  </data>
+  <data name="Level" xml:space="preserve">
+    <value>Level</value>
+  </data>
+  <data name="LicenseExpiryDate" xml:space="preserve">
+    <value>License Expiry Date</value>
+  </data>
+  <data name="LicenseFile" xml:space="preserve">
+    <value>License File</value>
+  </data>
+  <data name="LicenseIssuedDate" xml:space="preserve">
+    <value>License Issued Date</value>
+  </data>
+  <data name="LicenseNo" xml:space="preserve">
+    <value>License No</value>
+  </data>
+  <data name="LicensePlace" xml:space="preserve">
+    <value>License Place</value>
+  </data>
+  <data name="Licenses" xml:space="preserve">
+    <value>Licenses</value>
+  </data>
+  <data name="LicenseType" xml:space="preserve">
+    <value>License Type</value>
+  </data>
+  <data name="LinkAccounts" xml:space="preserve">
+    <value>Link Accounts</value>
+  </data>
+  <data name="LinkEmpGroupsWithAccTypes" xml:space="preserve">
+    <value>Link Emp Groups With Acc Types</value>
+  </data>
+  <data name="LinkGroupsWithAccounts" xml:space="preserve">
+    <value>Link Groups With Accounts</value>
+  </data>
+  <data name="LinkTemplateWithGroups" xml:space="preserve">
+    <value>Link Template With Groups</value>
+  </data>
+  <data name="LivingAllowance" xml:space="preserve">
+    <value>Living Allowance</value>
+  </data>
+  <data name="LoanAccount" xml:space="preserve">
+    <value>Loan Account</value>
+  </data>
+  <data name="LoanActive" xml:space="preserve">
+    <value>Active</value>
+  </data>
+  <data name="LoanBalance" xml:space="preserve">
+    <value>Loan Balance</value>
+  </data>
+  <data name="LoanClose" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="LoanDate" xml:space="preserve">
+    <value>Loan Date</value>
+  </data>
+  <data name="LoanDeduction" xml:space="preserve">
+    <value>Loan Deduction</value>
+  </data>
+  <data name="LoanID" xml:space="preserve">
+    <value>Loan ID</value>
+  </data>
+  <data name="LoanNatural" xml:space="preserve">
+    <value>Loan Natural</value>
+  </data>
+  <data name="LoanNo" xml:space="preserve">
+    <value>Loan No</value>
+  </data>
+  <data name="LoanNotScheduler" xml:space="preserve">
+    <value>Loan Not Scheduler</value>
+  </data>
+  <data name="LoanPayment" xml:space="preserve">
+    <value>Loan Payment</value>
+  </data>
+  <data name="Loans" xml:space="preserve">
+    <value>Loans</value>
+  </data>
+  <data name="LoanScheduler" xml:space="preserve">
+    <value>Loan Scheduler</value>
+  </data>
+  <data name="LoansPreparation" xml:space="preserve">
+    <value>Loans Preparation</value>
+  </data>
+  <data name="LoansReport" xml:space="preserve">
+    <value>Loans Report</value>
+  </data>
+  <data name="LoanStatus" xml:space="preserve">
+    <value>Loan Status</value>
+  </data>
+  <data name="LoanTotalPaid" xml:space="preserve">
+    <value>Total payments</value>
+  </data>
+  <data name="LoanTotalRemaining" xml:space="preserve">
+    <value>Total remaining</value>
+  </data>
+  <data name="Loan_InstallmentReport" xml:space="preserve">
+    <value>Loan Installment Report</value>
+  </data>
+  <data name="LocalBusinessTrip" xml:space="preserve">
+    <value>Local Business Trip</value>
+  </data>
+  <data name="Location" xml:space="preserve">
+    <value>Location</value>
+  </data>
+  <data name="LocationProject" xml:space="preserve">
+    <value>Location / Project</value>
+  </data>
+  <data name="Location_Emps_Stat" xml:space="preserve">
+    <value>Employees statistics by location</value>
+  </data>
+  <data name="LoginInfo" xml:space="preserve">
+    <value>System Login Info</value>
+  </data>
+  <data name="Longitude" xml:space="preserve">
+    <value>Longitude</value>
+  </data>
+  <data name="MainDept" xml:space="preserve">
+    <value>Main</value>
+  </data>
+  <data name="MainGoal" xml:space="preserve">
+    <value>Main Goal</value>
+  </data>
+  <data name="MainVacationType" xml:space="preserve">
+    <value>Main Vacation Type</value>
+  </data>
+  <data name="Manager" xml:space="preserve">
+    <value>Manager</value>
+  </data>
+  <data name="Manager1" xml:space="preserve">
+    <value>Manager 1</value>
+  </data>
+  <data name="Manager1Name" xml:space="preserve">
+    <value>Manager 1 Name</value>
+  </data>
+  <data name="Manager1No" xml:space="preserve">
+    <value>Manager 1 No</value>
+  </data>
+  <data name="Manager2" xml:space="preserve">
+    <value>Manager 2</value>
+  </data>
+  <data name="Manager2Name" xml:space="preserve">
+    <value>Manager 2 Name</value>
+  </data>
+  <data name="Manager2No" xml:space="preserve">
+    <value>Manager 2 No</value>
+  </data>
+  <data name="Mandate" xml:space="preserve">
+    <value>Business Trip</value>
+  </data>
+  <data name="MandateAccount" xml:space="preserve">
+    <value>Account Expenses Mandate</value>
+  </data>
+  <data name="MandateDueAccount" xml:space="preserve">
+    <value>Mandate Due Account</value>
+  </data>
+  <data name="MandatePaymentDate" xml:space="preserve">
+    <value>Business Trip Payment Date</value>
+  </data>
+  <data name="MandatePayroll" xml:space="preserve">
+    <value>Business Trip Payroll</value>
+  </data>
+  <data name="MandatePurpose" xml:space="preserve">
+    <value>Business Trip Purpose</value>
+  </data>
+  <data name="MandateType" xml:space="preserve">
+    <value>Business Trip Type</value>
+  </data>
+  <data name="ManualPayroll" xml:space="preserve">
+    <value>Manual Payroll</value>
+  </data>
+  <data name="MaritalStatus" xml:space="preserve">
+    <value>Marital Status</value>
+  </data>
+  <data name="Marital_Emps_Stat" xml:space="preserve">
+    <value>Employees statistics by marital status</value>
+  </data>
+  <data name="MaxSalary" xml:space="preserve">
+    <value>Max Salary</value>
+  </data>
+  <data name="MaxScore" xml:space="preserve">
+    <value>Max Score</value>
+  </data>
+  <data name="MaxVacationDays" xml:space="preserve">
+    <value>Max Vacation Days</value>
+  </data>
+  <data name="MDInsauranceExpiryDate" xml:space="preserve">
+    <value>Medical Insaurance Expiry Date</value>
+  </data>
+  <data name="MedicalInsaurance" xml:space="preserve">
+    <value>Medical Insaurance</value>
+  </data>
+  <data name="MedicalInsauranceType" xml:space="preserve">
+    <value>Medical Insaurance Type</value>
+  </data>
+  <data name="MedicalInsuranceRenewal" xml:space="preserve">
+    <value>Medical Insurance Renewal</value>
+  </data>
+  <data name="MedicalInsuranceReportExcluded" xml:space="preserve">
+    <value> Insurance Report Excluded</value>
+  </data>
+  <data name="MedicalInsurancesReport" xml:space="preserve">
+    <value> Insurances Report</value>
+  </data>
+  <data name="Medium" xml:space="preserve">
+    <value>Medium</value>
+  </data>
+  <data name="MessageTemplates" xml:space="preserve">
+    <value>Message Template</value>
+  </data>
+  <data name="MessageTitle" xml:space="preserve">
+    <value>Message Title</value>
+  </data>
+  <data name="MethodSalary" xml:space="preserve">
+    <value>Calc Method of Salary</value>
+  </data>
+  <data name="Metric" xml:space="preserve">
+    <value>Metric</value>
+  </data>
+  <data name="MinSalary" xml:space="preserve">
+    <value>Min Salary</value>
+  </data>
+  <data name="MinusHours" xml:space="preserve">
+    <value>Minus Hours</value>
+  </data>
+  <data name="Minute" xml:space="preserve">
+    <value>Minute</value>
+  </data>
+  <data name="Minutes" xml:space="preserve">
+    <value>Minutes</value>
+  </data>
+  <data name="MinVacationDays" xml:space="preserve">
+    <value>Min Vacation Days</value>
+  </data>
+  <data name="MobileAllowance" xml:space="preserve">
+    <value>Mobile Allowance</value>
+  </data>
+  <data name="MobileDeduction" xml:space="preserve">
+    <value>Mobile Deduction</value>
+  </data>
+  <data name="Month" xml:space="preserve">
+    <value>Month</value>
+  </data>
+  <data name="MonthEndDay" xml:space="preserve">
+    <value>Month End Day</value>
+  </data>
+  <data name="Monthly" xml:space="preserve">
+    <value>Monthly</value>
+  </data>
+  <data name="MonthlyAttendanceReport" xml:space="preserve">
+    <value>Monthly Attendance Report</value>
+  </data>
+  <data name="MonthlyOvertimeHours" xml:space="preserve">
+    <value>Monthly Overtime Hours</value>
+  </data>
+  <data name="MonthOrYear" xml:space="preserve">
+    <value>Year / Month</value>
+  </data>
+  <data name="Months" xml:space="preserve">
+    <value>Months</value>
+  </data>
+  <data name="MonthsNote" xml:space="preserve">
+    <value>Months Note</value>
+  </data>
+  <data name="MonthStartDay" xml:space="preserve">
+    <value>Month Start Day</value>
+  </data>
+  <data name="MorningPeriodFrom" xml:space="preserve">
+    <value>Morning Period From</value>
+  </data>
+  <data name="MorningPeriodTo" xml:space="preserve">
+    <value>Morning Period To</value>
+  </data>
+  <data name="MororDeduction" xml:space="preserve">
+    <value>Moror Deduction</value>
+  </data>
+  <data name="MultiAbsence" xml:space="preserve">
+    <value>Multiple Absence</value>
+  </data>
+  <data name="MultiAttendance" xml:space="preserve">
+    <value>Multiple Attendance</value>
+  </data>
+  <data name="MultipleRecord" xml:space="preserve">
+    <value>Multiple Record</value>
+  </data>
+  <data name="MyEvaluations" xml:space="preserve">
+    <value>My Evaluations</value>
+  </data>
+  <data name="MyGoals" xml:space="preserve">
+    <value>My Goals</value>
+  </data>
+  <data name="MyGoalsDashboard" xml:space="preserve">
+    <value>My Goals Dashboard</value>
+  </data>
+  <data name="MyGoalsDashboard1" xml:space="preserve">
+    <value>My Goals Dashboard</value>
+  </data>
+  <data name="MyPlans" xml:space="preserve">
+    <value>My Plans</value>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Nationality" xml:space="preserve">
+    <value>Nationality</value>
+  </data>
+  <data name="Nationality_Emps_Stat" xml:space="preserve">
+    <value>Employees statistics by nationlity</value>
+  </data>
+  <data name="Needfile" xml:space="preserve">
+    <value>Need File</value>
+  </data>
+  <data name="NeedJoinRequest" xml:space="preserve">
+    <value>Need Join Request after vacation</value>
+  </data>
+  <data name="NegitaveSalaryIssue" xml:space="preserve">
+    <value>He was unable to extract a Payroll for the employees because there are salaries with minus for the following numbers</value>
+  </data>
+  <data name="Net" xml:space="preserve">
+    <value>Net</value>
+  </data>
+  <data name="NetSalary" xml:space="preserve">
+    <value>Net Salary</value>
+  </data>
+  <data name="New" xml:space="preserve">
+    <value>New</value>
+  </data>
+  <data name="NewAbsenceDay" xml:space="preserve">
+    <value>New Absence Day</value>
+  </data>
+  <data name="NewAbsencePeriod" xml:space="preserve">
+    <value>New Absence Period</value>
+  </data>
+  <data name="NewAdditionalJob" xml:space="preserve">
+    <value>New Additional Job</value>
+  </data>
+  <data name="NewAmount" xml:space="preserve">
+    <value>New Amount</value>
+  </data>
+  <data name="NewAttendancePermission" xml:space="preserve">
+    <value>New Attendance Permission</value>
+  </data>
+  <data name="NewBalance" xml:space="preserve">
+    <value>New Balance</value>
+  </data>
+  <data name="NewBasicSalary" xml:space="preserve">
+    <value>New Basic Salary</value>
+  </data>
+  <data name="NewCardDesignTemplate" xml:space="preserve">
+    <value>New Card Design Template</value>
+  </data>
+  <data name="NewCertification" xml:space="preserve">
+    <value>New Certification</value>
+  </data>
+  <data name="NewCompetence" xml:space="preserve">
+    <value>New Competence</value>
+  </data>
+  <data name="NewCompetenceCatagory" xml:space="preserve">
+    <value>New Catagory</value>
+  </data>
+  <data name="NewContractExpiryDate" xml:space="preserve">
+    <value>New Contract Expiry Date</value>
+  </data>
+  <data name="NewCustody" xml:space="preserve">
+    <value>New Custody</value>
+  </data>
+  <data name="NewDecision" xml:space="preserve">
+    <value>New Decision</value>
+  </data>
+  <data name="NewDeptLocation" xml:space="preserve">
+    <value>New Department / Location</value>
+  </data>
+  <data name="NewDroppingCustody" xml:space="preserve">
+    <value>New Dropping</value>
+  </data>
+  <data name="NewEmp" xml:space="preserve">
+    <value>New Employee</value>
+  </data>
+  <data name="NewEmployeeCost" xml:space="preserve">
+    <value>New Employee Cost</value>
+  </data>
+  <data name="NewEmploymentApp" xml:space="preserve">
+    <value>New Employment Application</value>
+  </data>
+  <data name="NewEndOfService" xml:space="preserve">
+    <value>New End Of Service</value>
+  </data>
+  <data name="NewEvaluation" xml:space="preserve">
+    <value>New Evaluation</value>
+  </data>
+  <data name="NewEvaluationRequest" xml:space="preserve">
+    <value>New Evaluation Request</value>
+  </data>
+  <data name="NewExclude" xml:space="preserve">
+    <value>New Exclude</value>
+  </data>
+  <data name="NewExperience" xml:space="preserve">
+    <value>New Experience</value>
+  </data>
+  <data name="NewGoal" xml:space="preserve">
+    <value>New Goal</value>
+  </data>
+  <data name="NewGroup" xml:space="preserve">
+    <value>New Group</value>
+  </data>
+  <data name="NewHoliday" xml:space="preserve">
+    <value>New Holiday</value>
+  </data>
+  <data name="NewJob" xml:space="preserve">
+    <value>New Job</value>
+  </data>
+  <data name="NewJobDegree" xml:space="preserve">
+    <value>New Job Degree</value>
+  </data>
+  <data name="NewJobLevel" xml:space="preserve">
+    <value>New Job Level</value>
+  </data>
+  <data name="Newkpiformula" xml:space="preserve">
+    <value>KPI's New</value>
+  </data>
+  <data name="NewLanguage" xml:space="preserve">
+    <value>New Language</value>
+  </data>
+  <data name="NewLicense" xml:space="preserve">
+    <value>New License</value>
+  </data>
+  <data name="NewLoan" xml:space="preserve">
+    <value>New Loan</value>
+  </data>
+  <data name="NewLoan2" xml:space="preserve">
+    <value>New Loan 2</value>
+  </data>
+  <data name="NewLoan3" xml:space="preserve">
+    <value>New Loan 3</value>
+  </data>
+  <data name="NewLoanPayment" xml:space="preserve">
+    <value>New Loan Payment</value>
+  </data>
+  <data name="NewMandate" xml:space="preserve">
+    <value>New Business Trip</value>
+  </data>
+  <data name="NewMedicalInsurance" xml:space="preserve">
+    <value>New  Insurance</value>
+  </data>
+  <data name="NewNote" xml:space="preserve">
+    <value>New Note</value>
+  </data>
+  <data name="NewOtherPayroll" xml:space="preserve">
+    <value>New Other Payroll</value>
+  </data>
+  <data name="NewPassword" xml:space="preserve">
+    <value>New Password</value>
+  </data>
+  <data name="NewPeriodRecod" xml:space="preserve">
+    <value>New Recod (For a Period)</value>
+  </data>
+  <data name="NewPlan" xml:space="preserve">
+    <value>New Plan</value>
+  </data>
+  <data name="NewPromotion" xml:space="preserve">
+    <value>New Promotion</value>
+  </data>
+  <data name="NewRecord" xml:space="preserve">
+    <value>New Record</value>
+  </data>
+  <data name="NewReturn" xml:space="preserve">
+    <value>New Return</value>
+  </data>
+  <data name="NewReturnCustody" xml:space="preserve">
+    <value>New Return Custody</value>
+  </data>
+  <data name="NewSalary" xml:space="preserve">
+    <value>New Salary</value>
+  </data>
+  <data name="NewSkill" xml:space="preserve">
+    <value>New Skill</value>
+  </data>
+  <data name="NewTemplate" xml:space="preserve">
+    <value>New Template</value>
+  </data>
+  <data name="NewTicket" xml:space="preserve">
+    <value>New Ticket</value>
+  </data>
+  <data name="NewTransfer" xml:space="preserve">
+    <value>New Transfer</value>
+  </data>
+  <data name="NewTransferWithSalaryChange" xml:space="preserve">
+    <value>New Transfer With Salary Change</value>
+  </data>
+  <data name="NewType" xml:space="preserve">
+    <value>New Type</value>
+  </data>
+  <data name="NewVacation" xml:space="preserve">
+    <value>New Vacation</value>
+  </data>
+  <data name="NewVisa" xml:space="preserve">
+    <value>New Visa</value>
+  </data>
+  <data name="NewـJobOffer" xml:space="preserve">
+    <value>New ـJob Offer</value>
+  </data>
+  <data name="NextGrade" xml:space="preserve">
+    <value>Next Grade</value>
+  </data>
+  <data name="NightPrice" xml:space="preserve">
+    <value>Night Price</value>
+  </data>
+  <data name="NineMonths" xml:space="preserve">
+    <value>9 Months</value>
+  </data>
+  <data name="No" xml:space="preserve">
+    <value>No</value>
+  </data>
+  <data name="NonSaudi" xml:space="preserve">
+    <value>Non Saudi</value>
+  </data>
+  <data name="NoOfInstallments" xml:space="preserve">
+    <value>Number of Installments</value>
+  </data>
+  <data name="NoOfJobs" xml:space="preserve">
+    <value>Number Of Jobs</value>
+  </data>
+  <data name="NoOfMonths" xml:space="preserve">
+    <value>Number of Months</value>
+  </data>
+  <data name="NoOfRepeat" xml:space="preserve">
+    <value>Number of Repeat</value>
+  </data>
+  <data name="NoOfRepeat30Days" xml:space="preserve">
+    <value>Number of Repeat for the Last</value>
+  </data>
+  <data name="NoOfTickets" xml:space="preserve">
+    <value>Number of Tickets</value>
+  </data>
+  <data name="Normal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="Note" xml:space="preserve">
+    <value>Note</value>
+  </data>
+  <data name="NoteDate" xml:space="preserve">
+    <value>Note Date</value>
+  </data>
+  <data name="NoVacationEffectiveDateNotice" xml:space="preserve">
+    <value>There are employees who have vacations during the month and no Effective Date Notice has been done</value>
+  </data>
+  <data name="Number" xml:space="preserve">
+    <value>Number</value>
+  </data>
+  <data name="NumberOfRepeatFrom" xml:space="preserve">
+    <value>Number of Repeat from</value>
+  </data>
+  <data name="NumberOfRepeatTo" xml:space="preserve">
+    <value>Number of Repeat to</value>
+  </data>
+  <data name="NumbringType" xml:space="preserve">
+    <value>Numbring Type</value>
+  </data>
+  <data name="NumOfEmps" xml:space="preserve">
+    <value>Number Of Empoyees</value>
+  </data>
+  <data name="NumOfEvaluated" xml:space="preserve">
+    <value>Number Of Evaluated</value>
+  </data>
+  <data name="NumOfNights" xml:space="preserve">
+    <value>Number Of Nights</value>
+  </data>
+  <data name="NumOfViolationsIn30Days" xml:space="preserve">
+    <value>Number Of Violations In 30 Days</value>
+  </data>
+  <data name="NweJobName" xml:space="preserve">
+    <value>Nwe Job Name</value>
+  </data>
+  <data name="OBFlightTicketsExitAndReturn" xml:space="preserve">
+    <value>Opening Balance - Flight Tickets - Exit And Return</value>
+  </data>
+  <data name="OccupationByID" xml:space="preserve">
+    <value>Iqama Profession</value>
+  </data>
+  <data name="OfficePhone" xml:space="preserve">
+    <value>Office Ext.</value>
+  </data>
+  <data name="OhdaReceipt" xml:space="preserve">
+    <value>Form Receipt</value>
+  </data>
+  <data name="OnProgress" xml:space="preserve">
+    <value>On Progress</value>
+  </data>
+  <data name="OnTrack" xml:space="preserve">
+    <value>On Track</value>
+  </data>
+  <data name="OpeningBalance" xml:space="preserve">
+    <value>Opening Balance</value>
+  </data>
+  <data name="OpenProfile" xml:space="preserve">
+    <value>Open Profile</value>
+  </data>
+  <data name="OperationType" xml:space="preserve">
+    <value>Transaction Type</value>
+  </data>
+  <data name="Operator" xml:space="preserve">
+    <value>Operator</value>
+  </data>
+  <data name="OpVacationBalance" xml:space="preserve">
+    <value>Vacation Balance</value>
+  </data>
+  <data name="OrganizationalChart" xml:space="preserve">
+    <value>OrganizationalChart</value>
+  </data>
+  <data name="Other" xml:space="preserve">
+    <value>Other</value>
+  </data>
+  <data name="OtherAllowance" xml:space="preserve">
+    <value>Other Allowance</value>
+  </data>
+  <data name="OtherAllowances" xml:space="preserve">
+    <value>Other Allowances</value>
+  </data>
+  <data name="OtherAllownce" xml:space="preserve">
+    <value>Other Allowance</value>
+  </data>
+  <data name="OtherCondetion" xml:space="preserve">
+    <value>Other Condetion</value>
+  </data>
+  <data name="OtherCondetionComment" xml:space="preserve">
+    <value>any additional Conditions are written in this format (and Type_ID = 1) without (Where)</value>
+  </data>
+  <data name="OtherDeduction" xml:space="preserve">
+    <value>Other Deduction</value>
+  </data>
+  <data name="OtherDeductionsAndAllowances" xml:space="preserve">
+    <value>Other Deductions And Allowances</value>
+  </data>
+  <data name="OtherDuesPayroll" xml:space="preserve">
+    <value>Other Dues Payroll</value>
+  </data>
+  <data name="OtherExpenses" xml:space="preserve">
+    <value>Other Expenses</value>
+  </data>
+  <data name="OtherNotes" xml:space="preserve">
+    <value>Other Notes</value>
+  </data>
+  <data name="OverDeductionIssue" xml:space="preserve">
+    <value>He was unable to extract a Payroll for employees because there is a deduction rate that exceeds the percentage specified in the general settings for the following numbers</value>
+  </data>
+  <data name="Overtime" xml:space="preserve">
+    <value>Overtime</value>
+  </data>
+  <data name="OvertimeAmount" xml:space="preserve">
+    <value>Overtime Amount</value>
+  </data>
+  <data name="OvertimeCost" xml:space="preserve">
+    <value>Overtime Cost</value>
+  </data>
+  <data name="OverTimeDate" xml:space="preserve">
+    <value>OverTime Date</value>
+  </data>
+  <data name="OverTimeExpenseAccount" xml:space="preserve">
+    <value>Over Time Expense Account</value>
+  </data>
+  <data name="OvertimeHours" xml:space="preserve">
+    <value>Overtime Hours</value>
+  </data>
+  <data name="OvertimePayroll" xml:space="preserve">
+    <value>Overtime Payroll</value>
+  </data>
+  <data name="OvertimePayroll2" xml:space="preserve">
+    <value>Overtime Manual</value>
+  </data>
+  <data name="Paid" xml:space="preserve">
+    <value>Paid</value>
+  </data>
+  <data name="PaidTicket" xml:space="preserve">
+    <value>Paid Ticket</value>
+  </data>
+  <data name="PassportExpiryDate" xml:space="preserve">
+    <value>Passport Expiry Date</value>
+  </data>
+  <data name="PassportID" xml:space="preserve">
+    <value>Passport No</value>
+  </data>
+  <data name="PassportIssuedDate" xml:space="preserve">
+    <value>Passport Issued Date</value>
+  </data>
+  <data name="PasswordPolicy" xml:space="preserve">
+    <value>Password Must Be 8 Letter And Contain English Letters And Numbers</value>
+  </data>
+  <data name="PaymentDate" xml:space="preserve">
+    <value>Payment Date</value>
+  </data>
+  <data name="PaymentStatus" xml:space="preserve">
+    <value>Payment Status</value>
+  </data>
+  <data name="PaymentType" xml:space="preserve">
+    <value>Payment Type</value>
+  </data>
+  <data name="Payroll" xml:space="preserve">
+    <value>Payroll</value>
+  </data>
+  <data name="PayrollNo" xml:space="preserve">
+    <value>Payroll No</value>
+  </data>
+  <data name="PayrollPreparation" xml:space="preserve">
+    <value>Payroll Preparation</value>
+  </data>
+  <data name="PayrollReportByDept" xml:space="preserve">
+    <value>Payroll Report By Departments</value>
+  </data>
+  <data name="PayrollReportByLocation" xml:space="preserve">
+    <value>Payroll Report By Location</value>
+  </data>
+  <data name="Payrolls" xml:space="preserve">
+    <value>Payrolls</value>
+  </data>
+  <data name="PayrollType" xml:space="preserve">
+    <value>Payroll Type</value>
+  </data>
+  <data name="Payrolltype2" xml:space="preserve">
+    <value>Payroll Type</value>
+  </data>
+  <data name="Pay_Date" xml:space="preserve">
+    <value>Pay Date</value>
+  </data>
+  <data name="Penalties" xml:space="preserve">
+    <value>Penalties</value>
+  </data>
+  <data name="PendingEmps" xml:space="preserve">
+    <value>Pending Employees</value>
+  </data>
+  <data name="PerDetails" xml:space="preserve">
+    <value>Details</value>
+  </data>
+  <data name="PerformanceAppraisalTemplates" xml:space="preserve">
+    <value>Performance Appraisal Templates</value>
+  </data>
+  <data name="PerformanceIndicatorData" xml:space="preserve">
+    <value>Performance Indicator Data</value>
+  </data>
+  <data name="PerformanceIndicators" xml:space="preserve">
+    <value>Performance Indicators</value>
+  </data>
+  <data name="PeriodFrom" xml:space="preserve">
+    <value>Period From</value>
+  </data>
+  <data name="PeriodTo" xml:space="preserve">
+    <value>Period To</value>
+  </data>
+  <data name="PermissionDate" xml:space="preserve">
+    <value>Permission Date</value>
+  </data>
+  <data name="PermissionHours" xml:space="preserve">
+    <value>Permission Hours</value>
+  </data>
+  <data name="Permissions" xml:space="preserve">
+    <value>Permissions</value>
+  </data>
+  <data name="PermissionsReport" xml:space="preserve">
+    <value>Permissions Report</value>
+  </data>
+  <data name="PermissionType" xml:space="preserve">
+    <value>Permission Type</value>
+  </data>
+  <data name="PermissonsGroup" xml:space="preserve">
+    <value>Permissons Group</value>
+  </data>
+  <data name="PersonalInfo" xml:space="preserve">
+    <value>Personal Information</value>
+  </data>
+  <data name="PersonID" xml:space="preserve">
+    <value>ID No</value>
+  </data>
+  <data name="PersonIDExpireDate" xml:space="preserve">
+    <value>ID Expire Date</value>
+  </data>
+  <data name="PersonIDOrBorderID" xml:space="preserve">
+    <value>ID / Border ID</value>
+  </data>
+  <data name="PerviousSalary" xml:space="preserve">
+    <value>Pervious Salary</value>
+  </data>
+  <data name="PettyCash" xml:space="preserve">
+    <value>Petty Cash</value>
+  </data>
+  <data name="PettyCashAccount" xml:space="preserve">
+    <value>Petty Cash Account</value>
+  </data>
+  <data name="PettyCashReceiveDate" xml:space="preserve">
+    <value>Petty Cash Receive Date</value>
+  </data>
+  <data name="Place" xml:space="preserve">
+    <value>Place</value>
+  </data>
+  <data name="PlaceResidence" xml:space="preserve">
+    <value>Place of residence</value>
+  </data>
+  <data name="Plan" xml:space="preserve">
+    <value>Plan</value>
+  </data>
+  <data name="PlanByDept" xml:space="preserve">
+    <value>Goals By Dept</value>
+  </data>
+  <data name="PlanfollowUpReport" xml:space="preserve">
+    <value>Plans followUp Report</value>
+  </data>
+  <data name="PlanGoals" xml:space="preserve">
+    <value>Plan Goals</value>
+  </data>
+  <data name="PlanType" xml:space="preserve">
+    <value>Plan Type</value>
+  </data>
+  <data name="POBox" xml:space="preserve">
+    <value>P.O Box</value>
+  </data>
+  <data name="PoliciesCalculation" xml:space="preserve">
+    <value>Calculation Policies</value>
+  </data>
+  <data name="policyCompany" xml:space="preserve">
+    <value>Policy Company</value>
+  </data>
+  <data name="policylabor" xml:space="preserve">
+    <value>policy labor</value>
+  </data>
+  <data name="PolicyNew" xml:space="preserve">
+    <value>Policy New</value>
+  </data>
+  <data name="PortEntry" xml:space="preserve">
+    <value>Border number</value>
+  </data>
+  <data name="PostalCode" xml:space="preserve">
+    <value>Postal Code</value>
+  </data>
+  <data name="PostedDays" xml:space="preserve">
+    <value>Posted Days</value>
+  </data>
+  <data name="PostedDaysFromLastMonth" xml:space="preserve">
+    <value>Posted Days From Last Month</value>
+  </data>
+  <data name="PrepareEmpSalary" xml:space="preserve">
+    <value>Prepare Employee Salary</value>
+  </data>
+  <data name="Preview" xml:space="preserve">
+    <value>Preview</value>
+  </data>
+  <data name="PreviousAssignedEmps" xml:space="preserve">
+    <value>Previous Assigned Employees</value>
+  </data>
+  <data name="Previousemployeecustody" xml:space="preserve">
+    <value>Previous Employee Custody</value>
+  </data>
+  <data name="PrevMonthAllowance" xml:space="preserve">
+    <value>Prev Month Allowance</value>
+  </data>
+  <data name="PrintAlRajhiLetter" xml:space="preserve">
+    <value>Print Al Rajhi Letter</value>
+  </data>
+  <data name="PrintDateAndTime" xml:space="preserve">
+    <value>Print Date &amp; Time</value>
+  </data>
+  <data name="PrintJE" xml:space="preserve">
+    <value>Print Entry</value>
+  </data>
+  <data name="PrintJobOffer" xml:space="preserve">
+    <value>Print Job Offer</value>
+  </data>
+  <data name="PrintReport" xml:space="preserve">
+    <value>Print Report</value>
+  </data>
+  <data name="Probation" xml:space="preserve">
+    <value>Probation</value>
+  </data>
+  <data name="ProbationDay" xml:space="preserve">
+    <value>Day</value>
+  </data>
+  <data name="ProbationMonth" xml:space="preserve">
+    <value>Month</value>
+  </data>
+  <data name="Probationweek" xml:space="preserve">
+    <value>Week</value>
+  </data>
+  <data name="ProcessWasNotCompletedHavingVacationDate" xml:space="preserve">
+    <value>The process was not completed due to the employee having a vacation on the same date</value>
+  </data>
+  <data name="Profile" xml:space="preserve">
+    <value>Profile</value>
+  </data>
+  <data name="Program" xml:space="preserve">
+    <value>Program</value>
+  </data>
+  <data name="Project" xml:space="preserve">
+    <value>Project</value>
+  </data>
+  <data name="PromotionDate" xml:space="preserve">
+    <value>Promotion Date</value>
+  </data>
+  <data name="Promotions" xml:space="preserve">
+    <value>Promotions</value>
+  </data>
+  <data name="ProvidedHousingAllowance" xml:space="preserve">
+    <value>Provided Housing Allowance</value>
+  </data>
+  <data name="PublicHolidays" xml:space="preserve">
+    <value>Public Holidays</value>
+  </data>
+  <data name="PublicNumber" xml:space="preserve">
+    <value>General Number</value>
+  </data>
+  <data name="Qualification" xml:space="preserve">
+    <value>Qualification</value>
+  </data>
+  <data name="QualificationsAndExperiences" xml:space="preserve">
+    <value>Qualifications And Experiences</value>
+  </data>
+  <data name="QualificationsAndExperiencesDetails" xml:space="preserve">
+    <value>Qualifications And Experiences Details</value>
+  </data>
+  <data name="QuantityReturned" xml:space="preserve">
+    <value>Quantity Returned</value>
+  </data>
+  <data name="QuickRegistration" xml:space="preserve">
+    <value>Quick Registration</value>
+  </data>
+  <data name="QuickTransfer" xml:space="preserve">
+    <value>Quick Transfer</value>
+  </data>
+  <data name="QuittanceDate" xml:space="preserve">
+    <value>Clearanc Date</value>
+  </data>
+  <data name="Rajhifor_CardExcel" xml:space="preserve">
+    <value>Rajhi card Excel</value>
+  </data>
+  <data name="Rajhifor_non_SaudisExcel" xml:space="preserve">
+    <value>Rajhifor_non_SaudisExcel</value>
+  </data>
+  <data name="Rajhifor_SaudisExcel" xml:space="preserve">
+    <value>Rajhifor_SaudisExcel</value>
+  </data>
+  <data name="Rank" xml:space="preserve">
+    <value>Level</value>
+  </data>
+  <data name="Rate" xml:space="preserve">
+    <value>Rate</value>
+  </data>
+  <data name="RatioOf" xml:space="preserve">
+    <value>Ratio of</value>
+  </data>
+  <data name="Reason" xml:space="preserve">
+    <value>Reason</value>
+  </data>
+  <data name="ReasonForDropping" xml:space="preserve">
+    <value>Reason Dropping</value>
+  </data>
+  <data name="ReasonForReturn" xml:space="preserve">
+    <value>Reason For Return</value>
+  </data>
+  <data name="ReasonTransfer" xml:space="preserve">
+    <value>Reason Transfer</value>
+  </data>
+  <data name="Reason_Status_New" xml:space="preserve">
+    <value>New Employee</value>
+  </data>
+  <data name="Reason_Status_UpdateSalary" xml:space="preserve">
+    <value>Change Data of Salary</value>
+  </data>
+  <data name="RecEmpName" xml:space="preserve">
+    <value> Receiving employee Name</value>
+  </data>
+  <data name="RecEmpNo" xml:space="preserve">
+    <value> Receiving employee Number</value>
+  </data>
+  <data name="RecepitDate" xml:space="preserve">
+    <value>Recepit Date</value>
+  </data>
+  <data name="RecepitNo" xml:space="preserve">
+    <value>Recepit No</value>
+  </data>
+  <data name="ReciprocalPayroll" xml:space="preserve">
+    <value>Reciprocal Payroll</value>
+  </data>
+  <data name="Reciprocate" xml:space="preserve">
+    <value>Reciprocate</value>
+  </data>
+  <data name="Recommendations" xml:space="preserve">
+    <value>Recommendations</value>
+  </data>
+  <data name="ReferenceCode" xml:space="preserve">
+    <value>Reference Code</value>
+  </data>
+  <data name="ReferenceDate" xml:space="preserve">
+    <value>Reference Date</value>
+  </data>
+  <data name="ReferenceNo" xml:space="preserve">
+    <value>Reference No</value>
+  </data>
+  <data name="Reference_No" xml:space="preserve">
+    <value>FORM NO</value>
+  </data>
+  <data name="RegisteredAbsenceCount" xml:space="preserve">
+    <value>Registered Absence Count</value>
+  </data>
+  <data name="RegNewCandidate" xml:space="preserve">
+    <value>New Candidate</value>
+  </data>
+  <data name="Reject" xml:space="preserve">
+    <value>Reject</value>
+  </data>
+  <data name="RejectionReasons" xml:space="preserve">
+    <value>Rejection Reasons</value>
+  </data>
+  <data name="Relationship" xml:space="preserve">
+    <value>Relationship</value>
+  </data>
+  <data name="Religion" xml:space="preserve">
+    <value>Religion</value>
+  </data>
+  <data name="Remaining" xml:space="preserve">
+    <value>Remaining</value>
+  </data>
+  <data name="RemainingBalance" xml:space="preserve">
+    <value>Remaining Balance</value>
+  </data>
+  <data name="RemainingDays" xml:space="preserve">
+    <value>Remaining Days</value>
+  </data>
+  <data name="RemainingQuantity" xml:space="preserve">
+    <value>Remaining Quantity</value>
+  </data>
+  <data name="Renewal" xml:space="preserve">
+    <value>Renewal</value>
+  </data>
+  <data name="RenewalDuration" xml:space="preserve">
+    <value>Renewal Duration</value>
+  </data>
+  <data name="RenewalEmployeeIdentities" xml:space="preserve">
+    <value>Renewal Employee Identities</value>
+  </data>
+  <data name="RenewalToDate" xml:space="preserve">
+    <value>Renewal To Date</value>
+  </data>
+  <data name="RenewConfirm" xml:space="preserve">
+    <value>return confirm('Are You Sure You Want To Renew For One Year? ');</value>
+  </data>
+  <data name="RenewConfirm1" xml:space="preserve">
+    <value>return confirm('Are You Sure You Want To Renew For One Year? ');</value>
+  </data>
+  <data name="RenewContract" xml:space="preserve">
+    <value>Renew Contract</value>
+  </data>
+  <data name="RenewForOneYear" xml:space="preserve">
+    <value>Renew For One Year</value>
+  </data>
+  <data name="ReportArTitle" xml:space="preserve">
+    <value>Report Ar Title</value>
+  </data>
+  <data name="ReportEmpCostCenter" xml:space="preserve">
+    <value>Report Employee Cost Center</value>
+  </data>
+  <data name="ReportEnTitle" xml:space="preserve">
+    <value>Report En Title</value>
+  </data>
+  <data name="ReportMaker" xml:space="preserve">
+    <value>Design New Report</value>
+  </data>
+  <data name="ReportofGOSIDue" xml:space="preserve">
+    <value>Report of GOSI Due</value>
+  </data>
+  <data name="ReportsPermission" xml:space="preserve">
+    <value>Reports Permission</value>
+  </data>
+  <data name="ReportTitle" xml:space="preserve">
+    <value>Report Title</value>
+  </data>
+  <data name="RequestDate" xml:space="preserve">
+    <value>Request Date</value>
+  </data>
+  <data name="RequestInfo" xml:space="preserve">
+    <value>Request Info</value>
+  </data>
+  <data name="RequestNo" xml:space="preserve">
+    <value>Request No</value>
+  </data>
+  <data name="RequestStatus" xml:space="preserve">
+    <value>Request Status</value>
+  </data>
+  <data name="RequiredDays" xml:space="preserve">
+    <value>Required Days</value>
+  </data>
+  <data name="RequiredDaysForClearance" xml:space="preserve">
+    <value>Required Days For Clearance</value>
+  </data>
+  <data name="Reschedule" xml:space="preserve">
+    <value>Reschedule</value>
+  </data>
+  <data name="Rescheduling" xml:space="preserve">
+    <value>Rescheduling</value>
+  </data>
+  <data name="ReSend" xml:space="preserve">
+    <value>Resend</value>
+  </data>
+  <data name="Residents" xml:space="preserve">
+    <value>Residents</value>
+  </data>
+  <data name="ResolutionDate" xml:space="preserve">
+    <value>Decision Date</value>
+  </data>
+  <data name="ResolutionNo" xml:space="preserve">
+    <value>Decision No</value>
+  </data>
+  <data name="ResultDegreeInWeight" xml:space="preserve">
+    <value>Result = Degree * Weight</value>
+  </data>
+  <data name="ResultsAccordingToSecsAndDepts" xml:space="preserve">
+    <value>Results According To Departments</value>
+  </data>
+  <data name="ResultScoreInWeight" xml:space="preserve">
+    <value>Result = Score * Weight</value>
+  </data>
+  <data name="Resume" xml:space="preserve">
+    <value>Resume</value>
+  </data>
+  <data name="ResumeLink" xml:space="preserve">
+    <value>Resume Link</value>
+  </data>
+  <data name="ReturnCustody" xml:space="preserve">
+    <value>Return Custody</value>
+  </data>
+  <data name="ReturnDateLastVacation" xml:space="preserve">
+    <value>Return Date from last vacation</value>
+  </data>
+  <data name="ReturnNumber" xml:space="preserve">
+    <value>Return Number</value>
+  </data>
+  <data name="ReturnTime" xml:space="preserve">
+    <value>Return Time</value>
+  </data>
+  <data name="RevisionNo" xml:space="preserve">
+    <value>Revision No</value>
+  </data>
+  <data name="RiyadhBankExcel" xml:space="preserve">
+    <value>Riyadh Bank Excel</value>
+  </data>
+  <data name="RPTloansdeductedfromsalary" xml:space="preserve">
+    <value>Report of loans deducted from salary</value>
+  </data>
+  <data name="RunReport" xml:space="preserve">
+    <value>Run Report</value>
+  </data>
+  <data name="SabbBank" xml:space="preserve">
+    <value>Sabb Bank</value>
+  </data>
+  <data name="SafeNo" xml:space="preserve">
+    <value>Safe No</value>
+  </data>
+  <data name="SalariesByAllowances" xml:space="preserve">
+    <value>Salaries By Allowances</value>
+  </data>
+  <data name="SalariesByDeductions" xml:space="preserve">
+    <value>Salaries By Deductions</value>
+  </data>
+  <data name="SalariesByLocation" xml:space="preserve">
+    <value>Salaries By Location</value>
+  </data>
+  <data name="SalariesFiles" xml:space="preserve">
+    <value>Salaries Files</value>
+  </data>
+  <data name="SalariesOnYear" xml:space="preserve">
+    <value>Salaries On Year</value>
+  </data>
+  <data name="Salary" xml:space="preserve">
+    <value>Salary</value>
+  </data>
+  <data name="SalaryDefinitionforEmployee" xml:space="preserve">
+    <value>Salary Definition for Employee</value>
+  </data>
+  <data name="SalaryDueAccount" xml:space="preserve">
+    <value>Salary Due Account</value>
+  </data>
+  <data name="SalaryExpenseAccount" xml:space="preserve">
+    <value>Salary Expense Account</value>
+  </data>
+  <data name="SalaryGroup" xml:space="preserve">
+    <value>Salary Group</value>
+  </data>
+  <data name="SalaryInfo" xml:space="preserve">
+    <value>Salary</value>
+  </data>
+  <data name="SalaryRangeFrom" xml:space="preserve">
+    <value>Salary Range From</value>
+  </data>
+  <data name="Salary_By_Allowances" xml:space="preserve">
+    <value>Salary by allowances</value>
+  </data>
+  <data name="Salary_By_Deductions" xml:space="preserve">
+    <value>Salary by deductions</value>
+  </data>
+  <data name="Salary_By_Location" xml:space="preserve">
+    <value>Salary by location</value>
+  </data>
+  <data name="Salary_Within_Year" xml:space="preserve">
+    <value>Salary within year</value>
+  </data>
+  <data name="SambaExcel" xml:space="preserve">
+    <value>Samba Excel</value>
+  </data>
+  <data name="SameMonthInstallments" xml:space="preserve">
+    <value>Same Month Installments</value>
+  </data>
+  <data name="SatPeriodFrom" xml:space="preserve">
+    <value>Saturday Period From</value>
+  </data>
+  <data name="SatPeriodTo" xml:space="preserve">
+    <value>Saturday Period To</value>
+  </data>
+  <data name="Saudi" xml:space="preserve">
+    <value>Saudi</value>
+  </data>
+  <data name="Saudis" xml:space="preserve">
+    <value>Saudis</value>
+  </data>
+  <data name="SaudisGOSI" xml:space="preserve">
+    <value>GOSI For Saudis</value>
+  </data>
+  <data name="SaudizationCertificate" xml:space="preserve">
+    <value>Saudization Certificate</value>
+  </data>
+  <data name="SaveAndApprove" xml:space="preserve">
+    <value>Save and Approve</value>
+  </data>
+  <data name="SaveAndSend" xml:space="preserve">
+    <value>Save and Send</value>
+  </data>
+  <data name="SciQualification" xml:space="preserve">
+    <value>Qualification</value>
+  </data>
+  <data name="Score" xml:space="preserve">
+    <value>Score</value>
+  </data>
+  <data name="SDate" xml:space="preserve">
+    <value>Start Date</value>
+  </data>
+  <data name="SDept" xml:space="preserve">
+    <value>Department</value>
+  </data>
+  <data name="SecondRepeat" xml:space="preserve">
+    <value>Second Repeat</value>
+  </data>
+  <data name="SelectedFields" xml:space="preserve">
+    <value>Selected Fields</value>
+  </data>
+  <data name="SelectFile" xml:space="preserve">
+    <value>Select File</value>
+  </data>
+  <data name="SelfServiceReferenceNo" xml:space="preserve">
+    <value>Self Service Reference No</value>
+  </data>
+  <data name="Send" xml:space="preserve">
+    <value>Send</value>
+  </data>
+  <data name="SendEmailNotification" xml:space="preserve">
+    <value>Send Email Notification</value>
+  </data>
+  <data name="SendJobOfferByEmail" xml:space="preserve">
+    <value>Send Job Offer By Email</value>
+  </data>
+  <data name="SendJobOfferEmail" xml:space="preserve">
+    <value>Send the job offer to the e-mail</value>
+  </data>
+  <data name="SendNotificationCandidate" xml:space="preserve">
+    <value>Send notification to the candidate</value>
+  </data>
+  <data name="SendNotificationEvaluation" xml:space="preserve">
+    <value>Send notification to the evaluation committee</value>
+  </data>
+  <data name="ServiceYears" xml:space="preserve">
+    <value>Service Years</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="SFApplications" xml:space="preserve">
+    <value>Self service Applications</value>
+  </data>
+  <data name="SharingContact_Information" xml:space="preserve">
+    <value>Sharing Contact Information</value>
+  </data>
+  <data name="Shift" xml:space="preserve">
+    <value>Shift</value>
+  </data>
+  <data name="ShiftOrGroup" xml:space="preserve">
+    <value>Shift / Group</value>
+  </data>
+  <data name="Shifts" xml:space="preserve">
+    <value>Shifts</value>
+  </data>
+  <data name="ShiftsAndLocationsReport" xml:space="preserve">
+    <value>Shifts And Locations Report</value>
+  </data>
+  <data name="ShowFile" xml:space="preserve">
+    <value>Show File</value>
+  </data>
+  <data name="ShowFileForEmp" xml:space="preserve">
+    <value>Show File For Empoyee</value>
+  </data>
+  <data name="Signature" xml:space="preserve">
+    <value>Signature</value>
+  </data>
+  <data name="SingleAttendance" xml:space="preserve">
+    <value>Single Attendance</value>
+  </data>
+  <data name="SixMonths" xml:space="preserve">
+    <value>6 Months</value>
+  </data>
+  <data name="Skill" xml:space="preserve">
+    <value>Skill</value>
+  </data>
+  <data name="SkillName" xml:space="preserve">
+    <value>Skill Name</value>
+  </data>
+  <data name="Skills" xml:space="preserve">
+    <value>Skills</value>
+  </data>
+  <data name="SocialSecurity" xml:space="preserve">
+    <value>Social Security</value>
+  </data>
+  <data name="SortBy" xml:space="preserve">
+    <value>Sort By</value>
+  </data>
+  <data name="Specialization" xml:space="preserve">
+    <value>Specialization</value>
+  </data>
+  <data name="Sponser" xml:space="preserve">
+    <value>Sponser</value>
+  </data>
+  <data name="StartCountingDate" xml:space="preserve">
+    <value>Start Counting Date</value>
+  </data>
+  <data name="StartDate" xml:space="preserve">
+    <value>Start Date</value>
+  </data>
+  <data name="StartWorking" xml:space="preserve">
+    <value>Start Working</value>
+  </data>
+  <data name="StartWorkingDate" xml:space="preserve">
+    <value>Start Working Date</value>
+  </data>
+  <data name="Statistics" xml:space="preserve">
+    <value>Statistics</value>
+  </data>
+  <data name="StatReportForEmpsInfo" xml:space="preserve">
+    <value>Statistical Report For Employees Info</value>
+  </data>
+  <data name="StatReportForEmpsTrans" xml:space="preserve">
+    <value>Statistical Report For Employees Transactions</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="StatusNo" xml:space="preserve">
+    <value>Status No</value>
+  </data>
+  <data name="Status_Emps_Stat" xml:space="preserve">
+    <value>Employees statistics by status</value>
+  </data>
+  <data name="Step" xml:space="preserve">
+    <value>Step</value>
+  </data>
+  <data name="StopDate" xml:space="preserve">
+    <value>HOLD salary Date</value>
+  </data>
+  <data name="StoppedEmpsSalariesReport" xml:space="preserve">
+    <value>Stopped Employees Salaries Report</value>
+  </data>
+  <data name="StopReason" xml:space="preserve">
+    <value>Salary HOLD Reason</value>
+  </data>
+  <data name="StopSalary" xml:space="preserve">
+    <value>Salary HOLD</value>
+  </data>
+  <data name="StrengthsPoints" xml:space="preserve">
+    <value>Strengths Points</value>
+  </data>
+  <data name="Strong" xml:space="preserve">
+    <value>Strong</value>
+  </data>
+  <data name="Subject" xml:space="preserve">
+    <value>Subject</value>
+  </data>
+  <data name="SuggestedTraining" xml:space="preserve">
+    <value>Suggested Training</value>
+  </data>
+  <data name="System" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="SystemWillShowAnUpdate" xml:space="preserve">
+    <value>the system will show an update message while creating the payroll</value>
+  </data>
+  <data name="Table" xml:space="preserve">
+    <value>Table</value>
+  </data>
+  <data name="Tables" xml:space="preserve">
+    <value>Tables</value>
+  </data>
+  <data name="Target" xml:space="preserve">
+    <value>Target</value>
+  </data>
+  <data name="TargetValue" xml:space="preserve">
+    <value>Target Value</value>
+  </data>
+  <data name="TasksHours" xml:space="preserve">
+    <value>Tasks Hours</value>
+  </data>
+  <data name="TDueTickets" xml:space="preserve">
+    <value>Due Tickets</value>
+  </data>
+  <data name="Template" xml:space="preserve">
+    <value>Template</value>
+  </data>
+  <data name="TemplateArName" xml:space="preserve">
+    <value>Template Ar Name</value>
+  </data>
+  <data name="TemplateData" xml:space="preserve">
+    <value>Template Data</value>
+  </data>
+  <data name="TemplateEnName" xml:space="preserve">
+    <value>Template En Name</value>
+  </data>
+  <data name="TemplatesPrinting" xml:space="preserve">
+    <value>Templates Printing</value>
+  </data>
+  <data name="TemplatesSettings" xml:space="preserve">
+    <value>Templates Settings</value>
+  </data>
+  <data name="TemplateType" xml:space="preserve">
+    <value>Template Type</value>
+  </data>
+  <data name="TextHorizontalPosition" xml:space="preserve">
+    <value>Text Horizontal Position</value>
+  </data>
+  <data name="TextMessage" xml:space="preserve">
+    <value>Text Message </value>
+  </data>
+  <data name="TextPreview" xml:space="preserve">
+    <value>Text Preview</value>
+  </data>
+  <data name="TextVerticalPosition" xml:space="preserve">
+    <value>Text Vertical Position</value>
+  </data>
+  <data name="TheInsured" xml:space="preserve">
+    <value>The Insured</value>
+  </data>
+  <data name="Theleaveapplicantcannotsamealternative" xml:space="preserve">
+    <value>The leave applicant cannot be the same alternative, another alternative employee must be chosen</value>
+  </data>
+  <data name="TheseExpensesApplyTo" xml:space="preserve">
+    <value>These expenses apply to</value>
+  </data>
+  <data name="ThirdRepeat" xml:space="preserve">
+    <value>Third Repeat</value>
+  </data>
+  <data name="ThreeMonths" xml:space="preserve">
+    <value>3 Months</value>
+  </data>
+  <data name="TicketAccrual" xml:space="preserve">
+    <value>Ticket Accrual</value>
+  </data>
+  <data name="TicketAccrualdata" xml:space="preserve">
+    <value>Ticket Accrual Data</value>
+  </data>
+  <data name="TicketAllowance" xml:space="preserve">
+    <value>Ticket Allowance</value>
+  </data>
+  <data name="TicketAmount" xml:space="preserve">
+    <value>Ticket Amount</value>
+  </data>
+  <data name="TicketNo" xml:space="preserve">
+    <value>Ticket No</value>
+  </data>
+  <data name="TicketPurpose" xml:space="preserve">
+    <value>Ticket Purpose</value>
+  </data>
+  <data name="Tickets" xml:space="preserve">
+    <value>Tickets</value>
+  </data>
+  <data name="TicketsAmount" xml:space="preserve">
+    <value>Tickets Amount</value>
+  </data>
+  <data name="TicketsDue" xml:space="preserve">
+    <value>Tickets Due</value>
+  </data>
+  <data name="TicketsExpenseAccount" xml:space="preserve">
+    <value>Tickets Expense Account</value>
+  </data>
+  <data name="TicketsProvisionAccount" xml:space="preserve">
+    <value>Tickets Provision Account</value>
+  </data>
+  <data name="TicketsType" xml:space="preserve">
+    <value>Tickets Type</value>
+  </data>
+  <data name="TicketType" xml:space="preserve">
+    <value>Ticket Type</value>
+  </data>
+  <data name="Time" xml:space="preserve">
+    <value>Time</value>
+  </data>
+  <data name="TimeFrom" xml:space="preserve">
+    <value>Time From</value>
+  </data>
+  <data name="TimeSheet" xml:space="preserve">
+    <value>Time Sheet</value>
+  </data>
+  <data name="Timetable" xml:space="preserve">
+    <value>Timetable</value>
+  </data>
+  <data name="TimeTo" xml:space="preserve">
+    <value>Time To</value>
+  </data>
+  <data name="Title" xml:space="preserve">
+    <value>Title</value>
+  </data>
+  <data name="To" xml:space="preserve">
+    <value>To</value>
+  </data>
+  <data name="ToBeEvaluated" xml:space="preserve">
+    <value>To Be Evaluated</value>
+  </data>
+  <data name="ToDeptOrSec" xml:space="preserve">
+    <value>To Deptartment or Section</value>
+  </data>
+  <data name="ToDirectManager" xml:space="preserve">
+    <value>To Direct Manager</value>
+  </data>
+  <data name="ToLocation" xml:space="preserve">
+    <value>To Location</value>
+  </data>
+  <data name="ToProjOrLoc" xml:space="preserve">
+    <value>To Project or Location</value>
+  </data>
+  <data name="TotalAbsencedays" xml:space="preserve">
+    <value>Total Absence days</value>
+  </data>
+  <data name="TotalAttendanceAndAbsOvertime" xml:space="preserve">
+    <value>Employees Total Attendances Absence and Overtime</value>
+  </data>
+  <data name="TotalAttendancesReport" xml:space="preserve">
+    <value>Total Attendances Report</value>
+  </data>
+  <data name="TotalCost" xml:space="preserve">
+    <value>Total Cost</value>
+  </data>
+  <data name="TotalDeduction" xml:space="preserve">
+    <value>Total Deduction</value>
+  </data>
+  <data name="TotalDeductions" xml:space="preserve">
+    <value>Total Deductions</value>
+  </data>
+  <data name="TotalDegree" xml:space="preserve">
+    <value>Total Degree %</value>
+  </data>
+  <data name="TotalDue" xml:space="preserve">
+    <value>Total Due</value>
+  </data>
+  <data name="TotalDueBalance" xml:space="preserve">
+    <value>Total Due Balance</value>
+  </data>
+  <data name="TotalDues" xml:space="preserve">
+    <value>Total Dues</value>
+  </data>
+  <data name="TotalEmpsReportByLocation" xml:space="preserve">
+    <value>Total Employees Report By Location</value>
+  </data>
+  <data name="TotalEvaluations" xml:space="preserve">
+    <value>Total Evaluations</value>
+  </data>
+  <data name="TotalExpenses" xml:space="preserve">
+    <value>Total Expenses</value>
+  </data>
+  <data name="TotalExperience" xml:space="preserve">
+    <value>Total Experience</value>
+  </data>
+  <data name="Totalhoursofdelay" xml:space="preserve">
+    <value>Total hours of delay</value>
+  </data>
+  <data name="TotalInstallments" xml:space="preserve">
+    <value>Total Installments</value>
+  </data>
+  <data name="TotalJoinedEmpsDuringThisPeriod" xml:space="preserve">
+    <value>Total Joined Employees During This Period</value>
+  </data>
+  <data name="TotalLate" xml:space="preserve">
+    <value>Total Late</value>
+  </data>
+  <data name="TotalLoansAmount" xml:space="preserve">
+    <value>Total Loans Amount</value>
+  </data>
+  <data name="TotalMonthlyDelayList" xml:space="preserve">
+    <value>Total Monthly Delay List</value>
+  </data>
+  <data name="TotalOvertime" xml:space="preserve">
+    <value>Total Overtime</value>
+  </data>
+  <data name="TotalOvertimeHours" xml:space="preserve">
+    <value>Total Overtime Hours</value>
+  </data>
+  <data name="Totals" xml:space="preserve">
+    <value>Totals</value>
+  </data>
+  <data name="TotalSalary" xml:space="preserve">
+    <value>Total Salary</value>
+  </data>
+  <data name="TotalTerminatedEmpsDuringThisPeriod" xml:space="preserve">
+    <value>Total Terminated Employees During This Period</value>
+  </data>
+  <data name="TotalTicketsAmount" xml:space="preserve">
+    <value>Total Tickets Amount</value>
+  </data>
+  <data name="TotalVacations" xml:space="preserve">
+    <value>Total Vacations</value>
+  </data>
+  <data name="ToTime" xml:space="preserve">
+    <value>To Time</value>
+  </data>
+  <data name="TrainingHours" xml:space="preserve">
+    <value>Training Hours</value>
+  </data>
+  <data name="TransactionType" xml:space="preserve">
+    <value>Transaction Type</value>
+  </data>
+  <data name="TransEmpsFromManToAnother" xml:space="preserve">
+    <value>Transfer Employees from Direct Manger to Another</value>
+  </data>
+  <data name="TransferDate" xml:space="preserve">
+    <value>Transfer Date</value>
+  </data>
+  <data name="TransferFrom" xml:space="preserve">
+    <value>Transfer From</value>
+  </data>
+  <data name="TransferNumber" xml:space="preserve">
+    <value>Transfer Number</value>
+  </data>
+  <data name="Transfers" xml:space="preserve">
+    <value>Transfers</value>
+  </data>
+  <data name="TransferTo" xml:space="preserve">
+    <value>Transfer To</value>
+  </data>
+  <data name="TransferToEndOfServicePayroll" xml:space="preserve">
+    <value>Transfer To End Of Service Payroll</value>
+  </data>
+  <data name="TransferWithSalaryChange" xml:space="preserve">
+    <value>Transfer With Salary Change</value>
+  </data>
+  <data name="TransportAllowance" xml:space="preserve">
+    <value>Transport Allowance</value>
+  </data>
+  <data name="TravelBy" xml:space="preserve">
+    <value>Travel By</value>
+  </data>
+  <data name="TravelDest" xml:space="preserve">
+    <value>Travel Destination</value>
+  </data>
+  <data name="TravelInfo" xml:space="preserve">
+    <value>Travel</value>
+  </data>
+  <data name="TravelVisa" xml:space="preserve">
+    <value>Travel Visa</value>
+  </data>
+  <data name="TrialExpiryDate" xml:space="preserve">
+    <value>Probation Confirmation Date</value>
+  </data>
+  <data name="TrialPeriodEvaluation" xml:space="preserve">
+    <value>Trial Period Evaluation</value>
+  </data>
+  <data name="TrialPeriodEvaluationData" xml:space="preserve">
+    <value>Trial Period Evaluation Data</value>
+  </data>
+  <data name="TrialPeriodEvaluations" xml:space="preserve">
+    <value>Trial Period Evaluations</value>
+  </data>
+  <data name="TrialStatus" xml:space="preserve">
+    <value>Probation Status</value>
+  </data>
+  <data name="TripClass" xml:space="preserve">
+    <value>Class</value>
+  </data>
+  <data name="TripType" xml:space="preserve">
+    <value>Trip Type</value>
+  </data>
+  <data name="TTemplate" xml:space="preserve">
+    <value>Template</value>
+  </data>
+  <data name="TTemplateName" xml:space="preserve">
+    <value>Template Name</value>
+  </data>
+  <data name="TTo" xml:space="preserve">
+    <value>To</value>
+  </data>
+  <data name="TypeNameAr" xml:space="preserve">
+    <value>Type Ar Name</value>
+  </data>
+  <data name="TypeNameEn" xml:space="preserve">
+    <value>Type En Name</value>
+  </data>
+  <data name="Unapply" xml:space="preserve">
+    <value>Unapply</value>
+  </data>
+  <data name="Unassign" xml:space="preserve">
+    <value>Unassign</value>
+  </data>
+  <data name="UnitRate" xml:space="preserve">
+    <value>Unit Rate</value>
+  </data>
+  <data name="UniversityOrInstitute" xml:space="preserve">
+    <value>University / Institute</value>
+  </data>
+  <data name="UnKnownAttendanceTransactions" xml:space="preserve">
+    <value>Unknown Attendance Transactions</value>
+  </data>
+  <data name="UnpaidSalaries" xml:space="preserve">
+    <value>Unpaid Salaries</value>
+  </data>
+  <data name="UnpaidVactionDeduction" xml:space="preserve">
+    <value>Unpaid Vaction Deduction</value>
+  </data>
+  <data name="UnregisteredAbsenceCount" xml:space="preserve">
+    <value>Unregistered Absence Count</value>
+  </data>
+  <data name="UnscheduledLoan" xml:space="preserve">
+    <value>Unscheduled Loan</value>
+  </data>
+  <data name="Unselected" xml:space="preserve">
+    <value>Unselected</value>
+  </data>
+  <data name="UpdateGoalKPIStatus" xml:space="preserve">
+    <value>Update Goal KPI Status</value>
+  </data>
+  <data name="UpdateGoalStatus" xml:space="preserve">
+    <value>Update Goal Status</value>
+  </data>
+  <data name="UpdateInfoViaExcel" xml:space="preserve">
+    <value>Update Info Via Excel</value>
+  </data>
+  <data name="UpdateInsaurance" xml:space="preserve">
+    <value>Update Insaurance</value>
+  </data>
+  <data name="UpdateInsauranceForAllEmps" xml:space="preserve">
+    <value>Update Insaurance For All Employees</value>
+  </data>
+  <data name="UpdateLocationToEmps" xml:space="preserve">
+    <value>UpdateLocationToEmps</value>
+  </data>
+  <data name="UpdatePassword" xml:space="preserve">
+    <value>Update Password</value>
+  </data>
+  <data name="UpdatesAndComments" xml:space="preserve">
+    <value>Updates and Comments</value>
+  </data>
+  <data name="UpdateStatus" xml:space="preserve">
+    <value>Update Status</value>
+  </data>
+  <data name="UploadFile" xml:space="preserve">
+    <value>Upload File</value>
+  </data>
+  <data name="UploadImage" xml:space="preserve">
+    <value>Upload Image</value>
+  </data>
+  <data name="UploadPhoto" xml:space="preserve">
+    <value>Upload Photo</value>
+  </data>
+  <data name="Used" xml:space="preserve">
+    <value>Used</value>
+  </data>
+  <data name="UsedBalance" xml:space="preserve">
+    <value>Used Balance</value>
+  </data>
+  <data name="User" xml:space="preserve">
+    <value>User</value>
+  </data>
+  <data name="Username" xml:space="preserve">
+    <value>Username</value>
+  </data>
+  <data name="UserNotHasPermissionToEmp" xml:space="preserve">
+    <value>You do not have the authority to make a Action on this employee, as he is in a branch other than the branches assigned to you</value>
+  </data>
+  <data name="UsersGroups" xml:space="preserve">
+    <value>Users Groups</value>
+  </data>
+  <data name="UsPermissions" xml:space="preserve">
+    <value>Permissions</value>
+  </data>
+  <data name="Vacancy_Name" xml:space="preserve">
+    <value>Vacancy Name</value>
+  </data>
+  <data name="VacationAccrual" xml:space="preserve">
+    <value>Vacation Accrual</value>
+  </data>
+  <data name="VacationAccrualData" xml:space="preserve">
+    <value>Vacation Accrual Data</value>
+  </data>
+  <data name="VacationAddress" xml:space="preserve">
+    <value>Address</value>
+  </data>
+  <data name="VacationAlternetive" xml:space="preserve">
+    <value>Alternative Employee</value>
+  </data>
+  <data name="VacationAlternetiveEmpName" xml:space="preserve">
+    <value>Alternative Emp Name</value>
+  </data>
+  <data name="VacationAlternetiveEmpNo" xml:space="preserve">
+    <value>Alternative Emp No</value>
+  </data>
+  <data name="VacationBalance" xml:space="preserve">
+    <value>Current Balance</value>
+  </data>
+  <data name="VacationBalanceValid" xml:space="preserve">
+    <value>Enter Numeric Vacation Balance</value>
+  </data>
+  <data name="VacationContactNo" xml:space="preserve">
+    <value>Contact No</value>
+  </data>
+  <data name="VacationDateFrom" xml:space="preserve">
+    <value>Vacation Date From</value>
+  </data>
+  <data name="VacationDateTo" xml:space="preserve">
+    <value>Vacation Date To</value>
+  </data>
+  <data name="VacationDays" xml:space="preserve">
+    <value>Days Required</value>
+  </data>
+  <data name="VacationDaysCount" xml:space="preserve">
+    <value>Vacation Days Count</value>
+  </data>
+  <data name="VacationDaysWithoutSalary" xml:space="preserve">
+    <value>Vacation Days Without Salary</value>
+  </data>
+  <data name="VacationDaysWithSalary" xml:space="preserve">
+    <value>Vacation Days With Salary</value>
+  </data>
+  <data name="VacationDueAllowance" xml:space="preserve">
+    <value>Leaves Due Allowance</value>
+  </data>
+  <data name="VacationDuesClearance" xml:space="preserve">
+    <value>Vacation Dues Clearance</value>
+  </data>
+  <data name="VacationEndDate" xml:space="preserve">
+    <value>End Date</value>
+  </data>
+  <data name="VacationExpenseAccount" xml:space="preserve">
+    <value>Vacation Expense Account</value>
+  </data>
+  <data name="VacationInfo" xml:space="preserve">
+    <value>Vacations information</value>
+  </data>
+  <data name="VacationNote" xml:space="preserve">
+    <value>Note</value>
+  </data>
+  <data name="VacationPolicies" xml:space="preserve">
+    <value>Vacation Policies</value>
+  </data>
+  <data name="VacationProvisionAccount" xml:space="preserve">
+    <value>Vacation Provision Account</value>
+  </data>
+  <data name="VacationRequest" xml:space="preserve">
+    <value>Vacation Request</value>
+  </data>
+  <data name="Vacations" xml:space="preserve">
+    <value>On leave employees</value>
+  </data>
+  <data name="VacationsBalance" xml:space="preserve">
+    <value>Vacations Balance</value>
+  </data>
+  <data name="VacationsDue" xml:space="preserve">
+    <value>Vacations Due</value>
+  </data>
+  <data name="VacationsOpeningBalance" xml:space="preserve">
+    <value>Vacations Opening Balance</value>
+  </data>
+  <data name="VacationsReport" xml:space="preserve">
+    <value>Vacations Report</value>
+  </data>
+  <data name="VacationStartCountingDate" xml:space="preserve">
+    <value>Vacation Start Counting Date</value>
+  </data>
+  <data name="VacationStartDate" xml:space="preserve">
+    <value>Start Date</value>
+  </data>
+  <data name="VacationsTypes" xml:space="preserve">
+    <value>Vacations Types</value>
+  </data>
+  <data name="VacationType" xml:space="preserve">
+    <value>Vacation Type</value>
+  </data>
+  <data name="VacClearanceStatus" xml:space="preserve">
+    <value>Clearance Status</value>
+  </data>
+  <data name="VacClearanceType" xml:space="preserve">
+    <value>Clearance Type</value>
+  </data>
+  <data name="VacCleared" xml:space="preserve">
+    <value>Cleared</value>
+  </data>
+  <data name="VacNotCleared" xml:space="preserve">
+    <value>Not Cleared</value>
+  </data>
+  <data name="VactionBalance" xml:space="preserve">
+    <value>Vaction Balance</value>
+  </data>
+  <data name="VactionDays" xml:space="preserve">
+    <value>Vaction Days</value>
+  </data>
+  <data name="ValidDegree" xml:space="preserve">
+    <value>Numeric Degree From 0 To The Highest Degree</value>
+  </data>
+  <data name="ValidIBAN" xml:space="preserve">
+    <value>IBAN No Must contain 22 numbers and SA Sign </value>
+  </data>
+  <data name="Value" xml:space="preserve">
+    <value>Value</value>
+  </data>
+  <data name="VATCertificate" xml:space="preserve">
+    <value>VAT Certificate</value>
+  </data>
+  <data name="VeryStrong" xml:space="preserve">
+    <value>Very Strong</value>
+  </data>
+  <data name="VeryWeak" xml:space="preserve">
+    <value>Very Weak</value>
+  </data>
+  <data name="ViewAndExtractReciprocalPayroll" xml:space="preserve">
+    <value>View And Extract Reciprocal Payroll</value>
+  </data>
+  <data name="ViewApprovalOfPayrollByFinancialManagement" xml:space="preserve">
+    <value>View Payroll Approval By Financial Management</value>
+  </data>
+  <data name="ViewApprovalOfPayrollByGM" xml:space="preserve">
+    <value>View Payroll Approval By General Manager</value>
+  </data>
+  <data name="ViewApprovalOfPayrollByHRManager" xml:space="preserve">
+    <value>View Payroll Approval By HR Manager</value>
+  </data>
+  <data name="ViewApprovedPayrollsByManager" xml:space="preserve">
+    <value>View Approved Payrolls By Manager</value>
+  </data>
+  <data name="ViewCommissionPayroll" xml:space="preserve">
+    <value>View Commission Payroll</value>
+  </data>
+  <data name="ViewDues" xml:space="preserve">
+    <value>View Dues</value>
+  </data>
+  <data name="ViewEditEmployeeCostType" xml:space="preserve">
+    <value>View | Edit Employee Cost Type</value>
+  </data>
+  <data name="ViewEditJob" xml:space="preserve">
+    <value>View | Edit Job</value>
+  </data>
+  <data name="ViewEditJobDegree" xml:space="preserve">
+    <value>View | Edit Job Degree</value>
+  </data>
+  <data name="ViewEditJobLevel" xml:space="preserve">
+    <value>View | Edit Job Level</value>
+  </data>
+  <data name="ViewEvaluation" xml:space="preserve">
+    <value>View Evaluation</value>
+  </data>
+  <data name="ViewMonthlyPayroll" xml:space="preserve">
+    <value>View Monthly Payroll</value>
+  </data>
+  <data name="ViewOtherDuesPayroll" xml:space="preserve">
+    <value>View Other Dues Payroll</value>
+  </data>
+  <data name="ViewPayroll" xml:space="preserve">
+    <value>View Payroll</value>
+  </data>
+  <data name="ViewReport" xml:space="preserve">
+    <value>View Report</value>
+  </data>
+  <data name="ViewResume" xml:space="preserve">
+    <value>View Resume</value>
+  </data>
+  <data name="ViewTrialPeriodEvaluation" xml:space="preserve">
+    <value>View Trial Period Evaluation</value>
+  </data>
+  <data name="VioActions" xml:space="preserve">
+    <value>Actions</value>
+  </data>
+  <data name="Violation" xml:space="preserve">
+    <value>Violation</value>
+  </data>
+  <data name="ViolationAndPenalties" xml:space="preserve">
+    <value>Violation and Penalties</value>
+  </data>
+  <data name="ViolationsPenalties" xml:space="preserve">
+    <value>Violations and Penalties</value>
+  </data>
+  <data name="ViolationType" xml:space="preserve">
+    <value>Violation Type</value>
+  </data>
+  <data name="VisaNo" xml:space="preserve">
+    <value>Visa No</value>
+  </data>
+  <data name="VisaPurpose" xml:space="preserve">
+    <value>Visa Purpose</value>
+  </data>
+  <data name="Visas" xml:space="preserve">
+    <value>Visas</value>
+  </data>
+  <data name="VisaType" xml:space="preserve">
+    <value>Visa Type</value>
+  </data>
+  <data name="WagesProtection" xml:space="preserve">
+    <value>Wages Protection</value>
+  </data>
+  <data name="WarningDate" xml:space="preserve">
+    <value>Warning Date</value>
+  </data>
+  <data name="Warnings" xml:space="preserve">
+    <value>Warnings</value>
+  </data>
+  <data name="Weak" xml:space="preserve">
+    <value>Weak</value>
+  </data>
+  <data name="WeaknessesPoints" xml:space="preserve">
+    <value>Weaknesses Points</value>
+  </data>
+  <data name="Weekend_Include" xml:space="preserve">
+    <value>Weekend Include</value>
+  </data>
+  <data name="Weight" xml:space="preserve">
+    <value>Weight</value>
+  </data>
+  <data name="WeightBetween0To100" xml:space="preserve">
+    <value>Weight Between 0 - 100</value>
+  </data>
+  <data name="WithoutSalary" xml:space="preserve">
+    <value>Without Salary</value>
+  </data>
+  <data name="WorkExperiences" xml:space="preserve">
+    <value>Work Experiences</value>
+  </data>
+  <data name="WorkingDays" xml:space="preserve">
+    <value>Working Days</value>
+  </data>
+  <data name="WorkingHours" xml:space="preserve">
+    <value>Working Hours</value>
+  </data>
+  <data name="WorkPhone" xml:space="preserve">
+    <value>Office Phone number</value>
+  </data>
+  <data name="Year" xml:space="preserve">
+    <value>Year</value>
+  </data>
+  <data name="Years" xml:space="preserve">
+    <value>Year (s)</value>
+  </data>
+  <data name="YearsofExperience" xml:space="preserve">
+    <value>Years of Experience</value>
+  </data>
+  <data name="yes" xml:space="preserve">
+    <value>yes</value>
+  </data>
+  <data name="ZakatCertificate" xml:space="preserve">
+    <value>Certificate of the Department of Zakat and Income</value>
+  </data>
+</root>

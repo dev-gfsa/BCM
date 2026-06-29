@@ -1,0 +1,102 @@
+﻿@using Logix.Application.DTOs.Main;
+@using Logix.MVC.ViewModels;
+@using Logix.Application.DTOs.HR;
+
+@inject IPermissionHelper permission
+
+@inject ILocalizationService localization
+@{
+    var errorHelper = ViewData["ERRORS"] as ErrorsHelper;
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+    ViewData["Title"] = @localization.GetHrResource("AddEditKPI");
+
+}
+ <div class="widget-box operations-box">
+            <div class="widget-header">
+                <span class="widget-title">
+                    @localization.GetHrResource("PerformanceIndicatorData")
+                    @*<h1>أضافة نوع كفاءة</h1>*@
+                   
+                </span>
+            </div>
+            <div class="widget-body">
+                  @if (TempData.ContainsKey("error"))
+        {
+            <div class="alert alert-danger">
+                @TempData["error"]
+            </div>
+        }
+        @if (TempData.ContainsKey("msg"))
+        {
+            <div class="alert alert-success">
+                @TempData["msg"]
+            </div>
+        }
+                <div class="widget-main">
+                    <label></label>
+                      
+        <form asp-action="Add"  method="post" enctype="multipart/form-data" class="multi-inputs three-inputs">
+                                             
+                        <div class="input-container">
+                            <label >
+                              
+                             @localization.GetHrResource("Category")
+                            </label>
+                            <select ></select>
+
+                        </div>
+                          <div class="input-container">
+                            <label >
+                              
+                             @localization.GetHrResource("kpiformula")
+                            </label>
+                           <select></select>
+                        </div>
+                         <div class="input-container">
+                            <label >
+                              
+                             @localization.GetHrResource("CalculationMethod")
+                            </label>
+                          <select>
+                              <option> @localization.GetHrResource("CumulativeCalculation")</option>
+                              <option> @localization.GetHrResource("DecreasingCalculation")</option>
+                          </select>
+                      </div>
+                       <div class="input-container span4">
+                            <label >
+                              
+                             @localization.GetCommonResource("name")
+                            </label>
+                             <input />
+                        </div>
+                          <div class="input-container span4">
+                            <label >
+                              
+                             @localization.GetHrResource("Description")
+                            </label>
+                         <textarea cols="30" role="3"></textarea>
+
+                        </div>
+                         <div class="input-container">
+                            <label >
+                              
+                             @localization.GetHrResource("Score")
+                            </label>
+                           <input />
+
+                        </div>
+                      
+                       
+                        
+                      
+                        <div class="buttons-container">
+                <div class="buttons">
+                    <button type="submit" class="btn purple">  @localization.GetCommonResource("save")</button>
+                </div>
+            </div>
+            <div class="text-danger" asp-validation-summary="All"></div>
+
+                    </form>
+                </div>
+            </div>
+        </div>

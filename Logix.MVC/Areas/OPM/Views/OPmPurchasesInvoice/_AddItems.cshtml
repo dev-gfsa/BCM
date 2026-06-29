@@ -1,0 +1,211 @@
+﻿@using Logix.Application.DTOs.Main;
+@using Logix.Application.DTOs.OPM;
+@using Logix.MVC.ViewModels;
+@inject ISessionHelper session
+@model OpmPURTransactionsDetailsDto
+@inject ILocalizationService localization
+@{
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+    var errorHelper = ViewData["ERRORS"] as ErrorsHelper;
+    var Detailes = session.GetData<List<OpmPURTransactionsDetailsDto>>(SessionKeys.AddOPmPurchasesInvoiceitems);
+}
+
+
+<div class="widget-box operations-box">
+    <div class="widget-header">
+        <span class="widget-title"> @localization.GetCoreResource("items") </span>
+    </div>
+    <div class="widget-body">
+        <div class="widget-main">
+            @if (TempData.ContainsKey("itemsError"))
+            {
+                <div class="alert alert-danger" role="alert">
+                    <strong>@TempData["itemsError"]</strong>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+
+            <div asp-controller="OPmPurchasesInvoice" id="addItemsForm" asp-action="ItemsAdd" method="post" enctype="multipart/form-data" class="multi-inputs three-inputs">
+
+
+
+                <div class="input-container">
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="ContractId">
+
+                        </label>
+
+                    </div>
+                    <select asp-for="ContractId" id="ContractId" asp-items="@ddlHelper.GetSelectList("DDLContractId")">
+                    </select>
+
+                </div>
+
+                <div class="input-container">
+                    <label asp-for="Vat">
+
+                    </label>
+                    <input type="text" asp-for="Vat" id="Vat" title="نسبة ضريبة القيمة المضافة" placeholder="%" onchange="ClacDisc()" value="15">
+
+                </div>
+
+                <div class="buttons-container">
+                    <button id="addItemBtn" class="btn purple" form="addItemsForm"> @localization.GetCommonResource("add")</button>
+                </div>
+
+
+            </div>
+            @*            <div class="text-danger" asp-validation-summary="All"></div>
+            *@            <div id="show-details-view">
+                @if (Detailes != null && Detailes.Any())
+                {
+
+                    <table id="uploaded-Detaile-table" class="table table-striped table-bordered">
+                        <thead>
+                            <tr class="thead">
+                                <th scope="col">@Html.DisplayNameFor(model => model.ContractCode)</th>
+
+                                <th scope="col">@Html.DisplayNameFor(model => model.ContractName)</th>
+                             
+                                <th scope="col">@Html.DisplayNameFor(model => model.Qty)</th>
+                                <th scope="col">@Html.DisplayNameFor(model => model.WorkHours)</th>
+
+                                <th scope="col">@Html.DisplayNameFor(model => model.Salary)</th>
+
+                                <th scope="col"> @localization.GetCommonResource("total") </th>
+                                <th scope="col">@localization.GetAccResource("TaxValue") </th>
+                                <th scope="col">@Html.DisplayNameFor(model => model.Net)</th>
+                                <th scope="col"></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Detailes)
+                            {
+                                <tr>
+                                  
+                               <td> @item.ContractCode</td>
+                               <td> @item.ContractName</td>
+                                    <td> @item.Qty</td>
+                                  
+                                 
+                                    <td> @item.WorkHours </td>
+                                    <td> @item.Salary</td>
+                                
+                                    <td> @item.Total </td>
+                                    <td> @item.VatAmount </td>
+
+                                    <td> @item.Net </td>
+                                    <td>
+                                        <button data-itemNo="@item.IncreasId" class="btn btn-mini btn-danger deleteItems" title="@localization.GetCommonResource("delete")">
+                                            <i class="icon-trash bigger-120"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+
+            </div>
+
+
+        </div>
+    </div>
+</div>
+
+
+
+<script>
+    $(document).ready(function () {
+        $('#addItemBtn').click(function (event) {
+            var formDiv = $('#addItemsForm');
+            var formData = new FormData();
+
+            // Get all input elements within the formDiv
+            var inputs = formDiv.find('input, select, textarea');
+
+            // Loop through each input element and add its name-value pair to the formData object
+            inputs.each(function () {
+                var input = $(this);
+                var name = input.attr('name');
+                var value = input.val();
+                formData.append(name, value);
+            });
+            $.ajax({
+                url: '/OPM/OPmPurchasesInvoice/ItemsAdd',
+                type: 'POST',
+                dataType: 'html',
+                data: formData,
+                contentType: false,
+                processData: false,
+                success: function (data) {
+                    $('#add-details-view').html(data); // Update the page with the retrieved data
+
+                    getTotalView();
+                },
+                error: function () {
+                    alert('An error occurred while retrieving data.'); // Handle errors
+                }
+            });
+        });
+
+
+        //-------------------- this is for show details partial view -----------------------------
+
+        // ====================== delete item function =============================================================
+        $('button.deleteItems').click(function () {
+            var itemNo = $(this).data('itemno');
+            var formData = new FormData();
+            formData.append('Id', itemNo);
+            $.ajax({
+                url: '/OPM/OPmPurchasesInvoice/DeleteItem',
+                type: 'POST',
+                dataType: 'html',
+                data: formData,
+                contentType: false,
+                processData: false,
+                success: function (data) {
+                    $('#add-details-view').html(data); // Update the page with the retrieved data
+                    getTotalView(); // to refresh total view
+
+                },
+                error: function () {
+                    alert('An error occurred while retrieving data.'); // Handle errors
+                    //     $('#show-details-loading-indicator').hide(); // Hide the spinner on error as well
+                }
+            });
+        });
+
+        //==========================  start of function to refresh total after add item ======================
+        function getTotalView() {
+            //var detailNo = $(this).data('detailno');
+            $.ajax({
+                url: '/OPM/OPmPurchasesInvoice/GetTotalView',
+                type: 'GET',
+                dataType: 'html',
+                //data: formData,
+                contentType: false,
+                processData: false,
+                success: function (data) {
+                    $('#show-total-view').html(data); // Update the page with the retrieved data
+                    //       $('#show-details-loading-indicator').hide(); // Hide the spinner once the request is complete
+                },
+                error: function () {
+                    alert('An error occurred while retrieving data.'); // Handle errors
+                    //     $('#show-details-loading-indicator').hide(); // Hide the spinner on error as well
+                }
+            });
+        }
+        //========================== end of function to refresh total after add item ======================
+
+    });
+
+
+    function ClacDisc() {
+        var x = document.getElementById("Salary");//price
+        var y = document.getElementById("Qty");//QTY
+        var u = document.getElementById("Vat");
+        var VatAmount = $('#VatAmount');
+        VatAmount.val((u.value / 100) * ((x.value * y.value)));
+    }
+</script>

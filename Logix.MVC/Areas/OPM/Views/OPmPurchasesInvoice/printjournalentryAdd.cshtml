@@ -1,0 +1,307 @@
+﻿@using Logix.Application.DTOs.SAL;
+@using Logix.Application.DTOs.HR
+@using Logix.Application.DTOs.Main
+@using Logix.Domain.SAL;
+@using Logix.MVC.ViewModels
+@inject ILocalizationService localization
+@inject IPermissionHelper permission
+@inject ISessionHelper session
+@{
+    Layout = null;
+}
+@model PrintAccJournalMasterVM
+@inject ISessionHelper session
+@{
+    Layout = null;
+    int lang = session.GetData<int>("language");
+}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
+
+    <title style="">.</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Rubik:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet" />
+
+    <link href="~/css/reportStyle.css" type="text/css" rel="stylesheet" />
+
+    <style>
+        .custom-table {
+            border-collapse: collapse;
+            width: 100%;
+            table-layout: fixed;
+        }
+
+            .custom-table td {
+                width: 33.33%;
+                padding: 10px;
+                text-align: center;
+            }
+    </style>
+</head>
+
+<body>
+    <table class="bg-white custom-table">
+        <tr>
+            <td style="text-align:right; border: none;">
+                @* <span style="font-size:larger;">@Model.FacilityName</span><br />
+                <span style="font-size:larger;">@Model.FacilityMobile</span><br />
+                <span style="font-size:larger;">@Model.FacilityAddress</span><br />
+                <span style="font-size:larger;">@Model.UserName</span>*@
+            </td>
+            <td style="text-align:center; border: none; background-color:#d5dde5">
+                <b>
+                    <u>
+                        <span class="center" style="font-size:larger;">
+                            @if (lang == 1)
+                            {
+                                @Model.FacilityName
+                            }
+                            else
+                            {
+                                @Model.FacilityName2
+                            }
+                        </span>
+                    </u>
+                </b>
+                <br />
+                <b>
+                    <u>
+                        <span class="center" style="font-size:larger;">
+                            قيد يومية-
+                            @if (lang == 1)
+                            {
+                                @Model.DocTypeName
+                            }
+                            else
+                            {
+                                @Model.DocTypeName2
+                            }
+                        </span>
+                    </u>
+                </b>
+                <br />
+                <b><u><span class="center" style="font-size:larger;">السنة المالية /@Model.FinYearName</span></u></b>
+            </td>
+            <td style="text-align:left; border: none;">
+                <img src="~/AllFiles/@Model.FacilityLogo" width="200px" height="120px" alt="شعار الشركة" />
+            </td>
+        </tr>
+    </table>
+
+    <br />
+    <table class="bg-white custom-table" style="text-align:right; border: none;">
+        <tr>
+            <td style="text-align:right; border: none;">
+                رقم القيد
+                :@Model.JCode
+            </td>
+            <td style="border: none;">
+                تاريخ القيد
+                :
+                @Model.JDateGregorian
+            </td>
+            <td style="border: none;">
+                رقم المرجع
+                :
+                @Model.ReferenceCode
+
+            </td>
+            <td style="text-align:left; border: none;">
+            </td>
+        </tr>
+        <tr>
+            @if (Model.StatusId == 1)
+            {
+
+                <td style="text-align:right; border: none;">
+                    حالة القيد
+                    :
+                    "مرحل"
+                </td>
+            }
+            else
+            {
+                <td style="text-align:right; border: none;">
+                    حالة القيد
+                    :
+                    " غير  مرحل"
+                </td>
+
+            }
+            @if (Model.DocTypeId == 1 || Model.DocTypeId == 2 && Model.ChequNo > 0)
+            {
+                <td style="border: none;">
+
+                    شيك / حوالة رقم
+                    :
+                    @Model.ChequNo
+
+                </td>
+
+            }
+
+            @if (Model.DocTypeId == 1 || Model.DocTypeId == 2 || Model.DocTypeId == 3)
+            {
+                <td style="border: none;">
+
+                    رقم السند
+                    :
+                    @Model.ReferenceNo
+
+                </td>
+
+            }
+
+            <td style="text-align:left; border: none;">
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2" style="text-align:right; border: none;">
+                الوصف
+                :
+                @Model.Description
+            </td>
+
+
+        </tr>
+        <tr>
+            <td style="text-align:right; border: none;">
+                الفرع
+                :
+                @if (lang == 1)
+                {
+                    @Model.BraName
+                }
+                else
+                {
+                    @Model.BraName2
+                }
+
+            </td>
+
+
+        </tr>
+    </table>
+    <br />
+
+    <div>
+        <table class="datatables-users table border bg-white">
+            <thead style="background-color:#d5dde5">
+                <tr class="thead">
+                    <th scope="col" colspan="1"> الحساب / البيان </th>
+                    <th scope="col"> التاريخ</th>
+@*                    <th scope="col">  مركز التكلفة</th>
+*@                    <th scope="col"> المدين </th>
+                    <th scope="col">الدائن </th>
+
+                </tr>
+            </thead>
+            <tbody>
+                @{
+                    decimal? SumDebit = 0;
+                    decimal? SumCredit = 0;
+                   
+
+
+
+
+                }
+                @if (Model.Details.Any())
+                {
+
+                    @foreach (var item in Model.Details)
+                    {
+                        <tr>
+                            <td colspan="1">
+                                @item.AccAccountCode
+                                @if (item.ReferenceTypeId == 1)
+                                {
+                                    @item.AccAccountName @item.Description
+                                }
+                                else
+                                {
+                                    @item.AccAccountName  @item.Name  @item.Description
+                                }
+
+
+                            </td>
+                            <td>  @item.JDateGregorian </td>
+                         @*   @if (session.Language == 1)
+                            {
+                                <td>  @item.CostCenterCodeAll </td>
+                            }
+                            else
+                            {
+                                <td>  @item.CostCenterCodeAll </td>
+                            }*@
+                            <td>  @item.Debit </td>
+                            <td>  @item.Credit </td>
+
+
+                           
+
+
+
+                        </tr>
+                        SumDebit += @item.Debit;
+                        SumCredit += @item.Credit;
+                    }
+                   
+                }
+            </tbody>
+            <tfoot style="background-color: #FFFFCC;">
+                <tr>
+                  
+@*                    <td style="text-align: center;"> </td>
+*@                    <td style="text-align: center;"> </td>
+                    <td style="text-align: center;"> الاجمالي  </td>
+                    <td style="text-align: center;">
+                        @SumDebit
+                    </td>
+                    <td style="text-align: center;">
+
+
+                        @SumCredit
+                    </td>
+                 
+                   
+
+                </tr>
+            </tfoot>
+
+        </table>
+    </div>
+</body>
+<footer>
+    <table class="bg-white custom-table" style="text-align:right; border: none;">
+        <tr>
+            <td style="text-align:right; border: none;">
+                @Model.AccJournalSignatureVw.Signature1
+                <br />
+                @Model.UserFullname
+            </td>
+            <td style="border: none;">
+                @Model.AccJournalSignatureVw.Signature2
+            </td>
+            <td style="border: none;">
+                @Model.AccJournalSignatureVw.Signature3
+
+            </td>
+            <td style="text-align:left; border: none;">
+            </td>
+        </tr>
+
+
+
+    </table>
+
+</footer>
+</html>
+<script>
+    window.print();
+</script>

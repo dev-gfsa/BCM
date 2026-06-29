@@ -1,0 +1,65 @@
+﻿@using Logix.MVC.ViewModels
+@inject ISessionHelper session
+
+@{
+    var files = session.GetData<List<SysFileDto>>("files");
+}
+@if (files != null && files.Any())
+{ 
+     <table id="uploaded-files-table" class="display table table-bordered">
+            <thead>
+                <tr>
+
+                    <th>اسم المستند</th>
+                    <th>تأريخ المستند</th>
+                    <th>العمليات</th>
+                </tr>
+            </thead>
+            <tbody>
+               @foreach (var item in files)
+               {
+                    <tr>
+
+                        <td> @item.FileName </td>
+                        <td> @item.FileDate </td>
+                        <td>
+                            <button data-FilesNo="@item.IncreasId" class="btn btn-mini btn-danger FilesDelete" title="حذف">
+                                <i class="icon-trash bigger-120"></i>
+                            </button>
+                        </td>
+                    </tr>
+               }
+            </tbody>
+     </table>
+}
+<script>
+    $(document).ready(function () {
+        console.log("--- in show details view ---------");
+        // ====================== delete detail function =============================================================
+        $('button.FilesDelete').click(function (event) {
+            var FilesNo = $(this).data('detailno');
+            console.log("---Details Data: ", FilesNo);
+            console.log("---this Data: ", this);
+            console.log("---event Data: ", event);
+            $('#show-details-loading-indicator').show(); // Show the spinner when the button is clicked
+            $('#show-details-view').html('');
+
+            $.ajax({
+                url: '/Gb/TestFiles/FilesDelete/' + FilesNo,
+                type: 'GET',
+                dataType: 'html',
+                //data: formData,
+                contentType: false,
+                processData: false,
+                success: function (data) {
+                    $('#show-details-view').html(data); // Update the page with the retrieved data
+                    $('#show-details-loading-indicator').hide(); // Hide the spinner once the request is complete
+                },
+                error: function () {
+                    alert('An error occurred while retrieving data.'); // Handle errors
+                    $('#show-details-loading-indicator').hide(); // Hide the spinner on error as well
+                }
+            });
+        });
+    });
+</script>

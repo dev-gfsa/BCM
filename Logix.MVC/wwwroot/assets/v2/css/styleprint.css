@@ -1,0 +1,766 @@
+/* tajawal-200 - latin */
+@font-face {
+    font-family: 'Tajawal';
+    font-style: normal;
+    font-weight: 200;
+    src: url('../fonts/Tajawal-ExtraLight.ttf'); /* IE9 Compat Modes */
+}
+/* tajawal-300 - latin */
+@font-face {
+    font-family: 'Tajawal';
+    font-style: normal;
+    font-weight: 300;
+    src: url('../fonts/Tajawal-Light.ttf'); /* IE9 Compat Modes */
+}
+/* tajawal-regular - latin */
+@font-face {
+    font-family: 'Tajawal';
+    font-style: normal;
+    font-weight: 400;
+    src: url('../fonts/Tajawal-Regular.ttf'); /* IE9 Compat Modes */
+}
+/* tajawal-500 - latin */
+@font-face {
+    font-family: 'Tajawal';
+    font-style: normal;
+    font-weight: 500;
+    src: url('../fonts/Tajawal-Medium.ttf'); /* IE9 Compat Modes */
+}
+/* tajawal-700 - latin */
+@font-face {
+    font-family: 'Tajawal';
+    font-style: normal;
+    font-weight: 700;
+    src: url('../fonts/Tajawal-Bold.ttf'); /* IE9 Compat Modes */
+}
+/* tajawal-800 - latin */
+@font-face {
+    font-family: 'Tajawal';
+    font-style: normal;
+    font-weight: 800;
+    src: url('../fonts/Tajawal-ExtraBold.ttf'); /* IE9 Compat Modes */
+}
+/* tajawal-900 - latin */
+@font-face {
+    font-family: 'Tajawal';
+    font-style: normal;
+    font-weight: 900;
+    src: url('../fonts/Tajawal-Black.ttf'); /* IE9 Compat Modes */
+}
+
+/* londrina-outline-regular - latin */
+@font-face {
+    font-family: 'Londrina Outline';
+    font-style: normal;
+    font-weight: 400;
+    src: url('../fonts/LondrinaOutline-Regular.ttf'); /* IE9 Compat Modes */
+}
+html {
+    scroll-behavior: smooth;
+    --primary-color: #2C698D;
+    --head-color: rgba(44, 105, 141, 0.14);
+    --border-color: #707070;
+}
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-weight: 500;
+    font-family: 'Tajawal', sans-serif;
+}
+
+body {
+    background-color: #F6F6F6;
+}
+
+.navbar {
+    color: var(--primary-color);
+    font-weight: bold;
+    background-color: var(--head-color);
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+}
+
+.logo {
+    width: 5rem;
+}
+
+.table {
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 0.5rem;
+    border: 0.3px solid rgba(112, 112, 112, 0.34);
+}
+
+.table thead {
+    border-bottom: none !important;
+}
+
+.table th {
+    border-left: 0.2px solid rgba(112, 112, 112, 0.34);
+    font-weight: bold;
+    color: var(--primary-color);
+    background-color: var(--head-color);
+}
+
+.table th:last-child {
+    border-left: none;
+}
+
+.table td {
+    border-left: 0.3px solid rgba(112, 112, 112, 0.34);
+    border-top: 0.3px solid rgba(112, 112, 112, 0.34);
+}
+
+.table td:last-child {
+    border-left: none;
+}
+
+.table>:not(caption)>*>* {
+    border-bottom-width: 0 !important;
+    padding: 1.2rem 1rem;
+}
+
+.project-information-section {
+    background-color: #fff;
+    padding-left: 0;
+    padding-right: 0;
+    border-radius: 0.5rem;
+}
+
+.title {
+    background-color: var(--primary-color);
+    border-radius: 0.5rem;
+    margin: 0;
+    padding: 1.5rem 0px;
+    text-align: center;
+    color: #fff;
+    font-size: 19px;
+}
+
+.rounded-border {
+    border-radius: 0.5rem;
+}
+
+.main-information {
+    display: flex;
+}
+
+.date-section {
+    display: flex;
+    border-left: 1px solid #c6c6c6;
+    padding: 1rem;
+}
+
+.date-section>div:nth-child(2) {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.date-section>div:nth-child(2)>div {
+    display: flex;
+}
+
+.date-section>div:nth-child(2)>div>span:nth-child(1) {
+    color: var(--primary-color);
+}
+
+.more-information {
+    display: flex;
+}
+
+.more-information>div {
+    border-left: 1px solid #C6C6C6;
+    width: calc(100%/4);
+    padding: 2rem 0rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-direction: column;
+}
+
+.more-information>div:last-child {
+    border-left: none;
+}
+
+.more-information>div hr {
+    width: 100%;
+}
+
+.more-information>div>span:nth-child(1) {
+    color: var(--primary-color);
+    font-weight: bold;
+}
+
+.seqeunce-dots {
+    position: relative;
+    height: 68%;
+    width: 1px;
+    padding: 1rem 0px;
+    background-color: #c6c6c6;
+    margin-left: 0.5rem;
+    margin-top: 0.4rem;
+}
+
+.seqeunce-dots::before {
+    position: absolute;
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--primary-color);
+    top: 0;
+    left: -5px;
+}
+
+.seqeunce-dots::after {
+    position: absolute;
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--primary-color);
+    bottom: 0;
+    right: -5px;
+}
+
+.card-details>div:nth-child(1) div:first-child,
+.card-details>div:nth-child(2) div:first-child {
+    width: 50%;
+}
+
+.card-details>div:nth-child(1) div:nth-child(2),
+.card-details>div:nth-child(1) div:nth-child(3),
+.card-details>div:nth-child(2) div:nth-child(2),
+.card-details>div:nth-child(2) div:nth-child(3) {
+    width: 25%;
+}
+
+.card-sub-details {
+    border-bottom: 1px solid var(--primary-color);
+}
+
+.card-sub-details:last-child {
+    border-bottom: none;
+}
+
+.card-sub-details>div {
+    border-left: 1px solid var(--primary-color);
+    padding: 1rem;
+}
+
+.card-sub-details>div:last-child {
+    border-left: none;
+}
+
+.card-sub-details>div>p:first-child {
+    color: var(--primary-color);
+    font-weight: bold;
+}
+
+.card-sub-details:nth-child(3)>div {
+    width: fit-content;
+}
+
+.card-sub-details:nth-child(3)>div:nth-child(3) {
+    width: 46.65%;
+}
+
+.card-description>p:first-child {
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+.project-related-other>div p:first-child {
+    color: var(--primary-color);
+    font-weight: bold;
+}
+
+.stackholders-list tr td:nth-child(2)و .project-team tr td:nth-child(2) {
+    width: 50%;
+}
+.project-team tr td:nth-child(2), .project-resources tr td:nth-child(2){
+    width: 30%;
+}
+.project-adoption .tbody tr th{
+    width: 30%;
+    border-top: 1px solid #c6c6c6;
+    background-color: var(--head-color);
+    padding: 1.5rem;
+}
+.project-adoption tr{
+    border-bottom: 1px solid;
+}
+
+/*.project-team, .project-adoption, .project-phases {
+    margin-top: 12rem;
+}
+
+.project-related-goals {
+    margin-bottom: 11rem;
+}*/
+
+
+
+html {
+    scroll-behavior: smooth;
+    --gold-color: #EC9A20;
+    --blue-color: #0792AD;
+    --greyBlue-color: #DEE8ED;
+    --rounded-border: 15px;
+}
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: 'Tajawal', sans-serif;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: var(--blue-color);
+    border-radius: 1.5rem;
+}
+
+::-webkit-scrollbar-track {
+    background-color: #ccc;
+    border-radius: 1.5rem;
+}
+
+.blue-color {
+    color: var(--blue-color);
+}
+
+.gold-color {
+    color: var(--gold-color);
+}
+
+.greyBlue-bg {
+    background-color: var(--greyBlue-color);
+}
+
+.header {
+    background-color: var(--greyBlue-color);
+}
+
+.nav {
+    font-weight: bold;
+}
+
+.logo {
+    width: 6rem;
+}
+
+.main {
+    margin-top: 5rem;
+}
+
+.personal-information {
+    border-right: 1px solid rgba(36, 36, 36, 0.78);
+    border-left: 1px solid rgba(36, 36, 36, 0.78);
+    border-bottom: 1px solid rgba(36, 36, 36, 0.78);
+    border-radius: var(--rounded-border);
+    padding: 0 !important;
+}
+
+.bgGreyBlue {
+    content: "";
+    position: absolute;
+    background-color: var(--greyBlue-color);
+    border-top-left-radius: var(--rounded-border);
+    border-top-right-radius: var(--rounded-border);
+    border-bottom-left-radius: var(--rounded-border);
+    bottom: -2px;
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1000;
+}
+
+.personal-information > div:first-child {
+    position: relative;
+    background-color: var(--blue-color);
+    border-radius: var(--rounded-border);
+    border-top: 1px solid rgba(36, 36, 36, 0.78);
+    border-bottom: 1px solid rgba(36, 36, 36, 0.78);
+}
+/*.personal-information > div:first-child::before{
+    content: '';
+    position: absolute;
+    padding: 4rem;
+    top: -50%;
+    right: 50px;
+    background: url('../imgs/avatar.png') no-repeat center, #fff;
+    background-size: 140px 140px;
+    z-index: 99;
+    border-radius: 50%;
+    border: 5px solid #fff;
+}*/
+/* Styling The personal info table */
+.sub-info-table {
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 50%;
+    padding-bottom: 0.5rem;
+    font-size: 15px;
+}
+
+    .sub-info-table tr {
+        overflow: hidden;
+        border-bottom: 1px solid #242424;
+    }
+
+        .sub-info-table tr td:nth-child(1) {
+            border: 0 !important;
+        }
+
+        .sub-info-table tr td:nth-child(2) {
+            border-left: 1px solid rgb(36, 36, 36, 0.34);
+        }
+
+        .sub-info-table tr:last-child {
+            border-bottom: none;
+        }
+
+.table-two td:last-child {
+    border-left: none;
+}
+
+.sub-info-table tr td:nth-child(1) {
+    background-color: var(--greyBlue-color);
+    overflow: hidden;
+    width: 2rem !important;
+    text-align: center;
+    font-weight: 600;
+}
+
+.sub-info-table tr td:nth-child(2) {
+    font-weight: 600;
+    width: 46%;
+}
+
+.sub-info-table tr td:nth-child(2), .sub-info-table tr td:nth-child(3) {
+    padding: 0.5rem 0.5rem 0.5rem 0.5rem !important;
+}
+
+.table-one tr:last-child td:first-child {
+    border-bottom-right-radius: var(--rounded-border);
+}
+
+/* Styling ticket and contact info section */
+.contact-info, .ticket-info {
+    border-left: 1px solid rgba(36, 36, 36, 0.78);
+    border-right: 1px solid rgba(36, 36, 36, 0.78);
+    border-bottom: 1px solid rgba(36, 36, 36, 0.78);
+    border-radius: var(--rounded-border);
+    margin-bottom: 0.5rem;
+    width: calc(100% / 2.1);
+    position: relative;
+}
+
+    .contact-info > div:nth-child(1), .ticket-info > div:nth-child(1) {
+        background-color: var(--blue-color);
+        border-radius: var(--rounded-border);
+        border-top: 1px solid rgba(36, 36, 36, 0.78);
+        border-bottom: 1px solid rgba(36, 36, 36, 0.78);
+    }
+
+    .contact-info > div:nth-child(2), .ticket-info > div:nth-child(2) {
+        border-top: none;
+        border-radius: var(--rounded-border);
+    }
+
+.bg-greyBlue::after {
+    content: "";
+    position: absolute;
+    background-color: var(--greyBlue-color);
+    right: 0;
+    top: 16px;
+    padding: 1rem;
+    z-index: -1;
+}
+
+.contact-table > div, .ticket-table > div {
+    display: flex;
+    border-bottom: 1px solid #242424;
+}
+
+    .contact-table > div:last-child, .ticket-table > div:last-child {
+        border-bottom: 0px;
+    }
+
+    .contact-table > div span {
+        padding: 0.92rem;
+    }
+
+    .ticket-table > div span {
+        padding: 0.5rem;
+    }
+
+    .contact-table > div span, .ticket-table > div span {
+        display: flex;
+        align-items: center;
+    }
+
+        .contact-table > div span:nth-child(1), .ticket-table > div span:nth-child(1) {
+            background-color: var(--greyBlue-color);
+            font-weight: bold;
+            width: 5%;
+            justify-content: center;
+        }
+
+    .contact-table > div:last-child span:nth-child(1), .ticket-table > div:last-child span:nth-child(1) {
+        border-bottom-right-radius: var(--rounded-border);
+    }
+
+    .contact-table > div span:nth-child(2), .ticket-table > div span:nth-child(2) {
+        font-weight: bold;
+        width: 45%;
+        border-left: 1px solid rgba(36, 36, 36, 0.34);
+    }
+
+/* residence section */
+.residence-section {
+    border-radius: var(--rounded-border);
+    border-right: 1px solid rgba(36, 36, 36, 0.78);
+    border-left: 1px solid rgba(36, 36, 36, 0.78);
+    border-bottom: 1px solid rgba(36, 36, 36, 0.78);
+}
+
+    .residence-section > div:first-child {
+        position: relative;
+        background-color: var(--blue-color);
+        border-radius: var(--rounded-border);
+        border-top: 1px solid #242424;
+        border-bottom: 1px solid #242424;
+    }
+
+    .residence-section > div:nth-child(2) {
+        display: flex;
+    }
+
+/* financial-data-section styling */
+.financial-data-section {
+    border-left: 1px solid #242424;
+    border-right: 1px solid #242424;
+    border-bottom: 1px solid #242424;
+    border-radius: var(--rounded-border);
+}
+
+    .financial-data-section > div:first-child {
+        background-color: var(--blue-color);
+        border-radius: var(--rounded-border);
+        border-top: 1px solid #242424;
+        border-bottom: 1px solid #242424;
+    }
+
+.sub-financial-table tr td:nth-child(2) {
+    width: 30%;
+}
+
+.sub-financial-table.table-one tr:first-child td:nth-child(3) {
+    font-weight: 600;
+}
+
+.sub-financial-table.table-one tr:first-child td:nth-child(4) {
+    padding: 0.5rem;
+}
+
+.sub-financial-table.table-one tr:last-child td {
+    background-color: var(--greyBlue-color);
+    border-left: 1px solid rgb(36, 36, 36, 0.34);
+}
+
+.table-two .exception {
+    border-bottom: 0 !important;
+}
+
+    .table-two .exception td {
+        border: 0px !important;
+    }
+
+.exception td:nth-child(2) {
+    visibility: hidden;
+}
+/* Styling employee section */
+.employee-section {
+    border-left: 1px solid #242424;
+    border-right: 1px solid #242424;
+    border-bottom: 1px solid #242424;
+    border-radius: var(--rounded-border);
+}
+
+    .employee-section > div:nth-child(1) {
+        background-color: var(--blue-color);
+        border-radius: var(--rounded-border);
+        border-top: 1px solid #242424;
+        border-bottom: 1px solid #242424;
+    }
+
+.sub-employee-table .exception td:nth-child(2) {
+    border-left: 1px solid rgba(36, 36, 36, 0.34) !important;
+}
+
+/* custom media query for contact and ticket section */
+@media (max-width: 855px) {
+    .contactTicketSection {
+        font-size: 13px !important;
+    }
+
+    .contact-table > div span {
+        padding: 0.88rem;
+    }
+
+    .sub-info-table {
+        font-size: 14px;
+    }
+}
+/* media query for Ipad */
+@media (max-width: 768px) {
+    .contactTicketSection {
+        flex-direction: column !important;
+    }
+
+    .contact-info, .ticket-info {
+        width: 100%;
+    }
+
+    .header {
+        font-size: 14px;
+    }
+
+    .sub-info-table {
+        width: 100%;
+    }
+
+        .sub-info-table td {
+            border-left: none;
+        }
+
+    .info-table {
+        flex-direction: column;
+    }
+
+    .ticket-info {
+        margin-top: 1.5rem;
+    }
+
+    .table-one tr:last-child td:first-child {
+        border-bottom-right-radius: 0px !important;
+    }
+
+    .table-two tr:last-child td:first-child {
+        border-bottom-right-radius: var(--rounded-border);
+    }
+
+    .table-one tr:last-child {
+        border-bottom: 1px solid #242424;
+    }
+
+    .sub-financial-table.table-two tr:nth-child(4) td:first-child {
+        border-bottom-right-radius: var(--rounded-border);
+    }
+
+    .sub-financial-table tr:nth-child(4) {
+        border-bottom: 0 !important;
+    }
+
+    .sub-info-table tr td:nth-child(2) {
+        border-left: 1px solid rgb(36, 36, 36, 0.34);
+    }
+
+    .exception {
+        display: none;
+    }
+
+    .sub-financial-table.table-one tr:first-child td:nth-child(3) {
+        border-left: 1px solid rgb(36, 36, 36, 0.34);
+    }
+
+    .sub-employee-table.table-two tr:nth-child(2) {
+        border-bottom: 0px !important;
+    }
+
+        .sub-employee-table.table-two tr:nth-child(2) td:first-child {
+            border-bottom-right-radius: var(--rounded-border);
+        }
+}
+/* media query for mid-phones */
+@media (min-width: 426px) and (max-width: 767px) {
+    .personal-information > div:first-child::before {
+        padding: 3.3rem;
+        background-size: 100px 100px;
+        background-size: 130px 130px;
+        right: 30px;
+        top: -45%;
+    }
+
+    .sub-info-table {
+        width: 100%;
+    }
+}
+/* media query for L-mobile */
+@media (max-width: 425px) {
+    * {
+        font-size: 12px;
+    }
+
+    .header {
+        padding: 0.5rem !important;
+    }
+
+    .navbar-brand {
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    .bg-greyBlue::after {
+        top: 15px;
+        padding: 0.9rem;
+    }
+
+    .personal-information > div:first-child::before {
+        padding: 3.3rem;
+        background-size: 100px 100px;
+        right: 20px;
+    }
+
+    .sub-info-table {
+        width: 100%;
+    }
+}
+/* media query for s-mobile */
+@media (min-width: 280px) and (max-width: 424px) {
+    * {
+        font-size: 11px;
+    }
+
+    .personal-information > div:first-child::before {
+        padding: 2.8rem;
+        background-size: 80px 80px;
+        right: 20px;
+    }
+
+    .sub-info-table {
+        width: 100%;
+    }
+}
+
+.emp_avatar {
+    width: 150px;
+    height: 150px;
+    position: absolute;
+    top: -50%;
+    right: 50px;
+    z-index: 99;
+    border-radius: 50%;
+    border: 5px solid #fff !important;
+}

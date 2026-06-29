@@ -1,0 +1,52 @@
+﻿@inject IDDListHelper listHelper
+@inject IMainServiceManager serviceManager
+@inject ILocalizationService localization
+@model SysCustomerGroupEditDto
+@{
+    ViewData["Title"] = @localization.GetMainResource("alterCategory");
+}
+@{
+    var types = await serviceManager.SysCustomerTypeService.GetAll();
+    var ddTypesList = listHelper.GetFromList<long>(types.Data.Select(t => new DDListItem<long> { Name = t.CusTypeName, Value = t.TypeId }), defaultText: "إختر", hasDefault: false);
+}
+<div class="widget-box operations-box">
+    <div class="widget-header">
+        <span class="widget-title">
+            @localization.GetMainResource("CategoryData")
+        </span>
+    </div>
+    <div class="widget-body">
+        <div class="widget-main">
+            <form asp-action="Edit" asp-controller="SysCustomerGroup" method="post" class="multi-inputs three-inputs">
+                <input asp-for="Id" hidden />
+                <input asp-for="CusTypeId" hidden />
+                @* <input asp-for="FacilityId" hidden /> *@
+                @*<input asp-for="CreatedBy" hidden />*@
+                
+                <div class="input-container">
+                    <label asp-for="CusTypeId">
+                       @localization.GetMainResource("CategoryType")
+                    </label>
+                    <select asp-for="CusTypeId" asp-items='@ddTypesList' disabled  ></select>
+                </div>
+                <div class="input-container">
+                    <label asp-for="Name">
+                        @localization.GetMainResource("Category")
+                    </label>
+                    <input asp-for="Name" id="Name">
+                </div>
+                <div class="buttons-container">
+                    <div class="buttons">  
+                        <button type="submit" class="btn purple">
+                            @localization.GetCommonResource("save")
+                        </button>
+                    </div>
+                </div>
+                <div class="input-container">
+                    <div class="text-danger" asp-validation-summary="All"></div>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>

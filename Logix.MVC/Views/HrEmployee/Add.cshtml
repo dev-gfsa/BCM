@@ -1,0 +1,137 @@
+﻿@using Logix.Application.DTOs.HR
+@model InvestEmployeeDto
+@inject IDDListHelper listHelper
+@inject ILocalizationService localization
+@inject IPermissionHelper permission
+
+@{
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+    var errorHelper = ViewData["ERRORS"] as ErrorsHelper;
+}
+@{
+    ViewData["Title"] = @localization.GetMainResource("اضافة الموظفين");
+}
+
+<div class="widget-box operations-box">
+    <div class="widget-header">
+        <h4>
+            @localization.GetHrResource("AddNewEmpData")
+
+        </h4>
+    </div>
+    <div class="widget-body">
+         @if (TempData.ContainsKey("error"))
+        {
+            <div class="alert alert-danger">
+                @TempData["error"]
+            </div>
+        }
+        @if (TempData.ContainsKey("msg"))
+        {
+            <div class="alert alert-success">
+                @TempData["msg"]
+            </div>
+        }
+        <div class="widget-main">
+            <label></label>
+            <form asp-action="Add" method="post" class="multi-inputs">
+                <div class="input-container">
+                    @localization.GetHrResource("NumbringType")
+                    <div class="check-container">
+                        <label>
+                            <input id="chkNumbering" asp-for="AutoNumbering" type="checkbox" onchange="toggleEmpId()" />
+                            @localization.GetHrResource("Automatic")
+                        </label>
+                    </div>
+                </div>
+
+                <div class="input-container">
+                    <label asp-for="EmpId">
+                        @localization.GetHrResource("EmpID")
+                    </label>
+                    @if (Model.AutoNumbering)
+                    {
+                    <input id="empId" asp-for="EmpId" readonly="readonly"/>
+
+                    }else{
+                         <input id="empId" asp-for="EmpId" />
+                    }
+
+                </div>
+
+                <div class="input-container">
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="EmpName">
+                            @localization.GetHrResource("EmpArName")
+                        </label>
+                        @if (errorHelper.HasError("EmpName"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                    </div>
+                    <input asp-for="EmpName" />
+                </div>
+
+                <div class="input-container">
+                    <label>
+                        @localization.GetHrResource("EmpEnName")
+                    </label/>
+                    <input asp-for="EmpName2"/>
+                </div>
+
+                <div class="input-container">
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="EmpName">
+                            @localization.GetCommonResource("branch")
+                        </label>
+                        @if (errorHelper.HasError("BranchId"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                    </div>
+                    <select asp-for="BranchId" asp-items="@ddlHelper.GetSelectList("ddBranchesList")"></select>
+                </div>
+
+                <div class="buttons-container">
+
+                    <div class="buttons ">
+                        <button type="submit" class="btn purple">
+                            @localization.GetCommonResource("add")
+                        </button>
+                    </div>
+                </div>
+            </form>
+            <div class="text-danger" asp-validation-summary="All"></div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+    function toggleEmpId() {
+      var chkNumbering = document.getElementById("chkNumbering");
+      var empId = document.getElementById("empId");
+
+      if (chkNumbering.checked) {
+        empId.readOnly = "readonly";
+        empId.value = "";
+      } else {
+        empId.readOnly = false;
+      }
+    }
+
+    $(document).ready(function () {
+        //take chkNumbering when page is loaded
+        var chkNumbering = document.getElementById("chkNumbering");
+        var empId = document.getElementById("empId");
+
+      if (chkNumbering.checked) {
+        empId.readOnly = "readonly";
+        empId.value = "";
+      } else {
+        empId.readOnly = false;
+      }
+
+        });
+</script>
+}

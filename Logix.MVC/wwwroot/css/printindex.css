@@ -1,0 +1,91 @@
+﻿@font-face {
+    font-family: "DTHULUTH";
+    src: url('../fonts/DTHULUTH.TTF') format("truetype");
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #FAFAFA;
+    font: 11pt "Tahoma";
+}
+
+* {
+    box-sizing: border-box;
+    -moz-box-sizing: border-box;
+}
+
+
+.page {
+    width: 21cm;
+    min-height: 29.7cm;
+    padding: 1cm;
+    margin: 1cm auto;
+    border: 1px #D3D3D3 solid;
+    border-radius: 5px;
+    background: white;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+}
+
+
+@page {
+    size: A4;
+    margin: 0;
+    counter-increment: page;
+    background-color: #fff;
+
+    @top-center {
+        font-family: sans-serif;
+        font-weight: bold;
+        font-size: 2em;
+        counter-increment: page;
+        content: counter(page);
+    }
+}
+
+@media print {
+    .page {
+        margin: 0;
+        border: initial;
+        border-radius: initial;
+        width: initial;
+        min-height: initial;
+        box-shadow: initial;
+        background: #fff;
+        page-break-after: avoid;
+    }
+}
+
+.content-table {
+    height: 20cm;
+}
+
+.table-bordered > :not(caption) > * > * {
+    text-align: center;
+}
+
+.contact-company img {
+    height: 100px;
+    width: 100%;
+    min-height: 100px;
+    max-height: 100px;
+}
+
+.td-header {
+    background-color: #d5e8f0 !important;
+}
+
+.td-caption {
+    background-color: #37535f !important;
+    color: #fff !important;
+}
+
+.font-head {
+    font-family: 'DTHULUTH';
+    text-align: center;
+}
+
+    .font-head p {
+        margin: -8px;
+        font-size: 18px;
+    }

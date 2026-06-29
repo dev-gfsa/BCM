@@ -1,0 +1,189 @@
+﻿
+@using Logix.Application.DTOs.GB;
+@using Logix.Application.DTOs.Main;
+
+@model AccAccountDto
+@inject ILocalizationService localization
+@{
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+    var errorHelper = ViewData["ERRORS"] as ErrorsHelper;
+    ViewData["Title"] = @localization.GetAccResource("NewAccount");
+}
+<div class="widget-body">
+    <div class="widget-main">
+     
+        <form asp-action="Add" id="main-add-form"  method="post" enctype="multipart/form-data" class="multi-inputs three-inputs">
+            <div class="input-container">
+                <div class="check-container">
+                    <input type="checkbox" id="myCheckbox" onchange="toggleInput()" asp-for="Numbring" />
+
+                    <label>
+                        @localization.GetAccResource("NumbringType")
+                    </label>
+                </div>
+
+                <input type="text" asp-for="AccAccountCode" id="AccAccountCode" placeholder=@localization.GetAccResource("AutoNumber")>
+            </div>
+            <div class="input-container">
+              
+                <label asp-for="AccGroupId">
+                </label>
+                <select name="AccGroupId" ID="AccGroupId" asp-items="@ddlHelper.GetSelectList("ddGroupList")">
+                </select>
+            </div>
+            <div class="input-container">
+                <label asp-for="AccAccountParentId">
+                </label>
+                <select name="AccAccountParentId" ID="AccAccountParentId-selected-type" asp-items="@ddlHelper.GetSelectList("ddParentList")">
+                </select>
+            </div>
+            <div class="input-container">
+                <label asp-for="CcId">
+                </label>
+                <select name="CcId" ID="CcId" asp-items="@ddlHelper.GetSelectList("ddCostCenterList")">
+                </select>
+            </div>
+            
+
+            <div class="input-container">
+                @if (errorHelper.HasError("AccAccountName"))
+                {
+                    <span class="text-danger"> * </span>
+                }
+                <label asp-for="AccAccountName">
+
+
+                </label>
+
+                <input asp-for="AccAccountName" id="AccAccountName">
+            </div>
+            <div class="input-container">
+                @if (errorHelper.HasError("AccAccountName2"))
+                {
+                    <span class="text-danger"> * </span>
+                }
+                <label asp-for="AccAccountName2">
+
+
+                </label>
+
+                <input asp-for="AccAccountName2" id="AccAccountName2">
+            </div>
+
+
+            <div class="input-container">
+                <label asp-for="AccountCloseTypeId">
+                </label>
+                <select name="AccountCloseTypeId" ID="AccountCloseTypeId" asp-items="@ddlHelper.GetSelectList("ddAccountCloseList")">
+                </select>
+            </div>
+          
+@*
+            <div class="input-container">
+                <label asp-for="IsActive">
+
+                </label>
+                <select asp-for="IsActive">
+                    <option value='true'>@localization.GetCommonResource("active")</option>
+                    <option value='false'>@localization.GetCommonResource("inactive") </option>
+
+                </select>
+            </div>*@
+            <div class="input-container">
+                <label asp-for="AccountLevel">
+
+                </label>
+                <input asp-for="AccountLevel" readonly="readonly" />
+            </div>
+            <div class="input-container">
+                <label asp-for="CurrencyId">
+                </label>
+                <select name="CurrencyId" ID="CurrencyId" asp-items="@ddlHelper.GetSelectList("ddCurrencysList")">
+                </select>
+            </div>
+
+            <div class="input-container">
+                <div class="check-container">
+                    <input type="checkbox" ID="IsSub" asp-for="IsSub">
+                    <label asp-for="IsSub">
+
+                    </label>
+                </div>
+            </div>
+
+            <div class="input-container">
+                <div class="check-container">
+                    <input type="checkbox" ID="IsHelpAccount" asp-for="IsHelpAccount">
+                    <label asp-for="IsHelpAccount">
+
+                    </label>
+                </div>
+            </div>
+       
+            <div class="buttons-container">
+                <div class="buttons">
+                    <button type="submit" class="btn purple">  @localization.GetCommonResource("add")</button>
+                </div>
+            </div>
+            <div class="text-danger" asp-validation-summary="All"></div>
+        </form> 
+   
+    </div>
+</div>
+@section scripts {
+    <script>
+        function toggleInput() {
+            debugger;
+            var checkbox = document.getElementById("myCheckbox");
+            var input = document.getElementById("AccAccountCode");
+
+            if (checkbox.checked) {
+                input.readOnly = true;
+                input.style.backgroundColor = '#F5F5F5'
+
+            } else {
+                input.readOnly = false;
+                input.style.backgroundColor = '#ffff'
+            }
+        }
+
+    </script>
+    <script>
+
+        $(document).ready(function () {
+            $('#send-main-form-btn').click(function () {
+                console.log("=== send-main-form-btn btn clicked");
+                var form = document.getElementById("main-add-form");
+                console.log("--- form: ", form);
+                form.submit();
+            });
+           
+            $('#AccAccountParentId-selected-type').change(function () {
+                updateSecondSelect();
+            });
+
+            function updateSecondSelect() {
+                var selectedValue = $("#AccAccountParentId-selected-type").val();
+                var inputField = $('#AccountLevel'); // استهداف الحقل النصي
+                var url = '/ACC/AccAccount/GetAccountLevelValue';
+
+                $.ajax({
+                    url: url,
+                    type: 'GET',
+                    data: { ID: selectedValue},
+                    dataType: 'json',
+                    success: function (data) {
+                        // Update the input field value
+                        inputField.val(data);
+                    },
+                    error: function (xhr, status, error) {
+                        console.error('Error:==<', error);
+                    }
+                });
+            }
+
+            // تنفيذ الدالة عند تحميل الصفحة الأولية
+            updateSecondSelect();
+        });
+    </script>
+}

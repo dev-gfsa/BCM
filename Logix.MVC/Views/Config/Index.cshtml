@@ -1,0 +1,230 @@
+﻿
+
+@model SearchVM<SysPropertyDto, SysPropertiesVw>
+@inject IPermissionHelper permission
+@inject ISysConfigurationHelper configurationHelper;
+@inject ILocalizationService localization
+@{
+    ViewData["Title"] = @localization.GetMainResource("SystemConfiguration");
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;   
+}
+<div class="widget-box operations-box">
+     <div class="widget-header">
+                <span class="widget-title">
+            @localization.GetMainResource("search-options")
+                </span>
+            </div>
+             <div class="widget-body">
+                <div class="widget-main">
+                       @if (TempData.ContainsKey("error"))
+            {
+                <div class="alert alert-danger">@TempData["error"]</div>
+            }
+            @if (TempData.ContainsKey("msg"))
+            {
+                <div class="alert alert-success">@TempData["msg"]</div>
+            }
+            <form id="myForm" asp-action="Index" method="get" class="multi-inputs">
+            
+                    <div class="input-container">
+                        <label>
+                        @localization.GetCommonResource("name")
+                        </label>
+                     
+                    <input name="PropertyName" value="@Model.SearchModel.PropertyName"  />
+                </div>
+                    <div class="input-container">
+                        <label>
+                        @localization.GetMainResource("System")
+                       
+                        </label>
+                   
+                    <select  name="SystemId" asp-items="@ddlHelper.GetSelectList("ddlSys")"> </select>
+                    </div>
+                <div class="buttons-container">
+                    <div class="buttons">
+                        <button type="submit" asp-action="Index" Class="btn purple">
+                            @localization.GetCommonResource("search")
+                              
+                            </button>
+
+                            
+                            <div class="d-flex align-items-center gap-2">
+                            @localization.GetCommonResource("search_results")
+                             <span class="num">
+                                @if (Model.ListModel.Any() || Model.ListModel != null)
+                                {
+                                    @Model.ListModel.Count()
+                                }
+                                else
+                                {
+                                    <div>0</div>
+                                }
+                            </span>
+                            </div>
+                        </div>
+                    </div>
+            
+                    </form> 
+
+
+                    </div> 
+                    </div> 
+
+</div>
+
+
+
+
+<div class="widget-box operations-box">
+    <div class="widget-header">
+        <span class="widget-title">
+            @localization.GetCommonResource("search_results")
+        </span>
+    </div>
+    <div class="widget-body">
+        <div class="widget-main">
+          
+                @if (Model is not null && Model.ListModel.Any())
+                {<div>
+
+                    <table id="custom-table" class="display table table-striped table-bordered table-hover" style="table-layout:fixed; width:100%;border-collapse:collapse;">
+                        <thead>
+                            <tr class="thead">
+                                <th scope="col">الرقم </th>
+                                <th scope="col">الاسم</th>
+                                <th scope="col">النظام</th>
+                                <th scope="col">القيمة</th>
+                                <th scope="col">الوصف</th>                                
+                                <th scope="col">العمليات</th>
+                                <th scope="col">العمليات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.ListModel)
+                            {
+                                //var val = await configurationHelper.GetById(@item.Id);
+                                <tr>
+                                    <form id="form-@item.Id" method="post" asp-action="Edit">
+                                    <input type="hidden" name="PropertyId" value="@item.Id"  />   
+                             
+                                    <td>  @item.Id </td>
+                                    <td>  @item.PropertyName </td>
+                                    <td>  @item.SystemName </td>
+                                    
+                                    <td><div id="txt-@item.Id">@await configurationHelper.GetValue(@item.Id)</div>
+                                        <textarea style="display:none;" id="inp-@item.Id" rows="2" name="PropertyValue">@await configurationHelper.GetValue(@item.Id)</textarea></td>
+                                 
+                                    <td>  @item.Description </td>
+
+                                   
+                                    </form>
+                                     <td>
+                                        @if (await permission.HasPermission(821,PermissionType.Edit))
+                                       {
+                                           <button onclick="sendData(@item.Id)" id="save-@item.Id" style="display:none;" class="btn btn-mini btn-info">Save
+                                           
+                                        </button>
+
+                                       }
+                                       
+                                       <div style="display:none;" id="loading-@item.Id">saving...</div>
+                                        
+                                     
+                                    </td>
+                                    <td>
+                                        <button id="edit-@item.Id" onclick="editConfig(@item.Id)" class="btn btn-mini btn-info" title="تعديل">
+                                            <i class="icon-edit bigger-120"></i>
+                                        </button>
+
+
+                                        <button id="cancel-@item.Id" style="display:none;" onclick="cancelEdit(@item.Id)" class="btn btn-mini btn-info">الغاء
+                                            <i class="icon-edit bigger-120"></i>
+                                        </button></td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+                }
+
+
+        </div>
+    </div>
+</div>
+@section Scripts{
+    <script>
+        $(document).ready(function(){ // ===== start ready
+
+
+
+        }); // ============== end ready function
+
+        //--------- start send data function -----------------
+        function sendData(id) {
+             var frm = $('#form-'+id);
+             var formData = new FormData(frm[0]);
+           
+             $("#save-"+id).hide();
+             $("#loading-"+id).show();
+             
+
+             $.ajax({
+          url: '/Config/Edit',
+          type: 'POST',
+          //dataType: 'html',
+          data: formData,
+          contentType: false,
+          processData: false,
+          success: function(data) {
+            //$('#partialViewContainer').html(data); // Update the page with the retrieved data
+             $("#save-"+id).hide();
+             $("#cancel-"+id).hide();
+             $("#edit-"+id).show();
+            $('#loading-'+id).hide(); // Hide the spinner once the request is complete
+            var v = $('#inp'+id).val();
+            $('#txt-'+id).text(data);
+            console.log("==== inpValue:", v);
+            console.log("==== data:", data);
+            $('#txt-'+id).show();
+            $('#inp-'+id).hide();
+
+          },
+          error: function() {
+            alert('An error occurred while retrieving data.'); // Handle errors
+             $("#save-"+id).show();
+             $("#cancel-"+id).show();
+             $("#edit-"+id).hide();
+            $('#loading-'+id).hide(); // Hide the spinner on error as well
+          }
+        });
+      }
+      // --------------- end edit config --------------------
+
+        //--------- start edit config function -----------------
+        function editConfig(id) {
+        // $("#val-"+id).attr("readonly", true);
+         $("#inp-"+id).show();
+         $("#save-"+id).show();
+         $("#cancel-"+id).show();
+         $("#txt-"+id).hide();
+         $("#edit-"+id).hide();
+         $(document).load();
+      }
+      // --------------- end edit config --------------------
+
+
+      //--------- start cancel edit config function -----------------
+        function cancelEdit(id) {
+        // $("#val-"+id).attr("readonly", true);
+         $("#inp-"+id).hide();
+         $("#save-"+id).hide();
+         $("#cancel-"+id).hide();
+         $("#txt-"+id).show();
+         $("#edit-"+id).show();
+      }
+      // --------------- end of cancel edit config --------------------
+
+    </script>
+}

@@ -1,0 +1,179 @@
+﻿@model int
+@inject ILocalizationService localization
+@inject ISessionHelper session
+@{
+    var errorHelper = ViewData["ERRORS"] as ErrorsHelper;
+    var files = session.GetData<List<SysFileDto>>(SessionKeys.AddTempFiles);
+    if (files != null)
+    {
+        files = files.Where(f => f.TableId == Model).ToList();
+    }
+}
+<div id="add-files-container">
+    <div class='widget-box operations-box'>
+        <div class="widget-header">
+            <span class='widget-title'>
+                @localization.GetHrResource("Attachment")
+            </span>
+        </div>
+        @if (Model != 0)
+        {
+            <div class="widget-body">
+                @if (TempData.ContainsKey("filesError"))
+                {
+                    <div class="alert alert-danger" role="alert">
+                        <strong>@TempData["filesError"]</strong>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                }
+                <div class="widget-main">
+
+                    <div asp-area="" asp-controller="TestFiles" id="addFilesForm" asp-action="TestAdd" method="POST" enctype="multipart/form-data">
+                        <div class="multi-inputs main-inputs">
+                            <div class="input-container">
+                                <label for="FileName">
+                                    <input id="table-id-value" type="hidden" name="TableId" value="@Model" />
+                                    @localization.GetCommonResource("doc_name")
+                                    @if (errorHelper?.HasError("doc_name") ?? false)
+                                    {
+                                        <span class="text-danger"> * </span>
+                                    }
+                                </label>
+                                <input type="text" data-val="false" name="FileName" id="name-input-id">
+                            </div>
+                            <div class="input-container">
+                                <label>
+                                    @localization.GetCommonResource("file_path")
+                                    @if (errorHelper?.HasError("file_path") ?? false)
+                                    {
+                                        <span class="text-danger"> * </span>
+                                    }
+                                </label>
+                                <input type="file" data-val="false" name="file" id="file-input-id">
+                            </div>
+                            <div class="buttons-container">
+                                <div class='buttons'>
+                                    <button id="addFileBtn" form="addFilesForm" class="btn purple"> @localization.GetCommonResource("upload_doc") </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="loading-indicator" class="spinner-border text-primary text-center" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+
+                <div id="FilesPartialView">
+                    @if (files != null && files.Any())
+                    {
+                        <table id="uploaded-files-table" class="display table table-bordered">
+                            <thead>
+                                <tr class="thead">
+
+                                    <th>اسم المستند</th>
+                                    <th>تأريخ المستند</th>
+                                    <th>العمليات</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in files)
+                                {
+                                    <tr>
+                                        <td> @item.FileName </td>
+                                        <td> @item.FileDate </td>
+                                        <td>
+                                            <button data-FilesNo="@item.IncreasId" class="btn btn-mini btn-danger FilesDelete" title="حذف">
+                                                <i class="icon-trash bigger-120"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    }
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-warning alert-link">لا يمكن عرض الملفات لأنه لم يتم استقبال رقم الجدول </div>
+        }
+    </div>
+</div>
+
+<script>
+    $(document).ready(function() {
+
+        $('#addFileBtn').click(function (event) {
+             var formDiv = $('#addFilesForm');
+             var formData = new FormData();
+
+             var fileInput = $('#file-input-id')[0];
+             var file = fileInput.files[0]; // Get the selected file
+             if (file) {
+                 formData.append('file', file); // Append the file to the form data
+                 }
+             // Get all input elements within the formDiv
+             var inputs = formDiv.find('input, select, textarea');
+
+             // Loop through each input element and add its name-value pair to the formData object
+             inputs.each(function() {
+               var input = $(this);
+               var name = input.attr('name');
+               var value = input.val();
+               formData.append(name, value);
+             });
+
+             $('#loading-indicator').show(); // Show the spinner when the button is clicked
+            $('#partialViewContainer').html('');
+
+             $.ajax({
+                url: '/../../../TestFiles/TestAdd',
+                type: 'POST',
+                dataType: 'html',
+                data: formData,
+                contentType: false,
+                processData: false,
+                success: function (data) {
+                    $('#file-input-id').val('');
+                    $('#name-input-id').val('');
+                    $('#add-files-container').html(data); // Update the page with the retrieved data
+                    $('#loading-indicator').hide(); // Hide the spinner once the request is complete
+                },
+                error: function () {
+                    alert('An error occurred while retrieving data.'); // Handle errors
+                    $('#loading-indicator').hide(); // Hide the spinner on error as well
+                }
+            });
+         });
+
+        // ====================== delete detail function =============================================================
+        $('button.FilesDelete').click(function (event) {
+            var filesid = $(this).data('filesno');
+            var tableId = $('#table-id-value').val();
+            var formData = new FormData();
+            formData.append('Id', filesid);
+            formData.append('tableId', tableId);
+            $('#loading-indicator').show(); // Show the spinner when the button is clicked
+            //$('#show-details-view').html('');
+
+            $.ajax({
+                url: '/../../../TestFiles/FilesDelete/' + filesid,
+                type: 'POST',
+                dataType: 'html',
+                data: formData,
+                contentType: false,
+                processData: false,
+                success: function (data) {
+                    $('#add-files-container').html(data); // Update the page with the retrieved data
+                    $('#loading-indicator').hide(); // Hide the spinner once the request is complete
+                },
+                error: function () {
+                    alert('An error occurred while retrieving data.'); // Handle errors
+                    $('#loading-indicator').hide(); // Hide the spinner on error as well
+                }
+            });
+        });//
+    });
+</script>

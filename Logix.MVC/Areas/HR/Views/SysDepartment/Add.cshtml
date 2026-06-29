@@ -1,0 +1,259 @@
+﻿@using Logix.Application.DTOs.HR
+@using Logix.Application.DTOs.PM
+@using Logix.Application.DTOs.PM.PmProjects
+@model SysDepartmentDto
+@inject ILocalizationService localization
+@inject ISessionHelper session
+@{
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+}
+@{
+    var errorHelper = ViewData["ERRORS"] as ErrorsHelper;
+}
+@{
+    ViewData["Title"] = @localization.GetHrResource("AddDeptLocation");
+}
+
+<div class="widget-box operations-box">
+    <div class="widget-header">
+        <span class="widget-title">
+            @localization.GetHrResource("AddDeptLocation")
+        </span>
+    </div>
+    <div class="widget-body">
+        <div class="widget-main">
+            <form asp-action="Add" method="post">
+                <div class="multi-inputs three-inputs">
+
+                    <div class="input-container">
+                        <div class="d-flex gap-1 w-100">
+                            <label>
+                                @localization.GetHrResource("DeptLocationType")
+                            </label>
+                            <span asp-validation-for="TypeId" class="text-danger"></span>
+                        </div>
+                        <select id="TypeId" asp-for="TypeId" asp-items="@ddlHelper.GetSelectList("ddTypesList")"></select>
+                    </div>
+
+                    <div class="input-container">
+                        <div class="d-flex gap-1 w-100">
+                            <label>
+                                @localization.GetHrResource("MainDept")
+                            </label>
+                            <span asp-validation-for="ParentId" class="text-danger"></span>
+                        </div>
+                        <select id="ParentId" asp-for="ParentId" asp-items="@ddlHelper.GetSelectList("ddParentsList")"></select>
+                    </div>
+
+                    <div class="input-container">
+                        <label>
+                            @localization.GetHrResource("DeptLocationNo")
+                        </label>
+                        <input asp-for="Code" readonly="readonly" />
+                    </div>
+
+                    <div class="input-container">
+                        <div class="d-flex gap-1 w-100">
+                            <label>
+                                @localization.GetHrResource("Status")
+                            </label>
+                            <span asp-validation-for="StatusId" class="text-danger"></span>
+                        </div>
+                        <select asp-for="StatusId" asp-items="@ddlHelper.GetSelectList("ddStatusList")"></select>
+                    </div>
+
+                    <div class="input-container">
+                        <div class="d-flex gap-1 w-100">
+                            <label>
+                                @localization.GetHrResource("DeptLocationArName")
+                            </label>
+                            <span asp-validation-for="Name" class="text-danger"></span>
+                        </div>
+                        <input asp-for="Name" />
+                    </div>
+
+                    <div class="input-container">
+                        <div class="d-flex gap-1 w-100">
+                            <label>
+                                @localization.GetHrResource("DeptLocationEnName")
+                            </label>
+                            <span asp-validation-for="Name2" class="text-danger"></span>
+                        </div>
+                        <input asp-for="Name2" />
+                    </div>
+
+                    <div class="input-container">
+                        <div class="d-flex gap-1 w-100">
+                            <label>
+                                @localization.GetCommonResource("phone")
+                            </label>
+                            <span asp-validation-for="Tel" class="text-danger"></span>
+                        </div>
+                        <input asp-for="Tel" />
+                    </div>
+                    <div class="input-container">
+                        <label>
+                            @localization.GetCommonResource("fax")
+                        </label>
+                        <input asp-for="Fax" />
+                    </div>
+                    <div class="input-container">
+                        <label>
+                            @localization.GetCommonResource("mobile")
+                        </label>
+                        <input asp-for="Mobile" />
+                    </div>
+                    <div class="input-container">
+                        <div class="d-flex gap-1 w-100">
+                        <label>
+                            @localization.GetCommonResource("email")
+                        </label>
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                        </div>
+                        <input asp-for="Email" />
+                    </div>
+                    <div class="input-container">
+                        <div class="d-flex gap-1 w-100">
+                            <label>
+                                @localization.GetCommonResource("city")
+                            </label>
+                            <span asp-validation-for="CityId" class="text-danger"></span>
+                        </div>
+                        <select asp-for=CityId asp-items="@ddlHelper.GetSelectList("ddCitiesList")"></select>
+                    </div>
+                    <div class="input-container">
+                        <label>
+                            @localization.GetCommonResource("notes")
+                        </label>
+                        <input asp-for="Note" />
+                    </div>
+                    <div class="input-container">
+                        <label asp-for="ContactPerson">
+
+                        </label>
+                        <input type="text" asp-for="ContactPerson" ID="ContactPerson">
+                    </div>
+
+                    <div class="input-container">
+                        <label asp-for="Longitude">
+                        </label>
+                        <input asp-for="Longitude" id="longitude" />
+                    </div>
+
+                    <div class="input-container">
+                        <label asp-for="Latitude">
+                        </label>
+                        <input asp-for="Latitude" id="latitude" />
+                    </div>
+                    <div class="input-container">
+                        <div class="d-flex gap-1 w-100">
+                            <label asp-for="BranchId">
+
+                            </label>
+                            <span asp-validation-for="BranchId" class="text-danger"></span>
+                        </div>
+                        <select asp-for="BranchId" Id="BranchId" asp-items="@ddlHelper.GetSelectList("DDLBranches")">
+                        </select>
+
+                    </div>
+                    <div class="input-container span2">
+                        <label asp-for="Address">
+                        </label>
+                        <input type="text" asp-for="Address" ID="Address">
+                    </div>
+                    <div class="input-container span3">
+                        <div class="check-container">
+                            <label>
+                                @localization.GetCommonResource("IsShare")
+                                <input asp-for="IsShare" type="checkbox" />
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="input-container span3">
+                        <div class="check-container">
+                            <label>
+                                سكن
+                                <input asp-for="IsResidence" type="checkbox" />
+                            </label>
+                        </div>
+                    </div>
+                    <div class="input-container">
+                        <label>
+                            @localization.GetHrResource("CostCenter")
+                        </label>
+                        <div class="two-inputs">
+                            <input asp-for="CostCenterCode" id="costcenter-popup-id" />
+                            <input asp-for="CostCenterName" id="costcenter-popup-name" readonly="readonly" />
+                        </div>
+                    </div>
+                    <div class="input-container">
+                        <label>
+                            @localization.GetHrResource("DeptLocationProjectDirector")
+                        </label>
+                        <div class="two-inputs">
+                            <input asp-for="EmpCode" id="emp-popup-id" />
+                            <input asp-for="EmpName" id="emp-popup-name" readonly="readonly" />
+                        </div>
+                    </div>
+                    <div class="input-container">
+                        <label>
+                            @localization.GetHrResource("Project")
+                        </label>
+                        <div class="two-inputs">
+                            <input asp-for="ProjectCode" id="project-popup-id" />
+                            <input asp-for="ProjectName" id="project-popup-name" readonly="readonly" />
+                        </div>
+                    </div>
+                    <div class="input-container">
+                        <label asp-for="CustomerID">
+                        </label>
+                        <div class="two-inputs">
+                            <input type="text" ID="Customer-popup-id" asp-for="CustomerCode">
+                            <input type="text" ID="Customer-popup-name" asp-for="CustomerName" readonly="readonly">
+                            <input id="Customer-selected-type" value="2" hidden />
+                        </div>
+                    </div>
+                </div>
+                <div class="multi-inputs">
+                    <div class="buttons-container">
+                        <div class="buttons">
+                            <button type="submit" class="btn purple">
+                                @localization.GetCommonResource("add")
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>
+
+@await Html.PartialAsync("PopUps/CostCenters/_CostCentersPopUp", new List<AccCostCenteHelpVw>())
+@await Html.PartialAsync("PopUps/Employees/_EmployeesPopUp", model:new List<HrEmployeeDto>())
+@await Html.PartialAsync("PopUps/Projects/_ProjectsPopUp", new List<PMProjectsDto>())
+@await Html.PartialAsync("PopUps/Customer/_CustomerPopUp", new List<SysCustomerDto>())
+@await Html.PartialAsync("PopUps/GoogleMap/_GoogleMapPopUp")
+
+@section Scripts {
+<script>
+    $(document).ready(function () {
+
+        $('#TypeId').change(function () {
+            var typeId = $(this).val();
+            $.ajax({
+                url: '/HR/SysDepartment/GetParentsDepartment',
+                type: 'GET',
+                data: { typeId: typeId },
+                success: function (response) {
+                    $('#ParentId').empty();
+                    $.each(response.parentsDepartments, function (index, parentDepartment) {
+                        $('#ParentId').append($('<option></option>').val(parentDepartment.value).text(parentDepartment.text));
+                    });
+                }
+            });
+        });
+    });
+</script>
+}

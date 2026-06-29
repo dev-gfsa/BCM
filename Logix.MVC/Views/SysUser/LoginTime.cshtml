@@ -1,0 +1,94 @@
+﻿@inject IDDListHelper listHelper
+@inject ILocalizationService localization
+@inject ISessionHelper session
+@model SysUser
+@{
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+      var errorHelper = ViewData["ERRORS"] as ErrorsHelper;
+}
+@{
+    ViewData["Title"] = @localization.GetMainResource("EditUser");
+}
+   <
+
+
+  
+        <div class="widget-box operations-box">
+            <div class="widget-body">
+                <div class="widget-main">
+                         @if (TempData.ContainsKey("error"))
+            {
+                <div class="alert alert-danger">@TempData["error"]</div>
+            }
+            @if (TempData.ContainsKey("msg"))
+            {
+                <div class="alert alert-success">@TempData["msg"]</div>
+            }
+                  <label></label>
+                    <form  class="multi-inputs second-form">
+                         <div class="input-container">
+                                        <label asp-for="UserName">
+                                               @localization.GetMainResource("Username")
+                                                @if (errorHelper.HasError("UserName"))
+                                      {
+                                          <span class="text-danger"> * </span>
+                                                  }
+                                          
+                                        </label>
+                                      <input asp-for="UserName" name="UserName" readonly="readonly" />
+                                        
+                                    </div>
+                       <div class="input-container">
+                                        <label asp-for="EmpId">
+                                              @localization.GetMainResource("Emp")
+                                          @if (errorHelper.HasError("EmpId"))
+                                      {
+                                          <span class="text-danger"> * </span>
+                                                  }
+                                          
+                                                
+                                        </label>
+                                        <div class="two-inputs">
+                                            <input ID="TxtEmp_ID"  ondblclick="ListOfEmployee()"  asp-for="EmpId" name="EmpId" readonly="readonly" />
+                                            <input ID="TxtEmp_Name" readonly="readonly" />
+                                            
+                                        </div>
+                                    </div>
+                        <hr class="span2">
+                        <div class="input-container">
+                            <label asp-for="TimeFrom">
+                                @localization.GetMainResource("StartTime")
+                               
+                                 
+
+                            </label>
+                            <input  type="time" asp-for="TimeFrom" name="TimeFrom" /> 
+                            </div>
+                        <div class="input-container">
+                            <label asp-for="TimeTo">
+                                @localization.GetMainResource("EndTime")
+                              
+                            </label>
+                            <input  type="time" asp-for="TimeTo" name="TimeTo"/> 
+                        </div>
+                        <div class="input-container span2">
+                            <label asp-for="Ips">
+                                @localization.GetMainResource("AllowedIPs")
+                              
+                            </label>
+                            <input class="span12" type="MultiLine"   asp-for="Ips" name="Ips"/>
+                             Ex:192.168.1.1,12.12.12.12
+                           
+                        </div>
+                         <div class="text-danger" asp-validation-summary="All"></div>
+                                </form>
+                   
+                     <div class="buttons-container span3">
+                            <div class="buttons">
+                                <button class="btn purple"> @localization.GetCommonResource("save")</button>
+                            
+                            </div>
+     </div>
+            </div>
+        </div>
+</div>

@@ -1,0 +1,229 @@
+﻿@using Logix.Application.DTOs.Main;
+@using Logix.MVC.ViewModels;
+@using Logix.Application.DTOs.HR;
+
+@inject IPermissionHelper permission
+
+@inject ILocalizationService localization
+@{
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+    ViewData["Title"] = @localization.GetHrResource("تعديل الكفاءات ومؤشرات الأداء إلى النموذج");
+
+}
+  
+        <script type="text/javascript">
+            function OpenAssignee_to_Competences(ID) {
+                var winx = window.open("GetCompetences2.aspx?ID=" + ID, '', "height=600,width=730,status=yes,toolbar=no,scrollbars=yes,menubar=no,location=no");
+                winx.focus();
+            }
+            function OpenAssignee_to_GetKPI(ID) {
+                var winx = window.open("GetKPI.aspx?ID=" + ID, '', "height=600,width=730,status=yes,toolbar=no,scrollbars=yes,menubar=no,location=no");
+                winx.focus();
+            }
+
+
+        </script>
+
+        <style>
+            .btns-between {
+                display: flex;
+                justify-content: space-between;
+            }
+        </style>
+    
+ <div class="widget-box operations-box">
+            <div class="widget-header">
+                <span class="widget-title">
+                   
+    @localization.GetHrResource("TemplateData")
+                    
+                </span>
+            </div>
+            <div class="widget-body">
+                    @if (TempData.ContainsKey("error"))
+        {
+            <div class="alert alert-danger">
+                @TempData["error"]
+            </div>
+        }
+        @if (TempData.ContainsKey("msg"))
+        {
+            <div class="alert alert-success">
+                @TempData["msg"]
+            </div>
+        }
+                <div class="widget-main">
+                    <label></label>
+
+                    <form id="myForm" asp-action="Index" method="get" class="multi-inputs three-inputs">
+                   
+                        <div class="input-container span3">
+                            <label>
+                                @localization.GetHrResource("EvaluationTemplateName")
+                                
+                            </label>
+                            <input readonly="readonly" />
+                           
+                        </div>
+                        <div class="input-container">
+                            <label>
+                                 @localization.GetHrResource("TemplateType")
+                               
+                            </label>
+                            <select disabled></select>
+                            
+                        </div>
+                        <div class="input-container">
+                            <label>
+                             @localization.GetHrResource("KPIWeight")
+
+                            </label>
+                            <input  readonly="readonly"/>
+                           
+                        </div>
+                        <div class="input-container">
+                            <label>
+                                 @localization.GetHrResource("CompetencesWeight")
+                               
+                            </label>
+                            <input readonly="readonly" />
+                          
+                        </div>
+                                           <div class="text-danger" asp-validation-summary="All"></div>
+
+                    </form>
+                </div>
+            </div>
+      
+        <div class="widget-box operations-box">
+            <div class="widget-header">
+                <span class="widget-title">
+                    @localization.GetHrResource("kpiformula")
+                   
+                </span>
+                <div class="buttons">
+                    <button   class="btn purple">@localization.GetHrResource("AddKPI")</button>
+                    
+                    
+                </div>
+            </div>
+            <div class="widget-body">
+                <div class="widget-main">
+                        <table id="custom-table" class="table table-striped table-bordered table-hover" style="width:99%;border-collapse:collapse;">
+                                              <thead>
+                                <tr class="thead">
+                                    <th> الرقم</th>
+                                    <th>  @localization.GetCommonResource("name")</th>
+                                    <th >@localization.GetHrResource("Description") </th>
+                                    <th >@localization.GetHrResource("Score") </th>
+                                    <th >@localization.GetHrResource("Weight") </th> 
+                                    <th> @localization.GetMainResource("Actions") </th>
+
+                                   
+    
+    
+                                
+                               
+                                </tr>
+                                </thead>
+                              
+                               
+                                <tbody>
+                                    <tr>
+                                    <td> </td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                   <td></td>
+        
+                                   <td>                                       
+                                   <a  class ="btn btn-mini btn-danger" title="@localization.GetCommonResource("delete")"  OnClientClick='@localization.GetCommonResource("deleteConfirm")'> <i class="icon-trash bigger-120"></i></a>
+
+
+                                </td>
+
+                                 <HeaderStyle class="FormNewFooter" />
+                        <AlternatingRowStyle class="AlternativRow" />
+
+                                             </table>
+                    
+                       @*     <asp:TemplateField HeaderText='<%$ Resources:HR_Resources, Target %>'>
+                                <ItemTemplate>
+                                    <asp:TextBox ID="TxtTarget" runat="server" Text='<%# Bind("Target")%>'>
+                                    </asp:TextBox>
+                                    <asp:RequiredFieldValidator ID="RequiredFieldValidator15" runat="server"
+                                        ErrorMessage='<%$ Resources:HR_Resources, Target %>'
+                                        ControlToValidate="TxtTarget" Text="*" ValidationGroup="add">
+                                    </asp:RequiredFieldValidator>
+                                    <asp:RangeValidator ID="RangeValidator15" runat="server"
+                                        ErrorMessage='<%$ Resources:HR_Resources, Target %>' MaximumValue="999999999"
+                                        Type="Double" ControlToValidate="TxtTarget" MinimumValue="0" Text="*"
+                                        ValidationGroup="add"></asp:RangeValidator>
+                                </ItemTemplate>*@
+                            
+                        
+                </div>
+            </div>
+        </div>
+      <div class="widget-box operations-box">
+            <div class="widget-header">
+                <span class="widget-title">
+                    @localization.GetHrResource("Competences")
+                   
+                </span>
+                <div class="buttons">
+                   <button type="submit" class="btn purple">  @localization.GetHrResource("AddCompetences")</button>
+                </div>
+                   
+                </div>
+            </div>
+            <div class="widget-body">
+                <div class="widget-main">
+
+                     <table id="custom-table" class="table table-striped table-bordered table-hover" style="width:99%;border-collapse:collapse;">
+                                              <thead>
+                                <tr class="thead">
+                                    <th> الرقم</th>
+                                    <th>  @localization.GetCommonResource("name")</th>
+                                    <th >@localization.GetHrResource("Description") </th>
+                                    <th >@localization.GetHrResource("Score") </th>
+                                    <th >@localization.GetHrResource("Weight") </th> 
+                                    <th> @localization.GetMainResource("Actions") </th>
+
+                                   
+    
+    
+                                
+                               
+                                </tr>
+                                </thead>
+                              
+                               
+                                <tbody>
+                                    <tr>
+                                    <td> </td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                   <td></td>
+        
+                                   <td>                                       
+                                   <a  class ="btn btn-mini btn-danger" title="@localization.GetCommonResource("delete")"  OnClientClick='@localization.GetCommonResource("deleteConfirm")'> <i class="icon-trash bigger-120"></i></a>
+
+
+                                </td> 
+                                
+                                 <HeaderStyle class="FormNewFooter" />
+                        <AlternatingRowStyle class="AlternativRow" />
+
+                                             </table>
+                    
+                </div>
+                <div class="buttons">  <button  class="btn purple"> @localization.GetCommonResource("save")</button> </div>
+                
+                    
+               
+            </div>
+    
+
+  </div>

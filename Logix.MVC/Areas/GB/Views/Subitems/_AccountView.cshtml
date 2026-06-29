@@ -1,0 +1,295 @@
+﻿@using Logix.Application.DTOs.GB;
+@using Logix.Application.DTOs.Main;
+
+@model SubitemsEditDto
+@inject ILocalizationService localization
+@{
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+    ViewData["Title"] = @localization.GetAccResource("NewItems");
+}
+<style>
+    .items-container {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 20px;
+    }
+</style>
+
+  
+          <form id="edit-subitem-form" asp-action="EditPartial" method="post" enctype="multipart/form-data">
+
+<div class="multi-inputs three-inputs">
+
+    <div class="widget-body span2">
+        <div class="widget-main">
+                <div class="m-1 p-1">
+                    @await Html.PartialAsync("_MessagesView")
+                </div>
+            <div class="multi-inputs  three-inputs">
+           
+
+                <div class="input-container">
+                    <input type="hidden" asp-for="AccAccountId" />
+                    <input type="hidden" asp-for="AccountLevel" />
+                    <input type="hidden" asp-for="AccGroupId" />
+
+                    <label asp-for="AccAccountCode">
+
+                    </label>
+                    <input asp-for="AccAccountCode" id="AccAccountCode" readonly="readonly" />
+                </div>
+
+                <div class="input-container">
+
+                    <label asp-for="AccGroupId">
+                    </label>
+                    <select name="AccGroupId" id="AccGroupId2" asp-items="@ddlHelper.GetSelectList("ddGroupList")">
+                    </select>
+                </div>
+                <div class="input-container">
+
+
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="AccAccountParentId"></label>
+                        <span asp-validation-for="AccAccountParentId" class="text-danger"></span>
+                    </div>
+                    <select name="AccAccountParentId" ID="AccAccountParentId" asp-items="@ddlHelper.GetSelectList("ddParentList")">
+                    </select>
+                </div>
+
+
+                <div class="input-container">
+
+
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="AccAccountName"></label>
+                        <span asp-validation-for="AccAccountName" class="text-danger"></span>
+                    </div>
+                    <input asp-for="AccAccountName" id="AccAccountName">
+                </div>
+
+                <div class="input-container">
+
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="AccAccountName2"></label>
+                        <span asp-validation-for="AccAccountName2" class="text-danger"></span>
+                    </div>
+                    <input asp-for="AccAccountName2" id="AccAccountName2">
+                </div>
+
+                <div class="input-container">
+
+
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="DeptID"></label>
+                        <span asp-validation-for="DeptID" class="text-danger"></span>
+                    </div>
+                    <select name="DeptID" ID="DeptID" asp-items="@ddlHelper.GetSelectList("ddDeptsList")">
+                    </select>
+                </div>
+
+
+                <div class="input-container">
+                    <label asp-for="IsActive">
+
+                    </label>
+                    <select asp-for="IsActive" id="IsActive">
+                        <option value='true'>@localization.GetCommonResource("active")</option>
+                        <option value='false'>@localization.GetCommonResource("inactive") </option>
+
+                    </select>
+                </div>
+                <div class="input-container">
+
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="CurrencyId"></label>
+                        <span asp-validation-for="CurrencyId" class="text-danger"></span>
+                    </div>
+                    <select name="CurrencyId" ID="CurrencyId" asp-items="@ddlHelper.GetSelectList("ddCurrencysList")">
+                    </select>
+                </div>
+                <div class="input-container">
+
+                    <div class="d-flex gap-1 w-100">
+
+                        <label asp-for="RefranceNo">
+                        </label>
+
+                    </div>
+
+                    <input asp-for="RefranceNo" id="RefranceNo">
+                </div>
+
+                <div class="input-container">
+
+                    <label asp-for="FinYear"></label>
+                    <span asp-validation-for="FinYear" class="text-danger"></span>
+                    <select name="FinYear" id="FinYear" asp-items="@ddlHelper.GetSelectList("DrpFinYear")">
+                    </select>
+                </div>
+                    <div class="input-container">
+                        <div class="d-flex gap-1 w-100">
+                            <label asp-for="duration">
+                            </label>
+                            <span asp-validation-for="duration" class="text-danger"></span>
+                        </div>
+                        <select name="duration" ID="duration" asp-items="@ddlHelper.GetSelectList("dddurationList")">
+                        </select>
+                    </div>
+                <div class="input-container span2">
+                    <label asp-for="Note">
+
+                    </label>
+                    <textarea id="Note" asp-for="Note" cols="30" rows="2" placeholder="Note"></textarea>
+                </div>
+                <div class="input-container">
+                    <div class="check-container">
+                        <input type="checkbox" ID="IsSub" asp-for="IsSub">
+                        <label asp-for="IsSub">
+
+                        </label>
+                    </div>
+                </div>
+
+                <div class="input-container">
+                    <div class="check-container">
+                        <input type="checkbox" ID="IsHelpAccount" asp-for="IsHelpAccount">
+                        <label asp-for="IsHelpAccount">
+
+                        </label>
+                    </div>
+                </div>
+
+
+
+
+
+
+                <div class="buttons-container">
+                    <div class="buttons">
+                        <button type="submit" form="edit-subitem-form" asp-action="EditPartial" class="btn purple">@localization.GetCommonResource("save")</button>
+
+                        <a onclick="confirmDelete(event,'/GB/Subitems/Delete/@Model.AccAccountId')" class="btn orange">@localization.GetCommonResource("delete")</a>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+
+
+    <div class="widget-box operations-box">
+
+        <div class="widget-header justify-content-start">
+            <span class="widget-title">@localization.GetMainResource("Branches")   </span>
+            <div class="d-flex align-items-center gap-2">
+                <input type="checkbox" id="checkAll" class="m-0 checkbox" onClick="ChAll(this)">
+                <span class="widget-title">     @localization.GetCoreResource("selectall") </span>
+
+
+            </div>
+        </div>
+
+        <div class="widget-body">
+            <div class="widget-main">
+                <div class="full-input">
+                    <div class="multi-inputs second-form">
+
+
+                        @if (Model.BranchList != null)
+                        {
+                            for (int i = 0; i < Model.BranchList.Count; i++)
+                            {
+                                <div class="input-container">
+                                    <div class="check-container d-flex gap-2 align-items-center">
+
+                                        <input asp-for="BranchList[i].BranchId" type="hidden">
+                                        <input asp-for="BranchList[i].BraName" type="hidden">
+                                        <input asp-for="BranchList[i].Selected" type="checkbox" class="checkbox">@Model.BranchList[i].BraName
+                                    </div>
+                                </div>
+                            }
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="text-danger" asp-validation-summary="All"></div>
+</div>
+</form>
+@await Html.PartialAsync("PopUps/Customer/_CustomerPopUp", new List<SysCustomerDto>())
+<script>
+    $(document).ready(function () {
+        $('#checkAll').change(function () {
+            // Check/uncheck all other checkboxes based on the state of the "All" checkbox
+            $('.checkbox').not(this).prop('checked', this.checked);
+        });
+
+
+        // Handle the other checkboxes change event
+        $('.checkbox').not('#checkAll').change(function () {
+            // Uncheck the "All" checkbox if any other checkbox is unchecked
+            if (!this.checked) {
+                $('#checkAll').prop('checked', false);
+            }
+        });
+        $('#AccGroupId2').on('change', function () {
+            // استدعاء الدالة GetCustomerLocations() وتمرير قيمة BranchId المحددة
+            var selectedAccGroupId = $(this).val();
+            GetGroupParentDdl(selectedAccGroupId);
+        });
+
+        function GetGroupParentDdl(AccGroupId) {
+            $.ajax({
+                url: '/GB/Subitems/GetGroupParentDdl',
+                type: 'GET',
+                data: { AccGroupId: AccGroupId },
+                success: function (response) {
+                    $('#AccAccountParentId').empty();
+                    $.each(response.parents, function (index, parent) {
+                        $('#AccAccountParentId').append($('<option></option>').val(parent.value).text(parent.text));
+                    });
+                }
+            });
+        }
+    // --------------------------- start edit subitems account -------------------------------
+        $('#edit-subitem-form').submit(function (event) {
+            event.preventDefault(); // Prevent the form from submitting normally
+            var frm = $('#edit-subitem-form');
+            // Construct the FormData object
+            var formData = new FormData(frm[0]);
+
+        //$('#accounts-view').html('');
+
+        $.ajax({
+            url: '/GB/Subitems/EditPartial',
+            type: 'POST',
+            dataType: 'html',
+            data: formData,
+            contentType: false,
+            processData: false,
+            success: function (data) {
+                $('#accounts-view').html(data); // Update the page with the retrieved data
+                //$('#loading-indicator').hide(); // Hide the spinner once the request is complete
+            },
+            error: function () {
+                alert('An error occurred while retrieving data.'); // Handle errors
+                //$('#loading-indicator').hide(); // Hide the spinner on error as well
+            }
+        });
+    });
+    // --------------------------- End of edit subitems account -------------------------------
+        $('#Branches').select2();
+        $('#IsActive').select2();
+        $('#CurrencyId').select2();
+        $('#FinYear').select2();
+        $('#AccAccountParentId').select2();
+        $('#DeptID').select2();
+        $('#AccGroupId2').select2();
+     });
+</script>
+

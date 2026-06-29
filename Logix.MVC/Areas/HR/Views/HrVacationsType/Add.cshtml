@@ -1,0 +1,187 @@
+﻿@using Logix.Application.DTOs.Main;
+@using Logix.MVC.ViewModels;
+@using Logix.Application.DTOs.HR;
+@model HrVacationsTypeDto
+@inject IPermissionHelper permission
+
+@inject ILocalizationService localization
+@{
+    var errorHelper = ViewData["ERRORS"] as ErrorsHelper;
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+    ViewData["Title"] = @localization.GetHrResource("AddVacationType");
+
+}
+ <div class="widget-box operations-box">
+            <div class="widget-header">
+                <span class="widget-title">
+                    @localization.GetHrResource("AddVacationType");
+                  
+                   
+                </span>
+            </div>
+            <div class="widget-body">
+                  @if (TempData.ContainsKey("error"))
+        {
+            <div class="alert alert-danger">
+                @TempData["error"]
+            </div>
+        }
+        @if (TempData.ContainsKey("msg"))
+        {
+            <div class="alert alert-success">
+                @TempData["msg"]
+            </div>
+        }
+                <div class="widget-main">
+                    <label></label>
+                      
+        <form asp-action="Add"  method="post" enctype="multipart/form-data" class="multi-inputs three-inputs">
+                                             
+                        <div class="input-container " >
+                            <label asp-for="VacationTypeName" >
+                             @localization.GetHrResource("TypeNameAr")          
+                             @if (errorHelper.HasError("VacationTypeName"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                               
+                            </label>
+                           <input asp-for="VacationTypeName" name="VacationTypeName" />    
+                       </div>
+                         <div class="input-container">
+                            <label asp-for="VacationTypeName2" >
+                             @localization.GetHrResource("TypeNameEn")          
+                             @if (errorHelper.HasError("VacationTypeName2"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                               
+                            </label>
+                           <input asp-for="VacationTypeName2" name="VacationTypeName2" />    
+                       </div>
+                        <div class="input-container">
+                            <label asp-for="VacationTypeMinmam" >
+                             @localization.GetHrResource("MinVacationDays")          
+                             @if (errorHelper.HasError("VacationTypeMinmam"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                               
+                            </label>
+                           <input asp-for="VacationTypeMinmam" name="VacationTypeMinmam" />    
+                       </div>
+                        <div class="input-container">
+                            <label asp-for="VacationTypeMaxmam" >
+                             @localization.GetHrResource("MaxVacationDays")          
+                             @if (errorHelper.HasError("VacationTypeMaxmam"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                               
+                            </label>
+                           <input asp-for="VacationTypeMaxmam" name="VacationTypeMaxmam" />    
+                       </div>
+                       <div class="input-container">
+                            <label  >
+                             @localization.GetHrResource("MainVacationType")          
+                             @if (errorHelper.HasError(""))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                               
+                            </label>
+                           <select></select>  
+
+                       </div>
+                        <div class="input-container">
+                            <div class="check-container">
+                                <input type="checkbox" /> 
+                            <label asp-for="ValidateBalance" >
+                             @localization.GetHrResource("BalanceChecking")          
+                            
+                               
+                            </label>
+                            </div>
+                             
+                       </div>
+                        <div class="input-container">
+                            
+                            <label asp-for="DeductionDays" >
+                             @localization.GetHrResource("DaysDeductions")          
+                             @if (errorHelper.HasError("DaysDeductions"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                               
+                            </label>
+                           <input asp-for="DeductionDays" name="DeductionDays" /> 
+                             
+                       </div>
+                       <div class="input-container">
+                            
+                            <label asp-for="SsCode" >
+                             @localization.GetHrResource("SelfServiceReferenceNo")          
+                             
+                            </label>
+                           <input  asp-for="SsCode" name="SsCode" /> 
+                             
+                       </div>
+
+                         <div class="input-container">
+                            <div class="check-container">
+                                <input type="checkbox" /> 
+                            <label asp-for="WeekendInclude" >
+                             @localization.GetHrResource("Weekend_Include")          
+                            
+                               
+                            </label>
+                            </div>
+                             
+                       </div>
+                        <div class="input-container">
+                            <div class="check-container">
+                                <input type="checkbox" /> 
+                            <label asp-for="DeductedServicePeriod" >
+                             @localization.GetHrResource("Deducted_Service_Period")          
+                            
+                               
+                            </label>
+                            </div>
+                             
+                       </div>
+                       <div class="input-container">
+                            <div class="check-container">
+                                <input type="checkbox" /> 
+                            <label asp-for="NeedJoinRequest" >
+                             @localization.GetHrResource("NeedJoinRequest")          
+                            
+                               
+                            </label>
+                            </div>
+                             
+                       </div>
+                      
+                        <div class="input-container">
+                            <div class="check-container">
+                                <input type="checkbox" /> 
+                            <label asp-for="AttachRequired" >
+                             @localization.GetHrResource("Needfile")          
+                            
+                               
+                            </label>
+                            </div>
+                             
+                       </div>
+                      
+                      
+                        <div class="buttons-container">
+                <div class="buttons">
+                    <button type="submit" class="btn purple">  @localization.GetCommonResource("add")</button>
+                </div>
+            </div>
+            <div class="text-danger" asp-validation-summary="All"></div>
+
+                    </form>
+                </div>
+            </div>
+        </div>

@@ -1,0 +1,165 @@
+﻿@using Logix.Application.DTOs.Main;
+@using Logix.MVC.ViewModels;
+@using Logix.Application.DTOs.HR;
+@model HrKpiTemplateDto
+@inject IPermissionHelper permission
+
+@inject ILocalizationService localization
+@{
+      var errorHelper = ViewData["ERRORS"] as ErrorsHelper;
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+    ViewData["Title"] = @localization.GetHrResource("أضافة نموذج جديد");
+    
+}
+
+            <script language="javascript">
+                function CheckAll() //, state)
+                {
+                    var chkBoxList = document.getElementById('ContentPlaceHolder1_ChkSysGroups_ID');
+                    var chkBoxCount = chkBoxList.getElementsByTagName("input");
+                    var clicked = this;
+                    var AllChecked = true; // Check the all box if all the options are now checked
+
+                    for (var i = 0; i < chkBoxCount.length; i++) {
+                        chkBoxCount[i].checked = document.getElementById('ContentPlaceHolder1_ChkAll').checked; // Set if so
+                    }
+                    return false;
+                }
+           
+  </script>
+ <div class="widget-box operations-box">
+            <div class="widget-header">
+                <span class="widget-title">
+                    @localization.GetHrResource("TemplateData")
+                   
+                </span>
+            </div>
+            <div class="widget-body">
+                  @if (TempData.ContainsKey("error"))
+        {
+            <div class="alert alert-danger">
+                @TempData["error"]
+            </div>
+        }
+        @if (TempData.ContainsKey("msg"))
+        {
+            <div class="alert alert-success">
+                @TempData["msg"]
+            </div>
+        }
+                <div class="widget-main">
+                    <label></label>
+                      
+        <form asp-action="Add"  method="post" enctype="multipart/form-data" class="multi-inputs three-inputs">
+                                             
+                        <div class="input-container span2">
+                            <label asp-for="Name" >
+                             @localization.GetHrResource("TemplateArName")          
+                              @if (errorHelper.HasError("Name"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                            </label>
+                           <input  asp-for="Name" name="Name" />    
+                       </div>
+
+                       <div class="input-container span2">
+                            <label asp-for="Name2">
+                             @localization.GetHrResource("TemplateArName")   
+                               @if (errorHelper.HasError("Name2"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                            </label>
+                           <input asp-for="Name2" name="Name2" />    
+                       </div>
+
+                       <div class="input-container ">
+                            <label asp-for="TypeId">
+                             @localization.GetHrResource("TemplateType")          
+                               @if (errorHelper.HasError("TypeId"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                            </label>
+                          <select asp-for="TypeId" name="TypeId"></select> 
+                       </div>
+
+                       <div class="input-container ">
+                            <label asp-for="KpiWeight">
+                             @localization.GetHrResource("KPIWeight")          
+                               @if (errorHelper.HasError("KpiWeight"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                            </label>
+                           <input asp-for="KpiWeight" name="KpiWeight"  />    
+                       </div>
+
+                         <div class="input-container ">
+                            <label  asp-for="CompetencesWeight" >
+                             @localization.GetHrResource("CompetencesWeight")          
+                               @if (errorHelper.HasError("CompetencesWeight"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                            </label>
+                           <input  asp-for="CompetencesWeight" name="CompetencesWeight" />    
+                       </div>
+                      <div class="input-container ">
+                            <label asp-for="ReferenceNo">
+                             @localization.GetHrResource("Reference_No")          
+                               @if (errorHelper.HasError("ReferenceNo"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                            </label>
+                           <input  asp-for="ReferenceNo" name="ReferenceNo" />    
+                       </div>
+                       
+                         <div class="input-container ">
+                            <label asp-for="RevisionNo">
+                             @localization.GetHrResource("RevisionNo")          
+                               @if (errorHelper.HasError("RevisionNo"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                            </label>
+                           <input  asp-for="RevisionNo" name="RevisionNo" />    
+                       </div>
+
+                        <div class="input-container  span4">
+                            <label for="ftbInput" asp-for="Description">
+                             @localization.GetHrResource("KPI_Instructions")          
+
+                            </label>
+                            
+                       <textarea id="notes" rows="2" cow="30" asp-for="Description" name="Description"></textarea>  
+
+                       </div>
+
+                        <div class="input-container ">
+                          @localization.GetHrResource("LinkTemplateWithGroups")          
+
+                            <label>
+                               <input type="checkbox"  onchange="CheckAll()" value="@localization.GetCommonResource("all")"  /> 
+                                 @localization.GetCommonResource("all")
+                            </label>
+                              
+                          @* <input  type="" Class="form-field-checkbox"/>*@
+                       </div>
+                      
+                      
+                      
+                        <div class="buttons-container">
+                <div class="buttons">
+                    <button type="submit" class="btn purple">  @localization.GetCommonResource("save")</button>
+                </div>
+            </div>
+            <div class="text-danger" asp-validation-summary="All"></div>
+                               <div class="text-danger" asp-validation-summary="All"></div>
+
+                    </form>
+                </div>
+            </div>
+        </div>

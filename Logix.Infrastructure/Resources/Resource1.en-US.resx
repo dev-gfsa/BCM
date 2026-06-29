@@ -1,0 +1,435 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AccountCodeNumberOnly" xml:space="preserve">
+    <value>Account Code must be number</value>
+  </data>
+  <data name="AccountDigitsOnly" xml:space="preserve">
+    <value>Account No. must be digits only</value>
+  </data>
+  <data name="AccountExists" xml:space="preserve">
+    <value>Account Exists</value>
+  </data>
+  <data name="AccountNotExsists" xml:space="preserve">
+    <value>Number account is not found as well as make sure the correct number</value>
+  </data>
+  <data name="ActionSuccess" xml:space="preserve">
+    <value>Action successfully</value>
+  </data>
+  <data name="AddError" xml:space="preserve">
+    <value>Errors occurred during the Addition</value>
+  </data>
+  <data name="AddItemsInFirst" xml:space="preserve">
+    <value>Pleas Fill Items In First</value>
+  </data>
+  <data name="AddItemSuccess" xml:space="preserve">
+    <value>Item is added Successfully</value>
+  </data>
+  <data name="AddSuccess" xml:space="preserve">
+    <value>The addition process has successfully</value>
+  </data>
+  <data name="AddTargetFail" xml:space="preserve">
+    <value>Add Error , you must enter all targets  </value>
+  </data>
+  <data name="AddTaskError" xml:space="preserve">
+    <value>Error occured during add the task</value>
+  </data>
+  <data name="AddTaskSuccess" xml:space="preserve">
+    <value>Task was added successfully</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="AppointmentsAddBefore" xml:space="preserve">
+    <value>Appointments had been added before for this Employee</value>
+  </data>
+  <data name="Barnch" xml:space="preserve">
+    <value>Barnch</value>
+  </data>
+  <data name="BondDelFail" xml:space="preserve">
+    <value>Bond can not be deleted in order to be deported</value>
+  </data>
+  <data name="BondNoConvert" xml:space="preserve">
+    <value>You can not convert Bond type of effective account on the accounts to only Bond for printing</value>
+  </data>
+  <data name="BondUpdateFail" xml:space="preserve">
+    <value>Bond can not be updated in order to be deported</value>
+  </data>
+  <data name="Cash" xml:space="preserve">
+    <value>Cash</value>
+  </data>
+  <data name="Check" xml:space="preserve">
+    <value>Check</value>
+  </data>
+  <data name="Choose" xml:space="preserve">
+    <value>Choose</value>
+  </data>
+  <data name="CompanyName" xml:space="preserve">
+    <value>مكتب إبراهيم الحيدر محامون ومستشارون</value>
+  </data>
+  <data name="Convert" xml:space="preserve">
+    <value>Convert</value>
+  </data>
+  <data name="CostcenterCodeNumberOnly" xml:space="preserve">
+    <value>Cost Center Code Number Only</value>
+  </data>
+  <data name="CostCenterNotExsists" xml:space="preserve">
+    <value>Number cost center is not in the list of cost centers as well as make sure the correct number</value>
+  </data>
+  <data name="CreateSuccess" xml:space="preserve">
+    <value>Record Created</value>
+  </data>
+  <data name="CustomerCode" xml:space="preserve">
+    <value>Enter the CustomerCode</value>
+  </data>
+  <data name="CustomerNotExsists" xml:space="preserve">
+    <value>Number Customer is not in the list of Customers as well as make sure the correct number</value>
+  </data>
+  <data name="DataUnreachable" xml:space="preserve">
+    <value>Unable to access the data</value>
+  </data>
+  <data name="DateBy" xml:space="preserve">
+    <value>Date</value>
+  </data>
+  <data name="DateIsWrong" xml:space="preserve">
+    <value>Date Is Wrong</value>
+  </data>
+  <data name="DateOutOfPERIOD" xml:space="preserve">
+    <value>Date Oot Of Range Period</value>
+  </data>
+  <data name="DateRetrieveError" xml:space="preserve">
+    <value>Error occurred during retrieve the data</value>
+  </data>
+  <data name="DebitNotEqualCredit" xml:space="preserve">
+    <value>Debit Not Equal Credit</value>
+  </data>
+  <data name="DeleteFail" xml:space="preserve">
+    <value>Deletion process is not</value>
+  </data>
+  <data name="DeleteSuccess" xml:space="preserve">
+    <value>Record Deleted</value>
+  </data>
+  <data name="DeletionError" xml:space="preserve">
+    <value>Errors occurred during the updating</value>
+  </data>
+  <data name="DiscountRate" xml:space="preserve">
+    <value>The discount rate at the input is greater than allowed</value>
+  </data>
+  <data name="EmployeeIsNumber" xml:space="preserve">
+    <value>Enter the employee number</value>
+  </data>
+  <data name="EmployeeNotFound" xml:space="preserve">
+    <value>Employee is not found on Employees list</value>
+  </data>
+  <data name="EnterCredOrDebt" xml:space="preserve">
+    <value>Enter one of the two sides creditor or debtor</value>
+  </data>
+  <data name="EnterOneFields" xml:space="preserve">
+    <value>Enter one of the search fields</value>
+  </data>
+  <data name="Enterthecode" xml:space="preserve">
+    <value>Enter the product code</value>
+  </data>
+  <data name="ErrorOccurred" xml:space="preserve">
+    <value>Error occurred</value>
+  </data>
+  <data name="ErrorOccurredDuring" xml:space="preserve">
+    <value>An error occurred during the execution of the process</value>
+  </data>
+  <data name="EvaluationAlreadyDone" xml:space="preserve">
+    <value>The Employee evaluation for this month was already done</value>
+  </data>
+  <data name="Field_Required" xml:space="preserve">
+    <value>The field is required</value>
+  </data>
+  <data name="GroupLinkUsers" xml:space="preserve">
+    <value>Can not delete Group because Is link by Users.</value>
+  </data>
+  <data name="IdentityExist" xml:space="preserve">
+    <value>Identity Already Exist </value>
+  </data>
+  <data name="ImageFormat" xml:space="preserve">
+    <value>Image format is not valid formats , formats must be .gif,.png,.jepg,.jpg</value>
+  </data>
+  <data name="InstallmentMorePayable" xml:space="preserve">
+    <value>The value of the installment paid more than payable</value>
+  </data>
+  <data name="InstallmentNotEqual" xml:space="preserve">
+    <value>The total Installments paid is not equal to the amount of payment</value>
+  </data>
+  <data name="InstallmentRegBefore" xml:space="preserve">
+    <value>Been registered previously in case you want installment modified amount please delete and installment shot from New</value>
+  </data>
+  <data name="InvoiceNumberUpdate" xml:space="preserve">
+    <value>InvoiceNumberUpdate</value>
+  </data>
+  <data name="ItemCode" xml:space="preserve">
+    <value>Must enter Item Code</value>
+  </data>
+  <data name="LoginAttendance" xml:space="preserve">
+    <value>Login</value>
+  </data>
+  <data name="LogoutAttendance" xml:space="preserve">
+    <value>Logout</value>
+  </data>
+  <data name="MainItem" xml:space="preserve">
+    <value>Parent</value>
+  </data>
+  <data name="MarketingManNotExists" xml:space="preserve">
+    <value>markiting man Not Exists</value>
+  </data>
+  <data name="NoData" xml:space="preserve">
+    <value>No Data</value>
+  </data>
+  <data name="NosearchResult" xml:space="preserve">
+    <value>No Search Result</value>
+  </data>
+  <data name="NotAbleAnyAction" xml:space="preserve">
+    <value>Can not be any action because of entry Was deported</value>
+  </data>
+  <data name="NotableClosingDate" xml:space="preserve">
+    <value>Can not modified record because the record Date in a closed period</value>
+  </data>
+  <data name="NotAbleDelete" xml:space="preserve">
+    <value>Not Able to Delete Record</value>
+  </data>
+  <data name="NotAbleDeleteApprove" xml:space="preserve">
+    <value>Can not be deleted because of entry Was deported</value>
+  </data>
+  <data name="NotablePrintingOnly" xml:space="preserve">
+    <value>You can not convert the bond type of effective account on the accounts to only Bond for printing</value>
+  </data>
+  <data name="NotAbleShowResults" xml:space="preserve">
+    <value>Not able to show results</value>
+  </data>
+  <data name="NotCoverBond" xml:space="preserve">
+    <value>The investor does not cover the balance of the bond</value>
+  </data>
+  <data name="NotgetAmount" xml:space="preserve">
+    <value>Not get the Amount of the sale of the class</value>
+  </data>
+  <data name="NotSelected" xml:space="preserve">
+    <value>NotSelected</value>
+  </data>
+  <data name="NumberExists" xml:space="preserve">
+    <value>No Exsists</value>
+  </data>
+  <data name="Payee" xml:space="preserve">
+    <value>Payee</value>
+  </data>
+  <data name="Post" xml:space="preserve">
+    <value>Post</value>
+  </data>
+  <data name="PostingFail" xml:space="preserve">
+    <value>No data for Posting</value>
+  </data>
+  <data name="QtySchGreater" xml:space="preserve">
+    <value>The quantity to be scheduled is greater than the Qty of P.O</value>
+  </data>
+  <data name="QuantityAvailab" xml:space="preserve">
+    <value>Quantity Available depot   </value>
+  </data>
+  <data name="QutaConvertToInvoice" xml:space="preserve">
+    <value>This Qutation Convert To Invoice No</value>
+  </data>
+  <data name="QutaConvertToSalesOrder" xml:space="preserve">
+    <value>This Qutation Convert To Sales Order No</value>
+  </data>
+  <data name="RecodeExists" xml:space="preserve">
+    <value>This Recode Exists</value>
+  </data>
+  <data name="RecordUpdateFail" xml:space="preserve">
+    <value>Can not modified record because the record history in a closed period</value>
+  </data>
+  <data name="ReplyFail" xml:space="preserve">
+    <value>Reply Error</value>
+  </data>
+  <data name="ReplySuccess" xml:space="preserve">
+    <value>Reply Successfully</value>
+  </data>
+  <data name="RowColorNotAbleApproce" xml:space="preserve">
+    <value>Colorful rows can not be carried over to the lack of balance entry</value>
+  </data>
+  <data name="SalesManNotExists" xml:space="preserve">
+    <value>Sales man Not Exists</value>
+  </data>
+  <data name="SalesOrderConvertToSalesOrder" xml:space="preserve">
+    <value>This Sales Order Convert To Invoice No</value>
+  </data>
+  <data name="SaveError" xml:space="preserve">
+    <value>Saving Error</value>
+  </data>
+  <data name="SaveSuccess" xml:space="preserve">
+    <value>Record Saved</value>
+  </data>
+  <data name="SelectBranch" xml:space="preserve">
+    <value>select branch</value>
+  </data>
+  <data name="SelectCustomerInFrist" xml:space="preserve">
+    <value>Select Customer In Frist</value>
+  </data>
+  <data name="SelectOneFromDDl" xml:space="preserve">
+    <value>--Select--</value>
+  </data>
+  <data name="SelectRecord" xml:space="preserve">
+    <value>Select Record</value>
+  </data>
+  <data name="SelectRecordDeleted" xml:space="preserve">
+    <value>Select the account you want to Delete</value>
+  </data>
+  <data name="SelectRecordModify" xml:space="preserve">
+    <value>Select the account you want to modify</value>
+  </data>
+  <data name="SheetAlreadyExtract" xml:space="preserve">
+    <value>Sheet was already extracted </value>
+  </data>
+  <data name="SupplierCode" xml:space="preserve">
+    <value>Must enter Supplier Code</value>
+  </data>
+  <data name="TargetAlreadyDone" xml:space="preserve">
+    <value>Target was already registered for the Employee</value>
+  </data>
+  <data name="TitleCode" xml:space="preserve">
+    <value>Code</value>
+  </data>
+  <data name="TitleName" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Total" xml:space="preserve">
+    <value>Total</value>
+  </data>
+  <data name="UpdateError" xml:space="preserve">
+    <value>Errors occurred during the updating</value>
+  </data>
+  <data name="UpdateSuccess" xml:space="preserve">
+    <value>Record Updated</value>
+  </data>
+  <data name="UserExist" xml:space="preserve">
+    <value>User was already added before</value>
+  </data>
+  <data name="Value_Numeric" xml:space="preserve">
+    <value>The value is not numeric</value>
+  </data>
+  <data name="WriteNotice" xml:space="preserve">
+    <value>Write conditions at notice cell</value>
+  </data>
+  <data name="YourRequestIsSend" xml:space="preserve">
+    <value>Your Request Is Sent please check your outbox.</value>
+  </data>
+</root>

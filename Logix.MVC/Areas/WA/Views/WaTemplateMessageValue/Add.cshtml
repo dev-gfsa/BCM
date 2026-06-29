@@ -1,0 +1,114 @@
+﻿@using Logix.Application.DTOs.WA
+@model WaTemplateMessageValueDto
+@inject ILocalizationService localization
+@{
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+       ViewData["Title"] = "إضافة قالب  رسائل الواتس اب";
+}
+
+<div class="widget-box operations-box">
+    <div class="widget-header">
+        <span class="widget-title">
+            بيانات القالب
+        </span>
+    </div>
+    <div class="widget-body">
+        <div class="widget-main">
+
+            <form id="myForm" asp-action="Add" method="post" class="multi-inputs three-inputs">
+                <div class="input-container">
+                    <label >
+                        @localization.GetHrResource("Facility")
+                       @* @if (errorHelper.HasError("FacilityId"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }*@
+                    </label>
+                    <select asp-for="FacilityId" asp-items="@ddlHelper.GetSelectList("facilityList")">
+                    </select>
+                </div>
+
+                <div class="input-container">
+                    <label  >
+                        @localization.GetMainResource("System")
+                      @*  @if (errorHelper.HasError("BusinessId"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }*@
+                    </label>
+
+                    <select asp-for="SystemId" asp-items="@ddlHelper.GetSelectList("systemList")"> </select>
+                </div>
+                <div class="input-container">
+                    <label >
+                        إسم الشاشة
+                     @*   @if (errorHelper.HasError("ApplicationId"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }*@
+                    </label>
+                    <select class="form-select with-search" name="ScreenId" asp-items="@ddlHelper.GetSelectList("screenList")"> </select>
+                </div>
+                <div class="input-container">
+                    <label asp-for="Name">
+                        إسم القالب 
+                        @*  @if (errorHelper.HasError("PhoneNumber"))
+                        {
+                        <span class="text-danger"> * </span>
+                        }*@
+                    </label>
+                    <input asp-for="Name" />
+                </div>
+
+                 <div class="input-container">
+
+                    <label >
+                        إرسال مرفق
+                        @*  @if (errorHelper.HasError("PhoneNumberId"))
+                        {
+                        <span class="text-danger"> * </span>
+                        }*@
+                    </label>
+                    <div class="check-container">
+                        <input asp-for="HasDocument" type="checkbox"  />
+                    </div> 
+                </div>
+
+                <div class="input-container">
+                    <label asp-for="IsActive">
+                        الحالة
+                       @* @if (errorHelper.HasError("IsActive"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }*@
+                    </label>
+                    <select  asp-for="IsActive">
+                        <option value='true'>فعال</option>
+                        <option value='false'>غير فعال</option>
+                    </select>
+                </div>
+                     <div class="input-container span3">
+                    <label asp-for="Message">
+                       محتوى الرسالة
+                      @*  @if (errorHelper.HasError("PhoneNumber"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }*@
+                    </label>
+                    <textarea asp-for="Message" id="" ></textarea>
+                </div>
+
+                <div class="buttons-container">
+                    <div class="buttons">
+                        <button type="submit" class="btn purple">
+                            @localization.GetCommonResource("add")
+                        </button>
+                    </div>
+                </div>
+                <div class="input-container">
+                    <div class="text-danger" asp-validation-summary="All"></div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

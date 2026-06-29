@@ -1,0 +1,289 @@
+﻿@inject IMainServiceManager MainServiceManager
+@inject IAccServiceManager AccServiceManager
+@inject IDDListHelper listHelper
+@inject ILocalizationService localization
+@model SysCustomerGroupAccountVM
+@{
+    ViewData["Title"] = "ربط التصنيفات بأنواع الحسابات";
+}
+
+@{
+    var Groups = await MainServiceManager.SysCustomerGroupService.GetAll();
+    var ddGroupList = listHelper.GetFromList<long>(Groups.Data.Select(g => new DDListItem<long> { Name = g.Name, Value = g.Id }), defaultText: "الكل", hasDefault: false);
+
+    var AcountTypes = await AccServiceManager.AccReferenceTypeService.GetAll();
+    var ddAccTypeList = listHelper.GetFromList<long>(AcountTypes.Data.Select(t => new DDListItem<long> { Name = t.ReferenceTypeName, Value = t.ReferenceTypeId }), defaultText: "اختر", hasDefault: true);
+}
+
+<div class="widget-box operations-box">
+    <div class="widget-header">
+        <h4>
+            ربط تصنيف [@Model.GroupName] بأنواع الحسابات
+        </h4>
+    </div>
+    <div class="widget-body">
+        <div class="widget-main">
+            <form asp-action="Add" asp-controller="SysCustomerGroupAccount" class="multi-inputs five-inputs">
+                <input type="number" asp-for="sysCustomerGroupAccountDto.GroupId" hidden />
+                <input type="text" asp-for="GroupName" hidden />
+                <div class="input-container">
+                    <label class="control-label" for="form-field-1">
+                        @localization.GetMainResource("Category")
+                    </label>
+                    <select asp-for="sysCustomerGroupAccountDto.GroupId" class="form-select with-search" asp-items='@ddGroupList' disabled></select>
+
+                </div>
+                <div class="input-container">
+                    <label class="control-label" for="form-field-1">
+                        @localization.GetAccResource("Acc_Group")
+                    </label>
+                    <select asp-for="sysCustomerGroupAccountDto.ReferenceTypeId" class="form-select with-search" asp-items='@ddAccTypeList'></select>
+                </div>
+                <div class="input-container">
+                    <label class="control-label" for="form-field-1">
+                        @localization.GetAccResource("Account")
+                    </label>
+                    <input asp-for="sysCustomerGroupAccountDto.AccountId" type="number" id="testSearch" />
+                </div>
+
+                <div class="input-container">
+                    <label class="control-label" for="form-field-1">
+                    </label>
+                    <input type="text" asp-for="AccName" readonly="readonly" placeholder="@localization.GetAccResource("Acc_Name")" id="testRes" />
+                </div>
+                <div id="search-loading-indicator-1" class="spinner-border text-primary text-center" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <div class="buttons-container">
+                    <div class="buttons">
+                        <button type="submit" class="btn purple">
+                            @localization.GetCommonResource("save")
+                        </button>
+                    </div>
+                </div>
+                <div class="input-container">
+                    <div class="text-danger" asp-validation-summary="All"></div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="widget-box">
+    <div class="widget-body">
+        <table id="myTable" class="table table-striped table-bordered table-hover" style="width:99%;border-collapse:collapse;">
+            <thead>
+                <tr class="thead">
+                    <th scope="col">@localization.GetMainResource("Category")</th>
+                    <th scope="col">@localization.GetAccResource("Acc_Group")</th>
+                    <th scope="col">@localization.GetAccResource("Acc_No")</th>
+                    <th scope="col">@localization.GetAccResource("Acc_Name")</th>
+                </tr>
+            </thead>
+            @if (Model.sysCustomerGroupAccountsVws.Any<SysCustomerGroupAccountsVw>())
+            {
+
+                <tbody>
+                    @foreach (var item in Model.sysCustomerGroupAccountsVws)
+                    {
+                        <tr>
+                            <td>@item.GroupName</td>
+                            <td>@item.ReferenceTypeName</td>
+                            <td>@item.AccountId</td>
+                            <td>@item.AccAccountName</td>
+                        </tr>
+                    }
+                </tbody>
+            }
+        </table>
+    </div>
+</div>
+
+
+<div class="modal" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-contenta">
+            <div class="modal-header">
+                <h5 class="modal-title" id="staticBackdropLabel">بحث عن حساب</h5>
+                <button id="hideMe" type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="multi-forms">
+                    <div class="forms">
+                        <div class="holidays">
+                            <div class="row-fluid">
+                                <form id="myForm" asp-action="Index" method="get">
+                                    @if (TempData.ContainsKey("error"))
+                                    {
+                                        <div class="alert-danger">@TempData["error"]</div>
+                                    }
+                                    @if (TempData.ContainsKey("msg"))
+                                    {
+                                        <div class="alert-success">@TempData["msg"]</div>
+                                    }
+
+                                    <div class="span12">
+                                        <div class="control-group">
+                                            <label class="control-label">
+                                                رقم الحساب
+                                            </label>
+
+                                            <div class="controls">
+                                                <input type="number" name="AccAccountId" id="accId" class="span12">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="span12">
+                                        <div class="control-group">
+                                            <label class="control-label">
+                                                اسم الحساب
+                                            </label>
+
+                                            <div class="controls">
+                                                <input name="AccAccountName" id="name" class="span12">
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="span3">
+                                        <div class="control-group">
+                                            <label class="control-label">
+
+                                            </label>
+
+                                            <div class="controls">
+                                                <button type="submit" class="btn btn-primary">بحث</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </form>
+
+                            </div>
+                            <div id="search-loading-indicator" class="spinner-border text-primary text-center" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                            <div id="popUpRes" class="table-container">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts
+{
+<script>
+    $(document).ready(function()
+    {
+    // $('#uploaded-files-table').DataTable();
+    function confirmDelete(event, url)
+    {
+        event.preventDefault(); // prevent the link from navigating to its href
+        console.log("===== event:", event.target)
+        if (confirm("Are you sure you want to delete this item?"))
+        {
+            // if the user clicks "OK" in the confirmation dialog, navigate to the delete page
+            window.location.href = url;
+            // window.location.href = event.target.href;
+        }
+    }
+
+    $('#myForm').submit(function(event)
+    {
+        // Prevent the form from submitting normally
+        event.preventDefault();
+        $('#search-loading-indicator').show(); // Show the spinner when the button is clicked
+        $('#popUpRes').html('');
+        // Get the form data
+        const formData = $(this).serialize();
+
+        // Send the form data using AJAX
+        $.ajax(
+            {
+                type: 'GET',
+                url: '/SysCustomerGroupAccount/GetPopUpResult',
+                data: formData,
+                success: function(response)
+                {
+                    // Handle the successful response
+                    $('#search-loading-indicator').hide();
+                    var inn= $('#popUpRes').html(response) ;
+                    console.log('', inn);
+                    console.log('Form submitted successfully');
+                },
+                error: function()
+                {
+                    // Handle the error
+                    console.log('Error submitting form');
+                    $('#search-loading-indicator').hide();
+                }
+                });
+    });
+
+
+
+    $('#testSearch').on('blur', function()
+    {
+        $('#search-loading-indicator-1').show();
+        var idVal = $(this).val();
+        $.ajax(
+            {
+                url: '/SysCustomerGroupAccount/GetNameById/'+idVal,
+                type: 'GET',
+                success: function(res)
+                {
+                    console.log('------------- Succes in ajax ---------------', res);
+                    $('#testRes').val(res);
+                    $('#search-loading-indicator-1').hide();
+                },
+                error: function()
+                {
+                    console.log('------------- Error in ajax ---------------');
+                    $('#search-loading-indicator-1').hide();
+                }
+            });
+    });
+
+
+
+    $('#testSearch').on('dblclick', function()
+    {
+        // Perform the action on double-click
+        console.log('Input field was double-clicked');
+        $('#staticBackdrop').modal('show');
+    });
+
+
+
+    $('#hideMe').on('click', function()
+    {
+        // Perform the action on double-click
+        console.log('hide me btn clicked');
+        $('#staticBackdrop').modal('hide');
+    });
+
+    $('.testClk').on('click', function()
+    {
+        // Perform the action on double-click
+        console.log("===@@@@@@@@@@@@@@@@@@@@@@@@@@@@==", this)
+
+        var trid = $(this).data('rwid');
+        var code = $('#code-'+trid).data('rwvalue');
+        var name = $('#name-'+trid).data('rwvalue');
+
+        $('#testSearch').val(parseInt(trid));
+        $('#testRes').val(code);
+        console.log("======RWID ---: ", trid);
+        console.log("======Code: ", code);
+        console.log("======Name: ", name);
+        $('#staticBackdrop').modal('hide');
+      });
+
+
+
+      });
+</script>
+}

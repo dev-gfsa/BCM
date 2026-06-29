@@ -1,0 +1,97 @@
+﻿@using Logix.Application.DTOs.OPM
+@model OpmPolicyEditDto
+@inject ILocalizationService localization
+
+@{
+    ViewData["Title"] = "تعديل سياسة";
+}
+
+<div class="widget-box operations-box">
+    <div class="widget-header">
+        <span class="widget-title">
+            @*@localization.GetMainResource("")*@
+            بيانات السياسة
+        </span>
+    </div>
+    <div class="widget-body">
+        <div class="widget-main">
+            <form asp-action="Edit" method="post" class="multi-inputs">
+                <input asp-for="Id" hidden />
+                <div class="input-container">
+                    <div class="d-flex gap-1 w-100">
+                        <label>
+                            @localization.GetMainResource("PPType")
+                        </label>
+                        <span asp-validation-for="TypeId" class="text-danger"></span>
+                    </div>
+                    <select asp-for="TypeId">
+                        <option value="1">سياسة إحتساب الإضافي</option>
+                        <option value="2">سياسة إحتساب التأخير</option>
+                        <option value="3">سياسة إحتساب الغياب</option>
+                    </select>
+                </div>
+
+                <div class="input-container">
+                    <div class="d-flex gap-1 w-100">
+                        <label>
+                            طريقة الاحتساب
+                        </label>
+                        <span asp-validation-for="AccordingTo" class="text-danger"></span>
+                    </div>
+                    <select asp-for="AccordingTo">
+                        <option value="1">حسب راتب العقد</option>
+                        <option value="2">حسب راتب الشركة</option>
+                        <option value="3">مبلغ ثابت</option>
+                    </select>
+                </div>
+
+                <div class="input-container">
+                     <div class="d-flex gap-1 w-100">
+                        <label>
+                            @localization.GetCommonResource("ar_name")
+                        </label>
+                        <span asp-validation-for="Name" class="text-danger"></span>
+                    </div>
+                    <input asp-for="Name" />
+                </div>
+
+                <div class="input-container">
+                    <div class="d-flex gap-1 w-100">
+                        <label>
+                            @localization.GetCommonResource("en_name")
+                        </label>
+                        <span asp-validation-for="Name2" class="text-danger"></span>
+                    </div>
+                    <input asp-for="Name2" />
+                </div>
+
+                <div class="input-container">
+                    <div class="d-flex gap-1 w-100">
+                        <label>
+                            @localization.GetCommonResource("value")
+                        </label>
+                        <span asp-validation-for="Value" class="text-danger"></span>
+                    </div>
+                    <input type="text" data-val="false" asp-for="Value" />
+                </div>
+                
+                <div class="input-container span4">
+                    <label>
+                        @localization.GetCommonResource("description")
+                    </label>
+                    <textarea asp-for="Description" class="span12"></textarea>
+                </div>
+
+                <div class="buttons-container">
+                    <div class="buttons">
+                        <button type="submit" class="btn purple">
+                            @localization.GetCommonResource("save")
+                        </button>
+                    </div>
+                </div>
+
+            </form>
+            
+        </div>
+    </div>
+</div>

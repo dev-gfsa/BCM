@@ -1,0 +1,316 @@
+﻿
+@using Logix.Application.DTOs.Main;
+@using Logix.MVC.ViewModels;
+@using Logix.Application.DTOs.HR;
+
+@inject IPermissionHelper permission
+
+@inject ILocalizationService localization
+@{
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+    ViewData["Title"] = @localization.GetHrResource("AddCompetenciesKPITemplates");
+
+}
+
+ <script type="text/javascript">
+        function OpenAssignee_to_Competences() {
+            var winx = window.open("GetCompetences.aspx", '', "height=600,width=730,status=yes,toolbar=no,scrollbars=yes,menubar=no,location=no");
+            winx.focus();
+        }
+        function OpenAssignee_to_GetKPI(ID) {
+            var winx = window.open("GetKPI2.aspx?ID=" + ID, '', "height=600,width=730,status=yes,toolbar=no,scrollbars=yes,menubar=no,location=no");
+            winx.focus();
+        }
+
+    </script>
+          <style >
+        .btns-between{
+  display : flex;
+  justify-content :space-between;
+}
+  
+    </style>
+<table style="width: 100%;">
+
+   <tr>
+   <td>
+
+    <div class="widget-box operations-box">
+              <div class="widget-header">
+                <h4>@localization.GetHrResource("TemplateData")</h4>
+               <span class="widget-toolbar">
+                            <a href="#" data-action="collapse">
+                                <i class="icon-chevron-up"></i>
+                            </a>
+
+                            <a href="#" data-action="close">
+                                <i class="icon-remove"></i>
+                            </a>
+                        </span>
+
+            </div>
+      <div class="widget-body">
+                  @if (TempData.ContainsKey("error"))
+        {
+            <div class="alert alert-danger">
+                @TempData["error"]
+            </div>
+        }
+        @if (TempData.ContainsKey("msg"))
+        {
+            <div class="alert alert-success">
+                @TempData["msg"]
+            </div>
+        }
+                <div class="widget-main">
+
+          <table style="width:100%;">
+                                        <tr>
+                                        <td>
+                                            <label></label>
+                                           
+                                        </td>
+                                    </tr>
+                                <tr>
+                                    <td>
+                                        @* <table id="custom-table" class="table table-striped table-bordered table-hover" style="width:99%;border-collapse:collapse; ">*@
+        
+                     
+                    <form class="multi-inputs">
+                        <div class="input-container">
+                            <label>
+                                @localization.GetHrResource("EvaluationTemplateName")
+                             
+                            </label>
+                           <input readonly="readonly" />
+
+                        </div>
+                        <div class="input-container">
+                            <label>
+                               @localization.GetHrResource("TemplateType")
+                                                       
+                            </label>
+                                  <select  Width ="250"    disabled></select>                 
+                             </div>
+                        <div class="input-container">
+                            <label>
+                              @localization.GetHrResource("KPIWeight")
+                               
+                            </label>
+                            <input readonly="readonly" />
+                        </div>
+
+                       <div class="input-container">
+                            <label>
+                              @localization.GetHrResource("CompetencesWeight")
+                               
+                            </label>
+                          <input readonly="readonly" />
+                        </div>
+                                          <div class="text-danger" asp-validation-summary="All"></div>
+
+                    </form>
+              
+                                        @* <table style ="width:100%" border ="0" >
+                                             <tr>
+                                                   <td  >
+                                                       @localization.GetHrResource("EvaluationTemplateName")
+                                                        </td>
+                                                        <td >
+                                                            
+                                                            <select onreadystatechange  width="100%"></select>
+                                                          
+                                                        </td>
+                                                 <td  >
+                                                     @localization.GetHrResource("TemplateType")
+                                                       
+                                                 </td>
+                                                  <td  style ="width :350px" >
+                                                      <select  Width ="250"   Enabled ="false"></select>
+                                                      
+                                                 </td>
+                                               
+                                             </tr>
+                                              <tr>
+                                                   <td  >
+                                                       @localization.GetHrResource("KPIWeight")
+                                                           
+                                                        </td>
+                                                        <td >
+                                                            <input ReadOnly /> 
+                                                           
+                                                 <td >
+                                                      @localization.GetHrResource("CompetencesWeight")
+                                                         
+                                                 </td>
+                                                  <td  >
+                                                      <input ReadOnly /> 
+                                                      
+                                                 </td>
+                                               
+                                            
+
+                                                  </tr>
+                                            <tr>
+                                                <td colspan ="4">
+                                                    <h3 class="header smaller lighter blue btns-between"></h3> 
+                                                </td>
+                                            </tr>
+                                        </table>*@
+                                     
+                                    </td>
+                                </tr>
+                              <tr>
+                                  <td colspan ="4">
+                                    <h3 class="header smaller lighter blue btns-between"></h3> 
+                                                </td>
+                              </tr>
+                                 <tr>
+                             <td>
+                                   <h3 class="header smaller lighter blue btns-between">
+                                        @localization.GetHrResource("kpiformula")
+                                        <button Class="btn btn-small btn-info"  OnClientClick="OpenAssignee_to_GetKPI();" > @localization.GetHrResource("AddKPI") </button>
+                                      
+                                   </h3>                                 
+                            </td>
+                            
+                        </tr>
+                                      <tr>
+                                    <td>
+                                        <table id="custom-table" class="table table-striped table-bordered table-hover" style="width:99%;border-collapse:collapse;">
+                                            <thead>
+                                <tr class="thead">
+                                    <th style="text-align:center">الرقم </th>
+                                    <th style="text-align:center"> @localization.GetCommonResource("name")</th>
+                                    <th style="text-align:center">  @localization.GetCommonResource("name")</th>
+                                    <th style="text-align:center"> @localization.GetHrResource("Description")</th>
+                                    <th style="text-align:center"> @localization.GetHrResource("Score")</th>
+                                     <th  style="text-align:center" >  @localization.GetHrResource("Weight")</th>
+                                    <th  style="text-align:center"> @localization.GetMainResource("Actions")</th>
+    
+    
+                                
+                               
+                                </tr>
+                                </thead>
+                              
+                               
+                                <tbody>
+                                    <tr>
+                                    <td> </td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td><input /></td>
+        
+                                    <td>
+                                    
+                                        <a  class ="btn btn-mini btn-danger" title="@localization.GetCommonResource("delete")"> <i class="icon-trash bigger-120"></i></a>
+                                       </td>
+                                    </tbody>
+                                    </table>
+                                </td>
+
+
+
+                                               
+                                                        
+                                                   
+                                              
+                                           
+                                            
+                                    </td>
+                                </tr>
+                                            <tr> 
+                             <td>
+                                   <h3 class="header smaller lighter blue btns-between"> 
+                                       @localization.GetHrResource("Competences")
+                                    <button Class="btn btn-small btn-info"  OnClientClick="OpenAssignee_to_Competences();" > @localization.GetHrResource("AddCompetences") </button>
+
+                                        </h3>                                 
+                            </td>
+                            
+                        </tr>
+                        <tr>
+                            <td>
+                               
+                               <div class="row-fluid">
+
+                            <table id="custom-table" class="table table-striped table-bordered table-hover" style="width:99%;border-collapse:collapse;">
+
+                                                 <thead>
+                                <tr class="thead">
+                                    <th style="text-align:center">الرقم </th>
+                                    <th style="text-align:center"> @localization.GetCommonResource("name")</th>
+                                    <th style="text-align:center">  @localization.GetCommonResource("name")</th>
+                                    <th style="text-align:center"> @localization.GetHrResource("Description")</th>
+                                    <th style="text-align:center"> @localization.GetHrResource("Score")</th>
+                                     <th  style="text-align:center" >  @localization.GetHrResource("Weight")</th>
+                                    <th  style="text-align:center"> @localization.GetMainResource("Actions")</th>
+    
+    
+                                
+                               
+                                </tr>
+                                </thead>
+                              
+                               
+                                <tbody>
+                                    <tr>
+                                    <td> </td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td><input /></td>
+        
+                                    <td>
+                                    
+                                        <a  class ="btn btn-mini btn-danger" title="@localization.GetCommonResource("delete")"> <i class="icon-trash bigger-120"></i></a>
+                                       </td>
+                                    </tbody>
+                                               
+                                            </table>                                  
+                                    
+                                </div>
+                                    
+                                </td>
+
+
+
+                                               
+                                                        
+                                                   
+
+                                      
+                                    
+                                
+                           
+                        </tr>
+                        <tr>
+                            <td>
+                     <div class="buttons">  <button  class="btn purple"> @localization.GetCommonResource("save")</button> </div>
+
+
+
+                            </td>
+                        </tr>
+                            </table>
+
+                            
+                        </div>
+
+                    </div>
+                </div>
+
+            </td>
+        </tr>
+ </table>
+
+
+
+
+
+
+ zzz

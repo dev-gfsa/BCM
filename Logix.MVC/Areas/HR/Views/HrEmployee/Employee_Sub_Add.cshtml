@@ -1,0 +1,477 @@
+﻿@using Logix.Application.DTOs.Main;
+@using Logix.MVC.ViewModels;
+@using Logix.Application.DTOs.HR;
+@model HrEmployeeDto
+@inject IPermissionHelper permission
+
+@inject ILocalizationService localization
+@{
+    var errorHelper = ViewData["ERRORS"] as ErrorsHelper;
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+    ViewData["Title"] = @localization.GetHrResource("AddAdditionalJob");
+
+}
+ <div class="widget-box operations-box">
+            <div class="widget-header">
+                <span class="widget-title">
+                    @localization.GetHrResource("AddAdditionalJob")
+                   
+                   
+                </span>
+            </div>
+            <div class="widget-body">
+                  @if (TempData.ContainsKey("error"))
+        {
+            <div class="alert alert-danger">
+                @TempData["error"]
+            </div>
+        }
+        @if (TempData.ContainsKey("msg"))
+        {
+            <div class="alert alert-success">
+                @TempData["msg"]
+            </div>
+        }
+                <div class="widget-main">
+                    <label></label>
+                      
+        <form asp-action="Employee_Sub_Add"  method="post" enctype="multipart/form-data" class="multi-inputs ">
+                                             
+                        <div class="input-container">
+                            <label asp-for="JobId" >
+                             @localization.GetHrResource("JobID")          
+                             
+                               
+                            </label>
+                           <input asp-for="JobId" name="JobId" readonly="readonly" />    
+                       </div>
+                       <div class="input-container">
+                            <label asp-for="EmpId" >
+                             @localization.GetHrResource("EmpID")          
+                              @if (errorHelper.HasError("EmpId"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                               
+                            </label>
+                           <input asp-for="EmpId" name="EmpId"  />    
+                       </div>
+                        <div class="input-container">
+                            <label asp-for="EmpName" >
+                             @localization.GetHrResource("EmpName")          
+                              @if (errorHelper.HasError("EmpName"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                               
+                            </label>
+                           <input asp-for="EmpName" name="EmpName" readonly="readonly" />    
+                       </div>
+                       
+                       <div class="input-container">
+                            <label asp-for="IdNo" >
+                             @localization.GetHrResource("PersonID")          
+                              @if (errorHelper.HasError("IdNo"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                               
+                            </label>
+                           <input asp-for="IdNo" name="IdNo"  />    
+                       </div>
+
+                           <div class="input-container">
+                            <label asp-for="BranchId" >
+                             @localization.GetCommonResource("branch")          
+                              @if (errorHelper.HasError("BranchId"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                               
+                            </label>
+                           <select asp-for="BranchId" name="BranchId"  >  </select>  
+                       </div>
+                         <div class="input-container">
+                            <label asp-for="NationalityId" >
+                             @localization.GetHrResource("Nationality")          
+                              @if (errorHelper.HasError("NationalityId"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                               
+                            </label>
+                           <select asp-for="NationalityId" name="NationalityId"  >  </select>  
+                       </div>
+                        <div class="input-container">
+                            <label asp-for="Gender" >
+                             @localization.GetHrResource("Gender")          
+                            
+                               
+                            </label>
+                           <select asp-for="Gender" name="Gender"  >  </select>  
+                       </div>
+
+                      
+                      
+                        <div class="buttons-container">
+                <div class="buttons">
+                    <button type="submit" class="btn purple">  @localization.GetCommonResource("save")</button>
+                </div>
+            </div>
+            <div class="text-danger" asp-validation-summary="All"></div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="widget-box operations-box">
+            <div class="widget-header justify-content-start gap-5">
+                <span class="widget-title">
+                    @localization.GetHrResource("JobInfo")
+                   
+                   
+                </span>
+                 <nav>
+                    <div class="nav nav-tabs" id="nav-tab" role="tablist">
+                        <button class="nav-link active" id="action-tab" data-bs-toggle="tab" data-bs-target="#action"
+                            type="button" role="tab" aria-controls="action" aria-selected="true">
+                             @localization.GetHrResource("JobInfo")
+                         
+                        </button>
+                        <button class="nav-link" id="items-tab" data-bs-toggle="tab" data-bs-target="#items"
+                            type="button" role="tab" aria-controls="items" aria-selected="false">
+                             @localization.GetHrResource("SalaryInfo")
+                           
+                        </button>
+                    </div>
+                </nav>
+            </div>
+            <div class="widget-body">
+                  @if (TempData.ContainsKey("error"))
+        {
+            <div class="alert alert-danger">
+                @TempData["error"]
+            </div>
+        }
+        @if (TempData.ContainsKey("msg"))
+        {
+            <div class="alert alert-success">
+                @TempData["msg"]
+            </div>
+        }
+                <div class="widget-main">
+                   
+                            <div class="tab-content" id="nav-tabContent">
+                        <div class="tab-pane fade show active" id="action" role="tabpanel" aria-labelledby="action-tab"
+                            tabindex="0"> 
+                             <label></label>
+                       <form asp-action="Employee_Sub_Add"  method="post" enctype="multipart/form-data" class="multi-inputs three-inputs">
+                                             
+                        <div class="input-container">
+                            <label asp-for="JobCatagoriesId" >
+                             @localization.GetHrResource("JobName")          
+                              @if (errorHelper.HasError("JobCatagoriesId"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                              
+                               
+                            </label>
+                           <select asp-for="JobCatagoriesId" name="JobCatagoriesId" ></select>    
+                       </div>
+                       <div class="input-container">
+                            <label asp-for="Doappointment" >
+                             @localization.GetHrResource("HiringDate")          
+                              @if (errorHelper.HasError("Doappointment"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                               
+                            </label>
+                           <input asp-for="Doappointment" name="Doappointment" class="popupDatepicker" />    
+                       </div>
+                        <div class="input-container">
+                            <label asp-for="DeptId" >
+                             @localization.GetHrResource("DeptSec")          
+                              @if (errorHelper.HasError("DeptId"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                               
+                            </label>
+                           <select asp-for="DeptId" name="DeptId"  > </select>   
+                       </div>
+                       
+                       <div class="input-container">
+                            <label asp-for="Location" >
+                             @localization.GetHrResource("LocationProject")          
+                              @if (errorHelper.HasError("Location"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                               
+                            </label>
+                           <select asp-for="Location" name="Location"  >  </select>  
+                       </div>
+
+                           <div class="input-container">
+                            <label asp-for="ManagerId" >
+                             @localization.GetHrResource("DirectManagerNo")          
+                             
+                               
+                            </label>
+                           <input asp-for="ManagerId" name="ManagerId"  /> 
+                       </div> 
+                       <div class="input-container">
+                            <label  >
+                             @localization.GetHrResource("DirectManagerName")          
+                             
+                               
+                            </label>
+                           <input  /> 
+                       </div>
+                         <div class="input-container">
+                            <label  >
+                             @localization.GetHrResource("Shift")          
+                            
+                               
+                            </label>
+                           <select  >  </select>  
+                       </div>
+                         <div class="input-container">
+                            <label asp-for="DailyWorkingHours" >
+                             @localization.GetHrResource("DailyWorkHours")          
+                              @if (errorHelper.HasError("DailyWorkingHours"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                               
+                            </label>
+                           <select asp-for="DailyWorkingHours" name="DailyWorkingHours"  >  </select>  
+                       </div>
+                        <div class="input-container">
+                            <label asp-for="ContractData" >
+                             @localization.GetHrResource("ContractDate")          
+                              @if (errorHelper.HasError("ContractData"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                               
+                            </label>
+                           <input asp-for="ContractData" name="ContractData"   class="popupDatepicker" />    
+                       </div>
+                         <div class="input-container">
+                            <label asp-for="ContractExpiryDate" >
+                             @localization.GetHrResource("ContractExpiryDate")          
+                              @if (errorHelper.HasError("ContractExpiryDate"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                               
+                            </label>
+                           <input asp-for="ContractExpiryDate" name="ContractExpiryDate" class="popupDatepicker" />    
+                       </div>
+                         </form>
+                      
+                      
+                        </div>
+
+                         <div class="tab-pane fade" id="items" role="tabpanel" aria-labelledby="items-tab" tabindex="0">
+                             <label></label>
+                                   
+                       <form asp-action="Employee_Sub_Add"  method="post" enctype="multipart/form-data" class="multi-inputs three-inputs">
+
+                            <div class="input-container">
+                            <label asp-for="Salary" >
+                             @localization.GetHrResource("BasicSalary")          
+                              @if (errorHelper.HasError("Salary"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                               
+                            </label>
+                           <input asp-for="Salary" name="Salary"  />  
+                       </div>   
+                       <div class="input-container">
+                            <label asp-for="SalaryGroupId" >
+                             @localization.GetHrResource("SalaryGroup")          
+                              @if (errorHelper.HasError("SalaryGroupId"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                               
+                            </label>
+                           <select asp-for="SalaryGroupId" name="SalaryGroupId"  ></select>    
+                       </div>  
+                       <div class="input-container">
+                            <label asp-for="BankId" >
+                             @localization.GetHrResource("Bank")          
+                              @if (errorHelper.HasError("BankId"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                               
+                            </label>
+                           <select asp-for="BankId" name="BankId"  ></select>    
+                       </div>
+                        <div class="input-container">
+                            <label asp-for="Iban" >
+                             @localization.GetHrResource("ValidIBAN")             
+                              @if (errorHelper.HasError("Iban"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                               
+                            </label>
+                           <input asp-for="Iban" name="Iban" />    
+                       </div>
+
+                        <div class="input-container">
+                            <label asp-for="BankId" >
+                             نوع البديل      
+                            
+                               
+                            </label>
+                           <select   ></select>    
+                       </div>
+
+                        <div class="input-container">
+                            <label asp-for="BankId" >
+                                النسبة
+                               
+                            </label>
+                           <input onchange="Clac_allow()"  />
+                       </div>
+                         <div class="input-container">
+                            <label  >
+                                  @localization.GetHrResource("amount")             
+                             
+                               
+                            </label>
+                           <input   onchange="Clac_allow()" />
+                       </div>
+                         <div class="buttons-container">
+                <div class="buttons">
+                    <button type="submit" class="btn purple">  @localization.GetCommonResource("add")</button>
+                </div>
+            </div>
+             <div class="span4">
+                         <table id="custom-table" class="table table-striped table-bordered table-hover" style="width:99%;border-collapse:collapse;">
+                                              <thead>
+                                <tr class="thead">
+                                   
+                                    <th> نوع البديل     </th>
+                                    <th>   النسبة</th>   
+                                    <th>   المبلغ </th>
+
+                                    <th> @localization.GetHrResource("Actions")</th>
+                                   
+    
+    
+                                
+                               
+                                </tr>
+                                </thead>
+                              
+                               
+                                <tbody>
+                                    <tr>
+                                    <td></td>
+                                    <td><input /></td>
+                                    <td><input /></td>
+                                   
+                                   
+        
+                                    <td> <a  class ="btn color-red light-red" title="@localization.GetCommonResource("delete")"> <i class="fa-solid fa-trash"></i> </td>
+                                        
+                                </tr>
+                                </tbody>
+
+                                             </table></div>
+
+                                        <label class="span4" ></label>
+                                 <div class="input-container">
+                            <label asp-for="BankId" >
+                             نوع البديل      
+                            
+                               
+                            </label>
+                           <select   ></select>    
+                       </div>
+
+                        <div class="input-container">
+                            <label asp-for="BankId" >
+                                النسبة
+                               
+                            </label>
+                           <input onchange="Clac_allow()"  />
+                       </div>
+                         <div class="input-container">
+                            <label  >
+                                  @localization.GetHrResource("amount")             
+                             
+                               
+                            </label>
+                           <input   onchange="Clac_allow()" />
+                       </div>
+                         <div class="buttons-container">
+                <div class="buttons">
+                    <button type="submit" class="btn purple">  @localization.GetCommonResource("add")</button>
+                </div>
+            </div>
+             <div class="span4">
+                         <table id="custom-table" class="table table-striped table-bordered table-hover" style="width:99%;border-collapse:collapse;">
+                                              <thead>
+                                <tr class="thead">
+                                   
+                                    <th> نوع البديل     </th>
+                                    <th>   النسبة</th>   
+                                    <th>   المبلغ </th>
+
+                                    <th> @localization.GetHrResource("Actions")</th>
+                                   
+    
+    
+                                
+                               
+                                </tr>
+                                </thead>
+                              
+                               
+                                <tbody>
+                                    <tr>
+                                    <td></td>
+                                    <td><input /></td>
+                                    <td><input /></td>
+                                   
+                                   
+        
+                                    <td> <a  class ="btn color-red light-red" title="@localization.GetCommonResource("delete")"> <i class="fa-solid fa-trash"></i> </td>
+                                        
+                                </tr>
+                                </tbody>
+
+                                             </table></div>
+                       
+
+
+                           </form>
+                         </div>
+
+                        
+                <div class="buttons"  Width="140px">
+                    <button type="submit" class="btn purple">  @localization.GetCommonResource("save")</button>
+                </div>
+               </div>
+          
+            <div class="text-danger" asp-validation-summary="All"></div>
+
+                  
+             
+
+
+
+
+        </div>
+        </div>
+        </div>

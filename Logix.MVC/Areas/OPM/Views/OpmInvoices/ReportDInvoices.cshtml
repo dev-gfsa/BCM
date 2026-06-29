@@ -1,0 +1,240 @@
+﻿@using Logix.Application.DTOs.OPM;
+@using Logix.Application.DTOs.SAL
+@using Logix.Domain.OPM;
+@using Logix.Domain.SAL
+@using Logix.Application.DTOs.HR;
+@using Logix.Application.DTOs.Main;
+@using Logix.MVC.ViewModels
+
+@model SearchVM<OPMTransactionsDetailsDto,OPMTransactionsDetailsVw>
+@inject ISessionHelper session
+@{
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+    var errorHelper = ViewData["ERRORS"] as ErrorsHelper;
+}
+@inject ILocalizationService localization
+@inject IPermissionHelper permission
+
+@{
+    ViewData["Title"] = @localization.GetSALResource("DetailedInvoicesReport");
+
+}
+<div class="widget-box operations-box">
+    <div class="widget-header">
+        <span class="widget-title">
+            @localization.GetCommonResource("search_options")
+        </span>
+       
+    </div>
+
+    <div class="widget-body">
+        <div class="widget-main">
+            @if (TempData.ContainsKey("error"))
+            {
+                <div class="alert alert-danger">
+                    @TempData["error"]
+                </div>
+            }
+            @if (TempData.ContainsKey("msg"))
+            {
+                <div class="alert alert-success">
+                    @TempData["msg"]
+                </div>
+            }
+            <form id="ReportDForm" asp-action="ReportDInvoices" method="POST" class="multi-inputs">
+
+                <div class="input-container">
+                    <label asp-for="SearchModel.Code">
+                        @localization.GetSALResource("InvoiceNo")
+                    </label>
+                    <input name="Code" value="@Model.SearchModel.Code" id="Code">
+                </div>
+                <div class="input-container">
+                    <label asp-for="SearchModel.BranchId">
+
+                    </label>
+
+                    <select name="BranchId" value="@Model.SearchModel.BranchId" asp-items="@ddlHelper.GetSelectList("DDLBranches")">
+                    </select>
+                </div>
+                <div class="input-container">
+                    <label>
+                        @localization.GetCommonResource("FromDate")
+                    </label>
+                    <input name="FromDate" value="@Model.SearchModel.FromDate" class="popupDatepicker">
+                </div>
+                <div class="input-container">
+                    <label>
+                        @localization.GetCommonResource("ToDate")
+                    </label>
+                    <input name="ToDate" value="@Model.SearchModel.ToDate" class="popupDatepicker">
+                </div>
+                <div class="input-container span">
+                    <label asp-for="SearchModel.EmpId">
+
+                    </label>
+
+                    <div class="two-inputs">
+                        <input name="EmpCode" id="emp-popup-id" value="@Model.SearchModel.EmpCode" placeholder="@localization.GetHrResource("EmpNo")" />
+                        <input name="EmpName" id="emp-popup-name" readonly="readonly" value="@Model.SearchModel.EmpName" placeholder="@localization.GetHrResource("EmpName")" />
+                    </div>
+                </div>
+                <div class="input-container span">
+                    <label asp-for="SearchModel.CustomerId">
+
+                    </label>
+                    <div class="two-inputs">
+                        <input name="CustomerCode" type="text" ID="Customer-popup-id" value="@Model.SearchModel.CustomerCode" placeholder="@localization.GetSALResource("CustomerNo")">
+                        <input name="CustomerName" type="text" ID="Customer-popup-name" value="@Model.SearchModel.CustomerName" placeholder="@localization.GetSALResource("CustomerName")">
+                        <input id="Customer-selected-type" value="2" hidden />
+                    </div>
+                </div>
+                <div class="input-container span">
+
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="SearchModel.ContractCodeS">
+
+                        </label>
+                    </div>
+                    <div class="two-inputs">
+                        <input hidden value="1" id="Contract-selected-type" />
+
+                        <input id="contract-popup-id" name="ContractCodeS" type="text" asp-for="SearchModel.ContractCodeS" value="@Model.SearchModel.ContractCodeS"   placeholder="@localization.GetCoreResource("ContractNo")" />
+                        <input id="contract-popup-name" name="SearchModel.ContractName" asp-for="SearchModel.ContractName" type="text" asp-for="SearchModel.ContractCodeS"  value="@Model.SearchModel.ContractName" readonly="readonly" name="ContractName" placeholder="@localization.GetCoreResource("ContractName")" />
+
+                    </div>
+                </div>
+
+                <div class="buttons-container">
+                    <div class="buttons">
+
+                        <button type="submit" asp-action="ReportDInvoices" class="btn purple">
+                            @localization.GetCommonResource("search")
+                        </button>
+                        <div class="d-flex align-items-center gap-2">
+                            <span>
+                                @localization.GetCommonResource("search_results")
+                            </span>
+                            <span class="num">@Model.ListModel.Count()</span>
+                        </div>
+                    </div>
+                </div>
+
+
+            </form>
+        </div>
+    </div>
+</div>
+<div class="widget-box operations-box">
+    <div class="widget-header">
+        <span class="widget-title">
+            @localization.GetCommonResource("search_results")
+        </span>
+
+        <div class="buttons">
+
+            <a asp-action="PrintDInvoices" class="btn purple">
+                <i class="icon-print"></i>
+                @localization.GetCommonResource("print")
+
+            </a>
+
+            <button onclick="submitForm('ReportDForm' , '/OPM/OpmInvoices/ExportExcelReportD')" class="btn purple">
+                <i class="fa-solid fa-upload"></i>
+                @localization.GetCommonResource("export")
+
+            </button>
+
+
+        </div>
+    </div>
+    <div class="widget-body">
+        <div class="widget-main">
+            @if (Model is not null && Model.ListModel.Any())
+            {
+                <table id="custom-table" class="table table-striped table-bordered table-hover" style="width:99%;border-collapse:collapse;">
+                    <thead>
+                        <tr class="thead">
+                          
+                            <th scope="col">@Html.DisplayNameFor(model => model.SearchModel.CustomerName) </th>
+                            <th scope="col">@Html.DisplayNameFor(model => model.SearchModel.ContractCode) </th>
+
+                            <th scope="col">@Html.DisplayNameFor(model => model.SearchModel.JobCatagoriesId)</th>
+
+                           <th scope="col">@Html.DisplayNameFor(model => model.SearchModel.NationalityId)</th>
+                            <th scope="col">@Html.DisplayNameFor(model => model.SearchModel.Qty)</th>
+
+                            <th scope="col">@Html.DisplayNameFor(model => model.SearchModel.CountDayWork)</th>
+                            <th scope="col">@Html.DisplayNameFor(model => model.SearchModel.DayPrice)</th>
+                            <th scope="col">@Html.DisplayNameFor(model => model.SearchModel.Net)</th>
+                            <th scope="col">@Html.DisplayNameFor(model => model.SearchModel.OverTime)</th>
+                            <th scope="col">@Html.DisplayNameFor(model => model.SearchModel.HOverPrice)</th>
+                            <th scope="col">@Html.DisplayNameFor(model => model.SearchModel.HOvertotal)</th>
+                            <th scope="col">@Html.DisplayNameFor(model => model.SearchModel.DaysAbsence)</th>
+                            <th scope="col">@Html.DisplayNameFor(model => model.SearchModel.Absenceprice)</th>
+
+                            <th scope="col">@Html.DisplayNameFor(model => model.SearchModel.Vat)</th>
+                            <th scope="col">@Html.DisplayNameFor(model => model.SearchModel.VatAmount)</th>
+                            <th scope="col">@Html.DisplayNameFor(model => model.SearchModel.Total)</th>
+
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.ListModel)
+                        {
+                            <tr>
+                                @if (session.Language == 1)
+                                {
+                                    <td> @item.CustomerName </td>
+                                    <td> @item.ContractCode </td>
+
+                                    <td> @item.CatName </td>
+                                    <td> @item.NationalityName </td>
+                                }
+                                else
+                                {
+                                    <td> @item.CustomerName2 </td>
+                                    <td> @item.ContractCode </td>
+
+                                    <td> @item.CatName2 </td>
+                                    <td> @item.NationalityName2 </td>
+                                }
+                                
+
+                                <td> @item.Qty</td>
+                                <td> @item.CountDayWork </td>
+                                <td> @item.DayPrice</td>
+                                <td> @item.Total </td>
+                                <td> @item.OverTime </td>
+                                <td> @item.HOverPrice </td>
+                                <td> @item.HOvertotal </td>
+                                <td> @item.DaysAbsence </td>
+                                <td> @item.Absenceprice </td>
+                                <td> @item.Vat </td>
+                                <td> @item.VatAmount </td>
+                                <td> @item.Net </td>
+                            
+
+
+
+                             
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+
+            }
+        </div>
+    </div>
+</div>
+@await Html.PartialAsync("PopUps/Employees/_EmployeesPopUp", new List<HrEmployeeDto>())
+@await Html.PartialAsync("PopUps/Customer/_CustomerPopUp", new List<SysCustomerDto>())
+@await Html.PartialAsync("PopUps/Contracts/_ContractsPopUp", new List<OpmContractDto>())
+
+@section scripts {
+    <script>
+        // wwwroot/js/genericScript.js// تم نقل دالة تأكيد الحذف و دالة ارسال الفورم للاكسل الى ملف جافاسكريب فيه الدوال العامه
+
+
+    </script>
+    }

@@ -1,0 +1,71 @@
+
+INSERT INTO [dbo].[Sys_Screen_Installed]
+           ([Screen_ID]
+           ,[CreatedBy]
+           ,[CreatedOn]
+           ,[IsDeleted])
+     VALUES
+           (1937
+           ,1
+           ,getdate()
+           ,0)
+---------------------------------------------------
+
+INSERT INTO [dbo].[Sys_Screen_Installed]
+           ([Screen_ID]
+           ,[CreatedBy]
+           ,[CreatedOn]
+           ,[IsDeleted])
+     VALUES
+           (1938
+           ,1
+           ,getdate()
+           ,0)
+---------------------------------------------------
+INSERT INTO [dbo].[Sys_Screen_Installed]
+           ([Screen_ID]
+           ,[CreatedBy]
+           ,[CreatedOn]
+           ,[IsDeleted])
+     VALUES
+           (1939
+           ,1
+           ,getdate()
+           ,0)
+----------------------------------------------------
+INSERT INTO [dbo].[Sys_Screen_Installed]
+           ([Screen_ID]
+           ,[CreatedBy]
+           ,[CreatedOn]
+           ,[IsDeleted])
+     VALUES
+           (1940
+           ,1
+           ,getdate()
+           ,0)
+----------------------------------------------
+INSERT INTO [dbo].[Sys_Screen_Installed]
+           ([Screen_ID]
+           ,[CreatedBy]
+           ,[CreatedOn]
+           ,[IsDeleted])
+     VALUES
+           (1941
+           ,1
+           ,getdate()
+           ,0)
+----------------------------------------------
+INSERT INTO [dbo].[Sys_Screen_Installed]
+           ([Screen_ID]
+           ,[CreatedBy]
+           ,[CreatedOn]
+           ,[IsDeleted])
+     VALUES
+           (1942
+           ,1
+           ,getdate()
+           ,0)
+
+
+
+

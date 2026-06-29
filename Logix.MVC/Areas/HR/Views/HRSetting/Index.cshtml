@@ -1,0 +1,335 @@
+﻿@using Logix.Application.DTOs.Main;
+@using Logix.MVC.ViewModels;
+@using Logix.Application.DTOs.HR;
+@model HrSettingDto
+@inject IPermissionHelper permission
+
+@inject ILocalizationService localization
+@{
+     var errorHelper = ViewData["ERRORS"] as ErrorsHelper;
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+    ViewData["Title"] = @localization.GetHrResource("HRGeneralSettings");
+
+}
+<div class="widget-box">
+<div class="widget-header">
+                <span class="widget-title">
+                    @localization.GetHrResource("HRGeneralSettings")
+                    
+                </span>
+            </div>
+            <div class="widget-body">
+                    @if (TempData.ContainsKey("error"))
+        {
+            <div class="alert alert-danger">
+                @TempData["error"]
+            </div>
+        }
+        @if (TempData.ContainsKey("msg"))
+        {
+            <div class="alert alert-success">
+                @TempData["msg"]
+            </div>
+        }
+                     
+                <div class="widget-main">
+                    <label></label>
+
+
+                                  <form id="myForm" asp-action="Index" method="get" class="multi-inputs main-inputs">
+
+                    
+                        <div class="input-container">
+                            <label style="text-align:center" asp-for="FacilityId">
+                                @localization.GetHrResource("Facility")
+                                
+                             
+                            </label>
+                        <select disabled  asp-for="FacilityId" name="FacilityId" ></select>
+                        </div>
+                        <div class="input-container">
+                            <label asp-for="OverTime">
+                                @localization.GetHrResource("ExtraTime")
+                                 @if (errorHelper.HasError("OverTime"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                               
+                            </label>
+                            <input  placeholder=' @localization.GetHrResource("ExtraExmple")' asp-for="OverTime" name="OverTime" />
+                           
+                              
+                        </div>
+                        <div class="input-container">
+                            <label asp-for="AppAbsenceDisciplinary" > 
+                                  @localization.GetHrResource("ApplySanctions")
+                               
+                            </label>
+                            <select>
+                                <option>@localization.GetCommonResource("Tselect")</option>
+                                <option>@localization.GetHrResource("Apply")</option>
+                                <option>@localization.GetHrResource("Unapply")</option>
+                            </select>
+                          
+                        </div>
+                        <div class="input-container">
+                            <label asp-for="ApplyAttDelay">
+                                @localization.GetHrResource("DelaysInAttendanceAndLeave")
+                               
+                            </label>
+                            <select>
+                                <option>@localization.GetCommonResource("Tselect")</option>
+                                <option>@localization.GetHrResource("Apply")</option>
+                                <option>@localization.GetHrResource("Unapply")</option>
+                            </select>
+                          
+                           
+                        </div>
+                        <div class="input-container">
+                            <label asp-for="MonthStartDay">
+                                @localization.GetHrResource("MonthStartDay")
+                               
+                            </label>
+                           <select  asp-for="MonthStartDay" name="MonthStartDay"></select>
+                        </div>
+                        <div class="input-container">
+                            <label asp-for="MonthEndDay"> 
+                                 @localization.GetHrResource("MonthEndDay")
+                                
+                            </label>
+                            <select asp-for="MonthEndDay" name="MonthEndDay"></select>
+                            
+                        </div>
+                        <div class="input-container">
+                            <label asp-for="AppAbsenceDisciplinary">
+                                @localization.GetHrResource("ApplyAbsenceSanctions")
+                               
+                            </label>
+                             <select>
+                                <option>@localization.GetCommonResource("Tselect")</option>
+                                <option>@localization.GetHrResource("Apply")</option>
+                                <option>@localization.GetHrResource("Unapply")</option>
+                            </select>
+                          
+                            
+                        </div>
+                    </form>
+                </div>
+            </div>
+            </div>
+ 
+        <div class="double-inputs">
+            <div class="widget-box">
+                <div class="widget-header">
+                    <span class="widget-title">
+                        @localization.GetHrResource("Allownce")
+                       
+                    </span>
+                </div>
+                <div class="widget-body">
+                      @if (TempData.ContainsKey("error"))
+        {
+            <div class="alert alert-danger">
+                @TempData["error"]
+            </div>
+        }
+        @if (TempData.ContainsKey("msg"))
+        {
+            <div class="alert alert-success">
+                @TempData["msg"]
+            </div>
+        }
+                    <div class="widget-main">
+                        <div class="full-input">
+                            <div class="input-container">
+                                <label asp-for="HousingAllowance">
+                                     @localization.GetHrResource("HousingAllownce")
+                       
+                                   
+                                </label>
+                                <select asp-for="HousingAllowance" name="HousingAllowance"></select>
+                                
+                            </div>
+                        </div>
+                        <div class="full-input">
+                            <div class="input-container">
+                                <label asp-for="TransportAllowance"> 
+                                     @localization.GetHrResource("TransportAllowance")
+                                    
+                                </label>
+                                <select  asp-for="TransportAllowance" name="TransportAllowance"></select>
+                            </div>
+                        </div>
+                        <div class="full-input">
+                            <div class="input-container">
+                                <label asp-for="MobileAllowance">
+                                     @localization.GetHrResource("MobileAllowance")
+                                    
+                                </label>
+                                <select asp-for="MobileAllowance" name="MobileAllowance"></select>
+                            </div>
+                        </div>
+                        <div class="full-input">
+                            <div class="input-container">
+                                <label asp-for="PrevMonthAllowance">
+                                     @localization.GetHrResource("PrevMonthAllowance")
+                                    
+                                </label>
+                                <select asp-for="PrevMonthAllowance" name="PrevMonthAllowance"></select>
+                            </div>
+                        </div>
+                        <div class="full-input">
+                            <div class="input-container">
+                                <label asp-for="BonusesAllowance">
+                                     @localization.GetHrResource("BonusesAllowance")
+                                   
+                                </label>
+                               <select  asp-for="BonusesAllowance" name="BonusesAllowance"></select>
+                            </div>
+                        </div>
+                        <div class="full-input">
+                            <div class="input-container">
+                                <label>
+                                    @localization.GetHrResource("OtherAllowance")
+                                   
+                                    
+                                </label>
+                                <select></select>
+                            </div>
+                        </div>
+                        <div class="full-input">
+                            <div class="input-container">
+                                <label  asp-for="LeaveBenefitsAllowance"> 
+                                    @localization.GetHrResource("LivingAllowance")
+                                   
+                                </label>
+                               <select  asp-for="LeaveBenefitsAllowance" name="LeaveBenefitsAllowance"></select>
+                            </div>
+                        </div>
+                        <div class="full-input">
+                            <div class="input-container">
+                                <label asp-for="VacationDueAllowance">
+                                     @localization.GetHrResource("VacationDueAllowance")
+                                   
+                                </label>
+                               <select asp-for="VacationDueAllowance" name="VacationDueAllowance"></select>
+                            </div>
+                        </div>
+                        <div class="full-input">
+                            <div class="input-container">
+                                <label>
+                                     @localization.GetHrResource("EndOfServiceAllowance")
+                                   
+                                </label>
+                                <select></select>
+                            </div>
+                        </div>
+                        <div class="full-input">
+                            <div class="input-container">
+                                <label asp-for="TicketAllowance">
+                                     @localization.GetHrResource("TicketAllowance")
+                                   
+                                   
+                                </label>
+                                <select asp-for="TicketAllowance" name="TicketAllowance"></select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="widget-box">
+                <div class="widget-header">
+                    <span class="widget-title">
+                         @localization.GetHrResource("Deduction")
+                        
+                    </span>
+                </div>
+                <div class="widget-body">
+                      @if (TempData.ContainsKey("error"))
+        {
+            <div class="alert alert-danger">
+                @TempData["error"]
+            </div>
+        }
+        @if (TempData.ContainsKey("msg"))
+        {
+            <div class="alert alert-success">
+                @TempData["msg"]
+            </div>
+        }
+                    <div class="widget-main">
+                        <div class="full-input">
+                             <div class="input-container">
+                            <label asp-for="GosiDeduction">
+                                  @localization.GetHrResource("GOSIDeduction")
+                               
+                            </label>
+                           <select  asp-for="GosiDeduction" name="GosiDeduction"></select>
+                                  </div>
+                        </div>
+
+
+
+                        <div class="full-input">
+                             <div class="input-container">
+                            <label asp-for="MororDeduction">
+                                @localization.GetHrResource("MororDeduction")
+                               
+                            </label>
+                            
+                            <select asp-for="MororDeduction" name="MororDeduction"></select>
+                                 </div> 
+                        </div>
+                        <div class="full-input">
+                             <div class="input-container">
+                            <label asp-for="HousingDeduction">
+                                @localization.GetHrResource("HousingDeduction")
+                              
+                            </label>
+                           <select asp-for="HousingDeduction" name="HousingDeduction"></select>
+                                 </div> 
+                        </div>
+                        <div class="full-input">
+                             <div class="input-container">
+                            <label asp-for="MobileDeduction">
+                                @localization.GetHrResource("MobileDeduction")
+                                
+                            </label>
+                           <select  asp-for="MobileDeduction" name="MobileDeduction"></select>
+                                 </div> 
+                        </div>
+                        <div class="full-input">
+                             <div class="input-container">
+                            <label asp-for="OtherDeduction">
+                                @localization.GetHrResource("OtherDeduction")
+                               
+                            </label>
+                            <select asp-for="OtherDeduction" name="OtherDeduction"></select>
+                                 </div> 
+                        </div>
+                        <div class="full-input">
+                             <div class="input-container">
+                            <label asp-for="LeaveDeduction">
+                                @localization.GetHrResource("UnpaidVactionDeduction")
+                                
+                            </label>
+                           <select asp-for="LeaveDeduction" name="LeaveDeduction"></select>
+                                 </div> 
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="multi-inputs">
+            <div class="buttons-container">
+               
+                <div class="buttons">
+                      <button class="btn purple">
+
+                         @localization.GetCommonResource("save")
+                    </button>
+                   
+                </div>
+            </div>
+        </div>
+       

@@ -1,0 +1,353 @@
+﻿@using Logix.Application.DTOs.SAL;
+@using Logix.Application.DTOs.OPM;
+@using Logix.Application.DTOs.HR;
+@using Logix.Application.DTOs.Main
+@using Logix.MVC.ViewModels;
+@inject ISessionHelper session
+@inject ILocalizationService localization
+@model OpmTransactionEditVM
+@{
+
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+    var errorHelper = ViewData["ERRORS"] as ErrorsHelper;
+    ViewData["Title"] = @localization.GetPMResource("EditQuotation");
+}
+
+
+<form asp-action="Edit" id="IDFormMain" method="post" enctype="multipart/form-data">
+    <input value="." asp-for="SalTransactionCopiesDto.CustomerCode" hidden>
+    <input value="." asp-for="SalTransactionCopiesDto.CustomerName" hidden>
+    <input value="." asp-for="SalTransactionCopiesDto.ExpirationDate" hidden>
+    <input value="0" asp-for="SalTransactionCopiesDto.DeliveryTerm" hidden>
+    <input value="0" asp-for="SalTransactionCopiesDto.PaymentTermsId" hidden>
+    <input asp-for="SalTransactionDto.Id" hidden />
+    <input value="0" asp-for="SalTransactionDto.PaymentTermsId" hidden>
+    <input value="0" asp-for="SalTransactionDto.DueDate" hidden>
+    <div class="widget-box operations-box">
+        <div class="widget-header">
+            <span class="widget-title">
+                @localization.GetPMResource("QuotationData")
+            </span>
+            <div class="buttons">
+                @* <div class="btn-group">
+                    <a asp-action="PrintEditQuotation" asp-route-encId="@EncryptionHelper.Encrypt(@Model.SalTransactionDto.Id)" target="_blank" ID="btnPrint" class="btn purple">
+                        <i class="icon-print"></i>
+                        @localization.GetCommonResource("print")
+                    </a>
+                </div> *@
+                <div class="btn-group">
+
+                    <button data-toggle="dropdown" style="height: 32px;" class="btn purple dropdown-toggle">
+                        <span class="caret">  @localization.GetAccResource("transactions")</span>
+                    </button>
+                    <ul class="dropdown-menu">
+                        <li>
+
+                            <a asp-action="PrintEditQuotation" asp-route-Report="1" asp-route-encId="@EncryptionHelper.Encrypt(@Model.SalTransactionDto.Id)" target="_blank" ID="btnPrint" class="btn purple">
+                                <i class="icon-print"></i>
+                                @localization.GetCoreResource("Report1")
+                            </a>
+                        </li>
+                        <li>
+                           
+                            <a asp-action="PrintEditQuotation" asp-route-Report="2" asp-route-encId="@EncryptionHelper.Encrypt(@Model.SalTransactionDto.Id)" target="_blank" ID="btnPrint" class="btn purple">
+                                <i class="icon-print"></i>
+                                @localization.GetCoreResource("Report2")
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+               @* <a asp-action="PrepareEmail" asp-route-encId="@EncryptionHelper.Encrypt(@Model.SalTransactionDto.Id)" class="btn purple">
+                    <i class="fa-solid fa-upload"></i>
+                    ارسال
+                </a>*@
+            </div>
+        </div>
+        <div class="widget-body">
+            <div class="widget-main">
+
+                <div class="multi-inputs three-inputs">
+                    <div class="input-container">
+                        <label asp-for="SalTransactionDto.Code">
+
+                        </label>
+                        <input type="text" ID="Code" asp-for="SalTransactionDto.Code" ReadOnly="ReadOnly">
+                    </div>
+                    <div class="input-container">
+                        <div class="d-flex gap-1 w-100">
+                            <label asp-for="SalTransactionDto.Date1">
+
+                            </label>
+                            <span asp-validation-for="SalTransactionDto.Date1" class="text-danger"></span>
+                        </div>
+                        <input asp-for="SalTransactionDto.Date1" id="Date1" class="popupDatepicker">
+                    </div>
+                    <div class="input-container">
+                        <div class="d-flex gap-1 w-100">
+                            <label asp-for="SalTransactionDto.ExpirationDate">
+
+                            </label>
+                            <span asp-validation-for="SalTransactionDto.ExpirationDate" class="text-danger"></span>
+                        </div>
+                        <input type="text" asp-for="SalTransactionDto.ExpirationDate" class="popupDatepicker">
+                    </div>
+                    <div class="input-container span3">
+                        <div class="d-flex gap-1 w-100">
+                            <label>
+                                اسم العرض
+                            </label>
+                            <span asp-validation-for="SalTransactionDto.Title" class="text-danger"></span>
+                        </div>
+                        <textarea asp-for="SalTransactionDto.Title" cols="30" rows="1"></textarea>
+                    </div>
+                    <div class="input-container span">
+                        <div class="d-flex gap-1 w-100">
+                            <label asp-for="SalTransactionDto.CustomerName">
+
+                            </label>
+                            <span asp-validation-for="SalTransactionDto.CustomerName" class="text-danger"></span>
+                            <span asp-validation-for="SalTransactionDto.CustomerName" class="text-danger"></span>
+                        </div>
+                        <div class="two-inputs">
+                            <input hidden id="Customer-selected-type" value="1" />
+                            <input type="text" ID="Customer-popup-id" asp-for="SalTransactionDto.CustomerCode" placeholder="@localization.GetSALResource("CustomerNo")">
+                            <input type="text" ID="Customer-popup-name" asp-for="SalTransactionDto.CustomerName" placeholder="@localization.GetSALResource("CustomerName")">
+                            <input id="Customer-selected-type" value="2" hidden />
+                        </div>
+                    </div>
+                    <div class="input-container">
+                        <div class="d-flex gap-1 w-100">
+                            <label asp-for="SalTransactionDto.BranchId">
+
+                            </label>
+                            <span asp-validation-for="SalTransactionDto.BranchId" class="text-danger"></span>
+                        </div>
+                        <select asp-for="SalTransactionDto.BranchId" ID="BranchId" asp-items="@ddlHelper.GetSelectList("DDLBranches")">
+                        </select>
+                    </div>
+                    <div class="input-container">
+                        <label asp-for="SalTransactionDto.DeliveryDate">
+
+                        </label>
+                        <input type="text" asp-for="SalTransactionDto.DeliveryDate" class="popupDatepicker">
+                    </div>
+                    <div class="input-container span">
+                        <label asp-for="SalTransactionDto.EmpName">
+
+                        </label>
+                        <div class="two-inputs">
+                            <input id="emp-popup-id" asp-for="SalTransactionDto.EmpCode" placeholder="@localization.GetHrResource("EmpNo")" />
+                            <input id="emp-popup-name" readonly="readonly" asp-for="SalTransactionDto.EmpName" placeholder="@localization.GetHrResource("EmpName")" />
+                        </div>
+                    </div>
+
+                    <div class="input-container span">
+                        <div class="d-flex gap-1 w-100">
+                            <label asp-for="SalTransactionDto.CurrencyId">
+
+                            </label>
+                            <span asp-validation-for="SalTransactionDto.CurrencyId" class="text-danger"></span>
+                        </div>
+                        <div class="double-inputs m-0">
+                            <select ID="IDCurrency2" asp-for="SalTransactionDto.CurrencyId" asp-items="@ddlHelper.GetSelectList("DDLCurrencys")">
+                            </select>
+                            <input asp-for="SalTransactionDto.ExchangeRate" data-val="false" id="ExchangeRate2" readonly="readonly" placeholder=@localization.GetAccResource("ExchangeRate")>
+                        </div>
+                    </div>
+                    <div class="input-container span3">
+                        <div class="d-flex gap-1 w-100">
+                            <label asp-for="SalTransactionDto.DeliveryTerm">
+
+                            </label>
+                            <span asp-validation-for="SalTransactionDto.DeliveryTerm" class="text-danger"></span>
+                        </div>
+                        <textarea asp-for="SalTransactionDto.DeliveryTerm" cols="30" rows="1"></textarea>
+                    </div>
+                    <div class="input-container span3">
+                        <label asp-for="SalTransactionDto.Notes">
+
+                        </label>
+                        <textarea asp-for="SalTransactionDto.Notes" cols="30" rows="3"></textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="add-details-view">
+        @await Html.PartialAsync("_EditItems", new OpmTransactionsItemDto())
+    </div>
+
+    <div id="show-total-view">
+        @await Html.PartialAsync("_EditTotalView",Model)
+    </div>
+
+    <div class="widget-box operations-box">
+        <div class="widget-header justify-content-start">
+            <span class="widget-title">@localization.GetCoreResource("IncludesQuotation")   </span>
+            <div class="d-flex align-items-center gap-2">
+                <input type="checkbox" id="checkAll" class="m-0 checkbox">
+                <span class="widget-title">
+                    @localization.GetCoreResource("selectall")
+                </span>
+            </div>
+        </div>
+        <div class="widget-body">
+            <div class="widget-main">
+                <div class="multi-inputs small-inputs">
+                    @if (Model.QuotationList != null)
+                    {
+                        for (int i = 0; i < Model.QuotationList.Count; i++)
+                        {
+                                                    <div class="input-container">
+                                                        <div class="check-container d-flex gap-2 align-items-center">
+                                                            <input asp-for="QuotationList[i].Code" type="hidden">
+                                                            <input asp-for="QuotationList[i].Name" type="hidden">
+                                                            <input asp-for="QuotationList[i].Selected" type="checkbox" class="checkbox">@Model.QuotationList[i].Name
+                                                        </div>
+                                                    </div>
+                        }
+                    }
+                </div>
+
+                <div class="full-input">
+                    <div class="input-container">
+                        <label asp-for="SalTransactionDto.DocumentNote">
+
+                        </label>
+                        <textarea asp-for="SalTransactionDto.DocumentNote" cols="30" rows="4"></textarea>
+                    </div>
+                </div>
+
+                <div class="full-input">
+                    <div class="input-container">
+                        <label asp-for="SalTransactionDto.PaymentTerms">
+
+                        </label>
+                        <textarea asp-for="SalTransactionDto.PaymentTerms" cols="30" rows="3"></textarea>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="input-container col-lg-6 col-md-6 col-sm-12 ">
+                    <label asp-for="SalTransactionDto.ConditionsAddition">
+
+                    </label>
+                    <textarea asp-for="SalTransactionDto.ConditionsAddition" cols="15" rows="3" placeholder="@localization.GetCoreResource("ConditionsAddition")"></textarea>
+                </div>
+                <div class="input-container col-lg-6 col-md-6 col-sm-12 ">
+                    <label asp-for="SalTransactionDto.ConditionsAddition2">
+
+                    </label>
+                    <textarea asp-for="SalTransactionDto.ConditionsAddition2" cols="15" rows="3" placeholder="@localization.GetCoreResource("ConditionsAddition2")"></textarea>
+                    </div>
+                </div>
+            </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="AddLocation-view">
+        @await Html.PartialAsync("_EditProject_Location", new OpmTransactionsLocationDto())
+    </div>
+
+    <button type="submit" id="btnSendMain" form="IDFormMain" class="btn purple d-block my-3" width="200">@localization.GetCommonResource("save")</button>
+
+</form>
+@*<button type="submit" class="btn purple d-block my-3" width="200"> @localization.GetCommonResource("add")</button>*@
+
+@await Html.PartialAsync("PopUps/Employees/_EmployeesPopUp", new List<HrEmployeeDto>())
+@await Html.PartialAsync("PopUps/Customer/_CustomerPopUp", new List<SysCustomerDto>())
+
+@section scripts {
+<script>
+        function submitForm(action, controller) {
+            var form = document.getElementById("myForm");
+            form.action = '/OPM/' + controller + '/' + action;
+            form.submit();
+        }
+    $(document).ready(function () {
+
+
+        $('#checkAll').change(function() {
+                // Check/uncheck all other checkboxes based on the state of the "All" checkbox
+                $('.checkbox').not(this).prop('checked', this.checked);
+            });
+
+            // Handle the other checkboxes change event
+            $('.checkbox').not('#checkAll').change(function() {
+                // Uncheck the "All" checkbox if any other checkbox is unchecked
+                if (!this.checked) {
+                    $('#checkAll').prop('checked', false);
+                }
+            });
+
+        //$('#btnSendMain').click(function () {
+        //    var form = document.getElementById("IDFormMain");
+        //    form.submit();
+        //});
+
+        $('#IDCurrency').change(function () {
+            updateSecondSelect();
+        });
+
+        function updateSecondSelect() {
+            var selectedValue = $("#IDCurrency").val();
+            var dateValue = $("#Date1").val();
+            var inputField = $('#ExchangeRate'); // استهداف الحقل النصي
+            var url = 'GetExchangeRateValue';
+
+            $.ajax({
+                url: url,
+                type: 'GET',
+                data: { ID: selectedValue, ExchangeDate: dateValue.toString() },
+                dataType: 'json',
+                success: function (data) {
+                    // Update the input field value
+                    inputField.val(data);
+                },
+                error: function (xhr, status, error) {
+                    console.error('Error:==<', error);
+                }
+            });
+        }
+
+        // تنفيذ الدالة عند تحميل الصفحة الأولية
+        updateSecondSelect();
+    });
+        GetTotalDiscountRate();
+        GetTotal();
+    function GetTotal() {
+        var Total = document.getElementById("Total").value;
+        //var VatAmount = document.getElementById("MVatAmount").value;
+        var DiscountAmount = document.getElementById("MDiscountAmount").value;
+        //if (VatAmount == "") {
+        //    VatAmount = 0;
+        //   }
+        if (Total == "") {
+            Total = 0;
+        }
+        var Subtotal = $('#Subtotal');
+        Subtotal.val(parseFloat(Total)  - DiscountAmount);
+    }
+
+    function GetTotalDiscountRate() {
+        var Total = document.getElementById("Total").value;
+        //var VatAmount = document.getElementById("MVatAmount").value;
+        var DiscountAmount = $('#MDiscountAmount');
+        var DiscountRate = document.getElementById("MDiscountRate").value;
+        //if (VatAmount == "") {
+        //    VatAmount = 0;
+        //   }
+        if (Total == "") {
+            Total = 0;
+        }
+
+            var Discount = parseFloat(Total) * parseFloat(DiscountRate) / 100;
+
+            DiscountAmount.val(parseFloat(Discount));
+
+            var Subtotal = $('#Subtotal');
+            Subtotal.val(parseFloat(Total)  - Discount);
+    }
+</script>
+    }

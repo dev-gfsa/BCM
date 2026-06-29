@@ -1,0 +1,237 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AccAccountNotfind" xml:space="preserve">
+    <value>Account Not find</value>
+  </data>
+  <data name="AccountcurrentlyExists" xml:space="preserve">
+    <value>This account currently exists</value>
+  </data>
+  <data name="AddNullEntity" xml:space="preserve">
+    <value>Add Error , you must enter all required data</value>
+  </data>
+  <data name="Accountlargerlevel" xml:space="preserve">
+    <value>You cannot add an account larger than the level specified in the settings</value>
+  </data>
+  <data name="AccountNumberAlready" xml:space="preserve">
+    <value>The account number has already been taken</value>
+  </data>
+  <data name="Addrecordsfirst" xml:space="preserve">
+    <value>Add the records first</value>
+  </data>
+  <data name="ArrorAddDetails" xml:space="preserve">
+    <value>An error accourd in add details</value>
+  </data>
+  <data name="ChooseDelete" xml:space="preserve">
+    <value>Please choose an entity to delete it, there is no id passed</value>
+  </data>
+  <data name="CostCenterNotfind" xml:space="preserve">
+    <value>CostCenter Not find</value>
+  </data>
+  <data name="CurrencyNumberIsNot" xml:space="preserve">
+    <value>The currency number is not in the currencies list. Please check the account number</value>
+  </data>
+  <data name="dateFormatError" xml:space="preserve">
+    <value>Date Format Is Incorrect</value>
+  </data>
+  <data name="DateOutOfPERIOD" xml:space="preserve">
+    <value>Date Oot Of Range Period</value>
+  </data>
+  <data name="DeletedSuccess" xml:space="preserve">
+    <value>Item deleted successfully</value>
+  </data>
+  <data name="DepartmentNumberIsNot" xml:space="preserve">
+    <value>The department number is not in the department/department list. Please check the items number</value>
+  </data>
+  <data name="Enteraccountnumberfirst" xml:space="preserve">
+    <value>Enter the account number first</value>
+  </data>
+  <data name="EntityIsNot" xml:space="preserve">
+    <value>The entity  is not in the entities list.Please check the items number</value>
+  </data>
+  <data name="EntityNumberIsNot" xml:space="preserve">
+    <value>The entity number is not in the entities list.Please check the items number</value>
+  </data>
+  <data name="ErrorAddDetails" xml:space="preserve">
+    <value>An error accourd in add details</value>
+  </data>
+  <data name="Governmentbudget" xml:space="preserve">
+    <value>Government budget</value>
+  </data>
+  <data name="ItemsNumberhasalready" xml:space="preserve">
+    <value>The Items number has already been taken, please verify the Items number</value>
+  </data>
+  <data name="levelConfiguration" xml:space="preserve">
+    <value>Please set up the analytical account level from Configuration.</value>
+  </data>
+  <data name="NoIdInDelete" xml:space="preserve">
+    <value>Please choose an item to delete it, there is no item passed</value>
+  </data>
+  <data name="NoIdInUpdate" xml:space="preserve">
+    <value>Please choose an item to update it, there is no item passed</value>
+  </data>
+  <data name="NoItemFoundToDelete" xml:space="preserve">
+    <value>Error: No item found to delete</value>
+  </data>
+  <data name="ProjectNumberIsNot" xml:space="preserve">
+    <value>The project number is not in the list of projects. Please check the items number</value>
+  </data>
+  <data name="subAccountLevel" xml:space="preserve">
+    <value>The analytical account level must be equal to the level in the settings</value>
+  </data>
+  <data name="success" xml:space="preserve">
+    <value>Operation Done Successfully</value>
+  </data>
+  <data name="CostCenterNumberIsNot" xml:space="preserve">
+    <value>The cost center number is not in the list of cost centers. Please check the account number</value>
+  </data>
+  <data name="fileNullError" xml:space="preserve">
+    <value>Select a file</value>
+  </data>
+  <data name="noAttachNameInAddFiles" xml:space="preserve">
+    <value>Enter the attachement name</value>
+  </data>
+  <data name="ItemscurrentlyExists" xml:space="preserve">
+    <value>This Item currently exists</value>
+  </data>
+  <data name="Chooseitems" xml:space="preserve">
+    <value>No item selected, please select the item</value>
+  </data>
+  <data name="dataRequire" xml:space="preserve">
+    <value>Please insert all required data</value>
+  </data>
+  <data name="recordRetrieved" xml:space="preserve">
+    <value>Record Retrieved</value>
+  </data>
+  <data name="recordsRetrieved" xml:space="preserve">
+    <value>Records Retrieved</value>
+  </data>
+  <data name="RetrieveDDLSuccessfully" xml:space="preserve">
+    <value>Retrieve DDL Successfully</value>
+  </data>
+  <data name="NULLEntity" xml:space="preserve">
+    <value>Error in Add of: the passed entity is NULL !!!.</value>
+  </data>
+  <data name="NoData" xml:space="preserve">
+    <value>--- there is no Data with this id:</value>
+  </data>
+  <data name="RepetitionDocument" xml:space="preserve">
+    <value>There are duplicate documents.</value>
+  </data>
+</root>

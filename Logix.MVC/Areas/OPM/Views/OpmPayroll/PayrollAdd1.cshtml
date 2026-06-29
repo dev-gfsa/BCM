@@ -1,0 +1,314 @@
+﻿@using Logix.Application.DTOs.ACC;
+@using Logix.Application.DTOs.OPM;
+@using Logix.Infrastructure.Localization;
+@model OPMPayrollVm
+
+@inject IPermissionHelper permission
+@inject ILocalizationService localization
+@inject ISessionHelper session
+@{
+    var errorHelper = ViewData["ERRORS"] as ErrorsHelper;
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+    ViewData["Title"] = @localization.GetHrResource("ExtractPayroll");
+
+
+
+
+}
+<div class="widget-box operations-box">
+    <div class="widget-header">
+        <span class="widget-title">
+            @localization.GetMainResource("search-options")
+        </span>
+        <div class="btn-group">
+        </div>
+    </div>
+    <div class="widget-body">
+
+
+        <div class="widget-main">
+            @if (TempData.ContainsKey("EmpError"))
+            {
+                <div class="alert alert-danger" role="alert">
+                    <strong>@TempData["EmpError"]</strong>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+            <form id="main-add-form" asp-action="PayrollAdd" method="post" class="multi-inputs">
+                <div class="input-container">
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="OPMPayrollDto.BranchId">
+
+                        </label>
+                    </div>
+                    <select name="OPMPayrollDto.BranchId" ID="BranchId" asp-items="@ddlHelper.GetSelectList("DDLBranches")"></select>
+                </div>
+                <div class="input-container">
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="OPMPayrollDto.FacilityId">
+
+                        </label>
+                    </div>
+                    <select name="OPMPayrollDto.FacilityId" ID="FacilityId" asp-items="@ddlHelper.GetSelectList("ddFacilityList")"></select>
+                </div>
+
+
+                <div class="input-container">
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="OPMPayrollDto.DeptId">
+                        </label>
+                    </div>
+                    <select name="OPMPayrollDto.DeptId" id="ddDeptsList" asp-items="@ddlHelper.GetSelectList("ddDeptsList")">
+                    </select>
+                </div>
+                <div class="input-container">
+
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="OPMPayrollDto.FinancelYear">
+                        </label>
+                    </div>
+                    <select name="OPMPayrollDto.FinancelYear" asp-items="@ddlHelper.GetSelectList("DrpFinYear")">
+                    </select>
+                </div>
+                <div class="input-container">
+
+                    <label asp-for="OPMPayrollDto.MsMonth">
+
+
+                    </label>
+                    <select name="OPMPayrollDto.MsMonth" asp-items="@ddlHelper.GetSelectList("DrpMonth")">
+                    </select>
+                </div>
+                <div class="input-container ">
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="OPMPayrollDto.JobCatagoriesId">
+                        </label>
+                    </div>
+                    <select asp-for="OPMPayrollDto.JobCatagoriesId" asp-items="@ddlHelper.GetSelectList("DDLjobCat")">
+                    </select>
+                </div>
+                <div class="input-container">
+                    <label asp-for="OPMPayrollDto.StartDate">
+
+                    </label>
+                    <input name="OPMPayrollDto.StartDate" asp-for="OPMPayrollDto.StartDate" class="popupDatepicker">
+                </div>
+                <div class="input-container">
+                    <label asp-for="OPMPayrollDto.EndDate">
+
+                    </label>
+                    <input name="EndDate" asp-for="OPMPayrollDto.EndDate" class="popupDatepicker">
+                </div>
+                <div class="input-container">
+                    <label asp-for="OPMPayrollDto.EmpCode">
+                    </label>
+                    <div class="two-inputs">
+                        <input asp-for="OPMPayrollDto.EmpCode" id="emp-popup-id" placeholder="@localization.GetHrResource("EmpNo")" />
+                        <input asp-for="OPMPayrollDto.EmpName" id="emp-popup-name" readonly="readonly" placeholder="@localization.GetHrResource("EmpName")" />
+                    </div>
+                </div>
+                <div class="input-container">
+
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="OPMPayrollDto.ContractCode">
+
+                        </label>
+                        <span asp-validation-for="OPMPayrollDto.ContractCode" class="text-danger"></span>
+                    </div>
+                    <input type="text" id="ContractCode" class="ContractCode" name="OPMPayrollDto.ContractCode" asp-for="OPMPayrollDto.ContractCode" />
+                </div>
+                <div class="input-container">
+                    <label asp-for="OPMPayrollDto.LocationId"></label>
+                    <select name="OPMPayrollDto.LocationId" asp-for="OPMPayrollDto.LocationId" id="DDLLocation" asp-items="@ddlHelper.GetSelectList("DDLLocations")">
+                    </select>
+                </div>
+
+                <div class="buttons-container">
+                    <div class="buttons">
+
+                        <button onclick="submitForm('main-add-form' ,'/OPM/OpmPayroll/PayrollAdd')" class="btn btn-primary">
+                            @localization.GetCommonResource("search")
+
+                        </button>
+                    </div>
+
+
+                </div>
+
+
+                <div class="input-container span4 ">
+                    @if (Model.Children != null && Model.Children.Any())
+                    {
+
+                        <table id="custom-table" class="table table-striped table-bordered table-hover" style="width:99%;border-collapse:collapse;">
+                            <thead>
+                                <tr class="thead">
+                                    <th scope="col"><input type="checkbox">تحديد الكل </th>
+                                    <th scope="col">@localization.GetHrResource("EmpNo") </th>
+                                    <th scope="col">@localization.GetHrResource("EmpName") </th>
+                                    <th scope="col">@localization.GetPMResource("ContractNo") </th>
+                                    <th scope="col">@localization.GetHrResource("LocationProject") </th>
+                                    <th scope="col">@localization.GetHrResource("OvertimeHours") </th>
+                                    <th scope="col">@localization.GetHrResource("Overtime") </th>
+                                    <th scope="col">@localization.GetHrResource("BasicSalary") </th>
+                                    <th scope="col">@localization.GetHrResource("Attendance") </th>
+                                    <th scope="col">@localization.GetHrResource("Absences") </th>
+                                    <th scope="col">@localization.GetHrResource("AbsenceDeduction") </th>
+                                    <th scope="col">@localization.GetHrResource("DelayDeduction") </th>
+                                    <th scope="col">@localization.GetHrResource("Net") </th>
+
+                                </tr>
+                            </thead>
+                            <tbody>
+
+                                @for (int i = 0; i < Model.Children.Count(); i++)
+                                {
+                                    <tr>
+
+                                        <td>
+                                            <input type="checkbox" asp-for="Children[i].IsSelected" />
+                                            <input hidden readonly="readonly" asp-for="Children[i].EmpId" />
+                                            <input hidden readonly="readonly" asp-for="Children[i].ContractId" />
+                                        </td>
+                                        <td> @Model.Children[i].EmpId</td>
+                                        <td>
+                                            <input hidden readonly="readonly" asp-for="Children[i].BankId" />
+                                            <input hidden readonly="readonly" asp-for="Children[i].LocationId" />
+                                            @if (session.Language == 1)
+                                            {
+                                                @Model.Children[i].EmpName
+                                            }
+                                            else
+                                            {
+                                                @Model.Children[i].EmpName2
+                                            }
+                                        </td>
+                                        <td>
+                                            <input hidden readonly="readonly" asp-for="Children[i].EmpAccountNo" />
+
+                                            @Model.Children[i].ContractCode
+                                        </td>
+                                        <td>
+
+                                            <input hidden readonly="readonly" asp-for="Children[i].LocationName" />
+
+
+
+                                            @if (session.Language == 1)
+                                            {
+                                                @Model.Children[i].LocationName
+                                            }
+                                            else
+                                            {
+                                                @Model.Children[i].LocationName2
+                                            }
+                                        </td>
+                                        <td>
+                                            <input hidden readonly="readonly" asp-for="Children[i].HOverTime" />
+                                            @Model.Children[i].HOverTime
+
+                                        </td>
+                                        <td>
+                                            <input hidden readonly="readonly" asp-for="Children[i].OverTime" />
+                                            @Model.Children[i].OverTime
+
+                                        </td>
+
+                                        <td>
+                                            <input hidden readonly="readonly" asp-for="Children[i].Salary" />
+                                            @Model.Children[i].Salary
+
+                                        </td>
+                                        <td>
+                                            <input hidden readonly="readonly" asp-for="Children[i].CountDayWork" />
+                                            @Model.Children[i].CountDayWork
+                                        </td>
+                                        <td>
+                                            <input hidden readonly="readonly" asp-for="Children[i].CntAbsence" />
+                                            @Model.Children[i].CntAbsence
+                                        </td>
+                                        <td>
+                                            <input hidden readonly="readonly" asp-for="Children[i].Absence" />
+                                            @Model.Children[i].Absence
+                                        </td>
+                                        <td>
+                                            <input hidden readonly="readonly" asp-for="Children[i].Delay" />
+                                            @Model.Children[i].Delay
+                                        </td>
+                                        <td>
+                                            <input hidden readonly="readonly" asp-for="Children[i].Net" />
+                                            @Model.Children[i].Net
+
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    }
+                </div>
+                <div class="input-container  span4">
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="OPMPayrollDto.MsTitle">
+                        </label>
+                    </div>
+                    <input asp-for="OPMPayrollDto.MsTitle" id="MsTitle" />
+
+                </div>
+                <div class="buttons-container span2">
+                    <div class="buttons">
+                        <button type="submit" class="btn purple">@localization.GetCommonResource("add")</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+
+
+
+</div>
+
+@section scripts {
+    <script>
+        $(document).ready(function () {
+            $('#send-main-form-btn').click(function () {
+                console.log("=== send-main-form-btn btn clicked");
+                var form = $('#main-add-form');
+                console.log("--- form: ", form);
+                form.submit();
+            });
+
+            $('.ContractCode').on('change', function () {
+                getLocationsByCusId();
+            });
+
+            getLocationsByCusId();
+
+            function getLocationsByCusId() {
+                var cusCode = $('#ContractCode').val();
+                $.ajax({
+                    url: '/OPM/OpmPayroll/GetLocations',
+                    type: 'GET',
+                    data: { cusCode: cusCode },
+                    success: function (response) {
+                        $('#DDLLocation').empty();
+                        $.each(response.locations, function (index, location) {
+                            $('#DDLLocation').append($('<option></option>').val(location.value).text(location.text));
+                        });
+                    }
+                });
+            }
+        });
+    </script>
+    <script>
+        // wwwroot/js/genericScript.js// تم نقل دالة تأكيد الحذف و دالة ارسال الفورم للاكسل الى ملف جافاسكريب فيه الدوال العامه
+
+        $(document).ready(function () {
+
+        });
+
+
+
+    </script>
+    }

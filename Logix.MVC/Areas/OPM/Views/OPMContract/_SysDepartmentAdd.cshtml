@@ -1,0 +1,266 @@
+﻿@using Logix.Application.DTOs.HR
+@using Logix.Application.DTOs.Main;
+@{
+    //Layout = "_popUpLayout";
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+}
+@inject ILocalizationService localization
+@model SysDepartmentDto
+<div id="Locations-popup-container">
+    <div class="modal" id="Locations-staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="Locations-staticBackdropLabel" aria-hidden="true">
+        <div class="modal-header">
+            <h5 class="modal-title" id="Locations-staticBackdropLabel">@localization.GetHrResource("AddDeptLocation")</h5>
+            <button id="Locations-hideMe" type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body overflow-hidden operations-box">
+            <form id="Locations-popupForm" class="multi-inputs second-form  table-responsive " style="border-bottom: 1px solid #ddd; padding-block-end:1rem" asp-action="Index" method="get">
+              
+                        @if (TempData.ContainsKey("error"))
+                        {
+                        <div class="input-container span3">
+
+                        <div class="full-input">
+                            <div class="alert alert-danger" role="alert">
+                                <strong>@TempData["error"]</strong>
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                        </div>
+                    </div>
+
+                        }
+                        @if (TempData.ContainsKey("msg"))
+                        {
+
+                           
+                            <div class="input-container span2">
+
+                        <div class="full-input">
+                            <div class="alert alert-success" role="alert">
+                                        <strong>@TempData["msg"]</strong>
+                                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                                    </div>
+                                        </div>
+                            </div>
+
+                        }
+                 
+             
+                
+            
+                
+                <div class="input-container">
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="TypeId">
+                       
+                        </label>
+                        <span asp-validation-for="TypeId" class="text-danger"></span>
+                    </div>
+                    <select id="TypeId" asp-for="TypeId" asp-items="@ddlHelper.GetSelectList("ddTypesList")"></select>
+                </div>
+
+                <div class="input-container">
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="ParentId" >
+                          
+                        </label>
+                        
+                    </div>
+                    <select id="ParentId" asp-for="ParentId" asp-items="@ddlHelper.GetSelectList("ddParentsList")"></select>
+                </div>
+                <div class="input-container">
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="Name">
+                        </label>
+                        <span asp-validation-for="Name" class="text-danger"></span>
+                    </div>
+                    <input asp-for="Name" id="Name" />
+                </div>
+
+                <div class="input-container">
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="Name2">
+                        </label>
+                        <span asp-validation-for="Name2" class="text-danger"></span>
+                    </div>
+                    <input asp-for="Name2" id="Name2" />
+                </div>
+                <div class="input-container">
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="CityId">
+                       
+                        </label>
+                        <span asp-validation-for="CityId" class="text-danger"></span>
+                    </div>
+                    <select asp-for=CityId asp-items="@ddlHelper.GetSelectList("ddCitiesList")"></select>
+                </div>
+                <div class="input-container">
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="BranchId">
+
+                        </label>
+                        <span asp-validation-for="BranchId" class="text-danger"></span>
+                    </div>
+                    <select asp-for="BranchId" Id="BranchId" asp-items="@ddlHelper.GetSelectList("DDLBranches")">
+                    </select>
+
+                </div>
+                <div class="input-container">
+                    <label asp-for="CustomerID">
+                    </label>
+                    <select asp-for="CustomerID" Id="CustomerID" asp-items="@ddlHelper.GetSelectList("ddCustomerList")">
+                    </select>
+                </div>
+                <div class="input-container">
+                    <label asp-for="Mobile">
+                       
+                    </label>
+                    <input asp-for="Mobile" />
+                </div>
+                <div class="input-container">
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="Tel">
+                         
+                        </label>
+                        <span asp-validation-for="Tel" class="text-danger"></span>
+                    </div>
+                    <input asp-for="Tel" />
+                </div>
+                <div class="input-container">
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="Email">
+                            @localization.GetCommonResource("email")
+                        </label>
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+                    <input asp-for="Email" />
+                </div>
+                <div class="input-container d-none">
+                    <div class="check-container">
+                        <input type="hidden" ID="IsSub" asp-for="IsShare" value="false">
+                        <label asp-for="IsShare">
+
+                        </label>
+                    </div>
+                </div>
+
+                <div class="input-container">
+                    <div class="check-container">
+                        <input type="checkbox" ID="IsHelpAccount" asp-for="IsResidence">
+                        <label>
+                            سكن
+
+                        </label>
+                    </div>
+                </div>
+                <div class="buttons-container">
+                    <div class="buttons">
+
+                        <button type="submit" class="btn purple">@localization.GetCommonResource("add")</button>
+                    </div>
+                </div>
+            </form>
+
+           
+
+
+        </div>
+
+
+    </div>
+
+</div>
+@await Html.PartialAsync("PopUps/Customer/_CustomerPopUp", new List<SysCustomerDto>())
+
+
+<script>
+    $(document).ready(function () {
+        $("#CustomerID").select2();
+      
+        $('#Locations-popupForm').submit(function (event) {
+            // Prevent the form from submitting normally
+            event.preventDefault();
+            $('#Locations-search-loading-indicator').show(); // Show the spinner when the button is clicked
+            //$('#Locations-popUpRes').html('');
+            // Get the form data
+         
+            const formData = $(this).serialize();
+
+            // Send the form data using AJAX
+            $.ajax({
+                type: 'Post',
+                url: '/OPM/OPMContract/AddLocation',
+                data: formData,
+                success: function (response) {
+                    // Handle the successful response
+                    //$('#Locations-search-loading-indicator').hide();
+                    $('#Name').val('');
+                    $('#TypeId').val('');
+                    $('#Name2').val('');
+                    $('#Locations-staticBackdrop').modal('hide');
+                  
+                    $('#Locations-popup-container').html(response);
+
+                    $('#Locations-staticBackdrop').modal('show');
+                  
+                    //$('#costcenter-popup-name').val('');
+                    //$('#detail-DateGregorian').val('');
+                   
+                },
+                error: function () {
+                    // Handle the error
+                    console.log('Error submitting form');
+                    $('#Locations-search-loading-indicator').hide();
+                }
+            });
+        }); // =============== end of on send search form =========================
+
+        $('#Locations-popup-id').on('click', function () {
+            // Perform the action on double-click
+            console.log('Input field was double-clicked');
+            $('#Locations-staticBackdrop').modal('show');
+        });//==================== end of on dbkclick function =====================
+
+        $('#Locations-hideMe').on('click', function () {
+            // Perform the action on double-click
+            console.log('hide me btn clicked');
+            $('#Locations-staticBackdrop').modal('hide');
+        }); //===================== end of on hide clicked function =============================
+
+
+        $('#Customer2-popup-id').on('blur', function () {
+            var selectedValue = $("#Customer2-selected-type").val();
+            //$('#search-loading-indicator-1').show();
+            var idVal = $(this).val();
+            $.ajax({
+                url: '/Popup/GetCustomersById?code=' + idVal + '&idType=' + selectedValue,
+                type: 'GET',
+                success: function (res) {
+                    console.log('------------- Succes in ajax ---------------', res);
+                    $('#Customer2-popup-name').val(res);
+                    // $('#search-loading-indicator-1').hide();
+                },
+                error: function () {
+                    console.log('------------- Error in ajax ---------------');
+                    // $('#search-loading-indicator-1').hide();
+                }
+            });
+        });//===================== end of on blur function to get name ==========================
+
+
+        $('#TypeId').change(function () {
+            var typeId = $(this).val();
+            $.ajax({
+                url: '/HR/SysDepartment/GetParentsDepartment',
+                type: 'GET',
+                data: { typeId: typeId },
+                success: function (response) {
+                    $('#ParentId').empty();
+                    $.each(response.parentsDepartments, function (index, parentDepartment) {
+                        $('#ParentId').append($('<option></option>').val(parentDepartment.value).text(parentDepartment.text));
+                    });
+                }
+            });
+        });
+
+    });
+</script>

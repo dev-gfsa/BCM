@@ -1,0 +1,293 @@
+﻿@using Logix.Application.DTOs.Main;
+@using Logix.MVC.ViewModels;
+@using Logix.Application.DTOs.HR;
+@model HrDisciplinaryCaseDto
+
+@inject IPermissionHelper permission
+
+@inject ILocalizationService localization
+@{
+      var errorHelper = ViewData["ERRORS"] as ErrorsHelper;
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+    ViewData["Title"] = @localization.GetHrResource("AddViolation");
+
+}
+ <div class="widget-box operations-box">
+            <div class="widget-header">
+                <span class="widget-title">
+                   @localization.GetHrResource("EditViolation")                   
+                </span>
+            </div>
+            <div class="widget-body">
+                  @if (TempData.ContainsKey("error"))
+        {
+            <div class="alert alert-danger">
+                @TempData["error"]
+            </div>
+        }
+        @if (TempData.ContainsKey("msg"))
+        {
+            <div class="alert alert-success">
+                @TempData["msg"]
+            </div>
+        }
+                <div class="widget-main">
+                    <label></label>
+                      
+        <form asp-action="Edit" id="main-Edit-form" method="post" enctype="multipart/form-data" class="multi-inputs three-inputs">
+
+               <div class="input-container span4">            
+                            <label asp-for="CaseName">
+                             @localization.GetCommonResource("name")          
+                               @if (errorHelper.HasError("CaseName"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                               
+                            </label>
+                           <input  asp-for="CaseName" name="CaseName"/>    
+                       </div>
+                                              
+                        <div class="input-container span4">
+                            <label  asp-for="CaseName2" >
+                           @*  الاسم بالانجليزي   *@    
+                              @localization.GetCommonResource("en_name")     
+                               
+                            </label>
+                           <input asp-for="CaseName2" name="CaseName2" />    
+                       </div>
+                                  
+                       <div class="input-container">
+                            <label asp-for="TypeId">
+                             @localization.GetCommonResource("type")          
+                                @if (errorHelper.HasError("TypeId"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                               
+                            </label>
+                           <select asp-for="TypeId" name="TypeId"></select>    
+                       </div>
+                      
+                          
+                         <div class="input-container">
+                            <label asp-for="FromMinutes">
+                            من الدقيقة        
+
+                               
+                            </label>
+                           <input asp-for="FromMinutes" name="FromMinutes"/>    
+                       </div>
+
+                        <div class="input-container">
+                            <label asp-for="ToMinutes">
+                          الى الدقيقة     
+
+                               
+                            </label>
+                           <input asp-for="ToMinutes" name="ToMinutes" />    
+                       </div>
+
+                       
+                        <div class="input-container">
+                             <div class="check-container">
+                                  <input type="checkbox"   />    
+                                     <label  asp-for="ApplyOfDelay" >
+                         تطبيق الجزاء وحسم دقائق التاحير   
+
+                               
+                            </label>
+                              </div> </div>
+                       
+
+                       <div class="input-container">
+                            <label asp-for="FromDay">
+                             من يوم         
+
+                               
+                            </label>
+                           <input asp-for="FromDay" name="FromDay" />    
+                       </div>
+ 
+                       <div class="input-container">
+                            <label  asp-for="ToDay">
+                            الى يوم           
+
+                               
+                            </label>
+                           <input asp-for="ToDay" name="ToDay" />    
+                       </div>
+                        <div class="input-container">
+                             <div class="check-container">
+                                  <input type="checkbox"/>    
+                                     <label asp-for="ApplyOfAbsence" > تطبيق الجزاء وحسم  ايام الغياب  </label>
+                              </div>
+                              </div>
+                           
+                            <br />
+                       <div class="input-container">
+                            <label asp-for="FromMinutes"  >
+                             من الدقيقة         
+
+                               
+                            </label>
+                           <input asp-for="FromMinutes" name="FromMinutes" />    
+                       </div>
+ 
+                       <div class="input-container">
+                            <label asp-for="ToMinutes" >
+                        الى الدقيقة         
+
+                               
+                            </label>
+                           <input asp-for="ToMinutes" name="ToMinutes"  />    
+                       </div>
+                        <div class="input-container">
+                         <div class="check-container">
+                                  <input type="checkbox"  asp-for="ApplyOfEarly" name="ApplyOfEarly" />    
+                                     <label asp-for="ApplyOfEarly" > تطبيق الجزاء وحسم  دقائق التقصير  </label>
+                              </div>
+                              </div>
+                      
+                      
+                        
+                      
+                      
+                     
+                       <div class="text-danger" asp-validation-summary="All"></div>
+                                          <div class="text-danger" asp-validation-summary="All"></div>
+
+                    </form>
+                      <form class="multi-inputs small-inputs gap-3 text-center">
+
+                          <div class="input-container">
+                            <label asp-for="CaseName">
+                             @localization.GetCommonResource("name")          
+                              
+                               
+                            </label>
+                           <input  asp-for="CaseName" name="CaseName"/>    
+                       </div>
+                                              
+                        <div class="input-container">
+                            <label  asp-for="CaseName2" >
+                           @*  الاسم بالانجليزي   *@    
+                              @localization.GetCommonResource("en_name")     
+                               
+                            </label>
+                           <input asp-for="CaseName2" name="CaseName2" />    
+                       </div>
+                       <div class="input-container span1">
+                            <label>
+                             @localization.GetHrResource("NumberOfRepeatFrom")          
+
+                               
+                            </label>
+                           <input />    
+                       </div>
+
+                       <div class="input-container span1">
+                            <label>
+                             @localization.GetHrResource("NumberOfRepeatTo")          
+
+                               
+                            </label>
+                           <input />    
+                       </div>
+
+                            
+                       <div class="input-container span1">
+                            <label>
+                             @localization.GetHrResource("VioActions")          
+
+                               
+                            </label>
+                              <select></select>  
+                             
+                       </div>
+
+                        <div class="input-container span1">
+                            <label>
+                             @localization.GetHrResource("Rate")          
+
+                               
+                            </label>
+                         <input /> 
+                       </div>
+
+                        <div class="input-container ">
+                            <label>
+                             @localization.GetHrResource("Amount")          
+
+                               
+                            </label>
+                           <input />    
+                       </div>
+                       <div class="input-container">
+                    <button class="btn purple">
+
+                         @localization.GetCommonResource("add")
+            
+                    </button>
+                   
+                </div>
+                                                             <div class="text-danger" asp-validation-summary="All"></div>
+
+                 </form>
+
+                      
+                      
+
+
+             <table id="custom-table" class="table table-striped table-bordered table-hover" style="width:99%;border-collapse:collapse;">
+                                              <thead>
+                                <tr class="thead">
+                                    <th> @localization.GetHrResource("name")</th>
+                                    <th> @localization.GetHrResource("enname")</th>
+                                    <th>  @localization.GetHrResource("NumberOfRepeatFrom")</th>
+                                    <th> @localization.GetHrResource("Rate")</th>
+                                    <th> @localization.GetHrResource("Amount")</th>
+                                    <th> @localization.GetHrResource("VioActions")</th>
+                                    <th> </th>
+                                   
+    
+    
+                                
+                               
+                                </tr>
+                                </thead>
+                              
+                               
+                                <tbody>
+                                    <tr>
+                                    <td> </td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td>
+                                    
+                                        <a  class ="btn color-purple light-purple" title="@localization.GetCommonResource("edit")"><i class="fa-solid fa-pen-to-square"></i></a>
+                                       
+                                    </ul></td>
+
+
+                                   
+        
+                                   
+
+
+
+                                             </table>
+                                              <div class="multi-inputs">
+                                                <div class="buttons-container ">
+                                           <div class="buttons">
+                                  <button type="submit" class="btn purple">  @localization.GetCommonResource("save")</button>
+                                        </div>
+                                          </div>
+                                                  </div>
+            
+                </div>
+            </div>
+        </div>

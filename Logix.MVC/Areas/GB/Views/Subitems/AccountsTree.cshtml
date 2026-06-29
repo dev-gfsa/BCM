@@ -1,0 +1,179 @@
+﻿@using Logix.MVC.Areas.ACC.ViewModels;
+@model List<AccountNode>
+@inject ILocalizationService localization
+@{
+   
+    ViewData["Title"] = @localization.GetAccResource("NewItems");
+}
+<style>
+    .three-inputs{
+        grid-template-columns: repeat(3,1fr) !important; 
+    }
+</style>
+<link rel="stylesheet" href="~/css/fixProblems.css">
+<div class="widget-box">
+    <div class="widget-header">
+        <h4>
+              @localization.GetAccResource("NewItems")
+        </h4>
+        <div class="btn-group">
+            <a asp-action="Add" class="btn btn-primary">
+                @localization.GetAccResource("NewItems")
+            </a>
+            <button data-toggle="dropdown" style="height: 32px;" class="btn btn-info dropdown-toggle">
+                <span class="caret"></span>
+            </button>
+            <ul class="dropdown-menu">
+                <li>
+                    <a asp-action="ImportExcel" class="btn purple">
+                        @localization.GetCommonResource("importfromexcel")
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+    <div class="widget-body">
+        <div class="widget-main">
+            <div>
+                @if (TempData.ContainsKey("error"))
+                {
+                    <div class="alert-danger">@TempData["error"]</div>
+                }
+                @if (TempData.ContainsKey("msg"))
+                {
+                    <div class="alert-success">@TempData["msg"]</div>
+                }
+            </div>
+
+            <div class="tree-container">
+                <div class="tree">
+                    <div id="treeview">
+                    </div>
+
+                </div>
+
+
+                <div id="accounts-view" class="widget-box">
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts{
+    <script>
+        $(document).ready(function () {
+        
+          
+
+
+        $(function () {
+            // Fetch hierarchical account data from server-side
+            var hierarchicalAccounts = @Html.Raw(Json.Serialize(Model));
+            console.log(hierarchicalAccounts);
+            // Build jsTree data structure
+            var treeData1 = buildTreeData(hierarchicalAccounts, null);
+            //console.log(hierarchicalAccounts);
+            console.log("###################################################");
+            console.log(treeData1);
+
+
+            // Initialize jsTree
+            $('#treeview').jstree({
+                'core': {
+                    'data': hierarchicalAccounts,
+                    'themes': {
+                        'responsive': true
+
+                    }
+                }
+            });
+
+            $('#treeview').on('select_node.jstree', function (e, data) {
+                var accountId = data.node.id;
+                console.log("====== clicked id: ", accountId);
+
+                // Set the account ID in the hidden input field
+                $('#accountId').val(accountId);
+
+                $('#accounts-view').html('');
+
+                $.ajax({
+                    url: '/GB/Subitems/GetById/' + accountId,
+                    type: 'GET',
+                    dataType: 'html',
+                    //data: formData,
+                    //contentType: false,
+                    // processData: false,
+                    success: function (data) {
+                        $('#accounts-view').html(data); // Update the page with the retrieved data
+                        //$('#loading-indicator').hide(); // Hide the spinner once the request is complete
+                    },
+                    error: function () {
+                        alert('An error occurred while retrieving data.'); // Handle errors
+                        //$('#loading-indicator').hide(); // Hide the spinner on error as well
+                    }
+                });
+            });
+        });
+
+        function loadAccountsView() {
+            $('#accounts-view').html('');
+
+            $.ajax({
+                url: '/GB/Subitems/GetByload/' ,
+                type: 'GET',
+                dataType: 'html',
+                success: function (data) {
+                    $('#accounts-view').html(data);
+                },
+                error: function () {
+                    alert('An error occurred while retrieving data.');
+                }
+            });
+        };
+        var x = 0;
+        function buildTreeData(accounts, parentId) {
+            var treeData = [];
+            console.log("----------------------------------------", x++)
+            var children = accounts.filter(function (account) {
+                // console.log("parentAccountId: ", account.parentAccountId);
+                return account.parentAccountId === parentId;
+            });
+            // console.log("children: ", children)
+            children.forEach(function (child) {
+                //     console.log("parentId: ", parentId);
+                //    console.log("child.children: ", child.children)
+                var node = {
+                    id: child.accountId.toString(),
+                    parent: parentId === null ? '#' : parentId.toString(),
+                    text: child.accountName,
+                    icon: 'jstree-folder'
+                };
+
+
+                // console.log("child.accountId: ", child.accountId);
+                // console.log("accounts: ", accounts);
+                //  console.log("child.children: ", child.children);
+                //node.children = child.children;
+                var descendants = buildTreeData(accounts, child.accountId);
+                //    console.log("dec: ", descendants)
+                // console.log("node: ", node)
+
+                if (descendants.length > 0) {
+                    node.children = descendants;
+                }
+
+                treeData.push(node);
+            });
+
+            return treeData;
+        }
+        loadAccountsView('5');
+        
+        });
+
+        
+    </script>
+}

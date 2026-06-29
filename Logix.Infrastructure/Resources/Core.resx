@@ -1,0 +1,489 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Absencepolicy" xml:space="preserve">
+    <value>سياسة الغياب</value>
+  </data>
+  <data name="Addlink" xml:space="preserve">
+    <value>اضافة ارتباط</value>
+  </data>
+  <data name="AddMainItems" xml:space="preserve">
+    <value>اضافة تصنيف للبنود</value>
+  </data>
+  <data name="Approveditem" xml:space="preserve">
+    <value>المعتمد للبند</value>
+  </data>
+  <data name="Available" xml:space="preserve">
+    <value>المتاح</value>
+  </data>
+  <data name="Daily" xml:space="preserve">
+    <value>اليومي</value>
+  </data>
+  <data name="Detailes" xml:space="preserve">
+    <value>تفاصيل البند</value>
+  </data>
+  <data name="DiscountedAmount" xml:space="preserve">
+    <value>المبلغ المخفض</value>
+  </data>
+  <data name="Discountitem" xml:space="preserve">
+    <value>التخفيض للبند</value>
+  </data>
+  <data name="Discounts" xml:space="preserve">
+    <value>التخفيض</value>
+  </data>
+  <data name="DiscountsData" xml:space="preserve">
+    <value>بيانات التخفيض</value>
+  </data>
+  <data name="DiscountsNo" xml:space="preserve">
+    <value>رقم التخفيض</value>
+  </data>
+  <data name="Editlink" xml:space="preserve">
+    <value>عرض ارتباط</value>
+  </data>
+  <data name="EditMainItems" xml:space="preserve">
+    <value>عرض تصنيف للبنود</value>
+  </data>
+  <data name="errorPage" xml:space="preserve">
+    <value>صفحة الخطأ</value>
+  </data>
+  <data name="iIemtransferredfrom" xml:space="preserve">
+    <value>البند المنقول منه</value>
+  </data>
+  <data name="InitialData" xml:space="preserve">
+    <value>بيانات الاعتمادات</value>
+  </data>
+  <data name="ItemCosts" xml:space="preserve">
+    <value>تكاليف البنود</value>
+  </data>
+  <data name="ItemsImportExcel" xml:space="preserve">
+    <value> استيراد البنود من إكسل</value>
+  </data>
+  <data name="Itemtransferredto" xml:space="preserve">
+    <value>البند المنقول له</value>
+  </data>
+  <data name="linkData" xml:space="preserve">
+    <value>بيانات الارتباط</value>
+  </data>
+  <data name="linkNo" xml:space="preserve">
+    <value>رقم الارتباط</value>
+  </data>
+  <data name="Links" xml:space="preserve">
+    <value>الارتباط</value>
+  </data>
+  <data name="Linksitem" xml:space="preserve">
+    <value>الارتباط للبند</value>
+  </data>
+  <data name="monthly" xml:space="preserve">
+    <value>الشهري</value>
+  </data>
+  <data name="MonthlySalary" xml:space="preserve">
+    <value>الراتب الشهري</value>
+  </data>
+  <data name="MainItems" xml:space="preserve">
+    <value>البنود الرئيسية</value>
+  </data>
+  <data name="NewDiscounts" xml:space="preserve">
+    <value>اضافة تخفيض للبند </value>
+  </data>
+  <data name="NewItemCosts" xml:space="preserve">
+    <value>اضافة تكليف </value>
+  </data>
+  <data name="OverTimepolicy" xml:space="preserve">
+    <value>سياسة الإضافي</value>
+  </data>
+  <data name="ParentItems" xml:space="preserve">
+    <value>البند الاب</value>
+  </data>
+  <data name="ReinforcementAmount" xml:space="preserve">
+    <value>مبلغ التعزيز</value>
+  </data>
+  <data name="Reinforcementdata" xml:space="preserve">
+    <value>بيانات التعزيز</value>
+  </data>
+  <data name="Reinforcementitem" xml:space="preserve">
+    <value>التعزيز للبند</value>
+  </data>
+  <data name="ReinforcementNO" xml:space="preserve">
+    <value>رقم التعزيز</value>
+  </data>
+  <data name="Reportitemmovements" xml:space="preserve">
+    <value>تقرير تفصيلي</value>
+  </data>
+  <data name="Reportitems" xml:space="preserve">
+    <value>تقرير البنود</value>
+  </data>
+  <data name="ReportLinks" xml:space="preserve">
+    <value>تقرير الارتباط</value>
+  </data>
+  <data name="ReportReinforcement" xml:space="preserve">
+    <value>تقرير التعزيز</value>
+  </data>
+  <data name="ReportTransfers" xml:space="preserve">
+    <value>تقرير المناقلات</value>
+  </data>
+  <data name="ShowDiscounts" xml:space="preserve">
+    <value>عرض التخفيض للبند</value>
+  </data>
+  <data name="ShowItemCosts" xml:space="preserve">
+    <value>عرض التكليف</value>
+  </data>
+  <data name="Transferredfromhim" xml:space="preserve">
+    <value>المنقول منه</value>
+  </data>
+  <data name="Transferredtohim" xml:space="preserve">
+    <value>المنقول إليه</value>
+  </data>
+  <data name="TransfersData" xml:space="preserve">
+    <value>بيانات المناقلة</value>
+  </data>
+  <data name="TransfersNo" xml:space="preserve">
+    <value>رقم المناقلة</value>
+  </data>
+  <data name="TransfersType" xml:space="preserve">
+    <value>نوع المناقلة</value>
+  </data>
+  <data name="workdays" xml:space="preserve">
+    <value>ايام العمل</value>
+  </data>
+  <data name="workhours" xml:space="preserve">
+    <value>ساعات العمل</value>
+  </data>
+  <data name="Contactperson" xml:space="preserve">
+    <value>الشخص المعني بالتواصل</value>
+  </data>
+  <data name="IncludesQuotation" xml:space="preserve">
+    <value>عرض السعر يشمل</value>
+  </data>
+  <data name="items" xml:space="preserve">
+    <value>البنود</value>
+  </data>
+  <data name="ProjectsLocations" xml:space="preserve">
+    <value>مواقع المشاريع</value>
+  </data>
+  <data name="Quotationexpirationdate" xml:space="preserve">
+    <value>تاريخ إنتهاء العرض</value>
+  </data>
+  <data name="selectall" xml:space="preserve">
+    <value>تحديد الكل</value>
+  </data>
+  <data name="CreditsImportExcel" xml:space="preserve">
+    <value> استيراد الاعتمادات للبنود من إكسل</value>
+  </data>
+  <data name="Automaticallyrenewed" xml:space="preserve">
+    <value>يجدد تلقائياً</value>
+  </data>
+  <data name="Contractbeginningdate" xml:space="preserve">
+    <value>تاريخ بداية العقد</value>
+  </data>
+  <data name="Contractdata" xml:space="preserve">
+    <value>بيانات العقد</value>
+  </data>
+  <data name="Contractincludes" xml:space="preserve">
+    <value>العقد يشمل</value>
+  </data>
+  <data name="Newoperatingcontract" xml:space="preserve">
+    <value>عقد تشغيل جديد</value>
+  </data>
+  <data name="NoticeDuration" xml:space="preserve">
+    <value>مدة الإخطار قبل انتهاء العقد</value>
+  </data>
+  <data name="PaymentType" xml:space="preserve">
+    <value>ألية الدفع</value>
+  </data>
+  <data name="Quotenumber" xml:space="preserve">
+    <value>رقم عرض السعر</value>
+  </data>
+  <data name="Totalcontractamount" xml:space="preserve">
+    <value>إجمالي مبلغ العقد</value>
+  </data>
+  <data name="EditExpenses" xml:space="preserve">
+    <value>عرض المصروفات</value>
+  </data>
+  <data name="Expenses" xml:space="preserve">
+    <value>المصروفات</value>
+  </data>
+  <data name="NewExpenses" xml:space="preserve">
+    <value>اضافة المصروفات</value>
+  </data>
+  <data name="itemsNamefromhim" xml:space="preserve">
+    <value>اسم البند المنقول منة</value>
+  </data>
+  <data name="itemsNametohim" xml:space="preserve">
+    <value>اسم البند المنقول إليه</value>
+  </data>
+  <data name="itemsNofromhim" xml:space="preserve">
+    <value>رقم البند المنقول منة</value>
+  </data>
+  <data name="itemsNotohim" xml:space="preserve">
+    <value>رقم البند المنقول إليه</value>
+  </data>
+  <data name="ExpensesAmount" xml:space="preserve">
+    <value>المبلغ المنصرف</value>
+  </data>
+  <data name="LinkAmount" xml:space="preserve">
+    <value>مبلغ الارتباط</value>
+  </data>
+  <data name="RequestAmount" xml:space="preserve">
+    <value>مبلغ الطلب</value>
+  </data>
+  <data name="ContractName" xml:space="preserve">
+    <value>اسم العقد</value>
+  </data>
+  <data name="ExpensesData" xml:space="preserve">
+    <value>بيانات المصروف</value>
+  </data>
+  <data name="Itemaccountstatement" xml:space="preserve">
+    <value>كشف حساب بند</value>
+  </data>
+  <data name="linkNoFrom" xml:space="preserve">
+    <value>رقم الارتباط من </value>
+  </data>
+  <data name="linkNoTo" xml:space="preserve">
+    <value>رقم الارتباط الى </value>
+  </data>
+  <data name="ReinforcementNOFrom" xml:space="preserve">
+    <value>رقم التعزيز من </value>
+  </data>
+  <data name="ReinforcementNOTo" xml:space="preserve">
+    <value> رقم التعزيز الى</value>
+  </data>
+  <data name="TransfersNoFrom" xml:space="preserve">
+    <value>رقم المناقلة من</value>
+  </data>
+  <data name="TransfersNoTo" xml:space="preserve">
+    <value>رقم المناقلة الى</value>
+  </data>
+  <data name="Check" xml:space="preserve">
+    <value>تحديد</value>
+  </data>
+  <data name="NewPurchaseContract" xml:space="preserve">
+    <value>عقد مشتريات جديد</value>
+  </data>
+  <data name="EditOperatingContract" xml:space="preserve">
+    <value>عرض/تعديل عقد تشغيل</value>
+  </data>
+  <data name="EditPurshaseContract" xml:space="preserve">
+    <value>عرض/تعديل عقد مشتريات</value>
+  </data>
+  <data name="ContractNo" xml:space="preserve">
+    <value>رقم العقد</value>
+  </data>
+  <data name="CountDayWork" xml:space="preserve">
+    <value>ايام العمل</value>
+  </data>
+  <data name="Counter" xml:space="preserve">
+    <value>العدد</value>
+  </data>
+  <data name="DayPrice" xml:space="preserve">
+    <value>سعر اليوم</value>
+  </data>
+  <data name="Absenceprice" xml:space="preserve">
+    <value>سعر الغياب</value>
+  </data>
+  <data name="DaysAbsence" xml:space="preserve">
+    <value>ايام الغياب</value>
+  </data>
+  <data name="Overtimetotal" xml:space="preserve">
+    <value>اجمالي الإ ضافي</value>
+  </data>
+  <data name="WatchPrice" xml:space="preserve">
+    <value>سعر الساعة</value>
+  </data>
+  <data name="PayrollISEXIT" xml:space="preserve">
+    <value>لم يتمكن من استخراج مسير للموظفين لوجود   مسير سابقا  للموظفين  التالية</value>
+  </data>
+  <data name="ServiceCode" xml:space="preserve">
+    <value>كود الحدمة</value>
+  </data>
+  <data name="ServiceName" xml:space="preserve">
+    <value>إسم الخدمة</value>
+  </data>
+  <data name="Mainservicetype" xml:space="preserve">
+    <value>نوع الخدمة الرئيسي</value>
+  </data>
+  <data name="TypesServices" xml:space="preserve">
+    <value>انواع الخدمات</value>
+  </data>
+  <data name="Repeatcredits" xml:space="preserve">
+    <value>تكرار  الاعتمادات</value>
+  </data>
+  <data name="Latepolicy" xml:space="preserve">
+    <value>سياسة التأخير</value>
+  </data>
+  <data name="ReportPayrolls" xml:space="preserve">
+    <value>تقرير تايم شيت</value>
+  </data>
+  <data name="RepeatQuotation" xml:space="preserve">
+    <value>تكرار عرض السعر</value>
+  </data>
+  <data name="ParentItemsName" xml:space="preserve">
+    <value>اسم البند الرئيسي</value>
+  </data>
+  <data name="ParentItemsNo" xml:space="preserve">
+    <value>رقم البند الرئيسي</value>
+  </data>
+  <data name="ConditionsAddition" xml:space="preserve">
+    <value>شروط اضافية</value>
+  </data>
+  <data name="Itemduration" xml:space="preserve">
+    <value>مدة البند بالا شهر</value>
+  </data>
+  <data name="ItemGroup" xml:space="preserve">
+    <value>تصنيف البنود</value>
+  </data>
+  <data name="Entitybeneficiary" xml:space="preserve">
+    <value>الجهة المستفيدة</value>
+  </data>
+  <data name="Undertaker" xml:space="preserve">
+    <value>المتعهد</value>
+  </data>
+  <data name="Finalcorrelation" xml:space="preserve">
+    <value>ارتباط نهائي</value>
+  </data>
+  <data name="EstimatedCost" xml:space="preserve">
+    <value>التكلفة التقديرية</value>
+  </data>
+  <data name="InitialCorrelation" xml:space="preserve">
+    <value>ارتباط مبدئي</value>
+  </data>
+  <data name="ConditionsAddition2" xml:space="preserve">
+    <value>شروط اضافية</value>
+  </data>
+  <data name="Report1" xml:space="preserve">
+    <value>طباعة النموذج الأول</value>
+  </data>
+  <data name="Report2" xml:space="preserve">
+    <value>طباعة النموذج الثاني</value>
+  </data>
+  <data name="LinkInitialNO" xml:space="preserve">
+    <value>رقم الارتباط المبدئي</value>
+  </data>
+  <data name="No" xml:space="preserve">
+    <value>الرقم</value>
+  </data>
+  <data name="String1" xml:space="preserve">
+    <value>الرقم</value>
+  </data>
+  <data name="AssignmentsNo" xml:space="preserve">
+    <value>رقم الإسناد</value>
+  </data>
+  <data name="Finallinkreport" xml:space="preserve">
+    <value>تقرير الارتباط النهائي</value>
+  </data>
+</root>

@@ -1,0 +1,459 @@
+
+﻿@using Logix.Application.DTOs.HR
+
+@using Logix.Application.DTOs.Main
+@using Logix.Application.DTOs.OPM;
+@model OpmContarctEmpVm
+@inject ILocalizationService localization
+@{
+
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+    var errorHelper = ViewData["ERRORS"] as ErrorsHelper;
+    ViewData["Title"] = "إسناد موظفين العقد";
+}
+<form id="mainForm" asp-action="Add" method="post">
+    <div class="widget-box operations-box">
+        <div class="widget-header">
+            <span class="widget-title">
+                بيانات الإسناد
+            </span>
+            <a asp-action="PrintAdd" asp-route-encId="@EncryptionHelper.Encrypt(@Model.OpmContractEmpDto.ContarctAssignId)" target="_blank" class="btn purple">
+                @localization.GetCommonResource("print")
+            </a>
+        </div>
+        <div class="widget-body">
+            <div class="widget-main">
+
+
+                <div class="multi-inputs">
+
+                    <input id="ContractId" asp-for="OpmContractDto.Id" hidden  />
+                    <input id="ContractId2" asp-for="OpmContractEmpDto.ContractId" hidden />
+                    <input asp-for="OpmContractDto.TransTypeId" hidden />
+                    <div class="input-container">
+                        <label>
+                            العقد
+                        </label>
+                        <div class="two-inputs">
+                            <input asp-for="OpmContractDto.Code" id="contract-popup-id" placeholder="رقم العقد">
+                            <input asp-for="OpmContractDto.Name" id="contract-popup-name" readonly="readonly" placeholder="إسم العقد">
+                            <input hidden value="1" id="Contract-selected-type" />
+
+                        </div>
+                        <div id="search-loading-indicator-1" class="spinner-border text-primary text-center" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                    </div>
+
+                    <div class="input-container">
+                        <label>
+                            العميل/المورد
+                        </label>
+                        <div class="two-inputs">
+                            <input id="CustomerCode" asp-for="OpmContractDto.CustomerCode" readonly="readonly" placeholder="@localization.GetSALResource("CustomerNo")/@localization.GetInventoryResource("SupplierNo")" title="@localization.GetSALResource("CustomerNo")/@localization.GetInventoryResource("SupplierNo")">
+                            <input id="CustomerName" asp-for="OpmContractDto.CustomerName" readonly="readonly" placeholder="@localization.GetSALResource("CustomerName")/@localization.GetInventoryResource("SupplierName")">
+                        </div>
+                    </div>
+
+                    <div class="input-container">
+                        <label>
+                            عدد العمال في العقد
+                        </label>
+                        <input id="EmpCount" asp-for="OpmContractDto.EmpCount" readonly="readonly">
+                    </div>
+                    <div class="input-container">
+                        <label>
+                            رقم الإسناد
+                        </label>
+                        <input asp-for="OpmContarctAssignDto.Code" readonly="readonly" placeholder="رقم الإسناد">
+
+                        <input hidden asp-for="OpmContractEmpDto.Id" readonly="readonly">
+                    </div>
+                
+
+                    <div class="input-container">
+                        <label>
+                            تاريخ الإسناد
+                        </label>
+                        <span asp-validation-for="OpmContractEmpDto.DateJoin" class="text-danger"></span>
+                        <input asp-for="OpmContractEmpDto.DateJoin" class="popupDatepicker">
+                    </div>
+
+                    <div class="input-container">
+                        <div class="d-flex gap-1 w-100">
+                            <label>
+                                تاريخ المباشرة
+                            </label>
+                            <span asp-validation-for="OpmContractEmpDto.Date1" class="text-danger"></span>
+                        </div>
+                        <input asp-for="OpmContractEmpDto.Date1" class="popupDatepicker">
+                    </div>
+
+                    <div class="input-container ">
+                        <div class="d-flex gap-1 w-100">
+                            <label asp-for="OpmContractEmpDto.LocationId"></label>
+                            <span asp-validation-for="OpmContractEmpDto.LocationId" class="text-danger"></span>
+                        </div>
+                        <select asp-for="OpmContractEmpDto.LocationId" id="DDLLocation" asp-items="@ddlHelper.GetSelectList("contractLocationsDDl")"></select>
+                    </div>
+
+                    <div class="input-container">
+                        <div class="d-flex gap-1 w-100">
+                            <label asp-for="OpmContractEmpDto.ItemsId"></label>
+                            <span asp-validation-for="OpmContractEmpDto.ItemsId" class="text-danger"></span>
+                        </div>
+                        <select name="OpmContractEmpDto.ItemsId" asp-for="OpmContractEmpDto.ItemsId" id="DDLItems" asp-items="@ddlHelper.GetSelectList("contractItemsDDl")">
+                        </select>
+                    </div>
+                  
+
+                    <div class="input-container span4">
+                        <label>
+                            الملاحظات
+                        </label>
+                        <input asp-for="OpmContractEmpDto.Notes">
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="widget-box operations-box">
+        <div class="widget-header">
+            <span class="widget-title">
+                الموظفين
+            </span>
+        </div>
+        <div class="widget-body">
+            <div class="widget-main">
+                <div id="addEmpForm" class="multi-inputs">
+                    <div class="input-container">
+                        <div class="d-flex gap-1 w-100">
+                            <label>
+                                الفرع
+                            </label>
+                        </div>
+                        <select name="BranchId" id="BranchId" asp-items="@ddlHelper.GetSelectList("DDLBranches")"></select>
+                    </div>
+
+                    <div class="input-container">
+                        <div class="d-flex gap-1 w-100">
+                            <label>
+                                الادارة / القسم
+                            </label>
+                        </div>
+                        <select name="DeptId" id="ddDeptsList" asp-items="@ddlHelper.GetSelectList("ddDeptsList")">
+                        </select>
+                    </div>
+
+                    <div class="input-container">
+                        <div class="d-flex gap-1 w-100">
+                            <label>
+                                الموقع
+                            </label>
+                        </div>
+                        <select name="Location" id="ddLocationsList" asp-items="@ddlHelper.GetSelectList("ddLocationsList")">
+                        </select>
+                    </div>
+
+                    <div class="input-container">
+                        <div class="d-flex gap-1 w-100">
+                            <label>
+                                المسمى الوظيفي
+                            </label>
+                        </div>
+                        <select name="JobCatagoriesId" id="JobCatagoriesId">
+                        </select>
+                    </div>
+
+                    <div class="input-container">
+                        <div class="d-flex gap-1 w-100">
+                            <label>
+                                الجنسية
+                            </label>
+                        </div>
+                        <select name="NationalityId" id="NationalityId" asp-items="@ddlHelper.GetSelectList("DDLNationaliy")">
+                        </select>
+                    </div>
+
+                    <div class="input-container">
+                        <label>
+                            الموظف
+                        </label>
+                        <div class="two-inputs">
+                            <input name="EmpId" value="@Model.SearchDto.EmpId" id="emp-popup-id" placeholder="@localization.GetHrResource("EmpNo")" />
+                            <input name="EmpName" value="@Model.SearchDto.EmpName" id="emp-popup-name" readonly="readonly" placeholder="@localization.GetHrResource("EmpName")" />
+                        </div>
+                    </div>
+
+                    <div class="buttons-container">
+                        <div class="buttons">
+                            <a id="submitFrm" class="btn purple">
+                                @localization.GetCommonResource("search")
+                            </a>
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                            <div id="search-loading-indicator-2" class="spinner-border text-primary text-center" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="widget-box operations-box">
+        <div class="widget-header">
+            <span class="widget-title">
+                @localization.GetCommonResource("search_results")
+            </span>
+        </div>
+        <div class="widget-body">
+            <div class="widget-main">
+                <div id="show-Emps-view">
+                    @await Html.PartialAsync("_AddEmployees")
+                </div>
+
+                <div class="input-container ">
+                    <div class="buttons-container">
+                        <div class="buttons">
+                            <button @*id="addBtn" form="mainForm"*@ type="submit" class="btn purple">إسناد</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+@await Html.PartialAsync("PopUps/Employees/_EmployeesPopUp", new List<HrEmployeeDto>())
+@await Html.PartialAsync("PopUps/Contracts/_ContractsPopUp", new List<OpmContractDto>())
+
+@section scripts {
+<script>
+    $(document).ready(function() {
+
+        var conCode=$('#contract-popup-id').val();
+
+        $.ajax({
+                url: '/OPM/OpmContractEmp/FillContractData?contractCode='+ conCode,
+                type: 'GET',
+                dataType: 'json',
+                data: { contractCode: conCode },
+                contentType: false,
+                processData: false,
+                success: function (data) {
+                    $('#ContractId').val(data.id);
+                    $('#ContractId2').val(data.id);
+                    $('#EmpCount').val(data.empCount);
+                    $('#CustomerCode').val(data.customerCode);
+                    $('#CustomerName').val(data.customerName);
+
+                    FillJobCatDDL();
+                    //FillNationalityDDL();
+                    GetEmpCount();
+                    GetBranchLocations(0);
+                    $('#search-loading-indicator-1').hide();
+                },
+                error: function () {
+                    alert('An error occurred while retrieving data.');
+                    $('#search-loading-indicator-1').hide();
+                }
+            });
+
+        //تعبئة بيانات العقد الذي سيتم اسناد الموظفين إليه
+        $('#contract-popup-id').on('contractCodeChange', function(event) {
+            var contractCode = $(this).val();
+            $('#search-loading-indicator-1').show();
+
+            $.ajax({
+                url: '/OPM/OpmContractEmp/FillContractData?contractCode='+ contractCode,
+                type: 'GET',
+                dataType: 'json',
+                data: { contractCode: contractCode },
+                contentType: false,
+                processData: false,
+                success: function (data) {
+                    $('#ContractId').val(data.id);
+                    $('#ContractId2').val(data.id);
+                    $('#EmpCount').val(data.empCount);
+                    $('#CustomerCode').val(data.customerCode);
+                    $('#CustomerName').val(data.customerName);
+                    FillItemsDDL();
+                    FillLocationsDDL();
+                    FillJobCatDDL();
+                    //FillNationalityDDL();
+                    GetEmpCount();
+                        GetBranchLocations(0);
+                    $('#search-loading-indicator-1').hide();
+                },
+                error: function () {
+                    alert('An error occurred while retrieving data.');
+                    $('#search-loading-indicator-1').hide();
+                }
+            });
+        });
+
+         $('#contract-popup-name').on('contractNameChange', function(event) {
+             var contractCode = $('#contract-popup-id').val();
+            $('#search-loading-indicator-1').show();
+
+            $.ajax({
+                url: '/OPM/OpmContractEmp/FillContractData?contractCode='+ contractCode,
+                type: 'GET',
+                dataType: 'json',
+                data: { contractCode: contractCode },
+                contentType: false,
+                processData: false,
+                success: function (data) {
+                    $('#ContractId').val(data.id);
+                    $('#ContractId2').val(data.id);
+                    $('#EmpCount').val(data.empCount);
+                    $('#CustomerCode').val(data.customerCode);
+                    $('#CustomerName').val(data.customerName);
+                    FillItemsDDL();
+                    FillLocationsDDL();
+                    FillJobCatDDL();
+                    //FillNationalityDDL();
+                    GetEmpCount();
+                        GetBranchLocations(0);
+                    $('#search-loading-indicator-1').hide();
+                },
+                error: function () {
+                    alert('An error occurred while retrieving data.');
+                    $('#search-loading-indicator-1').hide();
+                }
+            });
+         });
+
+        function FillItemsDDL() {
+            var contractId=$('#ContractId').val();
+
+            $.ajax({
+                url: '/OPM/OpmContractEmp/GetItemsDdl',
+                type: 'GET',
+                data: { contractId: contractId },
+                success: function (response) {
+                    $('#DDLItems').empty();
+                    $.each(response.items, function (index, item) {
+                        $('#DDLItems').append($('<option></option>').val(item.value).text(item.text));
+                    });
+                }
+            });
+        }
+
+        function FillLocationsDDL() {
+            var contractId=$('#ContractId').val();
+
+            $.ajax({
+                url: '/OPM/OpmContractEmp/GetLocationsDdl',
+                type: 'GET',
+                data: { contractId: contractId },
+                success: function (response) {
+                    $('#DDLLocation').empty();
+                    $.each(response.locations, function (index, location) {
+                        $('#DDLLocation').append($('<option></option>').val(location.value).text(location.text));
+                    });
+                }
+            });
+        }
+
+        function FillJobCatDDL() {
+            $.ajax({
+                url: '/OPM/OpmContractEmp/GetJobCatDdl',
+                type: 'GET',
+                success: function (response) {
+                    $('#JobCatagoriesId').empty();
+                    $.each(response.jobs, function (index, job) {
+                        $('#JobCatagoriesId').append($('<option></option>').val(job.value).text(job.text));
+                    });
+                }
+            });
+        }
+
+        function FillNationalityDDL() {
+            $.ajax({
+                url: '/OPM/OpmContractEmp/GetNationalityDdl',
+                type: 'GET',
+                success: function (response) {
+                    $('#NationalityId').empty();
+                    $.each(response.nationalities, function (index, nationality) {
+                        $('#NationalityId').append($('<option></option>').val(nationality.value).text(nationality.text));
+                    });
+                }
+            });
+        }
+
+        function GetEmpCount() {
+            var conCode=$('#contract-popup-id').val();
+            $.ajax({
+                url: '/OPM/OpmContractEmp/GetEmpCount?contractCode='+ conCode,
+                type: 'GET',
+
+                contentType: false,
+                processData: false,
+                success: function (data) {
+                    $('#EmpCount').val(data);
+                },
+                error: function () {
+                    alert('An error occurred while retrieving employee count.');
+                }
+            });
+        }
+            $('#BranchId').on('change', function () {
+                // استدعاء الدالة GetCustomerLocations() وتمرير قيمة BranchId المحددة
+                var selectedBranchId = $(this).val();
+                GetBranchLocations(selectedBranchId);
+            });
+
+            function GetBranchLocations(BranchId) {
+                $.ajax({
+                    url: '/OPM/OpmContractEmp/GetBranchLocationDdl',
+                    type: 'GET',
+                    data: { BranchId: BranchId },
+                    success: function (response) {
+                        $('#ddLocationsList').empty();
+                        $.each(response.locations, function (index, location) {
+                            $('#ddLocationsList').append($('<option></option>').val(location.value).text(location.text));
+                        });
+                    }
+                });
+            }
+
+        $('#addBtn').click(function (event) {
+            $('mainForm').submit();
+        });
+
+        $('#search-loading-indicator-2').hide();
+        $('#submitFrm').click(function (event) {
+            var formDiv = $('#addEmpForm');
+            var formData = new FormData();
+            var inputs = formDiv.find('input, select, textarea');
+            inputs.each(function() {
+                var input = $(this);
+                var name = input.attr('name');
+                var value = input.val();
+                formData.append(name, value);
+            });
+            $('#search-loading-indicator-2').show();
+            $.ajax({
+                url: '/OPM/OpmContractEmp/AddEmp',
+                type: 'POST',
+                dataType: 'html',
+                data: formData,
+                contentType: false,
+                processData: false,
+                success: function (data) {
+                    $('#show-Emps-view').html(data); // Update the page with the retrieved data
+                    $('#search-loading-indicator-2').hide();
+                },
+                error: function () {
+                    alert('An error occurred while retrieving data.'); // Handle errors
+                    $('#search-loading-indicator-2').hide();
+                }
+            });
+        });
+    });
+</script>
+}

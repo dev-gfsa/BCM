@@ -1,0 +1,88 @@
+﻿@using Logix.Application.DTOs.HR;
+@using Logix.Domain.HR
+@inject IPermissionHelper permission
+@inject ILocalizationService localization
+@model SearchVM<HrSalaryGroupDto,HrSalaryGroupVw>
+@{
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+    ViewData["Title"] = @localization.GetHrResource("SalaryGroup");
+
+}
+    
+ 
+        
+        <div class="widget-box">
+            <div class="widget-header">
+                <span class="widget-title">
+                    @localization.GetHrResource("SalaryGroup")
+                   
+                </span>
+                <div class="buttons">
+                     <button class="btn purple">
+
+                         @localization.GetHrResource("NewGroup")
+                    </button>
+                </div>
+            </div>
+            <div class="widget-body">
+                    @if (TempData.ContainsKey("error"))
+        {
+            <div class="alert alert-danger">
+                @TempData["error"]
+            </div>
+        }
+        @if (TempData.ContainsKey("msg"))
+        {
+            <div class="alert alert-success">
+                @TempData["msg"]
+            </div>
+        }
+                <div class="widget-main">
+
+                    <label></label>
+                   
+                    <table id="custom-table" class="table table-striped table-bordered table-hover" style="width:99%;border-collapse:collapse;">
+                                              <thead>
+                                <tr class="thead">
+                                    <th> @localization.GetCommonResource("No")</th>
+                                    <th> @localization.GetHrResource("GroupName")</th>
+                                   
+                                    <th> @localization.GetHrResource("Actions")</th>
+                                   
+    
+    
+                                
+                               
+                                </tr>
+                                </thead>
+                              
+                               
+                                <tbody>
+                                    <tr>
+                                    <td> </td>
+                                    
+                                    <td></td>
+                                   
+        
+                                    <td><a class="btn dropdown-toggle color-purple light-purple" href="#" role="button"
+                                        id="dropdownoprations" data-bs-toggle="dropdown" aria-expanded="false">
+                                        <i class="fa-duotone fa-gear"></i>
+                                    </a>
+                                    <ul class="dropdown-menu dropdown-menu-end operations" aria-labelledby="dropdownoprations">
+                                        <a  class ="btn color-red light-red" title="@localization.GetCommonResource("delete")"> <i class="fa-solid fa-trash"></i></a>
+                                        <a  class ="btn color-purple light-purple" title="@localization.GetCommonResource("edit")"><i class="fa-solid fa-pen-to-square"></i></a>
+                                        <a  class ="btn color-purple light-purple" title="@localization.GetCommonResource("LinkGroupsWithAccounts")"> <i class="fa-solid fa-list"></i></a>
+                                       
+                                    </ul>
+                                </td>
+
+                                </tr>
+                                </tbody>
+
+                                             </table>
+                               
+                        
+                </div>
+            </div>
+    
+     </div>

@@ -1,0 +1,198 @@
+﻿@using Logix.Application.DTOs.ACC;
+@using Logix.Application.DTOs.Main;
+@using Logix.MVC.ViewModels;
+@using Logix.Application.DTOs.GB;
+@model SearchVM<SubitemsReportVM,SubitemsVM>
+
+@inject IPermissionHelper permission
+@inject ISessionHelper session
+
+@inject ILocalizationService localization
+@{
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+    ViewData["Title"] = @localization.GetCoreResource("Reportitems");
+}
+
+<div class="widget-box operations-box">
+    <div class="widget-header">
+        <span class="widget-title">
+            @localization.GetMainResource("search-options")
+        </span>
+      
+    </div>
+    <div class="widget-body">
+        <div class="widget-main">
+
+            <form id="myFormReport" asp-action="Reportitems" method="POST" class="multi-inputs">
+
+
+                <div class="input-container">
+                    <label asp-for="@Model.SearchModel.Code">
+                        @localization.GetCommonResource("FromNo")
+                    </label>
+                    <input name="Code" asp-for="@Model.SearchModel.Code" />
+                </div>
+                <div class="input-container">
+                    <label asp-for="@Model.SearchModel.Code2">
+                        @localization.GetCommonResource("ToNo")
+                    </label>
+                    <input name="Code2" asp-for="@Model.SearchModel.Code2" />
+                </div>
+                <div class="input-container">
+                    <label asp-for="@Model.SearchModel.DeptID">
+
+                    </label>
+                    <select name="DeptID" ID="DeptID" asp-items="@ddlHelper.GetSelectList("ddDeptsList")">
+                    </select>
+                </div>
+
+                <div class="input-container">
+                    <label asp-for="@Model.SearchModel.IsActive">
+
+                    </label>
+                    <select name="IsActive" asp-for="@Model.SearchModel.IsActive">
+                        <option value='false'>@localization.GetCommonResource("inactive") </option>
+                        <option value='true'>@localization.GetCommonResource("active")</option>
+                    </select>
+                </div>
+                <div class="input-container span">
+                    <label asp-for="@Model.SearchModel.AccAccountCodeS">
+
+                    </label>
+
+                    <div class="two-inputs">
+                        <input asp-for="@Model.SearchModel.AccAccountCodeS" name="AccAccountCodeS" id="SubS-popup-id" />
+                        <input asp-for="@Model.SearchModel.AccAccountNameS" readonly="readonly" name="AccAccountNameS" id="SubS-popup-name" placeholder="@localization.GetAccResource("itemsNameAr")" />
+                    </div>
+                </div>
+
+
+
+
+                <div class="input-container">
+                    <label asp-for="@Model.SearchModel.AccAccountParentId">
+                    </label>
+                    <select name="AccAccountParentId" ID="AccAccountParentId" asp-items="@ddlHelper.GetSelectList("ddParentList")">
+                    </select>
+                </div>
+             
+               
+                <div class="buttons-container">
+                    <div class="buttons">
+                        <button type="submit" asp-action="Reportitems" class="btn purple">
+                            @localization.GetCommonResource("search")
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<div class="widget-box operations-box">
+    <div class="widget-header">
+        <span class="widget-title">
+            @localization.GetCommonResource("search_results")
+            <span class="num">(@Model.ListModel.Count())</span>
+        </span>
+
+        <div class="buttons">
+            <a href="#" onclick="Print(event)" class="btn purple">
+                <i class="icon-print"></i>
+                @localization.GetCommonResource("print")
+            </a>
+            <button onclick="submitForm('myFormReport' ,'/GB/Subitems/ReportExportExcel')" class="btn purple">
+                @localization.GetCommonResource("export")
+                <i class="icon-table"></i>
+            </button>
+
+
+        </div>
+
+    </div>
+    <div class="widget-body">
+        <div class="widget-main">
+            @*  @if (Model is not null && Model.ListModel.Any())
+            {*@
+            <table id="custom-table" class="table table-striped table-bordered table-hover" style="width:99%;border-collapse:collapse;">
+                <thead>
+                    <tr class="thead">
+                        <th scope="col">@Html.DisplayNameFor(model => model.SearchModel.AccAccountCode)</th>
+                        <th scope="col">@Html.DisplayNameFor(model => model.SearchModel.AccAccountName)</th>
+                        <th scope="col"> @localization.GetCoreResource("Approveditem")</th>
+                        <th scope="col"> @localization.GetCoreResource("Transferredfromhim")</th>
+                        <th scope="col"> @localization.GetCoreResource("Transferredtohim")</th>
+                        <th scope="col"> @localization.GetCoreResource("Reinforcementitem")</th>
+                        <th scope="col"> @localization.GetCoreResource("Discountitem")</th>
+                        <th scope="col"> @localization.GetCoreResource("Linksitem")</th>
+                        <th scope="col"> @localization.GetCoreResource("Available")</th>
+                       
+                    </tr>
+                </thead>
+                <tbody>
+
+                    @foreach (var item in Model.ListModel)
+                    {
+                        <tr>
+                            <td>  @item.AccAccountCode </td>
+                            @if (session.Language == 1)
+                            {
+                                <td>  @item.AccAccountName </td>
+                            }
+                            else
+                            {
+                                <td>  @item.AccAccountName2 </td>
+                            }
+                            <td>  @item.AmountInitial.ToString("N2") </td>
+                            <td>  @item.AmountTransfersFrom.ToString("N2")  </td>
+                            <td>  @item.AmountTransfersTo.ToString("N2")  </td>
+                            <td>  @item.AmountReinforcements.ToString("N2")  </td>
+                            <td>  @item.AmountDiscounts.ToString("N2")  </td>
+                            <td>  @item.AmountLinks.ToString("N2")  </td>
+
+                            <td>  @item.AmountTotal.ToString("N2")  </td>
+                           
+
+                           
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+
+            @*  }*@
+
+
+        </div>
+    </div>
+
+</div>
+@await Html.PartialAsync("PopUps/Customer/_CustomerPopUp", new List<SysCustomerDto>())
+@await Html.PartialAsync("PopUps/Accounts/_SubitemsPopUpSearch", new List<AccAccountsSubHelpeVw>())
+
+@section scripts {
+    <script>
+        // wwwroot/js/genericScript.js// تم نقل دالة تأكيد الحذف و دالة ارسال الفورم للاكسل الى ملف جافاسكريب فيه الدوال العامه
+
+        $(document).ready(function () {
+
+        });
+
+
+
+    </script>
+    <script>
+        function Print(event) {
+
+            event.preventDefault(); // Prevent the default action of the link
+
+            var form = document.getElementById("myFormReport"); // Get the form element
+            var formData = new FormData(form); // Create a FormData object with the form data
+
+            var url = "/GB/Subitems/PrintReportIndex?" + new URLSearchParams(formData).toString();
+            // Construct the new URL with the form data using URLSearchParams
+
+            window.open(url, "_blank"); // Navigate to the new URL
+        }
+    </script>
+
+    }

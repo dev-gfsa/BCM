@@ -1,0 +1,56 @@
+﻿@model SysGroupDto
+@inject ILocalizationService localization
+@inject ISessionHelper session
+@{
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+    var errorHelper = ViewData["ERRORS"] as ErrorsHelper;
+}
+@{
+    ViewData["Title"] = @localization.GetMainResource("AddGroup");
+}
+
+<div class="widget-box operations-box">
+    <div class="widget-header">
+        <span class="widget-title">
+            بيانات المجموعة
+        </span>
+    </div>
+    <div class="widget-body">
+        <div class="widget-main">
+            <form asp-action="Add" method="post" class="multi-inputs">
+                <input id="groupId" asp-for="GroupId" hidden />
+                <div class="input-container">
+                    <div class="d-flex gap-1 w-100">
+                        <label>
+                            @localization.GetMainResource("GroupName")
+                        </label>
+                        <span asp-validation-for="GroupName" class="text-danger"></span>
+                    </div>
+                    <input asp-for="GroupName" type="text" ID="Txtgroupname">
+                </div>
+
+                <div class="input-container">
+                    <div class="d-flex gap-1 w-100">
+                        <label>
+                            @localization.GetMainResource("System")
+                        </label>
+                        <span asp-validation-for="SystemId" class="text-danger"></span>
+                    </div>
+                    <select asp-for="SystemId" asp-items="@ddlHelper.GetSelectList("ddSystemsList")"></select>
+                </div>
+                <div class="input-container">
+                    <label>
+                        Dashboard Widget
+                    </label>
+                    <input type="checkbox">
+                </div>
+
+                <div class="buttons-container">
+                    <div class="buttons">
+                        <button type="submit" class="btn purple" Width="200px">@localization.GetCommonResource("add")</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

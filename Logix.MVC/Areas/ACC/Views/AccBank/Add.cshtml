@@ -1,0 +1,151 @@
+﻿@model AccBankDto
+
+@using Logix.Application.DTOs.GB;
+@using Logix.Application.DTOs.Main;
+@{
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+    var errorHelper = ViewData["ERRORS"] as ErrorsHelper;
+    ViewData["Title"] = @localization.GetAccResource("NewAccount");
+}
+
+@inject ILocalizationService localization
+<div class="widget-box">
+<div class="widget-body">
+     @if (TempData.ContainsKey("error"))
+        {
+            <div class="alert alert-danger">
+                @TempData["error"]
+            </div>
+        }
+        @if (TempData.ContainsKey("msg"))
+        {
+            <div class="alert alert-success">
+                @TempData["msg"]
+            </div>
+        }
+    <div s="widget-main">
+        <form asp-action="Add" id="main-add-form"  method="post" enctype="multipart/form-data" class="multi-inputs three-inputs">
+
+             <div class="input-container">
+                <label>
+                    @localization.GetAccResource("BankNameAr")
+                    @if (errorHelper.HasError("BankName"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                </label>
+               <input asp-for="BankName" />
+            </div>
+             <div class="input-container">
+                <label>
+                    @localization.GetAccResource("BankName2")
+                    @if (errorHelper.HasError("BankName2"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                </label>
+               <input  asp-for="BankName2" />
+            </div>
+               <div class="input-container">
+                <label for="BranchId">
+                    @localization.GetCommonResource("branch")
+                   
+                </label>
+        <select></select>
+            </div>
+              <div class="input-container">
+                <label asp-for="Bank">
+                    @localization.GetAccResource("Bank")
+                     @if (errorHelper.HasError("Bank"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                   
+                </label>
+        <select asp-for="Bank"></select>
+            </div>
+                          <div class="input-container">
+                <label asp-for="BranchBank">
+                    @localization.GetAccResource("BankBranch")
+                     @if (errorHelper.HasError("BranchBank"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                   
+                </label>
+        <select  asp-for="BranchBank"></select>
+            </div>
+                          <div class="input-container">
+                <label asp-for="AccountType">
+                    @localization.GetAccResource("BankAccountType")
+                     @if (errorHelper.HasError("AccountType"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                   
+                </label>
+        <select asp-for="AccountType" ></select>
+            </div>
+            <div class="input-container">
+                <label asp-for="CurrencyId">
+                    @localization.GetAccResource("Currency")
+                     @if (errorHelper.HasError("CurrencyId"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                   
+                </label>
+        <select asp-for="CurrencyId" ></select>
+            </div>
+              <div class="input-container">
+                <label asp-for="StatusId">
+                    @localization.GetAccResource("Status")
+                     @if (errorHelper.HasError("StatusId"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                   
+                </label>
+        <select asp-for="StatusId" ></select>
+            </div>
+                <div class="input-container">
+                <label>
+                    @localization.GetAccResource("Bank_Acc_NO")
+                    @if (errorHelper.HasError("BankAccountNo"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                </label>
+               <input asp-for="BankAccountNo" />
+            </div>
+                  <div class="input-container">
+                <label>
+                    @localization.GetAccResource("IBAN")
+                    @if (errorHelper.HasError("Iban"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }
+                </label>
+               <input asp-for="Iban" />
+            </div>
+                 <div class="input-container">
+                <label>
+                    @localization.GetAccResource("Note")
+                   
+                </label>
+                <textarea  asp-for="Note" class="span12"></textarea>
+            </div>
+             <div class="buttons-container">
+                <div class="buttons">
+                    <button type="submit" class="btn purple">  @localization.GetCommonResource("add")</button>
+                </div>
+                </div>
+                            <div class="text-danger" asp-validation-summary="All"></div>
+
+        </form>
+
+
+
+    </div>
+</div>
+</div>

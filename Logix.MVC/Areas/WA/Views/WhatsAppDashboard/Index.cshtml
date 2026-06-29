@@ -1,0 +1,179 @@
+﻿@using Logix.Application.DTOs.Main
+@using Logix.Domain.Main
+
+@using Logix.MVC.ViewModels
+@inject ILocalizationService localization
+@{
+    ViewData["SysId"] = 64;
+    ViewData["Title"] = "مرحبا بك في إعداد خدمة الواتس اب";
+}
+@inject IMainServiceManager serviceManager
+@inject IAccServiceManager accServiceManager
+@inject ISessionHelper session
+@{
+    int lang = session.GetData<int>("language");
+    long userId = session.GetData<SysUser>("user").Id;
+    string groupId = session.GetData<SysUser>("user").GroupsId ?? "";
+    long facilityId = session.GetData<SysUser>("user").FacilityId ?? 0;
+    long finYearId = session.GetData<long>("finYear");
+}
+
+@inject IMainServiceManager serviceManager
+@{
+    var currScreens = new List<SysScreenDto>();
+    var favList = new List<SysFavMenuDto>();
+    var getFavs = await serviceManager.SysFavMenuService.GetAll(s => s.UserId == userId);
+    if (getFavs.Succeeded)
+    {
+        favList = getFavs.Data.ToList();
+    }
+      var finalList = new List<ScreenVM>();
+    var getScreens = await serviceManager.SysScreenService.GetAll(s => s.SystemId == 64);
+    if (getScreens.Succeeded)
+    {
+        currScreens = getScreens.Data.ToList();
+        var parents = currScreens.Where(s => s.Isdel == false && s.ScreenId == s.ParentId && s.ScreenUrl == "#").ToList();
+        foreach (var parent in parents)
+        {
+            var chs = currScreens.Where(s => s.Isdel == false && s.ParentId == parent.ParentId && s.ParentId != s.ScreenId).ToList();
+            var vm = new ScreenVM { ParentScreen = parent, Children = chs };
+            finalList.Add(vm);
+        }
+    }
+
+}
+<div class="manage">
+    <div class="widget-box" id="favourite">
+        <div class="widget-header" id="headingOne">
+            <span class="widget-title color-yellow">
+                @localization.GetCommonResource("my_favorite")
+            </span>
+            <a class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                @localization.GetMainResource("ShowMore")
+            </a>
+        </div>
+        <div id="Realestat">
+            @if (favList is not null && favList.Any())
+            {
+
+
+                <div class="shown-items">
+                    @foreach (var fav in favList)
+
+                    {
+                        <div class="item light-yellow">
+                            <a href="@fav.Url">
+                                <span class="item-letter yellow p-1 rounded">
+
+                                    @if (lang == 1)
+                                    {
+                                        @fav.Title.Substring(0,1)
+
+                                    }
+                                    else
+                                    {
+                                        @fav.Title.Substring(0,1)
+                                    }
+                                </span>
+                                <span class="item-content">
+                                    @if (lang == 1)
+                                    {
+                                        @fav.Title
+                                    }
+                                    else
+                                    {
+                                        @fav.Title
+                                    }
+                                </span>
+                            </a>
+                        </div>
+
+                    }
+                </div>
+
+
+            }
+
+            <div id="collapse_item.ParentScreen.ScreenId" class="widget-collapse collapse show" aria-labelledby="headingTwo" data-bs-parent="#widget_ item.ParentScreen.ScreenId">
+            </div>
+        </div>
+
+    </div>
+
+    @if (finalList is not null && finalList.Any())
+    {
+        @foreach (var item in finalList)
+        {
+            <div class="widget-box" id="widget_@item.ParentScreen.ScreenId">
+                <div class="widget-header" id="heading_@item.ParentScreen.ScreenId">
+                    <span class="widget-title color-@item.ParentScreen.ColorCss">
+                        @if (lang == 1)
+                        {
+                            @item.ParentScreen.ScreenName
+                        }
+                        else
+                        {
+                            @item.ParentScreen.ScreenName2
+                        }
+                    </span>
+
+                    <a class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+               data-bs-target="#collapse_@item.ParentScreen.ScreenId" aria-expanded="true" aria-controls="collapse_@item.ParentScreen.ScreenId">
+                        @localization.GetMainResource("ShowMore")
+                    </a>
+                </div>
+                <div id="Realestat">
+                    @if (finalList is not null && item.Children.Any())
+                    {
+
+
+                        <div class="shown-items">
+                            @foreach (var item1 in item.Children)
+
+                            {
+
+
+                                <div class="item light-@item.ParentScreen.ColorCss">
+
+                                    <a href="@item1.Url">
+                                        <span class="item-letter @item.ParentScreen.ColorCss p-1 rounded">
+
+                                            @if (lang == 1)
+                                            {
+                                                @item1.ScreenName.Substring(0,1)
+
+                                            }
+                                            else
+                                            {
+                                                @item1.ScreenName2.Substring(0,1)
+
+                                            }
+                                        </span>
+                                        <span class="item-content">
+                                            @if (lang == 1)
+                                            {
+                                                @item1.ScreenName
+                                            }
+                                            else
+                                            {
+                                                @item1.ScreenName2
+                                            }
+                                        </span>
+                                    </a>
+                                </div>
+
+                            }
+                        </div>
+
+
+                    }
+
+                    <div id="collapse_@item.ParentScreen.ScreenId" class="widget-collapse collapse show" aria-labelledby="headingTwo" data-bs-parent="#widget_ @item.ParentScreen.ScreenId">
+                    </div>
+                </div>
+            </div>
+
+        }
+    }
+
+ </div> 

@@ -1,0 +1,191 @@
+﻿@model int
+@inject ILocalizationService localization
+@inject ISessionHelper session
+@{
+    var errorHelper = ViewData["ERRORS"] as ErrorsHelper;
+    var files = session.GetData<List<SysFileDto>>(SessionKeys.EditTempFiles);
+    if (files != null)
+    {
+        files = files.Where(f => f.TableId == Model).ToList();
+    }
+}
+<div id="Edit-files-container">
+        <div class='widget-box operations-box'>
+            <div class="widget-header">
+                <span class='widget-title'>
+                    @localization.GetHrResource("Attachment")
+                </span>
+            </div>
+            @if (Model != 0)
+            {                
+                <div class="widget-body">
+                @if (TempData.ContainsKey("filesError"))
+                {
+                    <div class="alert alert-danger" role="alert">
+                        <strong>@TempData["filesError"]</strong>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                }
+                <div class="widget-main">
+
+                    <form asp-area="" asp-controller="TestFiles" id="EditFilesForm" asp-action="FilesAddInEdit" method="POST" enctype="multipart/form-data">
+
+                        <div class="multi-inputs main-inputs">
+                            <div class="input-container">
+                                <label for="FileName">
+                                    <input id="table-id-value" type="hidden" name="TableId" value="@Model" />
+                                    @localization.GetCommonResource("doc_name")
+                                    @if (errorHelper?.HasError("doc_name")??false)
+                                    {
+                                        <span class="text-danger"> * </span>
+                                    }
+                                </label>
+                                <input type="text" name="FileName" required id="name-input-id">
+                            </div>
+                            <div class="input-container">
+                                <label>
+                                    @localization.GetCommonResource("file_path")
+                                    @if (errorHelper?.HasError("file_path")??false)
+                                    {
+                                        <span class="text-danger"> * </span>
+                                    }
+
+                                </label>
+                                <input type="file" required name="file" id="file-input-id">
+                            </div>
+                            <div class="buttons-container">
+                                <div class='buttons'>
+                                    <button form="EditFilesForm" class="btn purple"> @localization.GetCommonResource("upload_doc") </button>
+
+                                </div>
+                            </div>
+                        </div>
+
+                    </form>
+
+
+
+
+                </div>
+                <div id="loading-indicator" class="spinner-border text-primary text-center" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <div id="FilesPartialView">
+                    @if (files != null && files.Any())
+                    {
+                        <table id="uploaded-files-table" class="display table table-bordered">
+                            <thead>
+                                <tr class="thead">
+                                    <th>اسم المستند</th>
+                                    <th>تأريخ المستند</th>
+                                    <th>العمليات</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in files.Where(x => x.IsDeleted != true))
+                                {
+                                    <tr>
+
+                                        <td>
+                                            @if (item.FileUrl != null)
+                                            {
+                                               
+                                                <small><a href="@item.FileUrl" target="_blank"> @item.FileName</a> </small>
+
+                                            }else{
+                                                @item.FileName
+                                            }
+                                           
+                                        </td>
+                                        <td> @item.FileDate </td>
+                                        <td>
+                                            <button data-FilesNo="@item.Id" class="btn btn-mini btn-danger FilesDelete" title="حذف">
+                                                <i class="icon-trash bigger-120"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    }
+                </div>
+            </div>
+            }
+            else
+            {
+                <div class="alert alert-warning alert-link">لا يمكن عرض الملفات لأنه لم يتم استقبال رقم الجدول </div>
+
+            }
+        </div>
+    
+</div>
+
+
+
+
+
+<script>
+    $(document).ready(function() {
+
+        $('#EditFilesForm').submit(function (event) {
+            console.log("===========rrrefresh=============")
+            event.preventDefault(); // Prevent the form from submitting normally
+            var frm = $('#EditFilesForm');
+            // Construct the FormData object
+            var formData = new FormData(frm[0]);
+            //const formData = $(this).serialize();
+            console.log("---formData: ", formData);
+            // Submit the request using AJAX
+            $('#loading-indicator').show(); // Show the spinner when the button is clicked
+           // $('#partialViewContainer').html('');
+
+            $.ajax({
+                url: '/../../../TestFiles/FilesAddInEdit',
+               type: 'POST',
+               dataType: 'html',
+               data: formData,
+               contentType: false,
+               processData: false,
+               success: function(data) {
+                   $('#file-input-id').val('');
+                   $('#name-input-id').val('');
+               $('#Edit-files-container').html(data); // Update the page with the retrieved data
+               $('#loading-indicator').hide(); // Hide the spinner once the request is complete
+               },
+               error: function() {
+               alert('An error occurred while retrieving data.'); // Handle errors
+               $('#loading-indicator').hide(); // Hide the spinner on error as well
+               }
+     });
+     }); // ============= end of Add Files form submit function =======================
+
+        // ====================== delete detail function =============================================================
+        $('button.FilesDelete').click(function (event) {
+            var filesid = $(this).data('filesno');
+            var tableId = $('#table-id-value').val();
+            var formData = new FormData();
+            formData.append('Id', filesid);
+            formData.append('tableId', tableId);
+            $('#loading-indicator').show(); // Show the spinner when the button is clicked
+            //$('#show-details-view').html('');
+
+            $.ajax({
+                url: '/../../../TestFiles/FilesDeleteInEdit/' + filesid,
+                type: 'POST',
+                dataType: 'html',
+                data: formData,
+                contentType: false,
+                processData: false,
+                success: function (data) {
+                  //  $('#Edit-files-container').html(data); // Update the page with the retrieved data
+                    $('#Edit-files-container').html(data); // Update the page with the retrieved data
+                    $('#loading-indicator').hide(); // Hide the spinner once the request is complete
+                },
+                error: function () {
+                    alert('An error occurred while retrieving data.'); // Handle errors
+                    $('#loading-indicator').hide(); // Hide the spinner on error as well
+                }
+            });
+        });//
+    });
+</script>

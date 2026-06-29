@@ -1,0 +1,447 @@
+﻿@using Logix.Application.DTOs.OPM
+@{
+    Layout = null;
+    ViewData["Title"] = "عرض سعر";
+}
+@model PrintQuotationVM
+
+<!DOCTYPE html>
+<html dir="rtl" lang="ar" dark="false">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
+
+    <title>.</title>
+    <link rel="stylesheet" href="~/v2/css/all.min.css">
+    <link rel="stylesheet" href="~/v2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="~/v2/css/jquery-ui.min.css">
+    <link rel="stylesheet" href="~/v2/css/fonts.css">
+    <link rel="stylesheet" href="~/v2/css/general.css">
+    <link rel="stylesheet" href="~/v2/css/core.css">
+
+    <style>
+        .right {
+            text-align: right;
+        }
+
+        .center {
+            text-align: center;
+        }
+
+        .left {
+            text-align: left;
+        }
+
+        .custom-table {
+            border-collapse: collapse;
+            width: 100%;
+            table-layout: fixed;
+        }
+
+            .custom-table td {
+                width: 33.33%;
+                padding: 10px;
+                text-align: center;
+            }
+    </style>
+</head>
+<body style="font-weight:bold;">
+    <div class="main-content">
+        <div class="container-fluid content-wrapper p-md-4 px-2 py-4">
+            <div class="widget-box">
+                <div class="widget-body">
+                    <div class="widget-main">
+                        <table class="bg-white custom-table">
+                            <tr>
+                                <td style="text-align:right; border: none;">
+                                    <span style="font-size:larger;">@Model.FacilityName</span><br />
+                                    <span style="font-size:larger;">@Model.FacilityMobile</span><br />
+                                    <span style="font-size:larger;">@Model.FacilityAddress</span><br />
+                                </td>
+                                <td style="text-align:center; border: none; background-color:#d5dde5">
+                                    <b>
+                                        <u>
+                                            <span class="center" style="font-size:larger;">عرض سعر</span> <br />
+                                            <span class="center" style="font-size:larger;">Proposal</span>
+                                        </u>
+                                    </b>
+                                </td>
+                                <td style="text-align:left; border: none;">
+                                    <img src="@Model.FacilityLogo" width="200px" height="120px" alt="شعار الشركة" />
+                                </td>
+                            </tr>
+                        </table>
+
+                        <table class="table table-striped table-bordered table-hover" style="width:99%;border-collapse:collapse;">
+                            <tr>
+                                <td class="right">
+                                    @*<span>الرقم المرجعي:</span><br />*@
+                                    <span>رقم العرض:</span><br />
+                                    <span>تاريخ الاصدار:</span><br />
+                                    @* <span>تاريخ الاستحقاق:</span><br />*@
+                                    <span>تاريخ الطباعة:</span>
+                                </td>
+                                <td class="center">
+                                    @*<span>@Model.RefNumber</span><br />*@
+                                    <span>@Model.InvoiceNumber</span><br />
+                                    <span>@Model.ReleaseDate</span><br />
+                                    @*<span>@Model.DueDate</span><br />*@
+                                    <span>@Model.PrintDate</span>
+                                </td>
+                                <td class="left" dir="ltr">
+                                    @*<span>Ref. Number:</span><br />*@
+                                    <span>Quotation Number:</span><br />
+                                    <span>Release Date:</span><br />
+                                    @*<span>Due Date:</span><br />*@
+                                    <span>Print Date;</span>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <table class="table table-striped table-bordered table-hover" style="width:99%;border-collapse:collapse;">
+                            <tr style="background-color: #d5dde5">
+                                <td class="right">بيانات العميل</td>
+                                <td class="center">Customer Information</td>
+                                <td class="right">بيانات البائع</td>
+                                <td class="center">Seller Information</td>
+                            </tr>
+                            <tr>
+                                <td class="right">العميل-Customer:</td>
+                                <td class="center">@Model.CustomerName</td>
+                                <td dir="rtl" class="right">البائع-Seller:</td>
+                                <td class="center">@Model.SellerName</td>
+                            </tr>
+                            <tr>
+                                <td class="right">الرقم الضريبي-Vat No:</td>
+                                <td class="center">@Model.CustomerVat</td>
+                                <td class="right">الرقم الضريبي-Vat No:</td>
+                                <td class="center">@Model.SellerVat</td>
+                            </tr>
+                            <tr>
+                                <td class="right">المشروع-Project:</td>
+                                <td class="center">@Model.CustomerProject</td>
+                                <td class="right"> المستخدم-User Creator:</td>
+                                <td class="center">@Model.UserCreator</td>
+                            </tr>
+                            <tr>
+                                <td class="right">عنوان العميل-Customer Address:</td>
+                                <td class="center">@Model.CustomerAddress</td>
+                                <td class="right">عنوان البائع-Seller Address:</td>
+                                <td class="center">@Model.SellerAddress</td>
+                            </tr>
+                        </table>
+                        <table class="table table-striped table-hover" style="width:99%;border-collapse:collapse;">
+                            <tr style="background-color: #d5dde5;">
+                                <td class="right">مقدمة</td>
+                                <td></td>
+                                <td class="left">introduction</td>
+                            </tr>
+                        </table>
+                        <div class="left">
+                            <p class="Intro" dir='ltr'>@Html.Raw(Model.introduction)</p>
+                        </div><br />
+                        <table class="table table-striped table-hover" style="width:99%;border-collapse:collapse;">
+                            <tr style="background-color: #d5dde5;">
+                                <td class="right">الخدمات المقدمة</td>
+                                <td></td>
+                                <td class="left">Services provided</td>
+                            </tr>
+                        </table>
+
+                        <table class="table table-striped table-bordered table-hover" style="width:99%;border-collapse:collapse;">
+                            <tr style="background-color: #d5dde5;">
+                                <td>
+                                    <div style="display: flex; flex-direction: column; align-items: center; gap: 5px;">
+
+                                        <span>م</span>
+                                        <span>NO</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div style="display: flex; flex-direction: column; align-items: center; gap: 5px;">
+
+                                        <span>
+                                            المهنة
+                                        </span>
+                                        <span>
+                                            Postion
+                                        </span>
+                                    </div>
+
+
+                                </td>
+                                <td>
+                                    <div style="display: flex; flex-direction: column; align-items: center; gap: 5px;">
+
+                                        <span>
+                                            الجنسية
+                                        </span>
+                                        <span>
+                                            Nationality
+                                        </span>
+                                    </div>
+
+                                </td>
+                                <td>
+                                    <div style="display: flex; flex-direction: column; align-items: center; gap: 5px;">
+
+                                        <span>
+                                            عدد
+                                            العمالة
+                                        </span>
+                                        <span>
+                                            Labor QTY
+                                        </span>
+                                    </div>
+                                </td>
+
+                                <td>
+                                    <div style="display: flex; flex-direction: column; align-items: center; gap: 5px;">
+
+                                        <span>
+                                            ايام
+                                            العمل
+                                        </span>
+                                        <span>
+                                            Working
+                                            Days
+                                        </span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div style="display: flex; flex-direction: column; align-items: center; gap: 5px;">
+
+                                        <span>
+                                            ساعات العمل
+                                        </span>
+                                        <span>
+                                            Working Time
+                                        </span>
+                                    </div>
+
+                                </td>
+
+                                <td>
+
+                                    <div style="display: flex; flex-direction: column; align-items: center; gap: 5px;">
+
+                                        <span>
+                                            المبلغ
+                                        </span>
+                                        <span>
+                                            Amount
+                                        </span>
+                                    </div>
+
+                                </td>
+
+                                <td>
+
+                                    <div style="display: flex; flex-direction: column; align-items: center; gap: 5px;">
+
+                                        <span>
+                                            ملاحظات
+                                        </span>
+                                        <span>
+                                            Note
+                                        </span>
+                                    </div>
+
+                                </td>
+
+                            </tr>
+                            @{
+                                int i = 0;
+                            }
+                            @foreach (var item in Model.InvoiceDetails)
+                            {
+                                ++i;
+                                <tr>
+                                    <td>@i</td>
+                                    <td>@item.JobCatagoriesName</td>
+                                    <td>@item.NationalityName</td>
+                                    <td>@Convert.ToInt32(item.Qty)</td>
+                                    <td>@item.WorkDays</td>
+                                    <td>@item.WorkHours</td>
+                                    <td>@item.Salary</td>
+                                    <td>@item.Description</td>
+                                </tr>
+                            }
+                        </table>
+
+                        <table class="table table-striped table-hover" style="width:99%;border-collapse:collapse;">
+                            <tr style="background-color: #d5dde5;">
+                                <td class="right">بيانات عرض السعر</td>
+                                <td></td>
+
+                                <td class="left">Quotation Data</td>
+                            </tr>
+                        </table>
+
+                        <table class="table table-striped table-bordered table-hover">
+                            <tr>
+                                <td class="right">عرض السعر يشمل:</td>
+                                <td class="center">
+                                    @foreach (var item in Model.QuotIncludes)
+                                    {
+                                        <span>@item</span>
+                                        <br />
+                                    }
+                                </td>
+                                <td class="center">
+                                    @foreach (var item in Model.QuotIncludesEN)
+                                    {
+                                        <span>@item</span>
+                                        <br />
+                                    }
+                                </td>
+
+                                <td dir="ltr" class="left">Quotation Includes</td>
+                            </tr>
+
+                            <tr>
+                                <td class="right">تاريخ التوريد:</td>
+                                <td class="center">
+                                    @Model.DeliveryDate
+                                </td>
+
+                                <td class="center">
+                                </td>
+                                <td dir="ltr" class="left">Supplying date :</td>
+                            </tr>
+
+                            <tr>
+                                <td class="right">مدة التوريد:</td>
+                                <td class="center">
+                                    @Model.DeliveryTerm
+                                </td>
+
+                                <td class="center">
+                                </td>
+                                <td dir="ltr" class="left">Supplying duration :</td>
+                            </tr>
+
+                            <tr>
+                                <td class="right">الشروط:</td>
+                                <td class="center">
+                                    @Model.DocumentNote
+                                </td>
+                                <td class="center">
+                                </td>
+
+                                <td dir="ltr" class="left">Terms:</td>
+                            </tr>
+
+                            <tr>
+                                <td class="right">شروط الدفع:</td>
+                                <td class="center">
+                                    @Model.PaymentTerms
+                                </td>
+                                <td class="center">
+                                </td>
+
+                                <td dir="ltr" class="left">Payment terms:</td>
+                            </tr>
+
+                            <tr>
+                                <td class="right">شروط إضافية:</td>
+                                <td class="center">
+                                    @Model.AdditionalCondition
+                                </td>
+                                <td class="center">
+                                </td>
+
+                                <td dir="ltr" class="left">Additional terms:</td>
+                            </tr>
+
+                            <tr>
+                                <td class="right">ملاحظات:</td>
+                                <td class="center">
+                                    @Model.Notes
+                                </td>
+                                <td class="center">
+                                </td>
+
+                                <td dir="ltr" class="left">Notes:</td>
+                            </tr>
+                        </table>
+
+                        @*   <table class="table table-striped table-hover" style="width:99%;border-collapse:collapse;">
+                        <tr style="background-color: #d5dde5;">
+                        <td class="right">معلومات اجمالي المبالغ المالية</td>
+                        <td></td>
+                        <td class="left">Total Amount Information</td>
+                        </tr>
+                        </table>
+
+                        <table class="table table-striped table-bordered table-hover">
+                        <tr>
+                        <td class="right">الاجمالي:</td>
+                        <td class="center">@Model.TotalWithoutVat</td>
+                        <td dir="ltr" class="left">Total:</td>
+                        </tr>
+                        @*<tr>
+                        <td class="right">اجمالي ضريبة القيمة المضافة 15%:</td>
+                        <td class="center">@Model.TotalVat</td>
+                        <td dir="ltr" class="left">Total Vat &#64; 15&#37:</td>
+                        </tr>
+                        <tr>
+                        <td class="right">الاجمالي مع ضريبة القيمة المضافة:</td>
+                        <td class="center">@Model.TotalWithVat</td>
+                        <td dir="ltr" class="left">Total Due Amount With Vat:</td>
+                        </tr>
+                        </table>*@
+
+                        @*     <table class="table table-striped table-hover" style="width:99%;border-collapse:collapse;">
+                        <tr style="background-color: #d5dde5;">
+                        <td class="right">معلومات السداد المصرفي</td>
+                        <td></td>
+                        <td class="left">Banking Payment Method</td>
+                        </tr>
+                        </table>
+
+                        <table class="table table-striped table-hover" style="width:99%;border-collapse:collapse;">
+                        <tr>
+                        <td class="right">الراجحي</td>
+                        <td class="left">الأهلي</td>
+                        </tr>
+                        </table>*@
+
+                        <table class="bg-white custom-table">
+                            <tr>
+
+                                <td style="text-align:right; border: none;">
+                                    ختم الشركة
+                                </td>
+                            </tr>
+                            <tr>
+
+                                <td style="text-align:right; border: none;">
+                                    <img src="@Model.FacilityStamp" width="200px" height="120px" alt="ختم الشركة" />
+                                </td>
+                                <td></td>
+                                <td></td>
+                                <td dir="ltr" class="left">
+                                    Name:@Model.UserName <br />
+                                    Title:CEO  <br />
+                                    Date :@Model.PrintDate
+
+
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
+
+<script>
+
+    window.print();
+</script>

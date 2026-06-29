@@ -1,0 +1,1581 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AAddReceivingNote" xml:space="preserve">
+    <value>اضافة اذن استلام</value>
+  </data>
+  <data name="AccountingPeriod" xml:space="preserve">
+    <value>الفترة المحاسبية</value>
+  </data>
+  <data name="AccountName" xml:space="preserve">
+    <value>اسم الحساب</value>
+  </data>
+  <data name="AccountNo" xml:space="preserve">
+    <value>رقم الحساب</value>
+  </data>
+  <data name="AccountNoAndName" xml:space="preserve">
+    <value>رقم / اسم الحساب</value>
+  </data>
+  <data name="AccountType" xml:space="preserve">
+    <value>نوع الحساب</value>
+  </data>
+  <data name="Action" xml:space="preserve">
+    <value>العملية</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
+    <value>العمليات</value>
+  </data>
+  <data name="ActualBalance" xml:space="preserve">
+    <value>الرصيد الفعلي</value>
+  </data>
+  <data name="AddBatch" xml:space="preserve">
+    <value>اضافة باتش</value>
+  </data>
+  <data name="AddItemFromTemplate" xml:space="preserve">
+    <value>اضافة صنف من قالب</value>
+  </data>
+  <data name="AddItemSection" xml:space="preserve">
+    <value>اضافة قسم للصنف</value>
+  </data>
+  <data name="AdditionalInfo" xml:space="preserve">
+    <value>معلومات اضافية</value>
+  </data>
+  <data name="AddNewInventory" xml:space="preserve">
+    <value>اضافة مخزن جديد</value>
+  </data>
+  <data name="AddNewItemsInventory" xml:space="preserve">
+    <value>اضافة جرد جديد</value>
+  </data>
+  <data name="AddNewTransactionType" xml:space="preserve">
+    <value>اضافة نوع حركة جديد</value>
+  </data>
+  <data name="AddNewUnit" xml:space="preserve">
+    <value>إضافة وحدة جديدة</value>
+  </data>
+  <data name="Address" xml:space="preserve">
+    <value>العنوان</value>
+  </data>
+  <data name="AddSection" xml:space="preserve">
+    <value>اضافة قسم</value>
+  </data>
+  <data name="AddTemplate" xml:space="preserve">
+    <value>اضافة قالب</value>
+  </data>
+  <data name="AdvancedOptions" xml:space="preserve">
+    <value>خيارات متقدمة</value>
+  </data>
+  <data name="AmountValue" xml:space="preserve">
+    <value>قيمة المبلغ</value>
+  </data>
+  <data name="ApplyVat" xml:space="preserve">
+    <value>  (VAT) تطبيق الـ</value>
+  </data>
+  <data name="AuthorizeNegativeStock" xml:space="preserve">
+    <value>يسمح الصرف بالسالب</value>
+  </data>
+  <data name="AutoAfterSaved" xml:space="preserve">
+    <value>تلقائي بعد الحفظ</value>
+  </data>
+  <data name="Automatic" xml:space="preserve">
+    <value>تلقائي</value>
+  </data>
+  <data name="AvailableItems" xml:space="preserve">
+    <value>الأصناف المتوفرة</value>
+  </data>
+  <data name="AvailableQuantity" xml:space="preserve">
+    <value>في المستودع</value>
+  </data>
+  <data name="AverageCost" xml:space="preserve">
+    <value>متوسط التكلفة مرجح</value>
+  </data>
+  <data name="Balance" xml:space="preserve">
+    <value>الرصيد</value>
+  </data>
+  <data name="Bank" xml:space="preserve">
+    <value>البنك</value>
+  </data>
+  <data name="BankAccountNo" xml:space="preserve">
+    <value>رقم الحساب البنكي</value>
+  </data>
+  <data name="Barcode" xml:space="preserve">
+    <value>الباركود</value>
+  </data>
+  <data name="BasicData" xml:space="preserve">
+    <value>البيانات الاساسية</value>
+  </data>
+  <data name="Batches" xml:space="preserve">
+    <value>الباتشات</value>
+  </data>
+  <data name="BatchNo" xml:space="preserve">
+    <value>رقم الباتش</value>
+  </data>
+  <data name="BranchesPermission" xml:space="preserve">
+    <value>صلاحية الفروع</value>
+  </data>
+  <data name="BranchesTransactionStatement" xml:space="preserve">
+    <value>بيان حركة الفروع</value>
+  </data>
+  <data name="Brand" xml:space="preserve">
+    <value>الماركة</value>
+  </data>
+  <data name="By" xml:space="preserve">
+    <value>بواسطة</value>
+  </data>
+  <data name="ByItem" xml:space="preserve">
+    <value>حسب الصنف</value>
+  </data>
+  <data name="ByItemsCategory" xml:space="preserve">
+    <value>حسب فئة الأصناف</value>
+  </data>
+  <data name="ByPurchasesBill" xml:space="preserve">
+    <value>حسب فاتورة المشتريات</value>
+  </data>
+  <data name="Car" xml:space="preserve">
+    <value>السيارة</value>
+  </data>
+  <data name="CarCategory" xml:space="preserve">
+    <value>نوع لسيارة</value>
+  </data>
+  <data name="CarData" xml:space="preserve">
+    <value>بيانات السيارة</value>
+  </data>
+  <data name="CarImage" xml:space="preserve">
+    <value>صورة للسيارة</value>
+  </data>
+  <data name="Cars" xml:space="preserve">
+    <value>السيارات</value>
+  </data>
+  <data name="CarsInventoryByBranch" xml:space="preserve">
+    <value>مخزون السيارات حسب الفرع</value>
+  </data>
+  <data name="CarsProfitsReport" xml:space="preserve">
+    <value>تقرير أرباح السيارات</value>
+  </data>
+  <data name="CarType" xml:space="preserve">
+    <value>نوع السيارة</value>
+  </data>
+  <data name="Category" xml:space="preserve">
+    <value>الفئة</value>
+  </data>
+  <data name="CategoryCode" xml:space="preserve">
+    <value>كود الفئة</value>
+  </data>
+  <data name="CategoryName" xml:space="preserve">
+    <value>اسم الفئة</value>
+  </data>
+  <data name="CategoryNo" xml:space="preserve">
+    <value>رقم الفئة</value>
+  </data>
+  <data name="CCategories" xml:space="preserve">
+    <value>الفئات - التصنيفات</value>
+  </data>
+  <data name="CCategory" xml:space="preserve">
+    <value>التصنيف</value>
+  </data>
+  <data name="ChartOfItems" xml:space="preserve">
+    <value>دليل الأصناف</value>
+  </data>
+  <data name="ChassisNo" xml:space="preserve">
+    <value>رقم الشاسية</value>
+  </data>
+  <data name="ClickOnCACForAllItems" xml:space="preserve">
+    <value>النقر على رز احتساب متوسط التكلفة لجميع الأصناف</value>
+  </data>
+  <data name="Closed" xml:space="preserve">
+    <value>المغلق</value>
+  </data>
+  <data name="CloseDate" xml:space="preserve">
+    <value>تاريخ الاغلاق</value>
+  </data>
+  <data name="CloseDateFrom" xml:space="preserve">
+    <value>تاريخ الاغلاق من</value>
+  </data>
+  <data name="CloseDateTo" xml:space="preserve">
+    <value>تاريخ الاغلاق الى</value>
+  </data>
+  <data name="ClosedFinancialYear" xml:space="preserve">
+    <value>السنة المالية المغلقة</value>
+  </data>
+  <data name="CloseInventory" xml:space="preserve">
+    <value>اغلاق المخزون</value>
+  </data>
+  <data name="CloseInventoryAndPost" xml:space="preserve">
+    <value>اغلاق المخزون والترحيل</value>
+  </data>
+  <data name="Color" xml:space="preserve">
+    <value>اللون</value>
+  </data>
+  <data name="Company" xml:space="preserve">
+    <value>الشركة</value>
+  </data>
+  <data name="ComponentData" xml:space="preserve">
+    <value>بيانات المكونات</value>
+  </data>
+  <data name="ContactData" xml:space="preserve">
+    <value>بيانات الاتصال</value>
+  </data>
+  <data name="Contract" xml:space="preserve">
+    <value>العقد</value>
+  </data>
+  <data name="Cost" xml:space="preserve">
+    <value>التكلفة</value>
+  </data>
+  <data name="CostCenter" xml:space="preserve">
+    <value>مركز التكلفة</value>
+  </data>
+  <data name="CostCenterName" xml:space="preserve">
+    <value>اسم مركز التكلفة</value>
+  </data>
+  <data name="CostCenterNo" xml:space="preserve">
+    <value>رقم مركز التكلفة</value>
+  </data>
+  <data name="CostingAverage" xml:space="preserve">
+    <value>احتساب متوسط التكلفة</value>
+  </data>
+  <data name="CostingSales" xml:space="preserve">
+    <value>احتساب التكاليف للمبيعات</value>
+  </data>
+  <data name="CostingSalesReturnsAndInventoryTransfers" xml:space="preserve">
+    <value>احتساب التكاليف لمردودات المبيعات والتحويلات المخزنية</value>
+  </data>
+  <data name="CostPolicy" xml:space="preserve">
+    <value>سياسة التكلفة</value>
+  </data>
+  <data name="CostPrice" xml:space="preserve">
+    <value>سعر التكلفة</value>
+  </data>
+  <data name="CostPriceNumeric" xml:space="preserve">
+    <value>سعر التكلفة يجب أن يكون رقما</value>
+  </data>
+  <data name="Count" xml:space="preserve">
+    <value>العدد</value>
+  </data>
+  <data name="CreateClearance" xml:space="preserve">
+    <value>انشاء تسوية</value>
+  </data>
+  <data name="CreateSeprateClientAccount" xml:space="preserve">
+    <value>انشاء حساب منفصل للعميل</value>
+  </data>
+  <data name="Credit" xml:space="preserve">
+    <value>الدائن</value>
+  </data>
+  <data name="Currency" xml:space="preserve">
+    <value>العملة</value>
+  </data>
+  <data name="CurrentBalance" xml:space="preserve">
+    <value>الرصيد الحالي</value>
+  </data>
+  <data name="Customer" xml:space="preserve">
+    <value>العميل</value>
+  </data>
+  <data name="CustomerName" xml:space="preserve">
+    <value>اسم العميل</value>
+  </data>
+  <data name="CustomerNo" xml:space="preserve">
+    <value>رقم العميل</value>
+  </data>
+  <data name="CustomerStatement" xml:space="preserve">
+    <value>كشف حساب عميل</value>
+  </data>
+  <data name="DDeliveryNote" xml:space="preserve">
+    <value>اذن تسليم</value>
+  </data>
+  <data name="DDeliveryNoteData" xml:space="preserve">
+    <value>بيانات اذن التسليم</value>
+  </data>
+  <data name="DDescription" xml:space="preserve">
+    <value>البيان</value>
+  </data>
+  <data name="Debit" xml:space="preserve">
+    <value>المدين</value>
+  </data>
+  <data name="DefaultUnit" xml:space="preserve">
+    <value>الوحدة الافتراضية</value>
+  </data>
+  <data name="Deficit" xml:space="preserve">
+    <value>العجز</value>
+  </data>
+  <data name="Deliver" xml:space="preserve">
+    <value>تسليم</value>
+  </data>
+  <data name="DeliveredQuantity" xml:space="preserve">
+    <value>الكمية المسلمة</value>
+  </data>
+  <data name="DeliveredQuantityNumeric" xml:space="preserve">
+    <value>الكمية المسلمة يجب أن تكون رقما</value>
+  </data>
+  <data name="DeliveryNote" xml:space="preserve">
+    <value>اذن صرف</value>
+  </data>
+  <data name="DeliveryNote2" xml:space="preserve">
+    <value>اذن تسليم2</value>
+  </data>
+  <data name="DeliveryNoteAccount" xml:space="preserve">
+    <value>حساب الوسيط اذن صرف</value>
+  </data>
+  <data name="DeliveryNoteData" xml:space="preserve">
+    <value>بيانات اذن الصرف</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>الوصف</value>
+  </data>
+  <data name="DetailedInventoryStatementReport" xml:space="preserve">
+    <value>كشف حساب مخزون تفصيلي</value>
+  </data>
+  <data name="DetailedTransactionsSchedulingReport" xml:space="preserve">
+    <value>تقرير بجدولة التوريد تفصيلي</value>
+  </data>
+  <data name="DetailedTransactionType" xml:space="preserve">
+    <value>نوع الحركة التفصيلي</value>
+  </data>
+  <data name="DirectTransfer" xml:space="preserve">
+    <value>تحويل مباشر</value>
+  </data>
+  <data name="DiscountAllowed" xml:space="preserve">
+    <value>حساب الخصم المسموح به</value>
+  </data>
+  <data name="DiscountRate" xml:space="preserve">
+    <value>نسبة الخصم</value>
+  </data>
+  <data name="DiscountReceived" xml:space="preserve">
+    <value>حساب الخصم المكتسب</value>
+  </data>
+  <data name="DownloadTemplate" xml:space="preserve">
+    <value>تحميل القالب</value>
+  </data>
+  <data name="Driver" xml:space="preserve">
+    <value>السائق</value>
+  </data>
+  <data name="EditACategory" xml:space="preserve">
+    <value>تعديل فئة</value>
+  </data>
+  <data name="EditCarData" xml:space="preserve">
+    <value>تعديل بيانات سيارة</value>
+  </data>
+  <data name="EditDeliveryNote" xml:space="preserve">
+    <value>تعديل اذن صرف</value>
+  </data>
+  <data name="EditInventoryData" xml:space="preserve">
+    <value>تعديل بيانات مخزن</value>
+  </data>
+  <data name="EditItem" xml:space="preserve">
+    <value>تعديل صنف</value>
+  </data>
+  <data name="EditMeasurementUnit" xml:space="preserve">
+    <value>تعديل وحدة القياس</value>
+  </data>
+  <data name="EditReceivingNote" xml:space="preserve">
+    <value>تعديل اذن اضافة</value>
+  </data>
+  <data name="EditSupplier" xml:space="preserve">
+    <value>تعديل مورد</value>
+  </data>
+  <data name="EditTransactionType" xml:space="preserve">
+    <value>تعديل نوع الحركة</value>
+  </data>
+  <data name="EditViewBatches" xml:space="preserve">
+    <value>عرض | تعديل الباتشات</value>
+  </data>
+  <data name="EditViewItemSection" xml:space="preserve">
+    <value>عرض | تعديل قسم الصنف</value>
+  </data>
+  <data name="EditViewTemplateData" xml:space="preserve">
+    <value>عرض | تعديل بيانات قالب</value>
+  </data>
+  <data name="EEditDeliveryNote" xml:space="preserve">
+    <value>تعديل اذن تسليم</value>
+  </data>
+  <data name="Equivalent" xml:space="preserve">
+    <value>التعادل</value>
+  </data>
+  <data name="EquivalentGreaterThanOne" xml:space="preserve">
+    <value>التعادل لابد ان يكون اكبر من الـ 1</value>
+  </data>
+  <data name="EquivalentNumeric" xml:space="preserve">
+    <value>التعادل يجب أن يكون رقما</value>
+  </data>
+  <data name="ExcelFilePath" xml:space="preserve">
+    <value>مسار الملف بصيغة اكسل</value>
+  </data>
+  <data name="ExpenseAccount" xml:space="preserve">
+    <value>حساب المصروف</value>
+  </data>
+  <data name="ExpiryDate" xml:space="preserve">
+    <value>تاريخ انتهاء الصلاحية</value>
+  </data>
+  <data name="Export2" xml:space="preserve">
+    <value>تصدير 2</value>
+  </data>
+  <data name="ExternalColor" xml:space="preserve">
+    <value>اللون الخارجي</value>
+  </data>
+  <data name="Files" xml:space="preserve">
+    <value>الملفات</value>
+  </data>
+  <data name="FillFields" xml:space="preserve">
+    <value>تعبئة الحقول</value>
+  </data>
+  <data name="FinancialInfo" xml:space="preserve">
+    <value>المعلومات المالية</value>
+  </data>
+  <data name="FinancialYearToBeClosed" xml:space="preserve">
+    <value>السنة المالية المراد اغلاقها</value>
+  </data>
+  <data name="FinancialYearToPostTo" xml:space="preserve">
+    <value>السنة المالية المراد الترحيل لها</value>
+  </data>
+  <data name="FirstComeFirstCash" xml:space="preserve">
+    <value>الوارد اولاً يصرف اولاً</value>
+  </data>
+  <data name="FollowStepsForRecosting" xml:space="preserve">
+    <value>لإعادة احتساب التكاليف يجب اتباع الخطوات التالية</value>
+  </data>
+  <data name="Group" xml:space="preserve">
+    <value>المجموعة</value>
+  </data>
+  <data name="IDDate" xml:space="preserve">
+    <value>تاريخ الهوية</value>
+  </data>
+  <data name="IDNo" xml:space="preserve">
+    <value>رقم الهوية</value>
+  </data>
+  <data name="IDType" xml:space="preserve">
+    <value>نوع الهوية</value>
+  </data>
+  <data name="IInventoryEmp" xml:space="preserve">
+    <value>اخذ الجرد</value>
+  </data>
+  <data name="IInventoryEmpName" xml:space="preserve">
+    <value>اسم اخذ الجرد</value>
+  </data>
+  <data name="IInventoryEmpNo" xml:space="preserve">
+    <value>رقم اخذ الجرد</value>
+  </data>
+  <data name="ImportFromExcel" xml:space="preserve">
+    <value>استيراد من ملف اكسل</value>
+  </data>
+  <data name="ImportFromSaleOrder" xml:space="preserve">
+    <value>جلب من أمر بيع</value>
+  </data>
+  <data name="ImportItemFromTemplate" xml:space="preserve">
+    <value>صنف مركب من قالب</value>
+  </data>
+  <data name="ImportItemsFromExcel" xml:space="preserve">
+    <value>سحب الأصناف من ملف اكسل</value>
+  </data>
+  <data name="Incentive" xml:space="preserve">
+    <value>حافز</value>
+  </data>
+  <data name="Incoming" xml:space="preserve">
+    <value>الوارد</value>
+  </data>
+  <data name="Increasement" xml:space="preserve">
+    <value>الزيادة</value>
+  </data>
+  <data name="InternalColor" xml:space="preserve">
+    <value>اللون الداخلي</value>
+  </data>
+  <data name="InvDelivery" xml:space="preserve">
+    <value>صرف</value>
+  </data>
+  <data name="Inventories" xml:space="preserve">
+    <value>المخازن</value>
+  </data>
+  <data name="Inventory" xml:space="preserve">
+    <value>المخزن</value>
+  </data>
+  <data name="InventoryAccount" xml:space="preserve">
+    <value>حساب المخزون</value>
+  </data>
+  <data name="InventoryEmp" xml:space="preserve">
+    <value>الذي قام بالجرد</value>
+  </data>
+  <data name="InventoryName" xml:space="preserve">
+    <value>اسم المخزن</value>
+  </data>
+  <data name="InventoryNo" xml:space="preserve">
+    <value>رقم المخزن</value>
+  </data>
+  <data name="InventoryStatementReport" xml:space="preserve">
+    <value>كشف حساب المخزون</value>
+  </data>
+  <data name="InventoryStatus" xml:space="preserve">
+    <value>حالة المخزن</value>
+  </data>
+  <data name="InventoryTransfers" xml:space="preserve">
+    <value>سندات التحويل</value>
+  </data>
+  <data name="InvoiceAmount" xml:space="preserve">
+    <value>قيمة الفاتورة</value>
+  </data>
+  <data name="InvoiceDate" xml:space="preserve">
+    <value>تاريخ الفاتورة</value>
+  </data>
+  <data name="InvoiceNo" xml:space="preserve">
+    <value>رقم الفاتورة</value>
+  </data>
+  <data name="InvoiceType" xml:space="preserve">
+    <value>نوع الفاتورة</value>
+  </data>
+  <data name="InvReceiving" xml:space="preserve">
+    <value>اضافة</value>
+  </data>
+  <data name="IssuingAuthority" xml:space="preserve">
+    <value>جهة الاصدار</value>
+  </data>
+  <data name="Item" xml:space="preserve">
+    <value>الصنف</value>
+  </data>
+  <data name="ItemArName" xml:space="preserve">
+    <value>اسم الصنف بالعربي</value>
+  </data>
+  <data name="ItemBarcode" xml:space="preserve">
+    <value>الباركود للصنف</value>
+  </data>
+  <data name="ItemCard" xml:space="preserve">
+    <value>بطاقة صنف</value>
+  </data>
+  <data name="ItemCode" xml:space="preserve">
+    <value>كود الصنف</value>
+  </data>
+  <data name="ItemData" xml:space="preserve">
+    <value>بيانات الصنف</value>
+  </data>
+  <data name="ItemDescription" xml:space="preserve">
+    <value>وصف الصنف</value>
+  </data>
+  <data name="ItemEnName" xml:space="preserve">
+    <value>اسم الصنف بالانجليزي</value>
+  </data>
+  <data name="ItemHasNoPhoto" xml:space="preserve">
+    <value>لم يتم تحديد صورة للصنف</value>
+  </data>
+  <data name="ItemImage" xml:space="preserve">
+    <value>صورة الصنف</value>
+  </data>
+  <data name="ItemName" xml:space="preserve">
+    <value>اسم الصنف</value>
+  </data>
+  <data name="ItemNo" xml:space="preserve">
+    <value>رقم الصنف</value>
+  </data>
+  <data name="ItemNoAndName" xml:space="preserve">
+    <value>رقم / اسم الصنف</value>
+  </data>
+  <data name="ItemPriceGroups" xml:space="preserve">
+    <value>مجموعات سعر الصنف</value>
+  </data>
+  <data name="Items" xml:space="preserve">
+    <value>الأصناف</value>
+  </data>
+  <data name="ItemsCategory" xml:space="preserve">
+    <value>فئة الأصناف</value>
+  </data>
+  <data name="ItemsData" xml:space="preserve">
+    <value>بيانات  الأصناف</value>
+  </data>
+  <data name="ItemSections" xml:space="preserve">
+    <value>اقسام الصنف</value>
+  </data>
+  <data name="ItemsInventory" xml:space="preserve">
+    <value>الجرد</value>
+  </data>
+  <data name="ItemsInventoryData" xml:space="preserve">
+    <value>بيانات الجرد</value>
+  </data>
+  <data name="ItemsInventoryDetails" xml:space="preserve">
+    <value>تفاصيل الجرد</value>
+  </data>
+  <data name="ItemsReachedMinQty" xml:space="preserve">
+    <value>أصناف وصلت الى الحد الأدنى</value>
+  </data>
+  <data name="ItemsReport" xml:space="preserve">
+    <value>تقرير بالأصناف</value>
+  </data>
+  <data name="ItemsTrialBalance" xml:space="preserve">
+    <value>ميزان مراجعة الأصناف</value>
+  </data>
+  <data name="ItemType" xml:space="preserve">
+    <value>نوع الصنف</value>
+  </data>
+  <data name="ItemUnits" xml:space="preserve">
+    <value>وحدات الصنف</value>
+  </data>
+  <data name="JobName" xml:space="preserve">
+    <value>المسمى الوظيفي</value>
+  </data>
+  <data name="JobPlace" xml:space="preserve">
+    <value>مكان العمل</value>
+  </data>
+  <data name="JournalEntryNo" xml:space="preserve">
+    <value>رقم القيد</value>
+  </data>
+  <data name="LinkItemToInventories" xml:space="preserve">
+    <value>ربط الصنف بالمخازن</value>
+  </data>
+  <data name="LLocation" xml:space="preserve">
+    <value>المكان</value>
+  </data>
+  <data name="Location" xml:space="preserve">
+    <value>الموقع</value>
+  </data>
+  <data name="MainCategory" xml:space="preserve">
+    <value>التصنيف الرئيسي</value>
+  </data>
+  <data name="ManufacturingCountry" xml:space="preserve">
+    <value>بلد المنشأ</value>
+  </data>
+  <data name="ManufacturingYear" xml:space="preserve">
+    <value>سنة الصنع</value>
+  </data>
+  <data name="MaxDiscount" xml:space="preserve">
+    <value>الحد الاعلى للخصم</value>
+  </data>
+  <data name="MaxOrderQuantity" xml:space="preserve">
+    <value>الحد الأعلى (كمية الطلب)</value>
+  </data>
+  <data name="MeasurementUnits" xml:space="preserve">
+    <value>وحدات القياس</value>
+  </data>
+  <data name="Min" xml:space="preserve">
+    <value>الحد الادنى</value>
+  </data>
+  <data name="MinOrder" xml:space="preserve">
+    <value>حد الطلب</value>
+  </data>
+  <data name="MinOrderQuantity" xml:space="preserve">
+    <value>الحد الأدني (كمية الطلب)</value>
+  </data>
+  <data name="MobileNoMustBe10" xml:space="preserve">
+    <value>رقم الجوال يجب ان يكون عشرة ارقام</value>
+  </data>
+  <data name="Model" xml:space="preserve">
+    <value>الموديل</value>
+  </data>
+  <data name="ModelName" xml:space="preserve">
+    <value>اسم الموديل</value>
+  </data>
+  <data name="ModelNo" xml:space="preserve">
+    <value>رقم الموديل</value>
+  </data>
+  <data name="Nationality" xml:space="preserve">
+    <value>الجنسية</value>
+  </data>
+  <data name="Net" xml:space="preserve">
+    <value>الصافي</value>
+  </data>
+  <data name="NewCar" xml:space="preserve">
+    <value>سيارة جديدة</value>
+  </data>
+  <data name="NewCategory" xml:space="preserve">
+    <value>فئة جديدة</value>
+  </data>
+  <data name="NewDeliveryNote" xml:space="preserve">
+    <value>اذن صرف جديد</value>
+  </data>
+  <data name="NewInventory" xml:space="preserve">
+    <value>مخزن جديد</value>
+  </data>
+  <data name="NewInventoryTransfer" xml:space="preserve">
+    <value>مستند جديد</value>
+  </data>
+  <data name="NewItem" xml:space="preserve">
+    <value>صنف جديد</value>
+  </data>
+  <data name="NewItemsInventory" xml:space="preserve">
+    <value>جرد جديد</value>
+  </data>
+  <data name="NewReceivingNote" xml:space="preserve">
+    <value>اذن اضافة جديد</value>
+  </data>
+  <data name="NewRecord" xml:space="preserve">
+    <value>سجل جديد</value>
+  </data>
+  <data name="NewSupplier" xml:space="preserve">
+    <value>مورد جديد</value>
+  </data>
+  <data name="NewTemplate" xml:space="preserve">
+    <value>قالب جديد</value>
+  </data>
+  <data name="NewTransaction" xml:space="preserve">
+    <value>حركة جديدة</value>
+  </data>
+  <data name="NewUnit" xml:space="preserve">
+    <value>وحدة جديدة</value>
+  </data>
+  <data name="NNewDeliveryNote" xml:space="preserve">
+    <value>اذن تسليم جديد</value>
+  </data>
+  <data name="NNewReceivingNote" xml:space="preserve">
+    <value>اذن استلام جديد</value>
+  </data>
+  <data name="NonMovingItems" xml:space="preserve">
+    <value>الأصناف الراكدة</value>
+  </data>
+  <data name="NoOfPieces" xml:space="preserve">
+    <value>عدد القطع</value>
+  </data>
+  <data name="NoOfPiecesNumeric" xml:space="preserve">
+    <value>عدد القطع يجب أن يكون رقما</value>
+  </data>
+  <data name="NoteProcessMayTakesTime" xml:space="preserve">
+    <value>يرجى الملاحظة بأن العملية قد تستغرق بعض من الوقت بالإضافة الى ان النظام سوف يقوم بالتعديل على جميع القيود المرتبطة بالتكاليف سواء مبيعات او مردودات مبيعات</value>
+  </data>
+  <data name="NumberingType" xml:space="preserve">
+    <value>آلية الترقيم</value>
+  </data>
+  <data name="OpenDate" xml:space="preserve">
+    <value>تاريخ الافتتاح</value>
+  </data>
+  <data name="OpenDateFrom" xml:space="preserve">
+    <value>تاريخ الإفتتاحي من</value>
+  </data>
+  <data name="OpenDateTo" xml:space="preserve">
+    <value>تاريخ الإفتتاحي الى</value>
+  </data>
+  <data name="Opened" xml:space="preserve">
+    <value>المفتوح</value>
+  </data>
+  <data name="OpenFinancialYear" xml:space="preserve">
+    <value>السنة المالية المفتوحة</value>
+  </data>
+  <data name="OrderQuantity" xml:space="preserve">
+    <value>كمية الطلب</value>
+  </data>
+  <data name="OtherExpenses" xml:space="preserve">
+    <value>مصاريف أخرى</value>
+  </data>
+  <data name="OtherIncomes" xml:space="preserve">
+    <value>ايرادات أخرى</value>
+  </data>
+  <data name="Outgoing" xml:space="preserve">
+    <value>المنصرف</value>
+  </data>
+  <data name="OwnerName" xml:space="preserve">
+    <value>اسم المالك</value>
+  </data>
+  <data name="Paid" xml:space="preserve">
+    <value>المسددة</value>
+  </data>
+  <data name="ParentCategory" xml:space="preserve">
+    <value>الفئة التابع لها</value>
+  </data>
+  <data name="PaymentMethod" xml:space="preserve">
+    <value>طريقة الدفع</value>
+  </data>
+  <data name="PaymentStatus" xml:space="preserve">
+    <value>حالة السداد</value>
+  </data>
+  <data name="PeriodBalance" xml:space="preserve">
+    <value>رصيد الفترة</value>
+  </data>
+  <data name="PiecesName" xml:space="preserve">
+    <value>مسمى القطع</value>
+  </data>
+  <data name="PPurchaseOrderNo" xml:space="preserve">
+    <value>رقم الاشعار</value>
+  </data>
+  <data name="PreviousBalance" xml:space="preserve">
+    <value>الرصيد السابق</value>
+  </data>
+  <data name="PreviouslyDelivered" xml:space="preserve">
+    <value>مسلمة سابقا</value>
+  </data>
+  <data name="PreviouslyReceived" xml:space="preserve">
+    <value>مسلمة سابقا</value>
+  </data>
+  <data name="Price" xml:space="preserve">
+    <value>السعر</value>
+  </data>
+  <data name="PriceNumeric" xml:space="preserve">
+    <value>السعر يجب أن يكون رقما</value>
+  </data>
+  <data name="PricesGroup" xml:space="preserve">
+    <value>مجموعة الاسعار</value>
+  </data>
+  <data name="PrintBarcode" xml:space="preserve">
+    <value>طباعة الباركود</value>
+  </data>
+  <data name="PrintFormalInventoryTransfer" xml:space="preserve">
+    <value>طباعة سند تحويل رسمي</value>
+  </data>
+  <data name="PrintInventoryTransfer" xml:space="preserve">
+    <value>طباعة سند تحويل</value>
+  </data>
+  <data name="Profit" xml:space="preserve">
+    <value>الربحية</value>
+  </data>
+  <data name="ProfitStatement" xml:space="preserve">
+    <value>بيان الأرباح</value>
+  </data>
+  <data name="Project" xml:space="preserve">
+    <value>المشروع</value>
+  </data>
+  <data name="PurchaseDate" xml:space="preserve">
+    <value>تاريخ الشراء</value>
+  </data>
+  <data name="PurchaseOrder" xml:space="preserve">
+    <value>التعميد</value>
+  </data>
+  <data name="PurchaseOrderNo" xml:space="preserve">
+    <value>رقم التعميد</value>
+  </data>
+  <data name="PurchasePrice" xml:space="preserve">
+    <value>سعر الشراء</value>
+  </data>
+  <data name="PurchasePriceNumeric" xml:space="preserve">
+    <value>يجب أن يكون سعر الشراء رقما</value>
+  </data>
+  <data name="PurchasePriceRate" xml:space="preserve">
+    <value>نسبة سعر الشراء</value>
+  </data>
+  <data name="PurchasePriceRateNumeric" xml:space="preserve">
+    <value>نسبة سعر الشراء يجب أن تكون رقما</value>
+  </data>
+  <data name="PurchaseQuantity" xml:space="preserve">
+    <value>كمية الشراء</value>
+  </data>
+  <data name="PurchasesBillNo" xml:space="preserve">
+    <value>رقم فاتورة المشتريات</value>
+  </data>
+  <data name="PurchaseValue" xml:space="preserve">
+    <value>قيمة الشراء</value>
+  </data>
+  <data name="QuantitiesBalance" xml:space="preserve">
+    <value>رصيد الكميات</value>
+  </data>
+  <data name="Quantity" xml:space="preserve">
+    <value>الكمية</value>
+  </data>
+  <data name="QuantityDelivered" xml:space="preserve">
+    <value>الكمية المنصرفة</value>
+  </data>
+  <data name="QuantityNumeric" xml:space="preserve">
+    <value>الكمية يجب أن تكون رقما</value>
+  </data>
+  <data name="QuantityReceived" xml:space="preserve">
+    <value>الكمية الواردة</value>
+  </data>
+  <data name="Rate" xml:space="preserve">
+    <value>النسبة</value>
+  </data>
+  <data name="ReceivedQuantity" xml:space="preserve">
+    <value>الكمية المسلمة</value>
+  </data>
+  <data name="ReceivedQuantityNumeric" xml:space="preserve">
+    <value>الكمية المسلمة يجب ان تكون رقما</value>
+  </data>
+  <data name="ReceivingNote" xml:space="preserve">
+    <value>اذن اضافة</value>
+  </data>
+  <data name="ReceivingNoteData" xml:space="preserve">
+    <value>بيانات اذن اضافة</value>
+  </data>
+  <data name="RecievingNoteAccount" xml:space="preserve">
+    <value>حساب الوسيط اذن الاضافة</value>
+  </data>
+  <data name="Recosting" xml:space="preserve">
+    <value>إعادة احتساب التكاليف</value>
+  </data>
+  <data name="RecostingSalesAndDeliveryNote" xml:space="preserve">
+    <value>اعادة احتساب التكاليف للمبيعات واذون الصرف</value>
+  </data>
+  <data name="RecostingSalesReturnsAndInventoryTransfers" xml:space="preserve">
+    <value>إعادة احتساب التكاليف لمردودات المبيعات والتحويلات المخزنية</value>
+  </data>
+  <data name="ReferenceDate" xml:space="preserve">
+    <value>تاريخ المرجع</value>
+  </data>
+  <data name="ReferenceNo" xml:space="preserve">
+    <value>رقم المرجع</value>
+  </data>
+  <data name="RegDeliveryNote" xml:space="preserve">
+    <value>تسجيل اذن صرف</value>
+  </data>
+  <data name="RegInventoryTransfer" xml:space="preserve">
+    <value>تسجيل سند تحويل</value>
+  </data>
+  <data name="RegItemCategory" xml:space="preserve">
+    <value>تسجيل فئة صنف</value>
+  </data>
+  <data name="RegNewCategory" xml:space="preserve">
+    <value>تسجيل فئة جديدة</value>
+  </data>
+  <data name="RegReceivingNote" xml:space="preserve">
+    <value>تسجيل اذن اضافة</value>
+  </data>
+  <data name="Remaining" xml:space="preserve">
+    <value>الباقي</value>
+  </data>
+  <data name="RequiredQuantity" xml:space="preserve">
+    <value>الكمية المطلوبة</value>
+  </data>
+  <data name="ReturnQuantity" xml:space="preserve">
+    <value>كمية المرتجع</value>
+  </data>
+  <data name="RevenueAccount" xml:space="preserve">
+    <value>حساب الايراد</value>
+  </data>
+  <data name="RReceivingNote" xml:space="preserve">
+    <value>اذن استلام</value>
+  </data>
+  <data name="RReceivingNoteData" xml:space="preserve">
+    <value>بيانات اذن التسليم</value>
+  </data>
+  <data name="SaleNet" xml:space="preserve">
+    <value>صافي البيع</value>
+  </data>
+  <data name="SaleOrderDateFrom" xml:space="preserve">
+    <value>تاريخ أمر البيع من</value>
+  </data>
+  <data name="SaleOrderDateTo" xml:space="preserve">
+    <value>تاريخ أمر البيع الى</value>
+  </data>
+  <data name="SaleOrderNo" xml:space="preserve">
+    <value>رقم امر البيع</value>
+  </data>
+  <data name="SalePeriodDuring" xml:space="preserve">
+    <value>فترة البيع خلال</value>
+  </data>
+  <data name="SalePrice" xml:space="preserve">
+    <value>سعر البيع</value>
+  </data>
+  <data name="SalePriceNumeric" xml:space="preserve">
+    <value>يجب أن يكون سعر البيع رقما</value>
+  </data>
+  <data name="SalePriceOfDefaultUnit" xml:space="preserve">
+    <value>سعر البيع للوحدة الافتراضية</value>
+  </data>
+  <data name="SalePriceRate" xml:space="preserve">
+    <value>نسبة سعر البيع</value>
+  </data>
+  <data name="SalePriceRateNumeric" xml:space="preserve">
+    <value>نسبة سعر البيع يجب أن تكون رقما</value>
+  </data>
+  <data name="SaleQuantity" xml:space="preserve">
+    <value>كمية البيع</value>
+  </data>
+  <data name="SaleRate" xml:space="preserve">
+    <value>نسبة البيع</value>
+  </data>
+  <data name="SalesInvoicesInDeliveryPending" xml:space="preserve">
+    <value>فواتير مبيعات بإنتظار التسليم</value>
+  </data>
+  <data name="Salesperson" xml:space="preserve">
+    <value>المندوب</value>
+  </data>
+  <data name="SalesReturnAccount" xml:space="preserve">
+    <value>حساب مردود المبيعات</value>
+  </data>
+  <data name="SaleValue" xml:space="preserve">
+    <value>قيمة البيع</value>
+  </data>
+  <data name="SearchInItemsInventory" xml:space="preserve">
+    <value>بحث في الجرد</value>
+  </data>
+  <data name="SeatsColor" xml:space="preserve">
+    <value>لون المقاعد</value>
+  </data>
+  <data name="Section" xml:space="preserve">
+    <value>القسم</value>
+  </data>
+  <data name="SectionData" xml:space="preserve">
+    <value>بيانات القسم</value>
+  </data>
+  <data name="Sections" xml:space="preserve">
+    <value>الأقسام</value>
+  </data>
+  <data name="SelectAccTypeFirst" xml:space="preserve">
+    <value>اختر نوع الحساب اولاً</value>
+  </data>
+  <data name="SendPurchaseRequest" xml:space="preserve">
+    <value>إرسال طلب شراء</value>
+  </data>
+  <data name="ServiceItem" xml:space="preserve">
+    <value>خدمي</value>
+  </data>
+  <data name="Sold" xml:space="preserve">
+    <value>المباعة</value>
+  </data>
+  <data name="SStorekeeper" xml:space="preserve">
+    <value>امين المخزن</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>الحالة</value>
+  </data>
+  <data name="Storekeeper" xml:space="preserve">
+    <value>امين المستودع</value>
+  </data>
+  <data name="StoreKeeperNoAndName" xml:space="preserve">
+    <value>رقم / اسم امين المستودع</value>
+  </data>
+  <data name="Supplier" xml:space="preserve">
+    <value>المورد</value>
+  </data>
+  <data name="SupplierCategory" xml:space="preserve">
+    <value>تصنيف المورد</value>
+  </data>
+  <data name="SupplierEmpsContactData" xml:space="preserve">
+    <value>بيانات الاتصال بموظفي المورد</value>
+  </data>
+  <data name="SupplierName" xml:space="preserve">
+    <value>اسم المورد</value>
+  </data>
+  <data name="SupplierNo" xml:space="preserve">
+    <value>رقم المورد</value>
+  </data>
+  <data name="Suppliers" xml:space="preserve">
+    <value>الموردين</value>
+  </data>
+  <data name="SupplierStatus" xml:space="preserve">
+    <value>حالة المورد</value>
+  </data>
+  <data name="TaxRate" xml:space="preserve">
+    <value>نسبة الضريبة</value>
+  </data>
+  <data name="Template" xml:space="preserve">
+    <value>القالب</value>
+  </data>
+  <data name="TemplateData" xml:space="preserve">
+    <value>بيانات القالب</value>
+  </data>
+  <data name="TemplateName" xml:space="preserve">
+    <value>اسم القالب</value>
+  </data>
+  <data name="TemplateNo1" xml:space="preserve">
+    <value>نموذج رقم 1</value>
+  </data>
+  <data name="TemplateNo2" xml:space="preserve">
+    <value>نموذج رقم 2</value>
+  </data>
+  <data name="Templates" xml:space="preserve">
+    <value>القوالب</value>
+  </data>
+  <data name="TotalProfit" xml:space="preserve">
+    <value>مجمل الربحية</value>
+  </data>
+  <data name="TotalSale" xml:space="preserve">
+    <value>اجمالي البيع</value>
+  </data>
+  <data name="TransactionNo" xml:space="preserve">
+    <value>رقم الحركة</value>
+  </data>
+  <data name="TransactionSchDate" xml:space="preserve">
+    <value>تاريخ التوريد</value>
+  </data>
+  <data name="TransactionsScheduling" xml:space="preserve">
+    <value>جدولة التوريد</value>
+  </data>
+  <data name="TransactionType" xml:space="preserve">
+    <value>نوع الحركة</value>
+  </data>
+  <data name="Transfer" xml:space="preserve">
+    <value>تحويل</value>
+  </data>
+  <data name="TransferDate" xml:space="preserve">
+    <value>تاريخ التحويل</value>
+  </data>
+  <data name="TransferNo" xml:space="preserve">
+    <value>رقم المستند</value>
+  </data>
+  <data name="TransferredFromBranch" xml:space="preserve">
+    <value>الفرع المحول منه</value>
+  </data>
+  <data name="TransferredFromInventory" xml:space="preserve">
+    <value>المخزن المحول منه</value>
+  </data>
+  <data name="TransferredToBranch" xml:space="preserve">
+    <value>الفرع المحول له</value>
+  </data>
+  <data name="TransferredToInventory" xml:space="preserve">
+    <value>المخزن المحول له</value>
+  </data>
+  <data name="Type" xml:space="preserve">
+    <value>النوع</value>
+  </data>
+  <data name="Unit" xml:space="preserve">
+    <value>الوحدة</value>
+  </data>
+  <data name="UnitCost" xml:space="preserve">
+    <value>تكلفة الوحدة</value>
+  </data>
+  <data name="UnitName" xml:space="preserve">
+    <value>اسم الوحدة</value>
+  </data>
+  <data name="UnitNo" xml:space="preserve">
+    <value>رقم الوحدة</value>
+  </data>
+  <data name="UnitPrice" xml:space="preserve">
+    <value>سعر الوحدة</value>
+  </data>
+  <data name="UnitPriceNumeric" xml:space="preserve">
+    <value>سعر الوحدة يجب أن يكون رقما</value>
+  </data>
+  <data name="Unpaid" xml:space="preserve">
+    <value>الغير مسددة</value>
+  </data>
+  <data name="Unselected" xml:space="preserve">
+    <value>غير محدد</value>
+  </data>
+  <data name="UploadFile" xml:space="preserve">
+    <value>رفع الملف</value>
+  </data>
+  <data name="UsersPermission" xml:space="preserve">
+    <value>صلاحية المستخدمين</value>
+  </data>
+  <data name="VatRegistrationNo" xml:space="preserve">
+    <value>الرقم الضريبي للقيمة المضافة</value>
+  </data>
+  <data name="VehicleIDNo" xml:space="preserve">
+    <value>رقم الهيكل</value>
+  </data>
+  <data name="ViewInventoryTransfer" xml:space="preserve">
+    <value>عرض سند تحويل</value>
+  </data>
+  <data name="ViewItemsInventoryData" xml:space="preserve">
+    <value>عرض بيانات الجرد</value>
+  </data>
+  <data name="ViewReceivingNote" xml:space="preserve">
+    <value>عرض اذن استلام</value>
+  </data>
+  <data name="VView" xml:space="preserve">
+    <value>استعراض</value>
+  </data>
+  <data name="WelcomeToInventoryMangSys" xml:space="preserve">
+    <value>مرحبا بك في نظام ادارة  المخازن</value>
+  </data>
+  <data name="ImportFromDocTransfer" xml:space="preserve">
+    <value>جلب من مستند تحويل</value>
+  </data>
+  <data name="ImportFromSalesInvoice" xml:space="preserve">
+    <value>جلب من فاتورة مبيعات</value>
+  </data>
+  <data name="ImportFromBill" xml:space="preserve">
+    <value>جلب من فاتورة مشتريات</value>
+  </data>
+  <data name="ImportFromPO" xml:space="preserve">
+    <value>جلب من امر شراء</value>
+  </data>
+  <data name="ImportFromSalesReturn" xml:space="preserve">
+    <value>جلب من مردود مبيعات</value>
+  </data>
+  <data name="SendToTransferOrder" xml:space="preserve">
+    <value>ارسال الى مستند تحويل</value>
+  </data>
+  <data name="EditQualified_Vendor" xml:space="preserve">
+    <value>تعديل طلب تأهيل مورد</value>
+  </data>
+  <data name="NewQualified_Vendor" xml:space="preserve">
+    <value>تأهيل مورد جديد</value>
+  </data>
+  <data name="Qualified_Vendor" xml:space="preserve">
+    <value>طلبات تأهيل الموردين</value>
+  </data>
+  <data name="LnkNewQualified_Vendor" xml:space="preserve">
+    <value>رابط تأهيل الموردين الخارجي</value>
+  </data>
+  <data name="ApproveVendor" xml:space="preserve">
+    <value>إعتماد المورد</value>
+  </data>
+  <data name="Reserved" xml:space="preserve">
+    <value>المحجوز</value>
+  </data>
+  <data name="EditReservation" xml:space="preserve">
+    <value>تعديل حجز</value>
+  </data>
+  <data name="NewReservation" xml:space="preserve">
+    <value>حجز جديد</value>
+  </data>
+  <data name="Reservation" xml:space="preserve">
+    <value>الحجز</value>
+  </data>
+  <data name="ReservationData" xml:space="preserve">
+    <value>بيانات الحجز</value>
+  </data>
+  <data name="Salable" xml:space="preserve">
+    <value>الرصيد المتاح</value>
+  </data>
+  <data name="ImportFromReSales" xml:space="preserve">
+    <value>جلب من مردود مبيعات</value>
+  </data>
+  <data name="PriceIncludeVat" xml:space="preserve">
+    <value>السعر شامل الضريبة</value>
+  </data>
+  <data name="DoTransfer" xml:space="preserve">
+    <value>إجراء النقل</value>
+  </data>
+  <data name="GenerateBarcode" xml:space="preserve">
+    <value>توليد كود</value>
+  </data>
+  <data name="Inventoryevaluation" xml:space="preserve">
+    <value>تقييم المخزون</value>
+  </data>
+  <data name="BalanceValue" xml:space="preserve">
+    <value>القيمة</value>
+  </data>
+  <data name="CostType" xml:space="preserve">
+    <value>تقييم حسب</value>
+  </data>
+  <data name="Filterby" xml:space="preserve">
+    <value>فلتر حسب</value>
+  </data>
+  <data name="HasBalance" xml:space="preserve">
+    <value>التي لها رصيد</value>
+  </data>
+  <data name="Negative" xml:space="preserve">
+    <value>السوالب</value>
+  </data>
+  <data name="Zero" xml:space="preserve">
+    <value>الصفرية</value>
+  </data>
+  <data name="RP_InventoryTransfers" xml:space="preserve">
+    <value>تقرير بالتحويلات المخزنية</value>
+  </data>
+  <data name="NotReceived" xml:space="preserve">
+    <value>غير مسلمة</value>
+  </data>
+  <data name="Transfer_Method" xml:space="preserve">
+    <value>طريقة التحويل</value>
+  </data>
+  <data name="TransferType" xml:space="preserve">
+    <value>نوع التحويل</value>
+  </data>
+  <data name="ItemCodeFrom" xml:space="preserve">
+    <value>رقم الصنف من</value>
+  </data>
+  <data name="ItemCodeTo" xml:space="preserve">
+    <value>رقم الصنف الى</value>
+  </data>
+  <data name="UpdatePrice" xml:space="preserve">
+    <value>تحديث الأسعار</value>
+  </data>
+  <data name="UpdateSalesPrice" xml:space="preserve">
+    <value>تحديث اسعار المبيعات</value>
+  </data>
+  <data name="ChooseInventory" xml:space="preserve">
+    <value>قم بإختيار المخزن اولاً</value>
+  </data>
+  <data name="ItemAddSucces" xml:space="preserve">
+    <value> تم إضافة الصنف بنجاح </value>
+  </data>
+  <data name="QtyCloseMin" xml:space="preserve">
+    <value>  الكمية المتوفر مقاربة من الحد الأدنى  </value>
+  </data>
+  <data name="ItemCodeExists" xml:space="preserve">
+    <value>رقم الصنف موجود مسبقا</value>
+  </data>
+  <data name="BalancesAndCostsOfStocktakingItems" xml:space="preserve">
+    <value>ارصدة وتكاليف اصناف الجرد</value>
+  </data>
+  <data name="ClickOnRecostingAverageCostButtonForAllItems" xml:space="preserve">
+    <value>النقر على رز احتساب متوسط التكلفة لجميع الأصناف</value>
+  </data>
+  <data name="EditFreezingItemsBalancesBeforeStocktaking" xml:space="preserve">
+    <value>تعديل تجميد ارصدة المخازن قبل الجرد</value>
+  </data>
+  <data name="FreezingInventoriesBalances" xml:space="preserve">
+    <value>تجميد ارصدة المخازن</value>
+  </data>
+  <data name="FreezingItemsBalancesBeforeStocktaking" xml:space="preserve">
+    <value>تجميد ارصدة الاصناف قبل الجرد</value>
+  </data>
+  <data name="NewFreezing" xml:space="preserve">
+    <value>تجميد جديد</value>
+  </data>
+  <data name="RecostAverageCost" xml:space="preserve">
+    <value>احتساب متوسط التكلفة</value>
+  </data>
+  <data name="RecostDeliveryNote" xml:space="preserve">
+    <value>إحتساب تكاليف أذون الصرف</value>
+  </data>
+  <data name="RecostingDeliveryNote" xml:space="preserve">
+    <value>اعادة احتساب التكاليف لأذون الصرف</value>
+  </data>
+  <data name="RecostingItemCostDuringAPeriodBasedOnAverageOnAllDeliveryNotes" xml:space="preserve">
+    <value>احتساب تكلفة الصنف خلال الفترة بناء على المتوسط في جميع اذون الصرف</value>
+  </data>
+  <data name="RecostingRecievingNotesResultingFromReturnsTransfersManufacturing" xml:space="preserve">
+    <value>إعادة احتساب تكاليف اذون الإضافة الناتجة من المردودات والتحويلات والتصنيع</value>
+  </data>
+  <data name="RecostReceivingNote" xml:space="preserve">
+    <value>احتساب تكاليف الإضافة</value>
+  </data>
+  <data name="ResetDeliveryNotes" xml:space="preserve">
+    <value>ضبط إذون الصرف</value>
+  </data>
+  <data name="ResetJournalEntriesGeneratedFromSalesInvoices" xml:space="preserve">
+    <value>اعادة ضبط قيود اليومية المتولدة من فواتير المبيعات</value>
+  </data>
+  <data name="ResetSalesJournalEntries" xml:space="preserve">
+    <value>ضبط قيود اليومية للمبيعات</value>
+  </data>
+  <data name="TotalCost" xml:space="preserve">
+    <value>إجمالي التكلفة</value>
+  </data>
+  <data name="UpdateItems" xml:space="preserve">
+    <value>تحديث الاصناف</value>
+  </data>
+  <data name="AddNewUserToInventory" xml:space="preserve">
+    <value>اضافة مستخدم جديد للمخزن</value>
+  </data>
+  <data name="InventoryUsers" xml:space="preserve">
+    <value>مستخدمين المخزن</value>
+  </data>
+  <data name="ActualBalanceCost" xml:space="preserve">
+    <value>تكلفة الرصيد الفعلي</value>
+  </data>
+  <data name="BalanceCost" xml:space="preserve">
+    <value>تكلفة الرصيد</value>
+  </data>
+  <data name="CompareInventoryItems" xml:space="preserve">
+    <value>مقارنة اصناف الجرد</value>
+  </data>
+  <data name="CompareStocktaking" xml:space="preserve">
+    <value>مقارنة الجرد</value>
+  </data>
+  <data name="DeficitCost" xml:space="preserve">
+    <value>تكلفة العجز</value>
+  </data>
+  <data name="FreezingDate" xml:space="preserve">
+    <value>تاريخ التجميد</value>
+  </data>
+  <data name="IncrementCost" xml:space="preserve">
+    <value>تكلفة الزيادة</value>
+  </data>
+  <data name="StocktakingDate" xml:space="preserve">
+    <value>تاريخ الجرد</value>
+  </data>
+  <data name="EnterQuantityToBeReceived" xml:space="preserve">
+    <value>ادخل الكمية المراد استلامها</value>
+  </data>
+  <data name="QuantityInDocument" xml:space="preserve">
+    <value>الكمية في المستند</value>
+  </data>
+  <data name="Quantityismoreremainingquantity" xml:space="preserve">
+    <value>الكمية اكثر من الكمية المتبقية</value>
+  </data>
+  <data name="RemainingQuantity" xml:space="preserve">
+    <value>الكمية المتبقية</value>
+  </data>
+  <data name="Delivery" xml:space="preserve">
+    <value>تسليم</value>
+  </data>
+  <data name="Receive" xml:space="preserve">
+    <value>استلام</value>
+  </data>
+  <data name="Has_Serial_No" xml:space="preserve">
+    <value>تفعيل العمل بالأرقام التسلسلية</value>
+  </data>
+  <data name="Seriales_No" xml:space="preserve">
+    <value>الأرقام التسلسلية</value>
+  </data>
+  <data name="Serial_No" xml:space="preserve">
+    <value>الرقم التسلسلي</value>
+  </data>
+  <data name="InventoryBalanceItems" xml:space="preserve">
+    <value>تقرير ارصدة المخازن للاصناف</value>
+  </data>
+  <data name="AdjustBalance" xml:space="preserve">
+    <value>اعادة ضبط الأرصدة</value>
+  </data>
+  <data name="ColorDegree" xml:space="preserve">
+    <value>اللون</value>
+  </data>
+  <data name="InventoryEnName" xml:space="preserve">
+    <value>اسم المخزن بالإنجليزي</value>
+  </data>
+  <data name="ISWeighed" xml:space="preserve">
+    <value>صنف موزون</value>
+  </data>
+  <data name="ImportFromMaintRQ" xml:space="preserve">
+    <value>جلب من طلب صيانة</value>
+  </data>
+  <data name="EditItemSegmentation" xml:space="preserve">
+    <value>تعديل فك صنف</value>
+  </data>
+  <data name="InventoryFrom" xml:space="preserve">
+    <value>من مخزن</value>
+  </data>
+  <data name="InventoryTo" xml:space="preserve">
+    <value>إلى مخزن</value>
+  </data>
+  <data name="ItemsSegmentation" xml:space="preserve">
+    <value>فرز / فك الاصناف</value>
+  </data>
+  <data name="NewSegmentation" xml:space="preserve">
+    <value>فرز / فك جديد</value>
+  </data>
+  <data name="ReceivingNoteNo" xml:space="preserve">
+    <value>إذن إضافة رقم</value>
+  </data>
+  <data name="SegmentationItemData" xml:space="preserve">
+    <value>بيانات الفرز / الفك </value>
+  </data>
+  <data name="AddNewEntity" xml:space="preserve">
+    <value>اضافة جهة جديدة</value>
+  </data>
+  <data name="EditEntityData" xml:space="preserve">
+    <value>تعديل بيانان جهة</value>
+  </data>
+  <data name="EntityStatus" xml:space="preserve">
+    <value>حالة الجهة</value>
+  </data>
+  <data name="EntityType" xml:space="preserve">
+    <value>نوع الجهة</value>
+  </data>
+  <data name="ExternalEntity" xml:space="preserve">
+    <value>الجهات الخارجية</value>
+  </data>
+  <data name="NewEntity" xml:space="preserve">
+    <value>جهة جديدة</value>
+  </data>
+  <data name="ResponsiblePersonData" xml:space="preserve">
+    <value>بيانات الشخص المسؤول</value>
+  </data>
+  <data name="RpSerialnumbersDetails" xml:space="preserve">
+    <value>تقرير بالارقام التسلسلية تفصيلي</value>
+  </data>
+  <data name="Rp_TrackingSerialnumbers" xml:space="preserve">
+    <value>تتبع الأرقام التسلسلية</value>
+  </data>
+  <data name="SerialNo" xml:space="preserve">
+    <value>الرقم التسلسلي</value>
+  </data>
+  <data name="DetailedPrint" xml:space="preserve">
+    <value>طباعة تفصيلي</value>
+  </data>
+  <data name="EditMerchandiseDelivery" xml:space="preserve">
+    <value>تعديل تسليم بضاعة</value>
+  </data>
+  <data name="MerchandiseDelivery" xml:space="preserve">
+    <value>تسليم بضاعة</value>
+  </data>
+  <data name="MerchandiseReceipts" xml:space="preserve">
+    <value>إستعلام تسليم البضاعة</value>
+  </data>
+  <data name="NewDelivery" xml:space="preserve">
+    <value>تسليم جديد</value>
+  </data>
+  <data name="PrintbyInvoice" xml:space="preserve">
+    <value>طباعة حسب الفاتورة</value>
+  </data>
+  <data name="ServiceStaff" xml:space="preserve">
+    <value>موظفين الخدمات</value>
+  </data>
+</root>

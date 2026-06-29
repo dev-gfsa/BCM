@@ -1,0 +1,135 @@
+﻿@model AccCostCenterEditDto
+@inject ILocalizationService localization
+@{
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+    var errorHelper = ViewData["ERRORS"] as ErrorsHelper;
+    ViewData["Title"] = @localization.GetAccResource("NewItems");
+}
+@{
+    Layout = null;
+}
+<div class="widget-body">
+    <div class="m-1 p-1">
+        @await Html.PartialAsync("_MessagesView")
+    </div>
+    <div class="widget-main">
+        <form id="edit-CostCenter-form" asp-action="EditPartial" method="post" enctype="multipart/form-data" class="multi-inputs  three-inputs">
+
+            <div class="input-container">
+                <label asp-for="FacilityId">
+
+                </label>
+                <select name="FacilityId" asp-items="@ddlHelper.GetSelectList("DrpFacilityId")">
+                </select>
+            </div>
+            <div class="input-container">
+                <div class="check-container">
+                    <input type="hidden" asp-for="CcId" />
+
+                    @if (errorHelper.HasError("CostCenterCode"))
+                    {
+                        <span class="text-danger"> * </span>
+                    }
+                    <label asp-for="CostCenterCode">
+
+
+                    </label>
+                </div>
+                <input asp-for="CostCenterCode" id="CostCenterCode" readonly="readonly">
+            </div>
+
+            <div class="input-container">
+                @if (errorHelper.HasError("CostCenterName"))
+                {
+                    <span class="text-danger"> * </span>
+                }
+                <label asp-for="CostCenterName">
+
+
+                </label>
+
+                <input asp-for="CostCenterName" id="CostCenterName">
+            </div>
+
+            <div class="input-container">
+                @if (errorHelper.HasError("CostCenterName2"))
+                {
+                    <span class="text-danger"> * </span>
+                }
+                <label asp-for="CostCenterName2">
+
+
+                </label>
+
+                <input asp-for="CostCenterName2" id="CostCenterName2">
+            </div>
+
+
+            <div class="input-container">
+
+                <label asp-for="CcParentId">
+
+                </label>
+                <select name="CcParentId" asp-items="@ddlHelper.GetSelectList("DrpCcParentId")">
+                </select>
+            </div>
+
+
+            <div class="input-container">
+                <div class="check-container">
+                    <input type="checkbox" name="IsParent" value="false" />
+                    <label asp-for="IsParent">
+
+
+                    </label>
+                </div>
+            </div>
+          
+            <div class="buttons-container">
+                <div class="buttons">
+                    <button type="submit" form="edit-CostCenter-form" asp-action="EditPartial" class="btn purple">@localization.GetCommonResource("save")</button>
+
+                    <a onclick="confirmDelete(event,'/ACC/ACCCostCenter/Delete/@Model.CcId')" class="btn orange">@localization.GetCommonResource("delete")</a>
+
+                </div>
+            </div>
+
+            <div class="text-danger" asp-validation-summary="All"></div>
+        </form>
+
+    </div>
+
+</div>  @*------- end of edit account*@
+<script>
+    $(document).ready(function () {
+
+        // --------------------------- start edit subitems account -------------------------------
+        $('#edit-CostCenter-form').submit(function (event) {
+            event.preventDefault(); // Prevent the form from submitting normally
+            var frm = $('#edit-CostCenter-form');
+            // Construct the FormData object
+            var formData = new FormData(frm[0]);
+
+            //$('#accounts-view').html('');
+
+            $.ajax({
+                url: '/ACC/ACCCostCenter/EditPartial',
+                type: 'POST',
+                dataType: 'html',
+                data: formData,
+                contentType: false,
+                processData: false,
+                success: function (data) {
+                    $('#CostCenters-view').html(data); // Update the page with the retrieved data
+                    //$('#loading-indicator').hide(); // Hide the spinner once the request is complete
+                },
+                error: function () {
+                    alert('An error occurred while retrieving data.'); // Handle errors
+                    //$('#loading-indicator').hide(); // Hide the spinner on error as well
+                }
+            });
+        });
+        // --------------------------- End of edit subitems account -------------------------------
+
+    });
+</script>

@@ -1,0 +1,169 @@
+﻿@using Logix.Application.DTOs.GB;
+@using Logix.Domain.GB;
+@model List<BudgTransactionDetailesVw>
+@inject ISessionHelper session
+@inject ILocalizationService localization
+<div id="Link-popup-container">
+    <div class="modal" id="Link-staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="Link-staticBackdropLabel" aria-hidden="true">
+        <div class="modal-header">
+            <h5 class="modal-title" id="Link-staticBackdropLabel">بحث عن  الارتباط</h5>
+            <button id="Link-hideMe" type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body overflow-hidden operations-box">
+            <form id="Link-popupForm" class="multi-inputs" style="border-bottom: 1px solid #ddd; padding-block-end:1rem" asp-action="Index" method="get">
+                @if (TempData.ContainsKey("error"))
+                {
+                    <div class="alert-danger">@TempData["error"]</div>
+                }
+                @if (TempData.ContainsKey("msg"))
+                {
+                    <div class="alert-success">@TempData["msg"]</div>
+                }
+
+                <div class="input-container">
+                    <label for="MCode">
+                        رقم الارتباط
+                    </label>
+                    <input name="MCode" id="Link-code">
+                </div>
+           
+
+
+                <div class="buttons-container">
+                    <div class="buttons">
+
+                        <button type="submit" class="btn purple">@localization.GetCommonResource("search")</button>
+                    </div>
+                </div>
+            </form>
+
+
+            <div id="Link-search-loading-indicator" class="spinner-border text-primary text-center" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+            <div id="Link-popUpRes" class="table-container">
+                @if (Model != null && Model.Any())
+                {
+                    <div class="table-responsive">
+                        <table id="Link-popUpResultTable" class="table table-responsive table-bordered">
+                            <thead>
+                                <tr class="light-blue">
+                                    <th scope="col">الرقم</th>
+                                    <th scope="col">المبلغ</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model)
+                                {
+                                    <tr class="Link-testClk" data-rwid="@item.TId">
+                                        <td id="Link-code-@item.TId" data-rwvalue="@item.MCode" scope="row">@item.MCode</td>
+                                        <td id="Link-name-@item.TId" data-rwvalue="@item.Debit">@item.Debit</td>
+                                    </tr>
+                                }
+
+
+
+
+                            </tbody>
+                        </table>
+                    </div>
+
+                }
+                else
+                {
+                    @* <div class="alert alert-info"> No Data Found ...</div>*@
+                }
+            </div>
+
+
+
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        console.log("==== in employee popUp ========")
+        $('#Link-popupForm').submit(function (event) {
+            // Prevent the form from submitting normally
+            event.preventDefault();
+            $('#Link-search-loading-indicator').show(); // Show the spinner when the button is clicked
+            //$('#Link-popUpRes').html('');
+            // Get the form data
+            const formData = $(this).serialize();
+
+            // Send the form data using AJAX
+            $.ajax({
+                type: 'GET',
+                url: '/Popup/LinkPopUp',
+                data: formData,
+                success: function (response) {
+                    // Handle the successful response
+                    $('#Link-search-loading-indicator').hide();
+                    $('#Link-staticBackdrop').modal('hide');
+                    $('#Link-popup-container').html(response);
+                    $('#Link-staticBackdrop').modal('show');
+                },
+                error: function () {
+                    // Handle the error
+                    console.log('Error submitting form');
+                    $('#Link-search-loading-indicator').hide();
+                }
+            });
+        }); // =============== end of on send search form =========================
+
+        $('#Link-popup-id').on('dblclick', function () {
+            // Perform the action on double-click
+            console.log('Input field was double-clicked');
+            $('#Link-staticBackdrop').modal('show');
+        });//==================== end of on dbkclick function =====================
+
+        $('#Link-hideMe').on('click', function () {
+            // Perform the action on double-click
+            console.log('hide me btn clicked');
+            $('#Link-staticBackdrop').modal('hide');
+        }); //===================== end of on hide clicked function =============================
+
+
+        $('#Link-popup-id').on('blur', function () {
+            //$('#search-loading-indicator-1').show();
+            var idVal = $(this).val();
+            $.ajax({
+                url: '/Popup/LinkById?code=' + idVal,
+                type: 'GET',
+                success: function (res) {
+                    console.log('------------- Succes in ajax ---------------', res);
+                    $('#Link-popup-Amount').val(res);
+                    // $('#search-loading-indicator-1').hide();
+                    GetExpensesAmount(idVal);
+                },
+                error: function () {
+                    console.log('------------- Error in ajax ---------------');
+                    // $('#search-loading-indicator-1').hide();
+                }
+            });
+        });//===================== end of on blur function to get name ==========================
+
+
+        //----------------------------- this script for Links table click to get name -----------------------
+        $('.Link-testClk').on('click', function () {
+            // Perform the action on double-click
+            console.log("====--=", this)
+
+            var trid = $(this).data('rwid');
+            var code = $('#Link-code-' + trid).data('rwvalue');
+            var name = $('#Link-name-' + trid).data('rwvalue');
+
+            $('#Link-popup-id').val(code);
+            $('#Link-popup-Amount').val(name);
+            console.log("======RWID: ", trid);
+            console.log("======Code: ", code);
+            console.log("======Name: ", name);
+            $('#Link-staticBackdrop').modal('hide');
+            console.log("code:", code);
+            GetExpensesAmount(code);
+        });
+
+    });
+</script>
+

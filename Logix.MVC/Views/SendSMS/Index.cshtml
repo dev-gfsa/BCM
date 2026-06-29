@@ -1,0 +1,71 @@
+﻿
+@inject IDDListHelper listHelper
+@inject ILocalizationService localization
+@inject ISessionHelper session
+
+@{
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+}
+@{
+     var errorHelper = ViewData["ERRORS"] as ErrorsHelper;
+    ViewData["Title"] = @localization.GetMainResource("ارسال رسالة جوال");
+}
+   
+    
+        <div class="widget-box operations-box">
+            <div class="widget-header">
+                <span class="widget-title">
+                    @localization.GetMainResource("بيانات الرسالة")
+                   
+                </span>
+            </div>
+            <div class="widget-body">
+                 @if (TempData.ContainsKey("error"))
+        {
+            <div class="alert alert-danger">
+                @TempData["error"]
+            </div>
+        }
+        @if (TempData.ContainsKey("msg"))
+        {
+            <div class="alert alert-success">
+                @TempData["msg"]
+            </div>
+        }
+                <div class="widget-main">
+                   <label></label>
+                    <div class="input-container">
+                        <label>
+                            @localization.GetMainResource("الى ")
+                           
+                        </label>
+                      <textarea cols="30" rows="1"></textarea>
+                        <span style="font-family: tahoma; font-size: 8pt; color: #808080">
+                            @localization.GetMainResource("صيغة الرقم كالتالي : 966551392007 وفي حال كان اكثر من مستلم يفصل بين الرقم بفاصلة منقوطة ( ؛)مثال 966551392007,966551392007")
+                          
+                        </span>
+                    </div>
+                    <div class="input-container">
+                        <label>
+                            @localization.GetMainResource("نص الرسالة  ")
+                         
+                        </label>
+                    <textarea cols="30" rows="2"></textarea>
+                    </div>
+                    <div class="multi-inputs mt-3">
+                        <div class="buttons-container">
+                            <div class="buttons">
+                                <button type="submit" class="btn purple">
+                            @localization.GetCommonResource("send")
+                        </button>
+                                 <button type="submit" class="btn purple-outline">
+                            @localization.GetCommonResource("clear")
+                        </button>
+                               
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        

@@ -1,0 +1,816 @@
+﻿@using Logix.Application.DTOs.Main;
+@using Logix.Application.DTOs.OPM;
+@using Logix.MVC.ViewModels;
+@inject ISessionHelper session
+@model OpmTransactionsItemDto
+@inject ILocalizationService localization
+@{
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+  
+    var Detailes = session.GetData<List<OpmTransactionsItemDto>>(SessionKeys.EditSalTransactionItems);
+}
+
+<style>
+    .select2-red-border {
+        border: 2px solid red !important;
+    }
+</style>
+<div class="widget-box operations-box">
+    <div class="widget-header">
+        <span class="widget-title"> @localization.GetCoreResource("items") </span>
+    </div>
+    <div class="widget-body">
+        <div class="widget-main">
+            @if (TempData.ContainsKey("itemsError"))
+            {
+                <div class="alert alert-danger" role="alert">
+                    <strong>@TempData["itemsError"]</strong>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+
+            <div asp-controller="SALTransaction" id="addItemsForm" asp-action="ItemsAdd" method="post" enctype="multipart/form-data" class="multi-inputs small-inputs many">
+
+                <div class="input-container span3 ">
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="JobCatagoriesId">
+
+                        </label>
+                       @* @if (errorHelper.HasError("JobCatagoriesId"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }*@
+                        <span asp-validation-for="JobCatagoriesId" class="text-danger"></span>
+
+                    </div>
+                    <select asp-for="JobCatagoriesId" id="JobCatagoriesId" data-val="false" asp-items="@ddlHelper.GetSelectList("DDLjobCat")">
+                    </select>
+
+                </div>
+                <div class="input-container">
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="NationalityId">
+
+                        </label>
+                        @*@if (errorHelper.HasError("NationalityId"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }*@
+                        <span asp-validation-for="NationalityId" class="text-danger"></span>
+
+                    </div>
+                    <select asp-for="NationalityId" id="NationalityId" data-val="false" asp-items="@ddlHelper.GetSelectList("DDLNationality")">
+                    </select>
+
+                </div>
+                <div class="input-container">
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="GenderId">
+
+
+                        </label>
+                       @* @if (errorHelper.HasError("GenderId"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }*@
+                        <span asp-validation-for="GenderId" class="text-danger"></span>
+
+                    </div>
+                    <select asp-for="GenderId" id="GenderId" data-val="false" asp-items="@ddlHelper.GetSelectList("DDLGender")">
+                    </select>
+                </div>
+                <div class="input-container span1">
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="Qty">
+
+                        </label>
+
+                      @*  @if (errorHelper.HasError("Qty"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }*@
+                        <span asp-validation-for="Qty" class="text-danger"></span>
+                    </div>
+                    <input type="text" asp-for="Qty" id="Qty" data-val="false" onchange="ClacDisc()" value="1">
+                </div>
+                <div class="input-container">
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="Salary">
+
+                        </label>
+                       @* @if (errorHelper.HasError("Salary"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }*@
+                        <span asp-validation-for="Salary" class="text-danger"></span>
+                    </div>
+                    <input asp-for="Salary" id="Salary" data-val="false" value="0" onchange="ClacDisc()">
+
+                </div>
+
+
+                @*  <div class="input-container ">
+                    <label asp-for="DiscRate">
+
+                    </label>
+                    <input type="text" asp-for="DiscRate" id="DiscRate" onchange="ClacDisc()" value="0" title=@localization.GetSALResource("DiscountRate") placeholder="%">
+
+
+                    </div>
+
+                    <div class="input-container">
+                    <label asp-for="DiscountAmount">
+
+                    </label>
+                    <input type="text" asp-for="DiscountAmount" title=@localization.GetSALResource("DiscountAmount") placeholder=@localization.GetSALResource("DiscountAmount") value="0">
+
+                    </div>*@
+
+
+                @*<div class="input-container">
+                    <label asp-for="Vat">
+
+                    </label>
+                    <input type="text" asp-for="Vat" id="Vat" title="نسبة ضريبة القيمة المضافة" placeholder="%" onchange="ClacDisc()" value="15">
+
+                </div>
+                <div class="input-container span2">
+                    <label asp-for="VatAmount">
+
+                    </label>
+                    <input type="text" asp-for="VatAmount" id="VatAmount" value="0">
+
+                </div>*@
+
+
+                <div class="input-container">
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="WorkDays">
+
+                        </label>
+                   @*     @if (errorHelper.HasError("WorkDays"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }*@
+                        <span asp-validation-for="WorkDays" class="text-danger"></span>
+                    </div>
+                    <input type="text" asp-for="WorkDays" id="WorkDays" data-val="false" PlaceHolder=@localization.GetCoreResource("monthly") title="عدد أيام العمل في الشهر" value="6">
+
+                </div>
+                <div class="input-container ">
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="WorkHours">
+
+                        </label>
+                      @*  @if (errorHelper.HasError("WorkHours"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }*@
+                        <span asp-validation-for="WorkHours" class="text-danger"></span>
+                    </div>
+                    <input type="text" asp-for="WorkHours" id="WorkHours" data-val="false" placeholder=@localization.GetCoreResource("Daily") title="عدد ساعات الدوام في اليوم" value="8">
+                </div>
+
+                <div class="input-container">
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="OverTimePolicy">
+
+
+                        </label>
+                      @*  @if (errorHelper.HasError("OverTimePolicy"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }*@
+                        <span asp-validation-for="OverTimePolicy" class="text-danger"></span>
+                    </div>
+                    <select asp-for="OverTimePolicy" id="OverTimePolicy" data-val="false" asp-items="@ddlHelper.GetSelectList("DDLOverTime")">
+                    </select>
+                </div>
+                <div class="input-container">
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="AbsencePolicy">
+                        </label>
+                       @* @if (errorHelper.HasError("AbsencePolicy"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }*@
+                        <span asp-validation-for="AbsencePolicy" class="text-danger"></span>
+
+                    </div>
+                    <select asp-for="AbsencePolicy" id="AbsencePolicy" data-val="false" asp-items="@ddlHelper.GetSelectList("DDLAbsence")">
+                    </select>
+                </div>
+                <div class="input-container">
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="LatePolicy">
+                        </label>
+                      @*  @if (errorHelper.HasError("LatePolicy"))
+                        {
+                            <span class="text-danger"> * </span>
+                        }*@
+                        <span asp-validation-for="LatePolicy" class="text-danger"></span>
+
+                    </div>
+                    <select asp-for="LatePolicy" id="LatePolicy" data-val="false" asp-items="@ddlHelper.GetSelectList("DDLDelay")">
+                    </select>
+                </div>
+                <div class="input-container span18">
+
+                    <textarea asp-for="Description" cols="30" rows="1" id="DescriptionN" placeholder="@localization.GetCommonResource("notes")"></textarea>
+
+
+                </div>
+                <div class="buttons-container span2">
+                    <button id="addItemBtn" class="btn purple" form="addItemsForm"> @localization.GetCommonResource("add")</button>
+                </div>
+
+
+            </div>
+
+            <div id="show-details-view">
+                @if (Detailes != null && Detailes.Any())
+                {
+
+                    <table id="uploaded-Detaile-table" class="table table-striped table-bordered">
+                        <thead>
+                            <tr class="thead">
+                                <th scope="col"> الرقم</th>
+                                <th scope="col">@Html.DisplayNameFor(model => model.JobCatagoriesId)</th>
+
+                                <th scope="col">@Html.DisplayNameFor(model => model.NationalityId)</th>
+                                <th scope="col">@Html.DisplayNameFor(model => model.GenderId)</th>
+                                <th scope="col">@Html.DisplayNameFor(model => model.Qty)</th>
+
+                                <th scope="col">@Html.DisplayNameFor(model => model.WorkHours)</th>
+
+                                <th scope="col">@Html.DisplayNameFor(model => model.Salary)</th>
+
+                                @*   <th scope="col">@localization.GetSALResource("DiscountAmount") </th>*@
+                                <th scope="col"> @localization.GetCommonResource("total") </th>
+                                @*<th scope="col">@localization.GetAccResource("TaxValue") </th>*@
+
+                                <th scope="col"> @localization.GetCoreResource("OverTimepolicy") </th>
+                                <th scope="col">@localization.GetCoreResource("Absencepolicy") </th>
+                                <th scope="col">@localization.GetCoreResource("Latepolicy") </th>
+                                <th scope="col">@localization.GetCommonResource("notes") </th>
+                                <th scope="col"></th>
+                                <th scope="col"></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Detailes)
+                            {
+                                @if (item.IsDeleted == true)
+                                { continue; }
+                                <tr>
+                                    <td>@item.IncreasId</td>
+                                    @if (item.JobCatagoriesId != null)
+                                    {
+                                        <td>
+
+                                            <input type="hidden" name="TJobCatagoriesId" value="@item.JobCatagoriesId" />
+                                            @ddlHelper.GetSelectList("DDLjobCat").FirstOrDefault(s=> s.Value == item.JobCatagoriesId.ToString())?.Text </td>
+                                    }
+                                    else
+                                    {
+                                        <td>
+                                            <input type="hidden" name="TJobCatagoriesId" value="@item.JobCatagoriesId" />
+                                            @item.JobCatagoriesId</td>
+                                    }
+
+                                    @if (item.NationalityId != null)
+                                    {
+                                        <td>
+                                            <input type="hidden" name="TNationalityId" value="@item.NationalityId" />
+                                            @ddlHelper.GetSelectList("DDLNationality").FirstOrDefault(s=> s.Value == item.NationalityId.ToString())?.Text </td>
+                                    }
+                                    else
+                                    {
+                                        <td>
+                                            <input type="hidden" name="TNationalityId" value="@item.NationalityId" />
+                                            @item.NationalityId</td>
+                                    }
+
+                                    @if (item.GenderId != null)
+                                    {
+                                        <td>
+                                            <input type="hidden" name="TGenderId" value="@item.GenderId" />
+                                            @ddlHelper.GetSelectList("DDLGender").FirstOrDefault(s=> s.Value == item.GenderId.ToString())?.Text </td>
+                                    }
+                                    else
+                                    {
+                                        <td>
+                                            <input type="hidden" name="TGenderId" value="@item.GenderId" />
+                                            @item.GenderId</td>
+                                    }
+                                    <td>
+                                        <input type="hidden" name="TIncreasId" value="@item.IncreasId" />
+                                        @item.Qty</td>
+                                    <td> @item.WorkHours </td>
+                                    <td> @item.Salary</td>
+                                    @*  <td> @item.DiscountAmount </td>*@
+                                    <td> @item.Total </td>
+                                    @*<td> @item.VatAmount </td>*@
+                                    <td>
+                                        <input type="hidden" name="TOverTimePolicy" value="@item.OverTimePolicy" />
+                                        @ddlHelper.GetSelectList("DDLOverTime").FirstOrDefault(s=> s.Value == item.OverTimePolicy.ToString())?.Text </td>
+                                    <td>
+                                        <input type="hidden" name="TAbsencePolicy" value="@item.AbsencePolicy" />
+                                        @ddlHelper.GetSelectList("DDLAbsence").FirstOrDefault(s=> s.Value == item.AbsencePolicy.ToString())?.Text </td>
+                                    <td>
+                                        <input type="hidden" name="TLatePolicy" value="@item.LatePolicy" />
+                                        @ddlHelper.GetSelectList("DDLDelay").FirstOrDefault(s=> s.Value == item.LatePolicy.ToString())?.Text </td>
+                                    <td>
+                                        <input type="hidden" name="TDescription" value="@item.Description" />
+
+                                        @item.Description </td>
+                                  
+                                    <td>
+                                        <button class="btn edit color-purple light-purple editf-btn" title="@localization.GetCommonResource("edit")">
+
+                                            <i class="fa-solid fa-pen-to-square"></i>
+                                        </button>
+                                    </td>
+                                    <td>
+                                        <button type="button" data-itemNo="@item.IncreasId" class="btn btn-mini btn-danger deleteItems" title="@localization.GetCommonResource("delete")">
+                                            <i class="icon-trash bigger-120"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+
+            </div>
+
+
+        </div>
+    </div>
+</div>
+
+
+
+<script>
+    $(document).ready(function () {
+
+
+     
+        $('.editf-btn').click(function () {
+            var row = $(this).closest('tr');
+         
+            var Id = row.find('td:eq(0)').text().trim();
+            //var Nationality = row.find('td:eq(1)').text().trim();
+            var JobCatagoriesId = row.find('input[name="TJobCatagoriesId"]').val();
+
+            var NationalityId = row.find('input[name="TNationalityId"]').val();
+            var GenderId = row.find('input[name="TGenderId"]').val();
+
+            var Qty = row.find('td:eq(4)').text().trim();
+            var WorkHours = row.find('td:eq(5)').text().trim();
+            var Salary = row.find('td:eq(6)').text().trim();
+            //var total = row.find('td:eq(7)').text().trim();
+            var OverTime = row.find('input[name="TOverTimePolicy"]').val();
+            var Absence = row.find('input[name="TAbsencePolicy"]').val();
+            var Delay = row.find('input[name="TLatePolicy"]').val();
+            var Description = row.find('td:eq(11)').text().trim();
+            var Save = @Html.Raw(Json.Serialize(localization.GetCommonResource("save")));
+            var Cancel = @Html.Raw(Json.Serialize(localization.GetCommonResource("cancel")));
+            // استرد القيم المستردة من الخادم وتخزينها في متغير
+            var ddljobCat = @Html.Raw(Json.Serialize(ddlHelper.GetSelectList("DDLjobCat")));
+            var ddlNationality = @Html.Raw(Json.Serialize(ddlHelper.GetSelectList("DDLNationality")));
+            var ddlGender = @Html.Raw(Json.Serialize(ddlHelper.GetSelectList("DDLGender")));
+            var ddlOverTime = @Html.Raw(Json.Serialize(ddlHelper.GetSelectList("DDLOverTime")));
+            var ddlAbsence = @Html.Raw(Json.Serialize(ddlHelper.GetSelectList("DDLAbsence")));
+            var ddlDelay = @Html.Raw(Json.Serialize(ddlHelper.GetSelectList("DDLDelay")));
+            // إنشاء عنصر <select>
+            var selectjobCat = $('<select id="jobCat' + Id + '" required></select>');
+
+            var selectNationality = $('<select id="Nationality' + Id + '" required></select>');
+            var selectGender = $('<select id="Gender' + Id + '" required></select>');
+            var selectElement = $('<select id="OverTime' + Id + '" required></select>');
+            var selectAbsence = $('<select id="Absence' + Id + '" required></select>');
+            var selectDelay = $('<select id="Delay' + Id + '" required></select>');
+           
+            // تعبئة العنصر <select> باستخدام القيم المستردة
+
+            /// المسمى الوظيفي
+            $.each(ddljobCat, function (index, value) {
+                var option = $('<option></option>').attr('value', value.value).text(value.text);
+                selectjobCat.append(option);
+            });
+            selectjobCat.val(JobCatagoriesId);
+            /// الجنسية
+            $.each(ddlNationality, function (index, value) {
+                var option = $('<option></option>').attr('value', value.value).text(value.text);
+                selectNationality.append(option);
+            });
+            selectNationality.val(NationalityId);
+            /// الجنس
+            $.each(ddlGender, function (index, value) {
+                var option = $('<option></option>').attr('value', value.value).text(value.text);
+                selectGender.append(option);
+            });
+            selectGender.val(GenderId);
+            //// سياسة الإضافي
+
+            // تعبئة العنصر <select> باستخدام القيم المستردة
+            $.each(ddlOverTime, function (index, value) {
+                var option = $('<option></option>').attr('value', value.value).text(value.text);
+                selectElement.append(option);
+            });
+
+            // تحديد القيمة المحددة في العنصر <select>
+            selectElement.val(OverTime);
+            //// سياسة الغياب
+
+            $.each(ddlAbsence, function (index, value) {
+                var option = $('<option></option>').attr('value', value.value).text(value.text);
+                selectAbsence.append(option);
+            });
+
+            // تحديد القيمة المحددة في العنصر <select>
+            selectAbsence.val(Absence);
+
+            //// سياسة التأخير
+
+
+            $.each(ddlDelay, function (index, value) {
+                var option = $('<option></option>').attr('value', value.value).text(value.text);
+                selectDelay.append(option);
+            });
+
+            // تحديد القيمة المحددة في العنصر <select>
+            selectDelay.val(Delay);
+
+            // استبدال عنصر <select> الأصلي في الجدول بالعنصر الجديد
+            row.find('td:eq(1)').html(selectjobCat);
+            selectjobCat.select2();
+            row.find('td:eq(2)').html(selectNationality);
+            selectNationality.select2();
+            row.find('td:eq(3)').html(selectGender);
+            selectGender.select2();
+            //row.find('td:eq(1)').html('<textarea class="form-control" id="Justification" single-line" type="text" class="edit-justi" >' + Justifications + '</textarea>');
+            row.find('td:eq(4)').html('<input style="width:90px !important" id="Qty' + Id + '"  required  type="text" class="edit-date" value="' + Qty + '">');
+            row.find('td:eq(5)').html('<input style="width:90px !important" id="WorkHours' + Id + '" required  type="text" class="edit-date" value="' + WorkHours + '">');
+            row.find('td:eq(6)').html('<input style="width:90px !important" id="Salary' + Id + '" required type="text" class="edit-date" value="' + Salary + '">');
+            // row.find('td:eq(7)').html('<input id="fdate" class="single-line" type="text" class="edit-date" value="' + total + '">');
+
+            row.find('td:eq(8)').html(selectElement);
+            selectElement.select2();
+            row.find('td:eq(9)').html(selectAbsence);
+            selectAbsence.select2();
+            row.find('td:eq(10)').html(selectDelay);
+            
+            selectDelay.select2();
+            row.find('td:eq(11)').html('<textarea class="form-control" id="Description' + Id + '" single-line"  rows="3" required type="text" class="edit-justi" >' + Description + '</textarea>');
+
+            row.find('td:eq(12)').html('<button type="button" id="savef-btn"  class="btn btn-primary "><i class="bx bx-save me-1"></i>' + Save + '</button><button type="button"   id="cancelf-btn" class="btn btn-danger ">' + Cancel + '</button>');
+            //$('select').select2()
+            
+
+        
+        });
+
+        $(document).on('click', '#cancelf-btn', function () {
+
+            //var row = $(this).closest('tr');
+            Getdata();
+        });
+
+        $(document).on('click', '#savef-btn', function () {
+            var row = $(this).closest('tr');
+
+            var Id = row.find('td:eq(0)').text().trim();
+            var JobCatagoriesId = row.find('td:eq(1) select').val();
+            var NationalityId = row.find('td:eq(2) select').val();
+            var GenderId = row.find('td:eq(3) select').val();
+          
+            var Qty = row.find('td:eq(4) input').val();
+            var WorkHours = row.find('td:eq(5) input').val();
+            var Salary = row.find('td:eq(6) input').val();
+            var total = row.find('td:eq(7) input').val();
+            var OverTime = row.find('td:eq(8) select').val();
+            var Absence = row.find('td:eq(9) select').val();
+            var Delay = row.find('td:eq(10) select').val();
+            var Description = row.find('td:eq(11) textarea').val();
+            // Validate the inputs before sending the AJAX request
+            if (validateInputs(JobCatagoriesId, NationalityId, GenderId, Qty, WorkHours, Salary, OverTime, Absence, Delay)) {
+                // Send AJAX request to update the record
+                // Example using jQuery AJAX:
+                $.ajax({
+                    url: "/OPM/SALTransaction/ItemsUpdate",
+                    type: 'POST',
+                    data: { Id: Id, JobCatagoriesId: JobCatagoriesId, NationalityId: NationalityId, GenderId: GenderId, Qty: Qty, WorkHours: WorkHours, Salary: Salary, OverTime: OverTime, Absence: Absence, Delay: Delay, Description: Description },
+                    success: function (data) {
+                      
+                        $("#add-details-view").html(data);
+                        getTotalView();
+                    },
+                    error: function () {
+                        alert('An error occurred while saving the record.');
+                    }
+                });
+            }
+        });
+        function validateInputs(JobCatagoriesId, NationalityId, GenderId, Qty, WorkHours, Salary, OverTime, Absence, Delay) {
+            var isValid = true;
+
+            // Reset colors for all rows
+            $('#uploaded-Detaile-table tr').removeClass('Validation');
+
+            // Perform validation logic here
+            $('#uploaded-Detaile-table tr').each(function (index, row) {
+                var $row = $(row);
+                var $select2Container = $row.find('.select2-container');
+                var $select = $row.find('select');
+                var $input = $row.find('input');
+
+                if (index === 0) {
+                    // Skip the header row
+                    return true; // Equivalent to 'continue' in a loop
+                }
+
+                if (JobCatagoriesId === null || JobCatagoriesId === '0') {
+                    isValid = false;
+                    $select2Container.eq(0).addClass('select2-red-border');
+                    $select.eq(0).addClass('select2-red-border');
+
+
+                } else {
+                    $select2Container.eq(0).removeClass('select2-red-border');
+                    $select.eq(0).removeClass('select2-red-border');
+                }
+
+                if (NationalityId === null || NationalityId === '0') {
+                    isValid = false;
+                    $select2Container.eq(1).addClass('select2-red-border');
+                    $select.eq(1).addClass('select2-red-border');
+                } else {
+                    $select2Container.eq(1).removeClass('select2-red-border');
+                }
+
+                if (GenderId === null || GenderId === '0') {
+                    isValid = false;
+                    $select2Container.eq(2).addClass('select2-red-border');
+                    $select.eq(2).addClass('select2-red-border');
+                } else {
+                    $select2Container.eq(2).removeClass('select2-red-border');
+                }
+
+                if (Qty === '' || Qty === '0') {
+                    isValid = false;
+                    $input.eq(0).css('border', '2px solid red');
+                } else {
+                    $input.eq(0).css('border', '');
+                }
+
+                if (WorkHours === '' || WorkHours === '0') {
+                    isValid = false;
+                    $input.eq(1).css('border', '2px solid red');
+                } else {
+                    $input.eq(1).css('border', '');
+                }
+
+                if (Salary === '' || Salary === '0') {
+                    isValid = false;
+                    $input.eq(2).css('border', '2px solid red');
+                } else {
+                    $input.eq(2).css('border', '');
+                }
+
+                if (OverTime === null || OverTime === '0') {
+                    isValid = false;
+                    $select2Container.eq(3).addClass('select2-red-border');
+                    $select.eq(3).addClass('select2-red-border');
+                } else {
+                    $select2Container.eq(3).removeClass('select2-red-border');
+                    $select.eq(3).removeClass('select2-red-border');
+                }
+
+                if (Absence === null || Absence === '0') {
+                    isValid = false;
+                    $select2Container.eq(4).addClass('select2-red-border');
+                    $select.eq(4).addClass('select2-red-border');
+                } else {
+                    $select2Container.eq(4).removeClass('select2-red-border');
+                    $select.eq(4).removeClass('select2-red-border');
+                }
+
+                if (Delay === null || Delay === '0') {
+                    isValid = false;
+                    $select2Container.eq(5).addClass('select2-red-border');
+                    $select.eq(5).addClass('select2-red-border');
+                } else {
+                    $select2Container.eq(5).removeClass('select2-red-border');
+                    $select.eq(5).removeClass('select2-red-border');
+                }
+
+                if (!isValid) {
+                    $row.addClass('Validation');
+                }
+            });
+
+            return isValid;
+        }
+        //function validateInputs(JobCatagoriesId, NationalityId, GenderId, Qty, WorkHours, Salary, OverTime, Absence, Delay) {
+        //    var isValid = true;            
+
+        //    // Perform validation logic here
+        //    if (JobCatagoriesId===null || JobCatagoriesId === '0') {
+        //        isValid = false;
+        //        $('td:eq(1) .select2-container').addClass('select2-red-border');
+
+        //    } else {
+        //        $('td:eq(1) .select2-container').removeClass('select2-red-border');
+        //    }
+
+        //    if (NationalityId === null || NationalityId === '0') {
+        //        isValid = false;
+        //        $('td:eq(2) .select2-container').addClass('select2-red-border');
+        //    } else {
+        //        $('td:eq(2) select').removeClass('select2-red-border');
+        //    }
+
+        //    if (GenderId === null || GenderId === '0') {
+        //        isValid = false;
+        //        $('td:eq(3) .select2-container').addClass('select2-red-border');
+        //    } else {
+        //        $('td:eq(3) .select2-container').removeClass('select2-red-border'); 
+        //    }
+        //    if (Qty === '' || Qty === '0') {
+        //        isValid = false;
+        //        $('td:eq(4) input').css('border', '2px solid red');
+        //    } else {
+        //        $('td:eq(4) input').css('border', '');
+        //    }
+        //    if (WorkHours === '' || WorkHours === '0') {
+        //        isValid = false;
+        //        $('td:eq(5) input').css('border', '2px solid red');
+        //    } else {
+        //        $('td:eq(5) input').css('border', '');
+        //    }
+        //    if (Salary === '' || Salary === '0') {
+        //        isValid = false;
+        //        $('td:eq(6) input').css('border', '2px solid red');
+        //    } else {
+        //        $('td:eq(6) input').css('border', '');
+        //    }
+
+        //    if (OverTime === null || OverTime === '0') {
+        //           isValid = false;
+        //        $('td:eq(8) .select2-container').addClass('select2-red-border');
+        //    } else {
+        //        $('td:eq(8) .select2-container').removeClass('select2-red-border');
+        //    }
+        //    if (Absence === null || Absence === '0') {
+        //           isValid = false;
+        //        $('td:eq(9) .select2-container').addClass('select2-red-border');
+        //    } else {
+        //        $('td:eq(9) .select2-container').removeClass('select2-red-border');
+        //    }
+        //    if (Delay === null || Delay === '0') {
+        //            isValid = false;
+        //        $('td:eq(10) .select2-container').addClass('select2-red-border');
+        //    } else {
+        //        $('td:eq(10) .select2-container').removeClass('select2-red-border');
+        //    }
+        //    // Add more validation rules for other fields as needed
+
+        //    return isValid;
+        //}
+
+        function Getdata() {
+            $.ajax({
+                url: "/OPM/SALTransaction/ItemsUpdatesession",
+                // Replace "ControllerName" with your actual controller name
+                type: "POST",
+                dataType: "html",
+                success: function (data) {
+                    debugger;
+                    $("#add-details-view").html(data);
+                    getTotalView();
+                },
+                error: function (xhr, status, error) {
+                    console.error("AJAX request failed");
+                }
+            });
+        }
+        $('#addItemBtn').click(function (event) {
+            var formDiv = $('#addItemsForm');
+            var formData = new FormData();
+
+            // Get all input elements within the formDiv
+            var inputs = formDiv.find('input, select, textarea');
+
+            // Loop through each input element and add its name-value pair to the formData object
+            inputs.each(function() {
+              var input = $(this);
+              var name = input.attr('name');
+              var value = input.val();
+              formData.append(name, value);
+            });
+            $.ajax({
+                url: '/OPM/SALTransaction/ItemsAddInEdit',
+                type: 'POST',
+                dataType: 'html',
+                data: formData,
+                contentType: false,
+                processData: false,
+                success: function (data) {
+                    $('#add-details-view').html(data); // Update the page with the retrieved data
+
+                    getTotalView(); // to refresh total view
+                    //$('#JobCatagoriesId').val('');
+                   // $('#NationalityId').val('');
+                   // $('#GenderId').val('');
+                    //$('#Qty').val('');
+                    //$('#WorkHours').val('');
+                    //$('#WorkDays').val('');
+                    //$('#Salary').val('');
+                    //$('#Vat').val('');
+                    //$('#VatAmount').val('');
+                    //$('#OverTimePolicy').val('');
+                    //$('#AbsencePolicy').val('');
+                   // $('#Description').val('');
+                   //$('#DiscRate').val('');
+                   //$('#DiscountAmount').val('');
+                },
+                error: function () {
+                    alert('An error occurred while retrieving data.'); // Handle errors
+                }
+            });
+        });
+
+
+        //-------------------- this is for show details partial view -----------------------------
+
+        // ====================== delete item function =============================================================
+        $('button.deleteItems').click(function () {
+            var itemNo = $(this).data('itemno');
+            var formData = new FormData();
+            formData.append('Id', itemNo);
+            $.ajax({
+                url: '/OPM/SALTransaction/DeleteItemInEdit',
+                type: 'POST',
+                dataType: 'html',
+                data: formData,
+                contentType: false,
+                processData: false,
+                success: function (data) {
+                    $('#add-details-view').html(data); // Update the page with the retrieved data
+                    getTotalView(); // to refresh total view
+
+                },
+                error: function () {
+                    alert('An error occurred while retrieving data.'); // Handle errors
+                    //     $('#show-details-loading-indicator').hide(); // Hide the spinner on error as well
+                }
+            });
+        });
+
+        //==========================  start of function to refresh total after add item ======================
+        function getTotalView () {
+            //var detailNo = $(this).data('detailno');
+            $.ajax({
+                url: '/OPM/SALTransaction/GetTotalViewInEdit',
+                type: 'GET',
+                dataType: 'html',
+                //data: formData,
+                contentType: false,
+                processData: false,
+                success: function (data) {
+                    $('#show-total-view').html(data); // Update the page with the retrieved data
+                    //       $('#show-details-loading-indicator').hide(); // Hide the spinner once the request is complete
+                },
+                error: function () {
+                    alert('An error occurred while retrieving data.'); // Handle errors
+                    //     $('#show-details-loading-indicator').hide(); // Hide the spinner on error as well
+                }
+            });
+        }
+        //========================== end of function to refresh total after add item ======================
+
+    });
+
+
+    function ClacDisc() {
+        var x = document.getElementById("Salary");//price
+        var y = document.getElementById("Qty");//QTY
+        var u = document.getElementById("Vat");
+        var VatAmount = $('#VatAmount');
+        VatAmount.val((u.value / 100) * ((x.value * y.value) ));
+    }
+</script>
+<script>
+    $(document).ready(function () {
+        $('#JobCatagoriesId').select2();
+        $('#NationalityId').select2();
+        $('#GenderId').select2();
+        $('#OverTimePolicy').select2();
+        $('#AbsencePolicy').select2();
+        $('#LatePolicy').select2();
+    });
+
+
+</script>

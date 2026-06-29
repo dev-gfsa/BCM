@@ -1,0 +1,396 @@
+﻿@using Logix.Application.DTOs.ACC;
+@using Logix.Application.DTOs.GB;
+@using Logix.Application.DTOs.Main;
+@model BudgTransactionLinksVM
+@inject ILocalizationService localization
+@{
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+
+    ViewData["Title"] = @localization.GetCoreResource("Addlink");
+
+}
+
+<form asp-action="Add" id="main-add-form" method="post" enctype="multipart/form-data">
+
+<div class="widget-box operations-box">
+    <div class="widget-header">
+        <span class="widget-title">
+            @localization.GetCoreResource("linkData")
+        </span>
+        <div class="buttons">
+
+            <div class="btn-group">
+                <a asp-action="PrintLinKs" asp-route-encId="@EncryptionHelper.Encrypt(@Model.BudgTransactionLinksDto.Id)" target="_blank" ID="btnPrint" class="btn purple">
+                    <i class="icon-print"></i>
+                    @localization.GetCommonResource("print")
+                </a>
+            </div>
+          
+        </div>
+    </div>
+    <div class="widget-body">
+            <div class="widget-main multi-inputs three-inputs">
+                <div class="input-container">
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="BudgTransactionLinksDto.ReferenceCode">
+
+                        </label>
+
+                        <span asp-validation-for="BudgTransactionLinksDto.ReferenceCode" class="text-danger"></span>
+
+                    </div>
+                    <input asp-for="BudgTransactionLinksDto.ReferenceCode" id="ReferenceCode">
+                    <input asp-for="BudgTransactionLinksDto.ReferenceNo" hidden id="ReferenceNo">
+
+                    <div id="search-loading-indicator-1" class="spinner-border text-primary text-center" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                </div>
+
+                <div class="input-container">
+                   
+                    <label>
+
+                        @localization.GetCoreResource("linkNo")
+                    </label>
+
+                    <input asp-for="BudgTransactionLinksDto.Code" id="Code" value="@ViewData["Code"]" readonly="readonly">
+                </div>
+
+                <div class="input-container">
+
+                  
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="BudgTransactionLinksDto.DateGregorian">
+                            
+                        </label>
+                    
+                        <span asp-validation-for="BudgTransactionLinksDto.DateGregorian" class="text-danger"></span>
+
+                    </div>
+
+                    <input asp-for="BudgTransactionLinksDto.DateGregorian" id="DateGregorian" class="popupDatepicker">
+                </div>
+     
+              
+
+                 <div class="input-container span">
+
+
+            
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="BudgTransactionLinksDto.AccAccountType">
+
+                        </label>
+
+                        <span asp-validation-for="BudgTransactionLinksDto.CustomerCode" class="text-danger"></span>
+
+                    </div>
+            <div class="two-inputs">
+                        <select asp-for="BudgTransactionLinksDto.AccAccountType"  ID="Customer-selected-type" asp-items="@ddlHelper.GetSelectList("ddCustomerTypesList")">
+                </select>
+                <div class="two-inputs">
+
+                    <input asp-for="BudgTransactionLinksDto.CustomerCode" id="Customer-popup-id" placeholder="">
+
+                    <input asp-for="BudgTransactionLinksDto.CustomerName" id="Customer-popup-name" readonly="readonly" placeholder="@localization.GetAccResource("Name")">
+
+                </div>
+            </div>
+        </div>
+                <div class="input-container">
+                    <label asp-for="BudgTransactionLinksDto.ProjectName">
+
+                    </label>
+                    <input asp-for="BudgTransactionLinksDto.ProjectName" id="ProjectName">
+
+                </div>
+                <div class="input-container">
+
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="BudgTransactionLinksDto.DeptID"></label>
+                        <span asp-validation-for="BudgTransactionLinksDto.DeptID" class="text-danger"></span>
+                    </div>
+                    <select asp-for="BudgTransactionLinksDto.DeptID"  ID="deptID33" asp-items="@ddlHelper.GetSelectList("ddDeptsList")">
+                    </select>
+                </div>
+                <div class="input-container">
+                    <label asp-for="BudgTransactionLinksDto.CostCenterCode">
+
+                    </label>
+                    <input asp-for="BudgTransactionLinksDto.CostCenterCode" id="costcenter-popup-id">
+
+                </div>
+                <div class="input-container">
+                    <label asp-for="BudgTransactionLinksDto.CostCenterName">
+                    </label>
+                    <input asp-for="BudgTransactionLinksDto.CostCenterName" id="costcenter-popup-name" readonly="readonly" placeholder="@localization.GetAccResource("Cc_Name")">
+
+
+                </div>
+
+             
+              
+                <div class="input-container span3">
+                    <label asp-for="BudgTransactionLinksDto.Description">
+
+                    </label>
+                    <textarea id="Description" asp-for="BudgTransactionLinksDto.Description" cols="30" rows="2" placeholder="Note"></textarea>
+                </div>
+
+
+
+
+              
+
+
+
+         
+
+        </div>
+    </div>
+
+
+</div>
+ <div class='widget-box operations-box'>
+        <div class="widget-header">
+            <span class='widget-title'>
+                @localization.GetCoreResource("Detailes")
+            </span>
+        </div>
+        <div class="widget-body">
+            <div class="widget-main">
+                <div class="multi-inputs five-inputs">
+
+                    <div class="input-container">
+                        <div class="d-flex gap-1 w-100">
+                            <label asp-for="BudgTransactionDetaileDto.AccGroupId">
+                            </label>
+                            <span asp-validation-for="BudgTransactionDetaileDto.AccGroupId" class="text-danger"></span>
+                        </div>
+                        <select asp-for="BudgTransactionDetaileDto.AccGroupId" ID="Item-selected-AccGroupId" asp-items="@ddlHelper.GetSelectList("ddGroupList")">
+                        </select>
+                    </div>
+
+                    <div class="input-container">
+                        <input hidden asp-for="BudgTransactionDetaileDto.CostCenterCode" value="0" readonly="readonly" />
+                        <input hidden asp-for="BudgTransactionDetaileDto.CostCenterName" value="." readonly="readonly" />
+
+                        <div class="d-flex gap-1 w-100">
+                            <label asp-for="BudgTransactionDetaileDto.AccAccountCode">
+
+                            </label>
+
+                            <span asp-validation-for="BudgTransactionLinksDto.AccAccountCode" class="text-danger"></span>
+
+                        </div>
+                        <input asp-for="BudgTransactionDetaileDto.AccAccountCode" id="Sub-popup-id" />
+                        <input type="hidden" asp-for="BudgTransactionLinksDto.CustomerId" id="Customer-popup-Code" />
+
+                    </div>
+                    <div class="input-container">
+
+                        <div class="d-flex gap-1 w-100">
+                            <label asp-for="BudgTransactionDetaileDto.AccAccountName">
+
+                            </label>
+
+                            <span asp-validation-for="BudgTransactionLinksDto.AccAccountName" class="text-danger"></span>
+
+                        </div>
+
+                        <input asp-for="BudgTransactionDetaileDto.AccAccountName" id="Sub-popup-name" readonly="readonly" placeholder="@localization.GetAccResource("itemsNameAr")" />
+
+                    </div>
+                    <div class="input-container">
+
+                        <label asp-for="BudgTransactionDetaileDto.AmountInitial">
+
+                        </label>
+
+
+                        <input asp-for="BudgTransactionDetaileDto.AmountInitial" id="AmountInitial" readonly="readonly" />
+
+                    </div>
+                    <div class="input-container">
+
+                        <label asp-for="BudgTransactionDetaileDto.AmountTransfersFrom">
+
+                        </label>
+
+
+                        <input asp-for="BudgTransactionDetaileDto.AmountTransfersFrom" id="AmountTransfersFrom" readonly="readonly" />
+                    </div>
+                    <div class="input-container">
+
+                        <label asp-for="BudgTransactionDetaileDto.AmountTransfersTO">
+
+                        </label>
+
+
+                        <input asp-for="BudgTransactionDetaileDto.AmountTransfersTO" id="AmountTransfersTO" readonly="readonly" />
+                    </div>
+                    <div class="input-container">
+
+
+                        <label asp-for="BudgTransactionDetaileDto.AmountReinforcements">
+
+                        </label>
+
+
+                        <input asp-for="BudgTransactionDetaileDto.AmountReinforcements" id="AmountReinforcements" readonly="readonly" />
+                    </div>
+                    <div class="input-container">
+
+
+                        <label asp-for="BudgTransactionDetaileDto.AmountLinks">
+
+                        </label>
+
+
+                        <input asp-for="BudgTransactionDetaileDto.AmountLinks" id="AmountLinks" readonly="readonly" />
+                    </div>
+                    <div class="input-container">
+
+
+
+                        <label asp-for="BudgTransactionDetaileDto.AmountDiscounts">
+
+                        </label>
+                        <input asp-for="BudgTransactionDetaileDto.Value" hidden id="Value" value="1" readonly="readonly" />
+
+                        <input asp-for="BudgTransactionDetaileDto.AmountDiscounts" id="AmountDiscounts" readonly="readonly" />
+                    </div>
+                    <div class="input-container">
+
+                        <label asp-for="BudgTransactionDetaileDto.AmountTotal">
+
+                        </label>
+
+                        <input asp-for="BudgTransactionDetaileDto.AmountTotal" id="AmountTotal" readonly="readonly" />
+                    </div>
+
+                    <div class="input-container">
+                        <input type="hidden" asp-for="BudgTransactionDetaileDto.Credit" value="0" />
+                        <label>
+                            @localization.GetAccResource("Amount")
+                        </label>
+
+
+                        <input asp-for="BudgTransactionDetaileDto.Debit" id="AmountTransfers" />
+                        <span id="Masspan"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</form>
+<div id="add-files-view">
+    @await Html.PartialAsync("_AddFiles",125)
+</div>
+<div class="text-danger" asp-validation-summary="All"></div>
+<button id="send-main-form-btn" form="main-add-form" class="btn purple">@localization.GetCommonResource("add")</button>
+@await Html.PartialAsync("PopUps/Customer/_CustomerPopUp", new List<SysCustomerDto>())
+@await Html.PartialAsync("PopUps/Accounts/_SubitemsPopUp", new List<AccAccountsSubHelpeVw>())
+@await Html.PartialAsync("PopUps/CostCenters/_CostCentersPopUp", new List<AccCostCenteHelpVw>())
+
+@section scripts {
+    <script>
+        $(window).on('load', function () {
+            GetItemsValue($('#Sub-popup-id').val());
+        });
+
+        $(document).on('change', '#Sub-popup-id', function () {
+            var selectedValue = $(this).val();
+            GetItemsValue(selectedValue);
+        });
+    </script>
+<script>
+        $(document).ready(function () {
+            $('#ReferenceCode').on('blur', function () {
+                var idVal = $(this).val();
+
+                $('#search-loading-indicator-1').show();
+                $.ajax({
+                    url: '/GB/Links/GetLinksInitialData',
+                    type: 'GET',
+                    data: { code: idVal },
+                    dataType: 'json',
+                    success: function (res) {
+                        console.log(res);
+                       
+                        $('#ProjectName').val(res.projectName);
+                        var longValue = parseInt(res.deptID);
+                        $('#deptID33').val(longValue).change();
+                        $('#costcenter-popup-id').val(res.costCenterCode);
+                        $('#costcenter-popup-name').val(res.costCenterName);
+                        $('#ReferenceNo').val(res.id);
+                        $('#Sub-popup-id').val(res.accAccountCode).trigger('cusIdChange');
+                        $('#Sub-popup-name').val(res.accAccountName);
+                        $('#AmountTransfers').val(res.amount);
+
+                        GetFiles();
+                        $('#search-loading-indicator-1').hide();
+                    },
+                    error: function () {
+                        alert("An error occurred while retrieving quotation data");
+                        $('#search-loading-indicator-1').hide();
+                    }
+                });
+            });
+            $('#Sub-popup-id').on('cusIdChange', function (event) {
+                var selectedValue = $(this).val();
+                GetItemsValue(selectedValue);
+            });
+            $('#AmountTransfers').on('input', function () {
+                var value1 = parseInt($(this).val());
+                var value2 = parseInt($('#AmountTotal').val());
+
+                if (value1 > value2) {
+                    $(this).val('');
+                    $('#Masspan').text('المبلغ الارتباط أكبر من المبلغ المتاح');
+                    $('#Masspan').css('color', 'red');
+                    $('#AmountTransfers2').val('');
+                } else if (value2 >= value1) {
+                    $(this).val(value1);
+                    $('#Masspan').text('');
+                    $('#AmountTransfers2').val(value1);
+                }
+            });
+
+        });
+        function GetFiles() {
+            $.ajax({
+                url: '/GB/Links/GetFiles',
+                type: 'GET',
+                dataType: 'html',
+                contentType: false,
+                processData: false,
+                success: function (data) {
+                    $('#add-files-view').html(data);
+                },
+                error: function () {
+                    alert('An error occurred while retrieving quotation locations.');
+                }
+            });
+        }
+
+        $(document).ready(function () {
+        $('#send-main-form-btn').click(function () {
+            console.log("=== send-main-form-btn btn clicked");
+            var form = document.getElementById("main-add-form");
+            console.log("--- form: ", form);
+            form.submit();
+        });
+
+
+    });
+
+</script>
+    }
+
+
+
+
+

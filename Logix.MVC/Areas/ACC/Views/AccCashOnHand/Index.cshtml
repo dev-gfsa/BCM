@@ -1,0 +1,155 @@
+﻿@model AccCashOnHandVwDto
+@inject IPermissionHelper permission
+@inject ILocalizationService localization
+@{
+
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+}
+@{
+    ViewData["Title"] = @localization.GetAccResource("Cash_on_hand");
+}
+    <div class="widget-box operations-box">
+
+    <div class="widget-header">
+        <span class="widget-title">
+            @localization.GetMainResource("search-options")
+        </span>
+        <div class="buttons">
+            <a asp-action="Add" class="btn purple">
+                @localization.GetAccResource("NewCash_on_hand")
+            </a>
+        </div>
+    </div>
+    <div class="widget-body">
+        <div class="widget-main">
+         <div>
+                @if (TempData.ContainsKey("error"))
+                {
+                    <div class="alert alert-danger">
+                        @TempData["error"]
+                    </div>
+                }
+                @if (TempData.ContainsKey("msg"))
+                {
+                    <div class="alert alert-success">
+                        @TempData["msg"]
+                    </div>
+                }
+            </div>
+               <form id="myForm" asp-action="Index" method="get" class="multi-inputs">
+                <div class="input-container">
+                    <label asp-for="BranchId">
+                     
+                    </label>
+                    <select name="BranchId" asp-items="@ddlHelper.GetSelectList("ddBranchesList")">
+                    </select>
+                    @*<select name="BranchId" >
+                    </select>*@
+                </div>
+              
+                <div class="input-container">
+                    <label asp-for="Name">
+                      
+                    </label>
+                    <input name="Name" />
+                </div>
+                <div class="input-container">
+                    <label asp-for="Name2">
+                       
+                    </label>
+                    <input name="Name2"  />
+                </div>
+                <div class="buttons-container">
+                    <div class="buttons">
+                        <button type="submit" asp-action="Index" class="btn purple">
+                            @localization.GetCommonResource("search")
+                        </button>
+                       
+                        <div class="d-flex align-items-center gap-2">
+                            @localization.GetCommonResource("search_results")
+                           
+                           @* <span class="num">@Model.ListModel.Count()</span>*@
+                          
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    </div>
+<div class="widget-box operations-box">
+    <div class="widget-header">
+        <span class="widget-title">
+            @localization.GetCommonResource("search_results")
+        </span>
+    </div>
+    <div class="widget-body">
+        <div class="widget-main">
+            @*     @if (Model is not null && Model.ACCPeriods.Any())
+            {*@
+            <table id="myTable" class="table table-striped table-bordered table-hover" style="width:99%;border-collapse:collapse;">
+                <thead>
+                    <tr class="thead">
+                        <th scope="col">@Html.DisplayNameFor(model => model.Code)</th>
+                        <th scope="col">@Html.DisplayNameFor(model => model.Name)</th>
+                        <th scope="col">@Html.DisplayNameFor(model => model.Name2)</th>
+                        <th scope="col">@Html.DisplayNameFor(model => model.Description)</th>
+                        <th scope="col"> @localization.GetAccResource("transactions")</th>
+                    </tr>
+                </thead>
+              @*  <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>  @item.Code </td>
+                            <td>  @item.Name </td>
+                            <td>  @item.Name2 </td>
+                            <td>  @item.Description </td>
+
+
+
+
+
+                            <td>
+                                @if (await permission.HasPermission(332, PermissionType.Edit) && await permission.HasPermission(332, PermissionType.Delete))
+                                {
+
+
+                                    <a class="btn dropdown-toggle color-purple light-purple" href="#" role="button"
+                               id="dropdownoprations" data-bs-toggle="dropdown" aria-expanded="false">
+                                        <i class="fa-duotone fa-gear"></i>
+                                    </a>
+                                    <ul class="dropdown-menu dropdown-menu-end operations"
+                                aria-labelledby="dropdownoprations">
+                                        @if (await permission.HasPermission(332, PermissionType.Edit))
+                                        {
+                                            <a asp-action="Edit" asp-route-encId="@EncryptionHelper.Encrypt(@item.Id)" class="btn color-purple light-purple" title="@localization.GetCommonResource("edit")">
+                                                <i class="fa-solid fa-pen-to-square"></i>
+                                            </a>
+                                        }
+
+                                        @if (await permission.HasPermission(332, PermissionType.Delete))
+                                        {
+                                            <a onclick="confirmDelete(event, '/ACC/AccCashOnHand/Delete/@item.Id')" class="btn color-red light-red" title="@localization.GetCommonResource("delete")">
+                                                <i class="fa-solid fa-trash"></i>
+                                            </a>
+                                        }
+                                        <a asp-action="Users" asp-route-encId="@EncryptionHelper.Encrypt(@item.Id)" class="btn color-purple light-purple" title="@localization.GetAccResource("AccCashonhandUsers")">
+                                            <i class=" icon-group bigger-120"></i>
+                                        </a>
+                                    
+
+                                    </ul>
+                                }
+
+                            </td>
+                        </tr>
+                    }
+                </tbody>*@
+            </table>
+
+            @* }*@
+
+        </div>
+    </div>
+</div>

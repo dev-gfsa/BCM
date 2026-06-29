@@ -1,0 +1,2826 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AccAddPettyCash" xml:space="preserve">
+    <value>اضافة تسوية عهدة جديدة</value>
+  </data>
+  <data name="AccAddPettyCashTemp" xml:space="preserve">
+    <value>اضافة عهدة للحافظة</value>
+  </data>
+  <data name="AccArGroupNameValidation" xml:space="preserve">
+    <value>الجاء ادخال اسم التصنيف بالعربي</value>
+  </data>
+  <data name="AccBanks" xml:space="preserve">
+    <value>الحسابات البنكية</value>
+  </data>
+  <data name="ACCBankUsers" xml:space="preserve">
+    <value>مستخدمين حساب البنك</value>
+  </data>
+  <data name="AccCashonhandUsers" xml:space="preserve">
+    <value>مستخدمين حساب الصناديق</value>
+  </data>
+  <data name="AccClearanceType" xml:space="preserve">
+    <value>نوع التسوية</value>
+  </data>
+  <data name="AccCredit" xml:space="preserve">
+    <value>دائن</value>
+  </data>
+  <data name="AccDebit" xml:space="preserve">
+    <value>مدين</value>
+  </data>
+  <data name="AccEditViewPettyCash" xml:space="preserve">
+    <value>عرض | تعديل تسوية عهدة</value>
+  </data>
+  <data name="AccEditViewPettyCashTemp" xml:space="preserve">
+    <value>عرض | تعديل حافظة عهدة</value>
+  </data>
+  <data name="AccEnGroupNameValidation" xml:space="preserve">
+    <value>الجاء ادخال اسم التصنيف بالانجليزي</value>
+  </data>
+  <data name="AccGroup" xml:space="preserve">
+    <value>تصنيف الحساب</value>
+  </data>
+  <data name="AccGroupName" xml:space="preserve">
+    <value>اسم التصنيف بالعربي</value>
+  </data>
+  <data name="AccGroupName2" xml:space="preserve">
+    <value>اسم التصنيف بالانجليزي</value>
+  </data>
+  <data name="AccGroupNatutal" xml:space="preserve">
+    <value>طبيعة المجموعة</value>
+  </data>
+  <data name="AccGroupNo" xml:space="preserve">
+    <value>رقم التصنيف</value>
+  </data>
+  <data name="AccGroupNoValidation" xml:space="preserve">
+    <value>الرجاء ادخال رقم التصنيف</value>
+  </data>
+  <data name="AccGroups" xml:space="preserve">
+    <value>تصنيف الحسابات</value>
+  </data>
+  <data name="AccNameAr" xml:space="preserve">
+    <value>اسم الحساب بالعربي</value>
+  </data>
+  <data name="AccNameEn" xml:space="preserve">
+    <value>اسم الحساب الانجليزي</value>
+  </data>
+  <data name="AccNewPettyCash" xml:space="preserve">
+    <value>تسوية عهدة جديدة</value>
+  </data>
+  <data name="AccNewPettyCashTemp" xml:space="preserve">
+    <value>حافظة عهدة </value>
+  </data>
+  <data name="Account" xml:space="preserve">
+    <value>الحساب</value>
+  </data>
+  <data name="AccountBalanceDate" xml:space="preserve">
+    <value>تاريخ كشف الحساب</value>
+  </data>
+  <data name="AccountGroups" xml:space="preserve">
+    <value>التصنيفات</value>
+  </data>
+  <data name="AccountingPeriod" xml:space="preserve">
+    <value>الفترة المحاسبية</value>
+  </data>
+  <data name="Accounting_Period_Forward" xml:space="preserve">
+    <value>الفترة المحاسبية المراد الترحيل لها</value>
+  </data>
+  <data name="AccountLevel" xml:space="preserve">
+    <value>مستوى الحساب</value>
+  </data>
+  <data name="AccountLevelNumValidatio" xml:space="preserve">
+    <value>مستوى الحساب رقما</value>
+  </data>
+  <data name="Accounts" xml:space="preserve">
+    <value>الحسابات</value>
+  </data>
+  <data name="AccountStatement" xml:space="preserve">
+    <value>كشف الحساب</value>
+  </data>
+  <data name="AccountStatementByBranch" xml:space="preserve">
+    <value>كشف حساب حسب الفرع</value>
+  </data>
+  <data name="AccountStatementByCc" xml:space="preserve">
+    <value>كشف حساب حسب مركز تكلفة</value>
+  </data>
+  <data name="AccountStatementByDocDate" xml:space="preserve">
+    <value>كشف حساب حسب تاريخ العملية</value>
+  </data>
+  <data name="AccountStatementDate" xml:space="preserve">
+    <value>كشف حساب بتاريخ العملية</value>
+  </data>
+  <data name="AccountStatementFromTo" xml:space="preserve">
+    <value>كشف حساب من الى</value>
+  </data>
+  <data name="AccountsTypes" xml:space="preserve">
+    <value>أنواع الحسابات</value>
+  </data>
+  <data name="AccountType" xml:space="preserve">
+    <value>نوع الحساب</value>
+  </data>
+  <data name="AccountTypeName" xml:space="preserve">
+    <value>اسم النوع</value>
+  </data>
+  <data name="AccountTypeNo" xml:space="preserve">
+    <value>رقم النوع</value>
+  </data>
+  <data name="AccountTypeValidation" xml:space="preserve">
+    <value>اختر نوع الحساب اولاً</value>
+  </data>
+  <data name="Account_creditor" xml:space="preserve">
+    <value>الحساب (الدائن)</value>
+  </data>
+  <data name="AccPeriodStatus" xml:space="preserve">
+    <value>حالة الفترة المحاسبية</value>
+  </data>
+  <data name="AccPettyCash" xml:space="preserve">
+    <value>تسويات العهد</value>
+  </data>
+  <data name="AccPettyCashType" xml:space="preserve">
+    <value>نوع العهدة</value>
+  </data>
+  <data name="AccStatementFromTo" xml:space="preserve">
+    <value>كشف حساب من الى</value>
+  </data>
+  <data name="AccumulatedAccount" xml:space="preserve">
+    <value>حساب المجمع</value>
+  </data>
+  <data name="AccumulatedDepreciation" xml:space="preserve">
+    <value>مجمع الاهلاك</value>
+  </data>
+  <data name="AccumulatedDepreciationAccount" xml:space="preserve">
+    <value>حساب مجمع الاهلاك</value>
+  </data>
+  <data name="AccumulatedDepreciationAccountName" xml:space="preserve">
+    <value>اسم حساب مجمع الاهلاك</value>
+  </data>
+  <data name="AccumulatedDepreciationAccountNo" xml:space="preserve">
+    <value>رقم حساب مجمع الاهلاك</value>
+  </data>
+  <data name="AccViewPettyCash" xml:space="preserve">
+    <value>عرض بيانات طلب العهدة</value>
+  </data>
+  <data name="Acc_Closing" xml:space="preserve">
+    <value>الإقفال</value>
+  </data>
+  <data name="Acc_Group" xml:space="preserve">
+    <value>نوع الحساب</value>
+  </data>
+  <data name="Acc_LevelNo" xml:space="preserve">
+    <value>رقم المستوى</value>
+  </data>
+  <data name="Acc_Name" xml:space="preserve">
+    <value>اسم الحساب</value>
+  </data>
+  <data name="Acc_No" xml:space="preserve">
+    <value>رقم الحساب</value>
+  </data>
+  <data name="Acc_Parent" xml:space="preserve">
+    <value>الحساب الرئيسي</value>
+  </data>
+  <data name="Acc_ParentName" xml:space="preserve">
+    <value>اسم الحساب الرئيسي</value>
+  </data>
+  <data name="Acc_ParentNo" xml:space="preserve">
+    <value>رقم الحساب الرئيسي</value>
+  </data>
+  <data name="Acc_Status" xml:space="preserve">
+    <value>حالة الحساب</value>
+  </data>
+  <data name="Activity" xml:space="preserve">
+    <value>النشاط</value>
+  </data>
+  <data name="ActualCreditAmount" xml:space="preserve">
+    <value>المبلغ المحقق دائن</value>
+  </data>
+  <data name="ActualDebitAmount" xml:space="preserve">
+    <value>المبلغ المحقق مدين</value>
+  </data>
+  <data name="AddAssetPurchase" xml:space="preserve">
+    <value>اضافة فاتورة مشتريات الأصول</value>
+  </data>
+  <data name="AddAssetTransfer" xml:space="preserve">
+    <value>اضافة نقل اصل</value>
+  </data>
+  <data name="AddAssetType" xml:space="preserve">
+    <value>اضافة أنواع الأصول</value>
+  </data>
+  <data name="AddBouncedCheque" xml:space="preserve">
+    <value>اضافة شيك مرتجع</value>
+  </data>
+  <data name="AddComment" xml:space="preserve">
+    <value>اضافة تعليق</value>
+  </data>
+  <data name="AddEstimatBudget" xml:space="preserve">
+    <value>تسجيل الموازنة التقديرية</value>
+  </data>
+  <data name="AddEstimatBudgetAuto" xml:space="preserve">
+    <value>بناء موازنة تقديرية آلية</value>
+  </data>
+  <data name="AddFinancialRequest" xml:space="preserve">
+    <value>إضافة طلب مالي</value>
+  </data>
+  <data name="AddFinYear" xml:space="preserve">
+    <value>اضافة سنة مالية</value>
+  </data>
+  <data name="AddFirstTimeBalance" xml:space="preserve">
+    <value>اضافة رصيد أول المدة</value>
+  </data>
+  <data name="AddFixedAssets" xml:space="preserve">
+    <value>اضافة اصل ثابت</value>
+  </data>
+  <data name="AddforAll" xml:space="preserve">
+    <value>إصدار سندات للجميع</value>
+  </data>
+  <data name="AddforSelected" xml:space="preserve">
+    <value>إصدار سندات للمحدد فقط</value>
+  </data>
+  <data name="Addition" xml:space="preserve">
+    <value>إضافة</value>
+  </data>
+  <data name="AddNewUserToACCBank" xml:space="preserve">
+    <value>اضافة مستخدم جديد لحساب البنك</value>
+  </data>
+  <data name="AddNewUserToAccCashonhand" xml:space="preserve">
+    <value>اضافة مستخدم جديد لصندوق الحسابات</value>
+  </data>
+  <data name="AddOpeningBalance" xml:space="preserve">
+    <value>اضافة رصيد الإفتتاحي</value>
+  </data>
+  <data name="AddOutgoingPayment" xml:space="preserve">
+    <value>تسجيل سند صرف</value>
+  </data>
+  <data name="AddPaymentPayroll" xml:space="preserve">
+    <value>إصدار سندات صرف الرواتب</value>
+  </data>
+  <data name="AddPettyCashadvanced" xml:space="preserve">
+    <value>إضافة تسوية عهدة - متقدم</value>
+  </data>
+  <data name="AddSettlementSchedule" xml:space="preserve">
+    <value>اضافة جدولة تسوية جردية</value>
+  </data>
+  <data name="AddSubJounralEntry" xml:space="preserve">
+    <value>اضافة قيد فرعي</value>
+  </data>
+  <data name="AddTransactions" xml:space="preserve">
+    <value>إضافة الحركات</value>
+  </data>
+  <data name="Add_Checked_Check" xml:space="preserve">
+    <value>اضافة شيك مرتجع</value>
+  </data>
+  <data name="Add_new_settlement" xml:space="preserve">
+    <value>اضافة تسوية جديدة</value>
+  </data>
+  <data name="Age" xml:space="preserve">
+    <value>عمر الأصل بالسنوات</value>
+  </data>
+  <data name="AllowableCreditAcc" xml:space="preserve">
+    <value>حساب الخصم المكتسب</value>
+  </data>
+  <data name="AllowableDebitAcc" xml:space="preserve">
+    <value>حساب الخصم المسموح به</value>
+  </data>
+  <data name="AllYear" xml:space="preserve">
+    <value>جميع السنوات</value>
+  </data>
+  <data name="Amount" xml:space="preserve">
+    <value>المبلغ</value>
+  </data>
+  <data name="AmountAndEstimateBudget" xml:space="preserve">
+    <value>المبلغ والموازنة التقديرية</value>
+  </data>
+  <data name="AmountCertified" xml:space="preserve">
+    <value>المبلغ المعتمد</value>
+  </data>
+  <data name="AmountExchangedToAccount" xml:space="preserve">
+    <value>المبلغ  المنصرف للحساب</value>
+  </data>
+  <data name="AmountWritten" xml:space="preserve">
+    <value>المبلغ كتابة</value>
+  </data>
+  <data name="Amount_Number" xml:space="preserve">
+    <value>المبلغ رقما</value>
+  </data>
+  <data name="AppCode" xml:space="preserve">
+    <value>رقم سير العمل</value>
+  </data>
+  <data name="AppId" xml:space="preserve">
+    <value>رقم الطلب - سير العمل</value>
+  </data>
+  <data name="Applicant" xml:space="preserve">
+    <value>مقدم الطلب</value>
+  </data>
+  <data name="ApprovalStatus" xml:space="preserve">
+    <value>حالة الإعتماد</value>
+  </data>
+  <data name="ArchiveReport" xml:space="preserve">
+    <value>تقرير الأرشيف</value>
+  </data>
+  <data name="Asset" xml:space="preserve">
+    <value>الاصل</value>
+  </data>
+  <data name="AssetAccount" xml:space="preserve">
+    <value>حساب الاصل</value>
+  </data>
+  <data name="AssetAccountName" xml:space="preserve">
+    <value>اسم حساب الاصل</value>
+  </data>
+  <data name="AssetAccountNo" xml:space="preserve">
+    <value>رقم حساب الاصل</value>
+  </data>
+  <data name="AssetAddition" xml:space="preserve">
+    <value>اضافات</value>
+  </data>
+  <data name="AssetBalance" xml:space="preserve">
+    <value>رصيد الاصل</value>
+  </data>
+  <data name="AssetCode" xml:space="preserve">
+    <value>كود الأصل</value>
+  </data>
+  <data name="AssetData" xml:space="preserve">
+    <value>بيانات الاصل</value>
+  </data>
+  <data name="AssetDiscards" xml:space="preserve">
+    <value>استبعادات</value>
+  </data>
+  <data name="AssetIdA" xml:space="preserve">
+    <value>رقم الآلية</value>
+  </data>
+  <data name="AssetImage" xml:space="preserve">
+    <value>صورة الاصل</value>
+  </data>
+  <data name="AssetLocation" xml:space="preserve">
+    <value>موقع الاصل</value>
+  </data>
+  <data name="AssetName" xml:space="preserve">
+    <value>اسم الاصل</value>
+  </data>
+  <data name="AssetNameA" xml:space="preserve">
+    <value>اسم الآلية</value>
+  </data>
+  <data name="AssetNo" xml:space="preserve">
+    <value>رقم الاصل</value>
+  </data>
+  <data name="AssetPurchase" xml:space="preserve">
+    <value>مشتريات الأصول</value>
+  </data>
+  <data name="Assets" xml:space="preserve">
+    <value>الاصول</value>
+  </data>
+  <data name="AssetsReport" xml:space="preserve">
+    <value>تقرير بالاصول</value>
+  </data>
+  <data name="Assetsreportcategories" xml:space="preserve">
+    <value>تقرير الأصول حسب الفئات</value>
+  </data>
+  <data name="AssetStatus" xml:space="preserve">
+    <value>حالة الاصل</value>
+  </data>
+  <data name="AssetTransaction" xml:space="preserve">
+    <value>حركة الاصل</value>
+  </data>
+  <data name="AssetTransfer" xml:space="preserve">
+    <value>نقل اصل</value>
+  </data>
+  <data name="AssetType" xml:space="preserve">
+    <value>انواع الاصول</value>
+  </data>
+  <data name="AssetValue" xml:space="preserve">
+    <value>قيمة الاصل</value>
+  </data>
+  <data name="AttachmentMandatory" xml:space="preserve">
+    <value>المرفقات الزامية في التسجيل للقيود يتوجب عليك رفع المرفقات اولاً</value>
+  </data>
+  <data name="AutoAfterSaved" xml:space="preserve">
+    <value>تلقائي بعد الحفظ</value>
+  </data>
+  <data name="AutoJE" xml:space="preserve">
+    <value>القيود التلقائية</value>
+  </data>
+  <data name="AutoNumber" xml:space="preserve">
+    <value>تلقائي</value>
+  </data>
+  <data name="AutoPosting" xml:space="preserve">
+    <value>ترحيل تلقائي</value>
+  </data>
+  <data name="Balance" xml:space="preserve">
+    <value>الرصيد</value>
+  </data>
+  <data name="BalanceDue" xml:space="preserve">
+    <value>المستحق</value>
+  </data>
+  <data name="BalanceSheetsBalances" xml:space="preserve">
+    <value>الارصدة</value>
+  </data>
+  <data name="BalanceSheetsTotals" xml:space="preserve">
+    <value>المجاميع</value>
+  </data>
+  <data name="BalanceStatus" xml:space="preserve">
+    <value>حالة الرصيد</value>
+  </data>
+  <data name="Bank" xml:space="preserve">
+    <value>البنك</value>
+  </data>
+  <data name="BankAcc" xml:space="preserve">
+    <value>حساب البنوك</value>
+  </data>
+  <data name="BankAccountType" xml:space="preserve">
+    <value>نوع الحساب البنكي</value>
+  </data>
+  <data name="BankBalance" xml:space="preserve">
+    <value>الرصيد في كشف البنك</value>
+  </data>
+  <data name="BankBalanceStatement" xml:space="preserve">
+    <value>الرصيد طبقا لكشف البنك</value>
+  </data>
+  <data name="BankBranch" xml:space="preserve">
+    <value>فرع البنك</value>
+  </data>
+  <data name="BankName2" xml:space="preserve">
+    <value>اسم البنك بالانجليزي</value>
+  </data>
+  <data name="BankNameAr" xml:space="preserve">
+    <value>اسم البنك بالعربي</value>
+  </data>
+  <data name="BankReconciliation" xml:space="preserve">
+    <value>التسويات البنكية</value>
+  </data>
+  <data name="BankReconciliationDate" xml:space="preserve">
+    <value>تاريخ التسوية</value>
+  </data>
+  <data name="BankReconciliationDateFrom" xml:space="preserve">
+    <value>تاريخ التسوية / من</value>
+  </data>
+  <data name="BankReconciliationDateTo" xml:space="preserve">
+    <value>تاريخ التسوية / الى</value>
+  </data>
+  <data name="BankReconciliationNo" xml:space="preserve">
+    <value>رقم التسوية</value>
+  </data>
+  <data name="BankStatementTransactions" xml:space="preserve">
+    <value>الحركات في كشف البنك</value>
+  </data>
+  <data name="Bank_Acc_NO" xml:space="preserve">
+    <value>رقم الحساب البنكي</value>
+  </data>
+  <data name="BasicSettings" xml:space="preserve">
+    <value>الاعدادات الاساسية</value>
+  </data>
+  <data name="BelongsTo" xml:space="preserve">
+    <value>تابع لـ</value>
+  </data>
+  <data name="Beneficiary" xml:space="preserve">
+    <value>المستفيد</value>
+  </data>
+  <data name="BeneficiaryName" xml:space="preserve">
+    <value>اسم المستفيد</value>
+  </data>
+  <data name="Beneficiary_Name" xml:space="preserve">
+    <value>اسم المستفيد</value>
+  </data>
+  <data name="Bill_payment" xml:space="preserve">
+    <value>سند صرف سداد فواتير</value>
+  </data>
+  <data name="Bitmap_Printing" xml:space="preserve">
+    <value>طباعة نقطية</value>
+  </data>
+  <data name="Bond_No" xml:space="preserve">
+    <value>رقم السند</value>
+  </data>
+  <data name="BookBalance" xml:space="preserve">
+    <value>الرصيد الدفتري</value>
+  </data>
+  <data name="BookBalanceStatement" xml:space="preserve">
+    <value>الرصيد الدفتري لكشف الحساب</value>
+  </data>
+  <data name="BookNo" xml:space="preserve">
+    <value>الرقم الدفتري</value>
+  </data>
+  <data name="BouncedCheque" xml:space="preserve">
+    <value>شيك مرتجع</value>
+  </data>
+  <data name="BranchData" xml:space="preserve">
+    <value>بيانات الفرع</value>
+  </data>
+  <data name="BudgetAfterRate" xml:space="preserve">
+    <value>المبلغ التقديري بعد اضافة نسبة الزيادة</value>
+  </data>
+  <data name="budgetDescription" xml:space="preserve">
+    <value>بيان الموازنة</value>
+  </data>
+  <data name="BudgetEstimatReport" xml:space="preserve">
+    <value>تقرير الموازنة التقديرية</value>
+  </data>
+  <data name="BudgetRepeat" xml:space="preserve">
+    <value>تكرار الموازنة</value>
+  </data>
+  <data name="BudgetRepeat1" xml:space="preserve">
+    <value>تكرار الموازنة</value>
+  </data>
+  <data name="BudgetVsActual" xml:space="preserve">
+    <value>مقارنة التقديري بالفعلي</value>
+  </data>
+  <data name="By" xml:space="preserve">
+    <value>بواسطة</value>
+  </data>
+  <data name="ByUser" xml:space="preserve">
+    <value>بواسطة المستخدم</value>
+  </data>
+  <data name="CanceledChequesReport" xml:space="preserve">
+    <value>تقرير بالشيكات الملغية</value>
+  </data>
+  <data name="Cancellation" xml:space="preserve">
+    <value>الغاء</value>
+  </data>
+  <data name="CashFlows" xml:space="preserve">
+    <value>قائمة التدفقات النقدية</value>
+  </data>
+  <data name="CashOnHandAcc" xml:space="preserve">
+    <value>حساب الصندوق</value>
+  </data>
+  <data name="CashOrBanck" xml:space="preserve">
+    <value>الصندوق / البنك</value>
+  </data>
+  <data name="CashOrBank" xml:space="preserve">
+    <value>البنك / الصندوق</value>
+  </data>
+  <data name="CashSalesAcc" xml:space="preserve">
+    <value>حساب  المبيعات النقدية</value>
+  </data>
+  <data name="Cash_on_hand" xml:space="preserve">
+    <value>الصناديق النقدية</value>
+  </data>
+  <data name="Cash_on_handArName" xml:space="preserve">
+    <value>اسم الصندوق بالعربي</value>
+  </data>
+  <data name="Cash_on_handData" xml:space="preserve">
+    <value>بيانات الصندوق</value>
+  </data>
+  <data name="Cash_on_handEnName" xml:space="preserve">
+    <value>اسم الصندوق بالانجليزي</value>
+  </data>
+  <data name="Cc_Name" xml:space="preserve">
+    <value>اسم مركز التكلفة</value>
+  </data>
+  <data name="Cc_Name2" xml:space="preserve">
+    <value>رقم مركز التكلفة 2</value>
+  </data>
+  <data name="Cc_Name3" xml:space="preserve">
+    <value>رقم مركز التكلفة 3</value>
+  </data>
+  <data name="Cc_Name4" xml:space="preserve">
+    <value>رقم مركز التكلفة 4</value>
+  </data>
+  <data name="Cc_Name5" xml:space="preserve">
+    <value>رقم مركز التكلفة 5</value>
+  </data>
+  <data name="Cc_NameEn" xml:space="preserve">
+    <value>اسم مركز التكلفة الإنجليزي</value>
+  </data>
+  <data name="Cc_No" xml:space="preserve">
+    <value>رقم مركز التكلفة</value>
+  </data>
+  <data name="Cc_No2" xml:space="preserve">
+    <value>رقم مركز التكلفة 2</value>
+  </data>
+  <data name="Cc_No3" xml:space="preserve">
+    <value>رقم مركز التكلفة 3</value>
+  </data>
+  <data name="Cc_No4" xml:space="preserve">
+    <value>رقم مركز التكلفة 4</value>
+  </data>
+  <data name="Cc_No5" xml:space="preserve">
+    <value>رقم مركز التكلفة 5</value>
+  </data>
+  <data name="CC_Parent" xml:space="preserve">
+    <value>المركز الرئيسي</value>
+  </data>
+  <data name="cc_ParentName" xml:space="preserve">
+    <value>اسم مركز التكلفة الرئيسي</value>
+  </data>
+  <data name="cc_ParentNo" xml:space="preserve">
+    <value>رقم مركز التكلفة الرئيسي</value>
+  </data>
+  <data name="CentralizePurchaseAcc" xml:space="preserve">
+    <value>توسيط حساب المشتريات</value>
+  </data>
+  <data name="ChangeStatus" xml:space="preserve">
+    <value>تغيير الحالة</value>
+  </data>
+  <data name="ChartAccounts" xml:space="preserve">
+    <value>دليل الحسابات</value>
+  </data>
+  <data name="ChartCostcenters" xml:space="preserve">
+    <value>دليل مراكز التكلفة</value>
+  </data>
+  <data name="checkbook" xml:space="preserve">
+    <value>دفتر شيكات</value>
+  </data>
+  <data name="ChecksUnderCollectionAcc" xml:space="preserve">
+    <value>حساب شيكات تحت التحصيل</value>
+  </data>
+  <data name="Checks_Received" xml:space="preserve">
+    <value>الشيكات المستلمة</value>
+  </data>
+  <data name="Check_Date" xml:space="preserve">
+    <value>تاريخ الشيك</value>
+  </data>
+  <data name="Check_Number" xml:space="preserve">
+    <value>رقم الشيك</value>
+  </data>
+  <data name="ChequeDate" xml:space="preserve">
+    <value>تاريخ الشيك</value>
+  </data>
+  <data name="ChequeDateFrom" xml:space="preserve">
+    <value>تاريخ الشيك من</value>
+  </data>
+  <data name="ChequeDateTo" xml:space="preserve">
+    <value>تاريخ الشيك الى</value>
+  </data>
+  <data name="ChequeNo" xml:space="preserve">
+    <value>رقم الشيك</value>
+  </data>
+  <data name="ChequeNoFrom" xml:space="preserve">
+    <value>رقم الشيك من</value>
+  </data>
+  <data name="ChequeNoTo" xml:space="preserve">
+    <value>رقم الشيك الى</value>
+  </data>
+  <data name="ChequeOrTransferCode" xml:space="preserve">
+    <value>رقم الشيك / التحويل</value>
+  </data>
+  <data name="ChequeOrTransferDate" xml:space="preserve">
+    <value>تاريخ الشيك / التحويل</value>
+  </data>
+  <data name="ChequePrinting" xml:space="preserve">
+    <value>طباعة الشيكات</value>
+  </data>
+  <data name="Chequ_Date" xml:space="preserve">
+    <value>تاريخه</value>
+  </data>
+  <data name="Chequ_No" xml:space="preserve">
+    <value>رقم الشيك / التحويل</value>
+  </data>
+  <data name="classificationAssets" xml:space="preserve">
+    <value>تصنيف الاصل</value>
+  </data>
+  <data name="Clipboard" xml:space="preserve">
+    <value>الحافظة</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>اغلاق</value>
+  </data>
+  <data name="CloseDate" xml:space="preserve">
+    <value>تاريخ الإغلاق</value>
+  </data>
+  <data name="ClosingAccountingPeriodFrom" xml:space="preserve">
+    <value>الفترة المحاسبية المراد اغلاقها</value>
+  </data>
+  <data name="ClosingAccountingPeriodTo" xml:space="preserve">
+    <value>الفترة المحاسبية المراد الترحيل لها</value>
+  </data>
+  <data name="ClosingAssetCost" xml:space="preserve">
+    <value>تكلفة الأصل الختامي</value>
+  </data>
+  <data name="ClosingDate" xml:space="preserve">
+    <value>تاريخ الاغلاق</value>
+  </data>
+  <data name="ClosingFinancialYearFrom" xml:space="preserve">
+    <value>السنة المالية المراد اغلاقها</value>
+  </data>
+  <data name="ClosingFinancialYearTo" xml:space="preserve">
+    <value>السنة المالية المراد الترحيل لها</value>
+  </data>
+  <data name="CollectorName" xml:space="preserve">
+    <value>اسم المحصل</value>
+  </data>
+  <data name="CollectorNo" xml:space="preserve">
+    <value>رقم المحصل</value>
+  </data>
+  <data name="Collenction" xml:space="preserve">
+    <value>المحصل</value>
+  </data>
+  <data name="CollenctionName" xml:space="preserve">
+    <value>اسم المحصل</value>
+  </data>
+  <data name="CollenctionNo" xml:space="preserve">
+    <value>رقم المحصل</value>
+  </data>
+  <data name="CommissionerName" xml:space="preserve">
+    <value>اسم المفوض</value>
+  </data>
+  <data name="Company" xml:space="preserve">
+    <value>الشركة</value>
+  </data>
+  <data name="CompanyArName" xml:space="preserve">
+    <value>اسم الشركة بالعربي</value>
+  </data>
+  <data name="CompanyEnName" xml:space="preserve">
+    <value>اسم الشركة بالانجليزي</value>
+  </data>
+  <data name="CompanyNoValidation" xml:space="preserve">
+    <value>فضلا ادخل رقم المنشاءة</value>
+  </data>
+  <data name="ComparByYear" xml:space="preserve">
+    <value>مقارنة بالسنوات</value>
+  </data>
+  <data name="ContarctorAcc" xml:space="preserve">
+    <value>حساب المقاولون</value>
+  </data>
+  <data name="ContarctorAccStatementFromTo" xml:space="preserve">
+    <value>كشف حساب مقاول من الى</value>
+  </data>
+  <data name="ContractorName" xml:space="preserve">
+    <value>اسم المقاول</value>
+  </data>
+  <data name="ContractorNo" xml:space="preserve">
+    <value>رقم المقاول</value>
+  </data>
+  <data name="ContractorStatement" xml:space="preserve">
+    <value>كشف حساب مقاول</value>
+  </data>
+  <data name="Convert" xml:space="preserve">
+    <value>تحويل</value>
+  </data>
+  <data name="ConvertRequestToInvoiceReceipt" xml:space="preserve">
+    <value>تحويل الطلب الى سند صرف سداد فواتير</value>
+  </data>
+  <data name="ConvertRequestToMultipleReceipt" xml:space="preserve">
+    <value>تحويل الطلب الى سند صرف متعدد</value>
+  </data>
+  <data name="ConvertRequestToPayrollExpanses" xml:space="preserve">
+    <value>تحويل الى سند صرف رواتب</value>
+  </data>
+  <data name="ConvertRequestToReceipt" xml:space="preserve">
+    <value>تحويل الطلب الى سند صرف</value>
+  </data>
+  <data name="ConvertRequestToSubcontractExpanses" xml:space="preserve">
+    <value>تحويل الى سند صرف سداد مستخلص</value>
+  </data>
+  <data name="CostCenter" xml:space="preserve">
+    <value>مركز التكلفة</value>
+  </data>
+  <data name="CostCenterData" xml:space="preserve">
+    <value>بيانات مركز التكلفة</value>
+  </data>
+  <data name="CostCenterEstimatBudget" xml:space="preserve">
+    <value>موازنة تقديرية بمركز تكلفة</value>
+  </data>
+  <data name="CostCenterGroupStatement" xml:space="preserve">
+    <value>كشف حساب مجموعة مركز تكلفة</value>
+  </data>
+  <data name="CostCenterNameValidation" xml:space="preserve">
+    <value>فصلا ادخل اسم مركز التكلفة</value>
+  </data>
+  <data name="CostCenterNoValidation" xml:space="preserve">
+    <value>فضلا ادخل كود مركز التكلفة</value>
+  </data>
+  <data name="CostCenterProjects" xml:space="preserve">
+    <value>مركز التكلفة المشاريع</value>
+  </data>
+  <data name="Costcenters" xml:space="preserve">
+    <value>مراكز التكلفة</value>
+  </data>
+  <data name="CostcenterStatement" xml:space="preserve">
+    <value>كشف حساب مركز تكلفة</value>
+  </data>
+  <data name="CostcenterStatementFromTo" xml:space="preserve">
+    <value>كشف حساب مركز تكلفة من الى</value>
+  </data>
+  <data name="CostCenterTerms" xml:space="preserve">
+    <value>شروط ربط الحسابات بمراكز التكلفة</value>
+  </data>
+  <data name="CostOfSalesAcc" xml:space="preserve">
+    <value>حساب تكلفة المبيعات</value>
+  </data>
+  <data name="Covenants_The_Covenant" xml:space="preserve">
+    <value>تسويات العهد</value>
+  </data>
+  <data name="CreateJounralEntry" xml:space="preserve">
+    <value>انشاء القيد</value>
+  </data>
+  <data name="CreateJournalEntry" xml:space="preserve">
+    <value>انشاء قيد</value>
+  </data>
+  <data name="CreateOpeningJE" xml:space="preserve">
+    <value>انشاء القيد الافتتاحي</value>
+  </data>
+  <data name="CreateScheduling" xml:space="preserve">
+    <value>انشاء الجدولة</value>
+  </data>
+  <data name="Createseparatenumbereachitem" xml:space="preserve">
+    <value>إنشاء رقم منفصل لكل صنف</value>
+  </data>
+  <data name="Create_constraint" xml:space="preserve">
+    <value>انشاء قيد عكسي</value>
+  </data>
+  <data name="Create_Opening_Constraint" xml:space="preserve">
+    <value>انشاء القيد الافتتاحي</value>
+  </data>
+  <data name="Credit" xml:space="preserve">
+    <value>الدائن</value>
+  </data>
+  <data name="CreditAccount" xml:space="preserve">
+    <value>الحساب الدائن</value>
+  </data>
+  <data name="CreditAccountName" xml:space="preserve">
+    <value>اسم الحساب الدائن</value>
+  </data>
+  <data name="CreditAccountNo" xml:space="preserve">
+    <value>رقم الحساب الدائن</value>
+  </data>
+  <data name="CreditLC" xml:space="preserve">
+    <value>الدائن بالعملة المحلية</value>
+  </data>
+  <data name="CreditSide" xml:space="preserve">
+    <value>الجانب الدائن</value>
+  </data>
+  <data name="Currency" xml:space="preserve">
+    <value>العملة</value>
+  </data>
+  <data name="CurrentBranchAcc" xml:space="preserve">
+    <value>حساب جاري الفروع</value>
+  </data>
+  <data name="Current_FinYear" xml:space="preserve">
+    <value>السنة الحالية</value>
+  </data>
+  <data name="current_meter_reading" xml:space="preserve">
+    <value>قرائة العداد الحالي</value>
+  </data>
+  <data name="Customer" xml:space="preserve">
+    <value>العميل</value>
+  </data>
+  <data name="CustomerAccStatemant" xml:space="preserve">
+    <value>كشف حساب عميل</value>
+  </data>
+  <data name="CustomerName" xml:space="preserve">
+    <value>اسم العميل</value>
+  </data>
+  <data name="CustomerNo" xml:space="preserve">
+    <value>رقم العميل</value>
+  </data>
+  <data name="CustomersAcc" xml:space="preserve">
+    <value>حساب العملاء(ذمم المبيعات)</value>
+  </data>
+  <data name="Customer_Cont" xml:space="preserve">
+    <value>عدد المستفيدين</value>
+  </data>
+  <data name="Customer_fullname" xml:space="preserve">
+    <value>اسم المستفيد</value>
+  </data>
+  <data name="Customer_info" xml:space="preserve">
+    <value>بيانات المستفيد</value>
+  </data>
+  <data name="Customer_Name" xml:space="preserve">
+    <value>اسم العميل</value>
+  </data>
+  <data name="Datainfo" xml:space="preserve">
+    <value>البيانات الاساسية</value>
+  </data>
+  <data name="Datecheque" xml:space="preserve">
+    <value>تاريخ الشيك</value>
+  </data>
+  <data name="Date_check_from" xml:space="preserve">
+    <value>تاريخ الشيك / من</value>
+  </data>
+  <data name="Date_Check_Returned_from" xml:space="preserve">
+    <value>تاريخ الشيك المرتجع  / من</value>
+  </data>
+  <data name="Date_From" xml:space="preserve">
+    <value>التاريخ / من</value>
+  </data>
+  <data name="Date_of_Payment" xml:space="preserve">
+    <value>تاريخ السداد</value>
+  </data>
+  <data name="Day_1_30" xml:space="preserve">
+    <value>من 1 - 30 يوم</value>
+  </data>
+  <data name="Day_31_60" xml:space="preserve">
+    <value>من 60 - 31 يوم</value>
+  </data>
+  <data name="Day_61_90" xml:space="preserve">
+    <value>من 90 - 61 يوم</value>
+  </data>
+  <data name="Debit" xml:space="preserve">
+    <value>المدين</value>
+  </data>
+  <data name="DebitAccount" xml:space="preserve">
+    <value>الحساب المدين</value>
+  </data>
+  <data name="DebitAccountName" xml:space="preserve">
+    <value>اسم الحساب المدين</value>
+  </data>
+  <data name="DebitAccountNo" xml:space="preserve">
+    <value>رقم الحساب المدين</value>
+  </data>
+  <data name="DebitAge" xml:space="preserve">
+    <value>اعمار الديون</value>
+  </data>
+  <data name="DebitLC" xml:space="preserve">
+    <value>المدين بالعملة المحلية</value>
+  </data>
+  <data name="DebitSide" xml:space="preserve">
+    <value>الجانب المدين</value>
+  </data>
+  <data name="DecisionDate" xml:space="preserve">
+    <value>تاريخ القرار</value>
+  </data>
+  <data name="DecisionDateFrom" xml:space="preserve">
+    <value>تاريخ القرار من</value>
+  </data>
+  <data name="DecisionDateTo" xml:space="preserve">
+    <value>تاريخ القرار الى</value>
+  </data>
+  <data name="DecisionNo" xml:space="preserve">
+    <value>رقم القرار</value>
+  </data>
+  <data name="DecisionStatus" xml:space="preserve">
+    <value>حالة القرار</value>
+  </data>
+  <data name="DecisionType" xml:space="preserve">
+    <value>نوع القرار</value>
+  </data>
+  <data name="Deductioninfo" xml:space="preserve">
+    <value>بيانات الحسميات</value>
+  </data>
+  <data name="Deduction_Description" xml:space="preserve">
+    <value>تفاصيل الحسميات</value>
+  </data>
+  <data name="Deduction_Total" xml:space="preserve">
+    <value>إجمالي الحسميات</value>
+  </data>
+  <data name="delegate" xml:space="preserve">
+    <value>المندوب</value>
+  </data>
+  <data name="Deleted" xml:space="preserve">
+    <value>محذوف</value>
+  </data>
+  <data name="DependOnPeriod" xml:space="preserve">
+    <value>اعتماداً على الفترة</value>
+  </data>
+  <data name="Depreciate" xml:space="preserve">
+    <value>اهلاك</value>
+  </data>
+  <data name="DepreciateDiscardation" xml:space="preserve">
+    <value>اهلاك الاستبعاد</value>
+  </data>
+  <data name="DepreciatePeriod" xml:space="preserve">
+    <value>اهلاك الفترة</value>
+  </data>
+  <data name="Depreciation" xml:space="preserve">
+    <value>اهلاك الاصول</value>
+  </data>
+  <data name="DepreciationEndDate" xml:space="preserve">
+    <value>تاريخ انتهاء الإهلاك</value>
+  </data>
+  <data name="DepreciationExpenseAccount" xml:space="preserve">
+    <value>حساب مصروف الإهلاك</value>
+  </data>
+  <data name="DepreciationExpenseAccountName" xml:space="preserve">
+    <value>اسم حساب مصروف الإهلاك</value>
+  </data>
+  <data name="DepreciationExpenseAccountNo" xml:space="preserve">
+    <value>رقم حساب مصروف الإهلاك</value>
+  </data>
+  <data name="DepreciationMethod" xml:space="preserve">
+    <value>طريقة الاهلاك</value>
+  </data>
+  <data name="DepreciationNo" xml:space="preserve">
+    <value>رقم الاهلاك</value>
+  </data>
+  <data name="DepreciationStartDate" xml:space="preserve">
+    <value>تاريخ بدء الإهلاك</value>
+  </data>
+  <data name="DepreciationValue" xml:space="preserve">
+    <value>قيمة الاهلاك</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>البيان</value>
+  </data>
+  <data name="Details" xml:space="preserve">
+    <value>تفصيلي</value>
+  </data>
+  <data name="Difference" xml:space="preserve">
+    <value>الفرق</value>
+  </data>
+  <data name="DifferenceCreditAmount" xml:space="preserve">
+    <value>الفرق دائن</value>
+  </data>
+  <data name="DifferenceDebitAmount" xml:space="preserve">
+    <value>الفرق مدين</value>
+  </data>
+  <data name="Discard" xml:space="preserve">
+    <value>استبعاد</value>
+  </data>
+  <data name="DiscardatioPeriod" xml:space="preserve">
+    <value>إستبعاد الفترة</value>
+  </data>
+  <data name="DiscardedAsset" xml:space="preserve">
+    <value>الاصل المستبعد</value>
+  </data>
+  <data name="DiscardResone" xml:space="preserve">
+    <value>سبب الإستبعاد</value>
+  </data>
+  <data name="DiscardValue" xml:space="preserve">
+    <value>قيمة الاستبعاد / البيع</value>
+  </data>
+  <data name="Discount" xml:space="preserve">
+    <value>الخصم</value>
+  </data>
+  <data name="DiscountRate" xml:space="preserve">
+    <value>نسبة الخصم</value>
+  </data>
+  <data name="DiscountRate_1_100" xml:space="preserve">
+    <value>نسبة الخصم بين 0 والـ 100</value>
+  </data>
+  <data name="Discounts" xml:space="preserve">
+    <value>الخصومات</value>
+  </data>
+  <data name="DocDate" xml:space="preserve">
+    <value>التاريخ</value>
+  </data>
+  <data name="DocDateFrom" xml:space="preserve">
+    <value>تاريخ المستند من</value>
+  </data>
+  <data name="DocDateTo" xml:space="preserve">
+    <value>تاريخ المستند الى</value>
+  </data>
+  <data name="DocNo" xml:space="preserve">
+    <value>الرقم</value>
+  </data>
+  <data name="DocNoEnd" xml:space="preserve">
+    <value>الرقم الى</value>
+  </data>
+  <data name="DocNoStart" xml:space="preserve">
+    <value>الرقم من </value>
+  </data>
+  <data name="DocTypePermission" xml:space="preserve">
+    <value>صلاحية انوع المستندات للمستخدمين</value>
+  </data>
+  <data name="DocumentName" xml:space="preserve">
+    <value>اسم المستند</value>
+  </data>
+  <data name="Document_Date_From" xml:space="preserve">
+    <value>تاريخ المستند  / من</value>
+  </data>
+  <data name="Document_Number" xml:space="preserve">
+    <value>رقم المستند</value>
+  </data>
+  <data name="DocUpload" xml:space="preserve">
+    <value>رفع المستند</value>
+  </data>
+  <data name="DueDateFrom" xml:space="preserve">
+    <value>تاريخ الإستحقاق / من</value>
+  </data>
+  <data name="DueDateTo" xml:space="preserve">
+    <value>تاريخ الإستحقاق / الى</value>
+  </data>
+  <data name="DueDateUpdate" xml:space="preserve">
+    <value>تحديث تاريخ الاستحقاق</value>
+  </data>
+  <data name="DueDateUpdateadd" xml:space="preserve">
+    <value>اضافة تحديث تاريخ الاستحقاق</value>
+  </data>
+  <data name="DueDateUpdateView" xml:space="preserve">
+    <value>عرض تحديث تاريخ الاستحقاق</value>
+  </data>
+  <data name="due_date" xml:space="preserve">
+    <value>تاريخ الاستحقاق</value>
+  </data>
+  <data name="Duplicate_entries" xml:space="preserve">
+    <value>تكرار القيد</value>
+  </data>
+  <data name="EditAccBanks" xml:space="preserve">
+    <value>تعديل حساب بنكي</value>
+  </data>
+  <data name="EditAccGroup" xml:space="preserve">
+    <value>تعديل التصنيف</value>
+  </data>
+  <data name="EditAccGroups" xml:space="preserve">
+    <value>تعديل تصنيف الحسابات</value>
+  </data>
+  <data name="EditAccount" xml:space="preserve">
+    <value>تعديل حساب</value>
+  </data>
+  <data name="EditAssetPurchase" xml:space="preserve">
+    <value>تعديل فاتورة مشتريات الأصول</value>
+  </data>
+  <data name="EditAssetTransfer" xml:space="preserve">
+    <value>تعديل نقل اصل</value>
+  </data>
+  <data name="EditAssetType" xml:space="preserve">
+    <value>تعديل أنواع الأصول</value>
+  </data>
+  <data name="EditAutoJE" xml:space="preserve">
+    <value>تعديل قيد تلقائي</value>
+  </data>
+  <data name="EditBankReconciliation" xml:space="preserve">
+    <value>عرض | تعديل تسوية</value>
+  </data>
+  <data name="EditBouncedCheque" xml:space="preserve">
+    <value>عرض / تعديل شيك مرتجع</value>
+  </data>
+  <data name="EditCash_on_hand" xml:space="preserve">
+    <value>تعديل صندوق نقدية</value>
+  </data>
+  <data name="EditCostCenter" xml:space="preserve">
+    <value>تعديل مركز تكلفة</value>
+  </data>
+  <data name="EditEstimatBudget" xml:space="preserve">
+    <value>تعديل الموازنة التقديرية</value>
+  </data>
+  <data name="EditFinancialRequest" xml:space="preserve">
+    <value>تعديل طلب مالي</value>
+  </data>
+  <data name="EditFinyears" xml:space="preserve">
+    <value>تعديل سنة مالية</value>
+  </data>
+  <data name="EditFirstTimeBalance" xml:space="preserve">
+    <value>تعديل رصيد اول المدة</value>
+  </data>
+  <data name="EditIncomingPayment" xml:space="preserve">
+    <value>تعديل سند القبض</value>
+  </data>
+  <data name="EditInitialCredits" xml:space="preserve">
+    <value>عرض الاعتمادات للبنود </value>
+  </data>
+  <data name="EditItems" xml:space="preserve">
+    <value>تعديل بند</value>
+  </data>
+  <data name="EditJournalEntries" xml:space="preserve">
+    <value>تعديل قيد يومية</value>
+  </data>
+  <data name="EditOpeningBalance" xml:space="preserve">
+    <value>تعديل الرصيد الإفتتاحي</value>
+  </data>
+  <data name="EditOutgoingPayment" xml:space="preserve">
+    <value>تعديل سند الصرف</value>
+  </data>
+  <data name="EditPaymentDecision" xml:space="preserve">
+    <value>تعديل قرار مالي</value>
+  </data>
+  <data name="EditPeriods" xml:space="preserve">
+    <value>تعديل فترة محاسبية</value>
+  </data>
+  <data name="EditPettyCashadvanced" xml:space="preserve">
+    <value>تعديل تسوية عهدة - متقدم</value>
+  </data>
+  <data name="EditPrintedCheques" xml:space="preserve">
+    <value>عرض / تعديل الشيكات المطبوعة</value>
+  </data>
+  <data name="EditReceiptVoucher" xml:space="preserve">
+    <value>تعديل سند قبض</value>
+  </data>
+  <data name="EditReinforcements" xml:space="preserve">
+    <value>عرض التعزيز</value>
+  </data>
+  <data name="EditReversedJournalEntry" xml:space="preserve">
+    <value>تعديل قيد عكسي</value>
+  </data>
+  <data name="EditSettlementSchedule" xml:space="preserve">
+    <value>تعديل جدولة التسويات الجردية </value>
+  </data>
+  <data name="EditTransfers" xml:space="preserve">
+    <value>عرض مناقلة</value>
+  </data>
+  <data name="EditVATGroup" xml:space="preserve">
+    <value>تعديل الضريبة</value>
+  </data>
+  <data name="Edit_Received_Checks" xml:space="preserve">
+    <value>تعديل الشيكات المستلمة</value>
+  </data>
+  <data name="EmpId" xml:space="preserve">
+    <value>رقم الموظف</value>
+  </data>
+  <data name="EmployeeAccStatement" xml:space="preserve">
+    <value>كشف حساب موظف</value>
+  </data>
+  <data name="Employee_Name" xml:space="preserve">
+    <value>اسم الموظف</value>
+  </data>
+  <data name="Employee_number" xml:space="preserve">
+    <value>رقم الموظف</value>
+  </data>
+  <data name="EmpName" xml:space="preserve">
+    <value>اسم الموظف</value>
+  </data>
+  <data name="EmpPermissions" xml:space="preserve">
+    <value>صلاحية المستدات للمستخدم</value>
+  </data>
+  <data name="EndDate" xml:space="preserve">
+    <value>الى تاريخ</value>
+  </data>
+  <data name="EnterNoToShowLinkedAcc" xml:space="preserve">
+    <value>قم بإدخال الرقم اولاً وسوف يتم  إظهار الحساب المرتبط مباشرة</value>
+  </data>
+  <data name="EntryStatus" xml:space="preserve">
+    <value>حالة القيد</value>
+  </data>
+  <data name="EstimatBudget" xml:space="preserve">
+    <value>الموازنة التقديرية</value>
+  </data>
+  <data name="EstimateCreditAmount" xml:space="preserve">
+    <value>المبلغ التقديري دائن</value>
+  </data>
+  <data name="EstimatedBudgetReportCC" xml:space="preserve">
+    <value>تقريير الموازنة التقديرية مراكز التكلفة</value>
+  </data>
+  <data name="EstimateDebitAmount" xml:space="preserve">
+    <value>المبلغ التقديري مدين</value>
+  </data>
+  <data name="ExchangeRate" xml:space="preserve">
+    <value>التعادل</value>
+  </data>
+  <data name="ExchangeStatus" xml:space="preserve">
+    <value>حالة الصرف</value>
+  </data>
+  <data name="Exchange_Rate" xml:space="preserve">
+    <value>نسبة الصرف</value>
+  </data>
+  <data name="ExpencesDetailsReports" xml:space="preserve">
+    <value>تقرير بسندات الصرف تفصيلي</value>
+  </data>
+  <data name="ExpenseAccount" xml:space="preserve">
+    <value>حساب المصروف</value>
+  </data>
+  <data name="ExpenseData" xml:space="preserve">
+    <value>بيانات المصروف </value>
+  </data>
+  <data name="Expenses" xml:space="preserve">
+    <value>المصاريف</value>
+  </data>
+  <data name="ExpensesChequesReport" xml:space="preserve">
+    <value>تقرير بالشيكات المنصرفة</value>
+  </data>
+  <data name="Extensions" xml:space="preserve">
+    <value>الإضافات</value>
+  </data>
+  <data name="ExtractBankFile" xml:space="preserve">
+    <value>استخراج ملف البنك</value>
+  </data>
+  <data name="Fill_Following_Fields" xml:space="preserve">
+    <value>قم بتعبئة جميع الحقول التالية</value>
+  </data>
+  <data name="FinancialDeptStatement" xml:space="preserve">
+    <value>إفادة القسم المالي</value>
+  </data>
+  <data name="FinancialManager" xml:space="preserve">
+    <value>المدير المالي</value>
+  </data>
+  <data name="FinancialPosition" xml:space="preserve">
+    <value>المركز المالي</value>
+  </data>
+  <data name="FinancialPositionDate" xml:space="preserve">
+    <value>قائمة المركز المالي بتاريخ </value>
+  </data>
+  <data name="FinancialRequest" xml:space="preserve">
+    <value>طلب مالي</value>
+  </data>
+  <data name="FinancialRequestDetails" xml:space="preserve">
+    <value>عرض بيانات الطلب المالي</value>
+  </data>
+  <data name="FinancialYearClosing" xml:space="preserve">
+    <value>اغلاق السنة المالية وترحيل الأرصدة</value>
+  </data>
+  <data name="FinEndDateValidation" xml:space="preserve">
+    <value>فضلا ادخل تاريخ نهايةالسنة</value>
+  </data>
+  <data name="FinStartDateValidation" xml:space="preserve">
+    <value>فضلا ادخل تاريخ بداية السنة </value>
+  </data>
+  <data name="Finyear" xml:space="preserve">
+    <value>السنة المالية</value>
+  </data>
+  <data name="FinyearEnd" xml:space="preserve">
+    <value>نهاية السنة</value>
+  </data>
+  <data name="FinYearEndDate" xml:space="preserve">
+    <value>تاريخ نهاية السنه</value>
+  </data>
+  <data name="Finyears" xml:space="preserve">
+    <value>السنوات المالية</value>
+  </data>
+  <data name="FinyearStart" xml:space="preserve">
+    <value>بداية السنة </value>
+  </data>
+  <data name="FinYearStartDate" xml:space="preserve">
+    <value>تاريخ بدايه السنة</value>
+  </data>
+  <data name="FinYearStatus" xml:space="preserve">
+    <value>حالة السنة</value>
+  </data>
+  <data name="First_Time_Balances" xml:space="preserve">
+    <value>رصيد اول المدة</value>
+  </data>
+  <data name="Fiscal_Year_Transferred" xml:space="preserve">
+    <value>السنة المالية المراد الترحيل لها</value>
+  </data>
+  <data name="FixedAssetEdit" xml:space="preserve">
+    <value>تعديل الاصول الثابتة</value>
+  </data>
+  <data name="FixedAssets" xml:space="preserve">
+    <value>سجل الأصول الثابتة</value>
+  </data>
+  <data name="ForeignCurrencyAccountStatement" xml:space="preserve">
+    <value>كشف حساب بالعملة الأجنبية</value>
+  </data>
+  <data name="Form1" xml:space="preserve">
+    <value>نموذج رقم 1 </value>
+  </data>
+  <data name="Form2" xml:space="preserve">
+    <value>نموذج رقم 2 </value>
+  </data>
+  <data name="Form3" xml:space="preserve">
+    <value>نموذج رقم 3 </value>
+  </data>
+  <data name="Form4" xml:space="preserve">
+    <value>نموذج رقم 4 </value>
+  </data>
+  <data name="FPStatement" xml:space="preserve">
+    <value>قائمة المركز المالي</value>
+  </data>
+  <data name="fristyear" xml:space="preserve">
+    <value>السنة الاولى</value>
+  </data>
+  <data name="FromAccountNo" xml:space="preserve">
+    <value>من رقم حساب</value>
+  </data>
+  <data name="FromCostCenter" xml:space="preserve">
+    <value>مركز التكلفة من </value>
+  </data>
+  <data name="FromDocNo" xml:space="preserve">
+    <value>رقم القيد من</value>
+  </data>
+  <data name="FromNo" xml:space="preserve">
+    <value>من رقم </value>
+  </data>
+  <data name="From_Amount" xml:space="preserve">
+    <value>من مبلغ</value>
+  </data>
+  <data name="From_EmpID" xml:space="preserve">
+    <value>رقم الموظف المنقول منه</value>
+  </data>
+  <data name="From_EmpName" xml:space="preserve">
+    <value>اسم الموظف المنقول منه</value>
+  </data>
+  <data name="From_LocationName" xml:space="preserve">
+    <value>الموقع المنقول منه</value>
+  </data>
+  <data name="GeneralLedger" xml:space="preserve">
+    <value>الاستاذ العام</value>
+  </data>
+  <data name="GeneralLedgerReport" xml:space="preserve">
+    <value>الأستاذ العام</value>
+  </data>
+  <data name="GeneralManager" xml:space="preserve">
+    <value>المدير العام</value>
+  </data>
+  <data name="GeneralManagerDirecting" xml:space="preserve">
+    <value>توجيه المدير العام</value>
+  </data>
+  <data name="GeneralSettingsAndGroups" xml:space="preserve">
+    <value>من الإعدادات العامة وفئات الأصناف</value>
+  </data>
+  <data name="GenerateDailyJE" xml:space="preserve">
+    <value>توليد قيد اليومية</value>
+  </data>
+  <data name="GetAccPettyTemp" xml:space="preserve">
+    <value>جلب من العهد المؤقتة</value>
+  </data>
+  <data name="GetFromPaymentRequest" xml:space="preserve">
+    <value>جلب من طلب صرف</value>
+  </data>
+  <data name="GetLastNo" xml:space="preserve">
+    <value>جلب اخر رقم </value>
+  </data>
+  <data name="GoodsWarehousesAcc" xml:space="preserve">
+    <value>بضاعة لدى  حساب المخازن</value>
+  </data>
+  <data name="GregFinStartDateValidation" xml:space="preserve">
+    <value>فضلا ادخل تاريخ بداية السنة الميلادية</value>
+  </data>
+  <data name="GregorianFinYear" xml:space="preserve">
+    <value>السنه المالية</value>
+  </data>
+  <data name="GregorianFinYearEnd" xml:space="preserve">
+    <value>نهاية السنة </value>
+  </data>
+  <data name="GregorianFinYearStart" xml:space="preserve">
+    <value>بداية السنة </value>
+  </data>
+  <data name="GroupAssets" xml:space="preserve">
+    <value>مجموعة الاصول - قائمة المركز المالي</value>
+  </data>
+  <data name="GroupEquity" xml:space="preserve">
+    <value>مجموعة حقوق الملكية - قائمة المركز المالي</value>
+  </data>
+  <data name="GroupExpense" xml:space="preserve">
+    <value>مجموعة المصروفات - قائمة الدخل</value>
+  </data>
+  <data name="GroupIncome" xml:space="preserve">
+    <value>مجموعة الإيرادات - قائمة الدخل</value>
+  </data>
+  <data name="GroupLiabilities" xml:space="preserve">
+    <value>مجموعة الخصوم / الالتزامات - قائمة المركز المالي</value>
+  </data>
+  <data name="GroupName" xml:space="preserve">
+    <value>اسم المجموعة</value>
+  </data>
+  <data name="GroupNo" xml:space="preserve">
+    <value>رقم المجموعة</value>
+  </data>
+  <data name="GroupStatement" xml:space="preserve">
+    <value>كشف حساب مجموعة</value>
+  </data>
+  <data name="History" xml:space="preserve">
+    <value>تاريخة</value>
+  </data>
+  <data name="IBAN" xml:space="preserve">
+    <value>رقم الآيبان</value>
+  </data>
+  <data name="ID_NO" xml:space="preserve">
+    <value>رقم هوية المستفيد</value>
+  </data>
+  <data name="IncamingPaymentDetailsReport" xml:space="preserve">
+    <value>تقرير بسندات القبض تفصيلي</value>
+  </data>
+  <data name="IncamingPaymentDetailsReport1" xml:space="preserve">
+    <value>تقرير بسندات القبض تفصيلي</value>
+  </data>
+  <data name="IncamingPaymentReport" xml:space="preserve">
+    <value>تقرير بسندات القبض</value>
+  </data>
+  <data name="IncamingPaymentReportByCollection" xml:space="preserve">
+    <value>تقرير بالمقبوضات حسب المحصل</value>
+  </data>
+  <data name="IncamingPaymentSales" xml:space="preserve">
+    <value>سند قبض فاتورة مبيعات</value>
+  </data>
+  <data name="IncomeStatement" xml:space="preserve">
+    <value>قائمة الدخل</value>
+  </data>
+  <data name="IncomeTotal" xml:space="preserve">
+    <value>اجمالي الدخل</value>
+  </data>
+  <data name="IncreaseRate" xml:space="preserve">
+    <value>معدل الزيادة %</value>
+  </data>
+  <data name="InitialCredits" xml:space="preserve">
+    <value> الاعتمادات للبنود</value>
+  </data>
+  <data name="InsertMode" xml:space="preserve">
+    <value>وضع الادخال</value>
+  </data>
+  <data name="InvAmount" xml:space="preserve">
+    <value>مبلغ الفاتورة</value>
+  </data>
+  <data name="InvDate" xml:space="preserve">
+    <value>تاريخ الفاتورة</value>
+  </data>
+  <data name="InvDiscount" xml:space="preserve">
+    <value>خصم الفاتورة</value>
+  </data>
+  <data name="InventoryPrevAcc" xml:space="preserve">
+    <value>حساب المخزون المرحل</value>
+  </data>
+  <data name="InvNo" xml:space="preserve">
+    <value>رقم الفاتورة</value>
+  </data>
+  <data name="InvoiceData" xml:space="preserve">
+    <value>بيانات الفاتورة</value>
+  </data>
+  <data name="InvoiceNoFrom" xml:space="preserve">
+    <value>رقم الفاتورة من</value>
+  </data>
+  <data name="InvoiceNoTo" xml:space="preserve">
+    <value>رقم الفاتورة الى</value>
+  </data>
+  <data name="InvoiceOutgoingPayment" xml:space="preserve">
+    <value>سند صرف سداد فواتير</value>
+  </data>
+  <data name="InvoiceReceiptVoucher" xml:space="preserve">
+    <value>سند قبض سداد فواتير</value>
+  </data>
+  <data name="InvoiceTotal" xml:space="preserve">
+    <value>اجمالي الفاتورة</value>
+  </data>
+  <data name="InvoiceValue" xml:space="preserve">
+    <value>قيمة الفاتورة</value>
+  </data>
+  <data name="InvPaid" xml:space="preserve">
+    <value>المدفوع</value>
+  </data>
+  <data name="InvRemaining" xml:space="preserve">
+    <value>المتبقي</value>
+  </data>
+  <data name="IsSub" xml:space="preserve">
+    <value>له حسابات تحليلية</value>
+  </data>
+  <data name="IssuingDeliveryNote" xml:space="preserve">
+    <value>اصدار إذن صرف مع فاتورة المبيعات</value>
+  </data>
+  <data name="IssuingDirectDeliveryNote" xml:space="preserve">
+    <value>اصدار إذن صرف مباشر</value>
+  </data>
+  <data name="IssuingDirectRecevingNote" xml:space="preserve">
+    <value>اصدار إذن إضافة مباشر</value>
+  </data>
+  <data name="IssuingRecevingNote" xml:space="preserve">
+    <value>اصدار إذن إضافة مع فاتورة المشتريات</value>
+  </data>
+  <data name="Is_Help_Account" xml:space="preserve">
+    <value>لدية حسابات مساعدة</value>
+  </data>
+  <data name="ItemName" xml:space="preserve">
+    <value>اسم الصنف</value>
+  </data>
+  <data name="ItemNo" xml:space="preserve">
+    <value>رقم الصنف</value>
+  </data>
+  <data name="ItemPrice" xml:space="preserve">
+    <value>سعر الصنف</value>
+  </data>
+  <data name="Items" xml:space="preserve">
+    <value>الاصناف</value>
+  </data>
+  <data name="itemsNameAr" xml:space="preserve">
+    <value>اسم البند </value>
+  </data>
+  <data name="itemsNameEn" xml:space="preserve">
+    <value>اسم البند الانجليزي</value>
+  </data>
+  <data name="ItemsType" xml:space="preserve">
+    <value>الباب</value>
+  </data>
+  <data name="items_No" xml:space="preserve">
+    <value>رقم البند</value>
+  </data>
+  <data name="items_Status" xml:space="preserve">
+    <value>حاله البند</value>
+  </data>
+  <data name="ItemType" xml:space="preserve">
+    <value>نوع الصنف</value>
+  </data>
+  <data name="JEType" xml:space="preserve">
+    <value>نوع القيد</value>
+  </data>
+  <data name="JEUnderReview" xml:space="preserve">
+    <value>قيود يومية تحت المراجعة</value>
+  </data>
+  <data name="JE_APost" xml:space="preserve">
+    <value>الترحيل</value>
+  </data>
+  <data name="JE_CancelPost" xml:space="preserve">
+    <value>الغاء الترحيل</value>
+  </data>
+  <data name="JE_Date" xml:space="preserve">
+    <value>تاريخ القيد</value>
+  </data>
+  <data name="JE_No" xml:space="preserve">
+    <value>رقم القيد</value>
+  </data>
+  <data name="JE_Notpost" xml:space="preserve">
+    <value>القيود الغير مرحلة</value>
+  </data>
+  <data name="JE_Post" xml:space="preserve">
+    <value>القيود المرحلة</value>
+  </data>
+  <data name="JE_Posting" xml:space="preserve">
+    <value>الترحيل للقيود</value>
+  </data>
+  <data name="JE_Rejecting" xml:space="preserve">
+    <value>الغاء الترحيل</value>
+  </data>
+  <data name="JournalEntries" xml:space="preserve">
+    <value>قيود اليومية</value>
+  </data>
+  <data name="JournalEntriesName" xml:space="preserve">
+    <value>القيود</value>
+  </data>
+  <data name="JournalEntriesReport" xml:space="preserve">
+    <value>تقرير بالقيود</value>
+  </data>
+  <data name="JournalRepeat" xml:space="preserve">
+    <value>تكرار القيد</value>
+  </data>
+  <data name="JournalReverse" xml:space="preserve">
+    <value>عكس القيد</value>
+  </data>
+  <data name="LabourOfficeFileNo" xml:space="preserve">
+    <value>رقم ملف مكتب العمل</value>
+  </data>
+  <data name="LastBankReconciliationDate" xml:space="preserve">
+    <value>آخر تسوية للحساب في تاريخ</value>
+  </data>
+  <data name="LastDepreciationDate" xml:space="preserve">
+    <value>تاريخ آخر إهلاك</value>
+  </data>
+  <data name="LeftAmount" xml:space="preserve">
+    <value>المبلغ المتبقي</value>
+  </data>
+  <data name="Liabilities" xml:space="preserve">
+    <value>الالتزامات</value>
+  </data>
+  <data name="LineNO" xml:space="preserve">
+    <value>رقم السطر</value>
+  </data>
+  <data name="Logo" xml:space="preserve">
+    <value>الشعار</value>
+  </data>
+  <data name="MainAccountType" xml:space="preserve">
+    <value>نوع الحساب الرئيسي</value>
+  </data>
+  <data name="MakeAssetType" xml:space="preserve">
+    <value>يتم التشييك على انواع الاصول</value>
+  </data>
+  <data name="ManualPosting" xml:space="preserve">
+    <value>ترحيل يدوي</value>
+  </data>
+  <data name="MaxAmount" xml:space="preserve">
+    <value>المبلغ الى</value>
+  </data>
+  <data name="MembersAcc" xml:space="preserve">
+    <value>رقم حساب الاعضاء او المشتركين</value>
+  </data>
+  <data name="meter_reading" xml:space="preserve">
+    <value>قراءة العداد</value>
+  </data>
+  <data name="MinAmount" xml:space="preserve">
+    <value>المبلغ من </value>
+  </data>
+  <data name="Modification" xml:space="preserve">
+    <value>التعديلات</value>
+  </data>
+  <data name="Modify_Journal_Entry" xml:space="preserve">
+    <value>تعديل قيد اليومية</value>
+  </data>
+  <data name="MonthEnd" xml:space="preserve">
+    <value>نهاية كل شهر</value>
+  </data>
+  <data name="MonthlyDebitAge" xml:space="preserve">
+    <value>أعمار الديون - شهري</value>
+  </data>
+  <data name="MonthlyDepreciation" xml:space="preserve">
+    <value>مدة الاهلاك بالشهر</value>
+  </data>
+  <data name="MonthlyDepreciationRate" xml:space="preserve">
+    <value>نسبة الاهلاك الشهري</value>
+  </data>
+  <data name="MonthlyIncomeStatement" xml:space="preserve">
+    <value>قائمة الدخل شهري</value>
+  </data>
+  <data name="MonthlyInstallment" xml:space="preserve">
+    <value>القسط الشهري</value>
+  </data>
+  <data name="Months1_3" xml:space="preserve">
+    <value>من 1 -3  شهور</value>
+  </data>
+  <data name="Months4_6" xml:space="preserve">
+    <value>من 4 - 6 شهور</value>
+  </data>
+  <data name="Months6_12" xml:space="preserve">
+    <value>من 6 - 12 شهرا</value>
+  </data>
+  <data name="MoreThan12months" xml:space="preserve">
+    <value>اكثر من 12 شهرا</value>
+  </data>
+  <data name="MoreThan_90" xml:space="preserve">
+    <value>اكثر من 90 يوم</value>
+  </data>
+  <data name="MovementNet" xml:space="preserve">
+    <value>صافي الحركة</value>
+  </data>
+  <data name="MultipleOutgoingPayment" xml:space="preserve">
+    <value>سند صرف متعدد</value>
+  </data>
+  <data name="MultipleReceiptVoucher" xml:space="preserve">
+    <value>سند قبض متعدد</value>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>الإسم</value>
+  </data>
+  <data name="Name2" xml:space="preserve">
+    <value>الإسم الأجنبي</value>
+  </data>
+  <data name="Net" xml:space="preserve">
+    <value>الصافي</value>
+  </data>
+  <data name="NetOfthisyear" xml:space="preserve">
+    <value>صافي الحساب للعام</value>
+  </data>
+  <data name="Netvalue" xml:space="preserve">
+    <value>صافي القيمة</value>
+  </data>
+  <data name="NewAccBanks" xml:space="preserve">
+    <value>حساب بنكي جديد</value>
+  </data>
+  <data name="NewAccGroup" xml:space="preserve">
+    <value>تصنيف جديد</value>
+  </data>
+  <data name="NewAccGroups" xml:space="preserve">
+    <value>اضافة تصنيف للحسابات</value>
+  </data>
+  <data name="NewAccount" xml:space="preserve">
+    <value>حساب جديد</value>
+  </data>
+  <data name="NewBankReconciliation" xml:space="preserve">
+    <value>تسوية  بنكية جديدة</value>
+  </data>
+  <data name="NewBouncedCheque" xml:space="preserve">
+    <value>شيك مرتجع جديد</value>
+  </data>
+  <data name="NewCash_on_hand" xml:space="preserve">
+    <value>صندوق نقدية جديد</value>
+  </data>
+  <data name="NewCheque" xml:space="preserve">
+    <value>شيك جديد</value>
+  </data>
+  <data name="NewCostcenter" xml:space="preserve">
+    <value>مركز تكلفة جديد</value>
+  </data>
+  <data name="NewDecision" xml:space="preserve">
+    <value>قرار جديد</value>
+  </data>
+  <data name="NewDepreciation" xml:space="preserve">
+    <value>اهلاك جديد</value>
+  </data>
+  <data name="NewDiscardedAssets" xml:space="preserve">
+    <value>استبعاد اصل جديد</value>
+  </data>
+  <data name="NewFinyears" xml:space="preserve">
+    <value>سنة مالية جديدة</value>
+  </data>
+  <data name="NewFirstTimeBalance" xml:space="preserve">
+    <value>رصيد إفتتاحي اول المدة جديد</value>
+  </data>
+  <data name="NewInitialCredits" xml:space="preserve">
+    <value>اضافة  الاعتمادات للبنود</value>
+  </data>
+  <data name="NewInvoice" xml:space="preserve">
+    <value>فاتورة جديدة</value>
+  </data>
+  <data name="NewItems" xml:space="preserve">
+    <value>بند جديد</value>
+  </data>
+  <data name="NewJournalEntries" xml:space="preserve">
+    <value>قيد يومية جديد</value>
+  </data>
+  <data name="NewOpeningBalance" xml:space="preserve">
+    <value>رصيد إفتتاحي جديد</value>
+  </data>
+  <data name="NewOutgoingPayment" xml:space="preserve">
+    <value>سند صرف جديد</value>
+  </data>
+  <data name="NewPaymentDecision" xml:space="preserve">
+    <value>قرار صرف مالي جديد</value>
+  </data>
+  <data name="Newpaymentpaper" xml:space="preserve">
+    <value>ورقة دفع جديد</value>
+  </data>
+  <data name="NewPeriods" xml:space="preserve">
+    <value>فترة محاسبية جديدة</value>
+  </data>
+  <data name="NewReceiptpaper" xml:space="preserve">
+    <value>ورقة قبض جديد</value>
+  </data>
+  <data name="NewReceiptVoucher" xml:space="preserve">
+    <value>سند قبض جديد</value>
+  </data>
+  <data name="NewRecord" xml:space="preserve">
+    <value>سجل جديد</value>
+  </data>
+  <data name="NewReinforcements" xml:space="preserve">
+    <value>اضافة التعزيز</value>
+  </data>
+  <data name="NewRequest" xml:space="preserve">
+    <value>طلب جديد</value>
+  </data>
+  <data name="NewTransfers" xml:space="preserve">
+    <value>اضافة مناقلة</value>
+  </data>
+  <data name="NewType" xml:space="preserve">
+    <value>نوع جديد</value>
+  </data>
+  <data name="NewVATGroup" xml:space="preserve">
+    <value>نوع ضريبة جديد</value>
+  </data>
+  <data name="New_Check" xml:space="preserve">
+    <value>شيك مرتجع جديد</value>
+  </data>
+  <data name="new_transfer" xml:space="preserve">
+    <value>نقل مجموعة اصول من موظف الى موظف</value>
+  </data>
+  <data name="Next_FinYear" xml:space="preserve">
+    <value>السنة القادمة</value>
+  </data>
+  <data name="next_one" xml:space="preserve">
+    <value>التالي</value>
+  </data>
+  <data name="No" xml:space="preserve">
+    <value>الرقم</value>
+  </data>
+  <data name="NoFooterImage" xml:space="preserve">
+    <value>لم يتم تحديد صورة للتذليل</value>
+  </data>
+  <data name="NoLogoImage" xml:space="preserve">
+    <value>لم يتم تحديد صورة للشعار</value>
+  </data>
+  <data name="NoReportImage" xml:space="preserve">
+    <value>لم يتم تحديد صورة للتقارير</value>
+  </data>
+  <data name="NotDue" xml:space="preserve">
+    <value>غير مستحقة</value>
+  </data>
+  <data name="Note" xml:space="preserve">
+    <value>ملاحظة</value>
+  </data>
+  <data name="Notes" xml:space="preserve">
+    <value>ملاحظات</value>
+  </data>
+  <data name="NotIssuingDirectDeliveryNote" xml:space="preserve">
+    <value>عدم اصدار إذن صرف  مباشر</value>
+  </data>
+  <data name="NotIssuingDirectRecevingNote" xml:space="preserve">
+    <value>عدم اصدار إذن إضافة مباشر</value>
+  </data>
+  <data name="NumberOfRepeat" xml:space="preserve">
+    <value>عدد التكرار</value>
+  </data>
+  <data name="NumberPaper" xml:space="preserve">
+    <value>يجب عليك إدخال عدد الأوراق</value>
+  </data>
+  <data name="Number_the_cost" xml:space="preserve">
+    <value>الرقم م | التكلفة1 </value>
+  </data>
+  <data name="Number_the_cost2" xml:space="preserve">
+    <value>الرقم م | التكلفة2</value>
+  </data>
+  <data name="Number_the_cost3" xml:space="preserve">
+    <value>الرقم م | التكلفة3</value>
+  </data>
+  <data name="NumbringType" xml:space="preserve">
+    <value>آلية الترقيم تلقائي</value>
+  </data>
+  <data name="OneAssetType" xml:space="preserve">
+    <value>نوع الاصل</value>
+  </data>
+  <data name="OpeningAssetCost" xml:space="preserve">
+    <value>تكلفة الأصل الافتتاحي</value>
+  </data>
+  <data name="OpeningBalance" xml:space="preserve">
+    <value>رصيد الافتتاحي</value>
+  </data>
+  <data name="OpeningDate" xml:space="preserve">
+    <value>تاريخ الرصيد الافتتاحي</value>
+  </data>
+  <data name="OpeningJEDate" xml:space="preserve">
+    <value>تاريخ القيد الافتتاحي</value>
+  </data>
+  <data name="OutgoingPayment" xml:space="preserve">
+    <value>سند صرف</value>
+  </data>
+  <data name="OutgoingPaymentPurchase" xml:space="preserve">
+    <value>سند صرف فاتورة مشتريات</value>
+  </data>
+  <data name="OutgoingPaymentReport" xml:space="preserve">
+    <value>تقرير بسندات الصرف</value>
+  </data>
+  <data name="Paid" xml:space="preserve">
+    <value>صرفت</value>
+  </data>
+  <data name="PaidFor" xml:space="preserve">
+    <value>يصرف الى</value>
+  </data>
+  <data name="PaidTo" xml:space="preserve">
+    <value>يصرف الى</value>
+  </data>
+  <data name="Paid_for" xml:space="preserve">
+    <value>يصرف لـ</value>
+  </data>
+  <data name="PaperNumber" xml:space="preserve">
+    <value>عدد الورق</value>
+  </data>
+  <data name="Parent" xml:space="preserve">
+    <value>رئيسي</value>
+  </data>
+  <data name="ParentAccount" xml:space="preserve">
+    <value>الحساب الاب</value>
+  </data>
+  <data name="PayablesPaper" xml:space="preserve">
+    <value>اوراق الدفع</value>
+  </data>
+  <data name="PayablesPaperEdit" xml:space="preserve">
+    <value>تعديل اوراق الدفع</value>
+  </data>
+  <data name="PayablesPaperNew" xml:space="preserve">
+    <value>اضافة اوراق الدفع</value>
+  </data>
+  <data name="PaymentData" xml:space="preserve">
+    <value>بيانات السداد</value>
+  </data>
+  <data name="PaymentDate" xml:space="preserve">
+    <value>تاريخ السداد</value>
+  </data>
+  <data name="PaymentDecision" xml:space="preserve">
+    <value>قرار صرف</value>
+  </data>
+  <data name="PaymentDecisionDetails" xml:space="preserve">
+    <value>تفاصيل القرار المالي</value>
+  </data>
+  <data name="PaymentRequestNo" xml:space="preserve">
+    <value>رقم طلب الصرف</value>
+  </data>
+  <data name="PaymentType" xml:space="preserve">
+    <value>طريقة الدفع</value>
+  </data>
+  <data name="PaymentValue" xml:space="preserve">
+    <value>قيمة السداد</value>
+  </data>
+  <data name="Payment_Data" xml:space="preserve">
+    <value>بيانات السداد</value>
+  </data>
+  <data name="PayrollData" xml:space="preserve">
+    <value>بيانات الراتب</value>
+  </data>
+  <data name="Period" xml:space="preserve">
+    <value>الفترة</value>
+  </data>
+  <data name="PeriodEnd" xml:space="preserve">
+    <value>نهاية الفترة المحاسبية</value>
+  </data>
+  <data name="PeriodicJournal" xml:space="preserve">
+    <value>القيود الدورية</value>
+  </data>
+  <data name="Periods" xml:space="preserve">
+    <value>الفترات المحاسبية</value>
+  </data>
+  <data name="PeriodStart" xml:space="preserve">
+    <value>بداية الفترة المحاسبية</value>
+  </data>
+  <data name="PettyCashAccountTYPETotal" xml:space="preserve">
+    <value>تقرير اجمالي حسب نوع الحساب</value>
+  </data>
+  <data name="PettyCashadvanced" xml:space="preserve">
+    <value>تسوية العهد - متقدم</value>
+  </data>
+  <data name="PettyCashBranchsTotal" xml:space="preserve">
+    <value>تقرير اجمالي حسب الفرع</value>
+  </data>
+  <data name="PettyCashClearanceTYPETotal" xml:space="preserve">
+    <value>تقرير اجمالي حسب نوع التسوية</value>
+  </data>
+  <data name="PettyCashComprehensiveReports" xml:space="preserve">
+    <value>تقارير شاملة تسوية العهد</value>
+  </data>
+  <data name="PettyCashCostCenterTotal" xml:space="preserve">
+    <value>تقرير اجمالي حسب مركز التكلفة</value>
+  </data>
+  <data name="PettyCashdata" xml:space="preserve">
+    <value>بيانات التسوية</value>
+  </data>
+  <data name="PettyCashEmpDetails" xml:space="preserve">
+    <value>تقرير تفصيلي حسب الموظف</value>
+  </data>
+  <data name="PettyCashEmpTotal" xml:space="preserve">
+    <value>تقرير اجمالي حسب الموظف</value>
+  </data>
+  <data name="PettyCashExpenseTYPETotal" xml:space="preserve">
+    <value>تقرير اجمالي حسب نوع المصروف</value>
+  </data>
+  <data name="PettyCashReportTYPE" xml:space="preserve">
+    <value>نوع التقرير</value>
+  </data>
+  <data name="PettyCashTYPETotal" xml:space="preserve">
+    <value>تقرير اجمالي حسب نوع العهدة</value>
+  </data>
+  <data name="Post" xml:space="preserve">
+    <value>ترحيل</value>
+  </data>
+  <data name="Posted" xml:space="preserve">
+    <value>مرحل</value>
+  </data>
+  <data name="Posted_UnPosted" xml:space="preserve">
+    <value>مرحل - غير مرحل</value>
+  </data>
+  <data name="Posting" xml:space="preserve">
+    <value>الترحيل للقيود</value>
+  </data>
+  <data name="Preparation_Bank_Memorandum" xml:space="preserve">
+    <value>إعداد مذكرة تسوية بنكية</value>
+  </data>
+  <data name="Previousduedate" xml:space="preserve">
+    <value>Previous due date</value>
+  </data>
+  <data name="previous_meter_reading" xml:space="preserve">
+    <value>قرائة العداد السابق</value>
+  </data>
+  <data name="PrintCheque" xml:space="preserve">
+    <value>طباعة الشيك</value>
+  </data>
+  <data name="PrintChequeAll" xml:space="preserve">
+    <value>طباعة شيك لكل واحد</value>
+  </data>
+  <data name="PrintDoc" xml:space="preserve">
+    <value>طباعة القيد</value>
+  </data>
+  <data name="PrintedChequesReport" xml:space="preserve">
+    <value>تقرير بالشيكات المطبوعة</value>
+  </data>
+  <data name="PrintFooter" xml:space="preserve">
+    <value>تذييل الطباعة</value>
+  </data>
+  <data name="PrintForm1" xml:space="preserve">
+    <value>طباعة نموذج رقم 1</value>
+  </data>
+  <data name="PrintForm2" xml:space="preserve">
+    <value>طباعة نموذج رقم 2</value>
+  </data>
+  <data name="PrintForm3" xml:space="preserve">
+    <value>طباعة نموذج رقم 3</value>
+  </data>
+  <data name="PrintJE" xml:space="preserve">
+    <value>طباعة القيد</value>
+  </data>
+  <data name="PrintLogo" xml:space="preserve">
+    <value>شعار الطباعة</value>
+  </data>
+  <data name="PrintNewCheque" xml:space="preserve">
+    <value>طباعة شيك جديد</value>
+  </data>
+  <data name="PrintRequestWithWorkflow" xml:space="preserve">
+    <value>طباعة الطلب المالي مع سير العمل</value>
+  </data>
+  <data name="PrintTotalyReport" xml:space="preserve">
+    <value>طباعة تقرير إجمالي</value>
+  </data>
+  <data name="PrintVoucher" xml:space="preserve">
+    <value>طباعة السند </value>
+  </data>
+  <data name="PrintVoucher2" xml:space="preserve">
+    <value>طباعة السند 2</value>
+  </data>
+  <data name="PrintVoucher3" xml:space="preserve">
+    <value>طباعة السند 3</value>
+  </data>
+  <data name="PrintWithWorkflow" xml:space="preserve">
+    <value>طباعة مع سير العمل</value>
+  </data>
+  <data name="Print_Without_The_User" xml:space="preserve">
+    <value>طباعة بدون المستخدم</value>
+  </data>
+  <data name="Print_With_The_User" xml:space="preserve">
+    <value>طباعة مع المستخدم</value>
+  </data>
+  <data name="ProfitandLoss" xml:space="preserve">
+    <value>الأرباح والخسائر</value>
+  </data>
+  <data name="ProfitandLossAcc" xml:space="preserve">
+    <value>حساب الأرباح والخسائر</value>
+  </data>
+  <data name="ProfitandLossAccName" xml:space="preserve">
+    <value>اسم حساب الأرباح والخسائر</value>
+  </data>
+  <data name="ProfitandLossAccNo" xml:space="preserve">
+    <value>رقم حساب الأرباح والخسائر</value>
+  </data>
+  <data name="Projects" xml:space="preserve">
+    <value>المشروع</value>
+  </data>
+  <data name="ProjectsBudgetEstimate" xml:space="preserve">
+    <value>الموازنة التقديرية للمشاريع </value>
+  </data>
+  <data name="ProjectsBudgetEstimateAdd" xml:space="preserve">
+    <value>اضافة موازنة تقديرية للمشروع</value>
+  </data>
+  <data name="ProjectsBudgetEstimateEdit" xml:space="preserve">
+    <value>تعديل موازنة تقديرية للمشروع</value>
+  </data>
+  <data name="ProjectsBudgetEstimatReport" xml:space="preserve">
+    <value>تقرير الموازنة التقديرية لمشروع</value>
+  </data>
+  <data name="PurchaseAccountName" xml:space="preserve">
+    <value>اسم حساب المشتريات</value>
+  </data>
+  <data name="PurchaseAccountNo" xml:space="preserve">
+    <value>رقم حساب المشتريات</value>
+  </data>
+  <data name="PurchaseData" xml:space="preserve">
+    <value>بيانات الشراء</value>
+  </data>
+  <data name="PurchaseDate" xml:space="preserve">
+    <value>تاريخ الشراء</value>
+  </data>
+  <data name="PurchaseOrder" xml:space="preserve">
+    <value>رقم امر الشراء</value>
+  </data>
+  <data name="Quantity" xml:space="preserve">
+    <value>الكمية</value>
+  </data>
+  <data name="Rate" xml:space="preserve">
+    <value>النسبة</value>
+  </data>
+  <data name="Reason" xml:space="preserve">
+    <value>السبب</value>
+  </data>
+  <data name="receipt" xml:space="preserve">
+    <value>سند صرف</value>
+  </data>
+  <data name="ReceiptVoucherRealestate" xml:space="preserve">
+    <value>سند قبص سداد دفعات ايجار</value>
+  </data>
+  <data name="ReceiptVouchers" xml:space="preserve">
+    <value>سندات القبض</value>
+  </data>
+  <data name="ReceivablesPaper" xml:space="preserve">
+    <value>اوراق القبض</value>
+  </data>
+  <data name="ReceivablesPaperEdit" xml:space="preserve">
+    <value>تعديل اوراق القبض</value>
+  </data>
+  <data name="ReceivablesPaperNew" xml:space="preserve">
+    <value>اضافة اوراق القبض</value>
+  </data>
+  <data name="ReceivedFrom" xml:space="preserve">
+    <value>استلمنا من</value>
+  </data>
+  <data name="Recipient" xml:space="preserve">
+    <value>المستفيد</value>
+  </data>
+  <data name="RecipientName" xml:space="preserve">
+    <value>اسم المستفيد</value>
+  </data>
+  <data name="RecipientNo" xml:space="preserve">
+    <value>رقم المستفيد</value>
+  </data>
+  <data name="Recording_Received_Checks" xml:space="preserve">
+    <value>تسجيل الشيكات المستلمة</value>
+  </data>
+  <data name="ReferenceCode" xml:space="preserve">
+    <value>كود المرجع</value>
+  </data>
+  <data name="ReferenceNo" xml:space="preserve">
+    <value>رقم المرجع</value>
+  </data>
+  <data name="ReferenceNoFrom" xml:space="preserve">
+    <value>رقم المرجع من</value>
+  </data>
+  <data name="ReferenceNoTo" xml:space="preserve">
+    <value>رقم المرجع الى</value>
+  </data>
+  <data name="REFRANCEDATE" xml:space="preserve">
+    <value>تاريخ المرجع</value>
+  </data>
+  <data name="REFRANCENO" xml:space="preserve">
+    <value>رقم المرجع</value>
+  </data>
+  <data name="RegenerateScheduling" xml:space="preserve">
+    <value>انشاء الجدولة</value>
+  </data>
+  <data name="Register_New_Check" xml:space="preserve">
+    <value>تسجيل شيك جديد</value>
+  </data>
+  <data name="Registration_bill_exchange" xml:space="preserve">
+    <value>تسجيل سند صرف</value>
+  </data>
+  <data name="Reinforcements" xml:space="preserve">
+    <value>التعزيز</value>
+  </data>
+  <data name="Remaining" xml:space="preserve">
+    <value>الفرق</value>
+  </data>
+  <data name="ReportPettyCash" xml:space="preserve">
+    <value>تقرير تسوية العهد</value>
+  </data>
+  <data name="ReportReceiptsReceivedBy" xml:space="preserve">
+    <value>كشف حساب المقبوضات بواسطة المحصل</value>
+  </data>
+  <data name="RequestDate" xml:space="preserve">
+    <value>تاريخ الطلب</value>
+  </data>
+  <data name="RequestDept" xml:space="preserve">
+    <value>الجهة الطالبة</value>
+  </data>
+  <data name="RequestDetails" xml:space="preserve">
+    <value>تفاصيل الطلب</value>
+  </data>
+  <data name="RequestEndDate" xml:space="preserve">
+    <value>تاريخ نهاية الطلب</value>
+  </data>
+  <data name="RequestNo" xml:space="preserve">
+    <value>رقم الطلب</value>
+  </data>
+  <data name="RequestPriority" xml:space="preserve">
+    <value>أولوية الطلب</value>
+  </data>
+  <data name="RequestSentToFinancialManager" xml:space="preserve">
+    <value>الطلبات المرسلة للمدير المالي</value>
+  </data>
+  <data name="RequestSentToGeneralManager" xml:space="preserve">
+    <value>الطلبات المرسلة للمدير العام</value>
+  </data>
+  <data name="RequestStartDate" xml:space="preserve">
+    <value>تاريخ بداية الطلب</value>
+  </data>
+  <data name="RequestStatus" xml:space="preserve">
+    <value>حالة الطلب</value>
+  </data>
+  <data name="RequestStep" xml:space="preserve">
+    <value>مرحلة الطلب</value>
+  </data>
+  <data name="RequestType" xml:space="preserve">
+    <value>نوع الطلب</value>
+  </data>
+  <data name="ReScheduling" xml:space="preserve">
+    <value>اعادة جدولة</value>
+  </data>
+  <data name="Revaluationgainslosses" xml:space="preserve">
+    <value>أرباح وخسائر إعادة التقييم</value>
+  </data>
+  <data name="Revenues" xml:space="preserve">
+    <value>الإيرادات</value>
+  </data>
+  <data name="ReverseExists" xml:space="preserve">
+    <value>تم عمل قيد عكسي لهذا القيد من قبل ولن تتمكن من عكسه مرة أخرى</value>
+  </data>
+  <data name="ReverseRestriction" xml:space="preserve">
+    <value>عكس القيد</value>
+  </data>
+  <data name="Reverse_Constraint" xml:space="preserve">
+    <value>قيد عكسي جديد</value>
+  </data>
+  <data name="Reverse_restrictions" xml:space="preserve">
+    <value>القيود العكسية</value>
+  </data>
+  <data name="ReviewFinReqFromFinManager" xml:space="preserve">
+    <value>دراسة الطلب المالي من قبل المدير المالي</value>
+  </data>
+  <data name="ReviewFinReqFromGenManager" xml:space="preserve">
+    <value>دراسة الطلب المالي من قبل المدير العام</value>
+  </data>
+  <data name="SalesAcc" xml:space="preserve">
+    <value>حساب المبيعات</value>
+  </data>
+  <data name="SalesAccountName" xml:space="preserve">
+    <value>اسم حساب المبيعات</value>
+  </data>
+  <data name="SalesAccountNo" xml:space="preserve">
+    <value>رقم حساب المبيعات</value>
+  </data>
+  <data name="SalesProfitsAcc" xml:space="preserve">
+    <value>حساب ارباح المبيعات</value>
+  </data>
+  <data name="SalesSetting" xml:space="preserve">
+    <value>إعدادات حسابات المبيعات</value>
+  </data>
+  <data name="SaveTemp" xml:space="preserve">
+    <value>حفظ مؤقت</value>
+  </data>
+  <data name="ScheduleDates" xml:space="preserve">
+    <value>تواريخ الجدولة</value>
+  </data>
+  <data name="ScheduleDetails" xml:space="preserve">
+    <value>تفاصيل الجدولة</value>
+  </data>
+  <data name="Search_Options" xml:space="preserve">
+    <value>خيارات البحث</value>
+  </data>
+  <data name="secondyear" xml:space="preserve">
+    <value>السنة الثانية</value>
+  </data>
+  <data name="SecuritiesSettlement" xml:space="preserve">
+    <value>تسوية الاوراق المالية</value>
+  </data>
+  <data name="SecuritiesSettlementadd" xml:space="preserve">
+    <value>اضافة تسوية الاوراق المالية</value>
+  </data>
+  <data name="SecuritiesSettlementview" xml:space="preserve">
+    <value>عرض  تسوية الاوراق المالية</value>
+  </data>
+  <data name="SelectAvailableTransactions" xml:space="preserve">
+    <value>قم بالتحديد على الحركات المتوفرة في كشف الحساب البنكي ليتم تسويتها</value>
+  </data>
+  <data name="SelectTransToBeRemoved" xml:space="preserve">
+    <value>قم بالتحديد على الحركات المراد الغاءها من التسوية</value>
+  </data>
+  <data name="SerialNo" xml:space="preserve">
+    <value>سيريال</value>
+  </data>
+  <data name="SettingFinancialPaper" xml:space="preserve">
+    <value>اعدادت الاوراق المالية</value>
+  </data>
+  <data name="SettingFinancialPaperEdit" xml:space="preserve">
+    <value>تعديل اعدادت الاوراق المالية</value>
+  </data>
+  <data name="SettingFinancialPaperNew" xml:space="preserve">
+    <value>اضافة اعدادت الاوراق المالية</value>
+  </data>
+  <data name="SettlementSchedule" xml:space="preserve">
+    <value>جدولة التسويات الجردية</value>
+  </data>
+  <data name="SettlementScheduleEntries" xml:space="preserve">
+    <value>قيود التسويات الجردية - الدورية</value>
+  </data>
+  <data name="Settlement_Data" xml:space="preserve">
+    <value>بيانات التسوية</value>
+  </data>
+  <data name="Settlement_type" xml:space="preserve">
+    <value>نوع التسوية</value>
+  </data>
+  <data name="ShowAllLevel" xml:space="preserve">
+    <value>إظهار جميع المستويات</value>
+  </data>
+  <data name="ShowMessage" xml:space="preserve">
+    <value>اظهار رسالة</value>
+  </data>
+  <data name="SoldGoodsCostAccount" xml:space="preserve">
+    <value>حساب تكلفة البضاعة المباعة</value>
+  </data>
+  <data name="SoldOrDisharededAssets" xml:space="preserve">
+    <value>الأصول المستبعدة / المباعة</value>
+  </data>
+  <data name="StartDate" xml:space="preserve">
+    <value>من تاريخ</value>
+  </data>
+  <data name="StartingDate" xml:space="preserve">
+    <value>تاريخ البدأ</value>
+  </data>
+  <data name="Statement_of_Settlement" xml:space="preserve">
+    <value>بيان التسوية</value>
+  </data>
+  <data name="Statisticalreport" xml:space="preserve">
+    <value>تقرير إحصائي</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>الحالة</value>
+  </data>
+  <data name="SubAccName" xml:space="preserve">
+    <value>اسم الحساب المساعد</value>
+  </data>
+  <data name="SubAccNo" xml:space="preserve">
+    <value>رقم الحساب المساعد</value>
+  </data>
+  <data name="Subitems" xml:space="preserve">
+    <value>البنود </value>
+  </data>
+  <data name="SubsidiaryAccountTypes" xml:space="preserve">
+    <value>انواع الحسابات المساعدة التابعة</value>
+  </data>
+  <data name="SubTotal" xml:space="preserve">
+    <value>الصافي</value>
+  </data>
+  <data name="Summary" xml:space="preserve">
+    <value>ملخص الأرصدة</value>
+  </data>
+  <data name="Supplier" xml:space="preserve">
+    <value>المورد</value>
+  </data>
+  <data name="SupplierAcc" xml:space="preserve">
+    <value>حساب الموردين</value>
+  </data>
+  <data name="SupplierAccStatement" xml:space="preserve">
+    <value>كشف حساب مورد</value>
+  </data>
+  <data name="SupplierAccStatementFromTo" xml:space="preserve">
+    <value>كشف حساب مورد من الى</value>
+  </data>
+  <data name="SupplierInvoiceNo" xml:space="preserve">
+    <value>رقم فاتورة المورد</value>
+  </data>
+  <data name="SupplierName" xml:space="preserve">
+    <value>اسم المورد</value>
+  </data>
+  <data name="SupplierNo" xml:space="preserve">
+    <value>رقم المورد</value>
+  </data>
+  <data name="SystemTransactions" xml:space="preserve">
+    <value>الحركات في النظام</value>
+  </data>
+  <data name="Tax" xml:space="preserve">
+    <value>الضريبة</value>
+  </data>
+  <data name="TaxDeclaration" xml:space="preserve">
+    <value>الاقرار الضريبي</value>
+  </data>
+  <data name="TaxRegNumber" xml:space="preserve">
+    <value>الرقم الضريبي</value>
+  </data>
+  <data name="TaxValue" xml:space="preserve">
+    <value>قيمة الضريبة</value>
+  </data>
+  <data name="TBCurrCredit" xml:space="preserve">
+    <value>حركة الفترة دائن</value>
+  </data>
+  <data name="TBCurrDebit" xml:space="preserve">
+    <value>حركة الفترة مدين</value>
+  </data>
+  <data name="TBNextCredit" xml:space="preserve">
+    <value>الرصيد الحالي دائن</value>
+  </data>
+  <data name="TBNextDebit" xml:space="preserve">
+    <value>الرصيد الحالي مدين</value>
+  </data>
+  <data name="TBNoZero" xml:space="preserve">
+    <value>بدون الصفرية</value>
+  </data>
+  <data name="TBPrevCredit" xml:space="preserve">
+    <value>الرصيد السابق دائن</value>
+  </data>
+  <data name="TBPrevDebit" xml:space="preserve">
+    <value>الرصيد السابق مدين</value>
+  </data>
+  <data name="TBTotalType" xml:space="preserve">
+    <value>النوع</value>
+  </data>
+  <data name="Template" xml:space="preserve">
+    <value>القالب</value>
+  </data>
+  <data name="Temporary" xml:space="preserve">
+    <value>مؤقت</value>
+  </data>
+  <data name="Theaccountalreadyexists" xml:space="preserve">
+    <value>الحساب موجود مسبقا</value>
+  </data>
+  <data name="the_document" xml:space="preserve">
+    <value>المستند</value>
+  </data>
+  <data name="The_Fund_the_bank" xml:space="preserve">
+    <value>الصندوق | البنك</value>
+  </data>
+  <data name="The_resource" xml:space="preserve">
+    <value>اسم المورد</value>
+  </data>
+  <data name="thirdyear" xml:space="preserve">
+    <value>السنة الثالثة</value>
+  </data>
+  <data name="ToAccountNo" xml:space="preserve">
+    <value>الى رقم حساب</value>
+  </data>
+  <data name="ToDocNo" xml:space="preserve">
+    <value>رقم القيد الى</value>
+  </data>
+  <data name="ToNo" xml:space="preserve">
+    <value>الى رقم</value>
+  </data>
+  <data name="ToReview" xml:space="preserve">
+    <value>تحويل للمراجعة</value>
+  </data>
+  <data name="Total" xml:space="preserve">
+    <value>الإجمالي</value>
+  </data>
+  <data name="TotalAdditions" xml:space="preserve">
+    <value>إجمالي الإضافات</value>
+  </data>
+  <data name="TotalAssets" xml:space="preserve">
+    <value>مجموع الموجودات</value>
+  </data>
+  <data name="Totalbalance" xml:space="preserve">
+    <value>اجمالي الرصيد</value>
+  </data>
+  <data name="Totalbanks" xml:space="preserve">
+    <value>اجمالي البنوك</value>
+  </data>
+  <data name="TotalCash" xml:space="preserve">
+    <value>اجمالي الصناديق</value>
+  </data>
+  <data name="TotalClosingDepreciation" xml:space="preserve">
+    <value>مجموع الاهلاك الختامي</value>
+  </data>
+  <data name="TotalCredit" xml:space="preserve">
+    <value>الإضافات</value>
+  </data>
+  <data name="TotalDebit" xml:space="preserve">
+    <value>الخصومات</value>
+  </data>
+  <data name="TotalDebitAndCreditBalance" xml:space="preserve">
+    <value>الرصيد الدفتري بعد الإضافات والخصومات</value>
+  </data>
+  <data name="TotalDepreciation" xml:space="preserve">
+    <value>اجمالي الاهلاك</value>
+  </data>
+  <data name="TotalDiscounts" xml:space="preserve">
+    <value>إجمالي الخصومات</value>
+  </data>
+  <data name="TotalLiabilities" xml:space="preserve">
+    <value>مجموع الالتزامات وحقوق الملكية</value>
+  </data>
+  <data name="Totalliquidity" xml:space="preserve">
+    <value>اجمالي السيولة</value>
+  </data>
+  <data name="TotalOpeningDepreciation" xml:space="preserve">
+    <value>مجموع الإهلاك الإفتتاحي</value>
+  </data>
+  <data name="TotalPayment" xml:space="preserve">
+    <value>إجمالي المبلغ المدفوع</value>
+  </data>
+  <data name="Totals" xml:space="preserve">
+    <value>الإجماليات</value>
+  </data>
+  <data name="Total_H" xml:space="preserve">
+    <value>الاجمالي</value>
+  </data>
+  <data name="To_Amount" xml:space="preserve">
+    <value>الى مبلغ</value>
+  </data>
+  <data name="To_EmpID" xml:space="preserve">
+    <value>رقم الموظف المنقول له</value>
+  </data>
+  <data name="To_EmpName" xml:space="preserve">
+    <value>اسم الموظف المنقول له</value>
+  </data>
+  <data name="To_LocationName" xml:space="preserve">
+    <value>الموقع المنقول له</value>
+  </data>
+  <data name="to_me" xml:space="preserve">
+    <value>إلى</value>
+  </data>
+  <data name="TrailBalance" xml:space="preserve">
+    <value>ميزان المراجعة</value>
+  </data>
+  <data name="transactions" xml:space="preserve">
+    <value>العمليات</value>
+  </data>
+  <data name="TransactionsDescription" xml:space="preserve">
+    <value>بيان الحركات</value>
+  </data>
+  <data name="TransactionType" xml:space="preserve">
+    <value>نوع الحركة</value>
+  </data>
+  <data name="Transfer" xml:space="preserve">
+    <value>نقل</value>
+  </data>
+  <data name="TransferDate" xml:space="preserve">
+    <value>تاريخ النقل</value>
+  </data>
+  <data name="TransferFromBranch" xml:space="preserve">
+    <value>نقل من الفرع</value>
+  </data>
+  <data name="TransferFromFacility" xml:space="preserve">
+    <value>نقل من المنشأة</value>
+  </data>
+  <data name="TransferFromGeneralLedger" xml:space="preserve">
+    <value>الغاء الترحيل للقيود من الاستاذ العام</value>
+  </data>
+  <data name="TransferPermissions" xml:space="preserve">
+    <value>صلاحية الترحيل</value>
+  </data>
+  <data name="Transfers" xml:space="preserve">
+    <value>المناقلات</value>
+  </data>
+  <data name="TransferToBranch" xml:space="preserve">
+    <value>نقل الى الفرع</value>
+  </data>
+  <data name="TransferToFacility" xml:space="preserve">
+    <value>نقل الى المنشأة</value>
+  </data>
+  <data name="TransferToGeneralLedger" xml:space="preserve">
+    <value>ترحيل القيود الى الاستاذ العام</value>
+  </data>
+  <data name="TransFrom_EmpName" xml:space="preserve">
+    <value>اسم الموظف المحول منه</value>
+  </data>
+  <data name="TransFrom_Location" xml:space="preserve">
+    <value>الموقع المحول منه</value>
+  </data>
+  <data name="TransNumberInPeriod" xml:space="preserve">
+    <value>عدد الحركات خلال الفترة</value>
+  </data>
+  <data name="TransReceiptVoucher" xml:space="preserve">
+    <value>سند قبض سداد بوليصات الشحن</value>
+  </data>
+  <data name="TransTo_EmpName" xml:space="preserve">
+    <value>اسم الموظف المحول له </value>
+  </data>
+  <data name="TransTo_Location" xml:space="preserve">
+    <value>الموقع المحول له </value>
+  </data>
+  <data name="TStep" xml:space="preserve">
+    <value>المرحلة</value>
+  </data>
+  <data name="TSub" xml:space="preserve">
+    <value>تحليلي</value>
+  </data>
+  <data name="Type" xml:space="preserve">
+    <value>النوع</value>
+  </data>
+  <data name="TypeCode" xml:space="preserve">
+    <value>رقم النوع</value>
+  </data>
+  <data name="TypeName" xml:space="preserve">
+    <value>اسم النوع</value>
+  </data>
+  <data name="Type_custody" xml:space="preserve">
+    <value>نوع العهدة</value>
+  </data>
+  <data name="Type_expense" xml:space="preserve">
+    <value>نوع المصروف</value>
+  </data>
+  <data name="Underreview" xml:space="preserve">
+    <value>تحت المراجعة</value>
+  </data>
+  <data name="UnitPrice" xml:space="preserve">
+    <value>سعر الوحدة</value>
+  </data>
+  <data name="UnitPriceTotal" xml:space="preserve">
+    <value>الصافي</value>
+  </data>
+  <data name="Unpaid" xml:space="preserve">
+    <value>لم تصرف</value>
+  </data>
+  <data name="Unpost" xml:space="preserve">
+    <value>الغاء الترحيل</value>
+  </data>
+  <data name="UnPosted" xml:space="preserve">
+    <value>غير مرحل</value>
+  </data>
+  <data name="VATActive" xml:space="preserve">
+    <value>تفعيل ضريبة القيمة المضافة</value>
+  </data>
+  <data name="VatAmount" xml:space="preserve">
+    <value>قيمة VAT</value>
+  </data>
+  <data name="VatData" xml:space="preserve">
+    <value>بيانات ضريبة القيمة المضافة</value>
+  </data>
+  <data name="VATgroup" xml:space="preserve">
+    <value>ضريبة القيمة المضافة</value>
+  </data>
+  <data name="VATName" xml:space="preserve">
+    <value>الإسم</value>
+  </data>
+  <data name="VATPurshaseAcc" xml:space="preserve">
+    <value>حساب مشتريات ضريبة القيمة المضافة </value>
+  </data>
+  <data name="VATRate" xml:space="preserve">
+    <value>النسبة</value>
+  </data>
+  <data name="VatRate_1_100" xml:space="preserve">
+    <value>نسبة ضريبة القيمة المضافة بين 0 والـ 100</value>
+  </data>
+  <data name="VatResgisterNo" xml:space="preserve">
+    <value>رقم الاشتراك في ضريبة القيمة المضافة</value>
+  </data>
+  <data name="VATSalesAcc" xml:space="preserve">
+    <value>حساب مبيعات ضريبة القيمة المضافة </value>
+  </data>
+  <data name="Vat_Rate" xml:space="preserve">
+    <value>نسبة VAT</value>
+  </data>
+  <data name="ViewMode" xml:space="preserve">
+    <value>وضع العرض</value>
+  </data>
+  <data name="ViewRequest" xml:space="preserve">
+    <value>عرض الطلب</value>
+  </data>
+  <data name="View_Edit_Check_Returned" xml:space="preserve">
+    <value>عرض / تعديل شيك مرتجع</value>
+  </data>
+  <data name="VirtualCostCenter" xml:space="preserve">
+    <value>مركز التكلفة الافتراضي</value>
+  </data>
+  <data name="VirtualCostCenterNo" xml:space="preserve">
+    <value>رقم مركز التكلفة الافتراضي</value>
+  </data>
+  <data name="VoucherMethod" xml:space="preserve">
+    <value>طريقة توليد السندات</value>
+  </data>
+  <data name="VoucherNo" xml:space="preserve">
+    <value>رقم السند</value>
+  </data>
+  <data name="VoucherOneForAllPayroll" xml:space="preserve">
+    <value>سند صرف واحد لجميع الموظفين</value>
+  </data>
+  <data name="VoucherOneForAllPayrollDetail" xml:space="preserve">
+    <value>سند صرف واحد لجميع الموظفين تحليلي</value>
+  </data>
+  <data name="VoucherOneForOnePayroll" xml:space="preserve">
+    <value>سند صرف لكل موظف</value>
+  </data>
+  <data name="Without_header_horizontal" xml:space="preserve">
+    <value>بدون الترويسة - افقي</value>
+  </data>
+  <data name="With_header_horizontal" xml:space="preserve">
+    <value>مع الترويسة - افقي</value>
+  </data>
+  <data name="YearlyDepreciationRate" xml:space="preserve">
+    <value>نسبة الاهلاك السنوي</value>
+  </data>
+  <data name="YearlyInstallment" xml:space="preserve">
+    <value>القسط السنوي</value>
+  </data>
+</root>

@@ -1,0 +1,176 @@
+﻿@using Logix.Application.DTOs.GB;
+@using Logix.Application.DTOs.Main;
+@using Logix.MVC.Areas.GB.Controllers
+@model BudgTransactionDto
+@inject ISessionHelper session
+@inject ILocalizationService localization
+@{
+    var errorHelper = ViewData["ERRORS"] as ErrorsHelper;
+    var ddlHelper = ViewData["DDL"] as DDLViewModel;
+    ViewData["Title"] = "اضافة الاعتمادات السنوية للبنود";
+ 
+
+}
+<form asp-action="AddYear" id="main-add-form" method="post" >
+
+<div class="widget-box operations-box">
+    <div class="widget-header">
+        <span class="widget-title">
+            @localization.GetCoreResource("InitialData")
+        </span>
+    </div>
+    <div class="widget-body">
+        <div class="widget-main">
+                <div class="multi-inputs second-form">
+                <div class="input-container">
+                    <input type="hidden" asp-for="AccAccountType" value="0" />
+                    <input type="hidden" asp-for="CustomerId" value="0" />
+
+                    <label asp-for="JENO">
+
+
+                    </label>
+
+                    <input asp-for="Code" id="Code" value="@ViewData["Code"]" readonly="readonly">
+                </div>
+
+                <div class="input-container">
+
+                    <div class="d-flex gap-1 w-100">
+                        <label asp-for="DateGregorian"> </label>
+                        <span asp-validation-for="DateGregorian" class="text-danger"></span>
+
+                    </div>
+
+                    <input asp-for="DateGregorian" id="DateGregorian" class="popupDatepicker">
+                </div>
+                <div class="input-container span2">
+                    <label asp-for="Description">
+
+                    </label>
+                    <textarea id="Description" asp-for="Description" cols="30" rows="2" placeholder="Note"></textarea>
+                </div>
+        </div>
+        <div class="text-danger" asp-validation-summary="All"></div>
+    </div>
+
+        </div>
+</div>
+<div class="widget-box operations-box">
+    <div class="widget-header">
+           <span class="widget-title">خصائص البحث</span>
+    </div>
+    <div class="widget-body">
+        <div class="widget-main">
+                <div id="edit-details-view">
+                    @await Html.PartialAsync("_AddYearDetails")
+            </div>
+
+                        <div class="d-flex gap-1 w-100">
+                            <label asp-for="AccGroupId">
+                            </label>
+                        </div>
+                        <select name="AccGroupId" ID="AccGroupId" asp-items="@ddlHelper.GetSelectList("ddGroupList")">
+                        </select>
+                    </div>
+                    <div class="input-container">
+
+                        <div class="d-flex gap-1 w-100">
+                            <label asp-for="AccAccountParentId"></label>
+                        </div>
+                        <select name="AccAccountParentId" ID="AccAccountParentId" asp-items="@ddlHelper.GetSelectList("ddParentList")">
+                        </select>
+                    </div>
+                    <div class="buttons-container">
+
+                        <div class="buttons">
+
+                            <a id="submitFrm" class="btn purple">
+                                @localization.GetCommonResource("search")
+                            </a>
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                            <div id="search-loading-indicator-2" class="spinner-border text-primary text-center" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <div id="edit-details-view">
+                    @await Html.PartialAsync("_AddYearDetails")
+                </div>
+        </div>
+    </div>
+</div>
+<button id="send-main-form-btn" form="main-add-form" class="btn purple" width="200">@localization.GetCommonResource("add")</button>
+</form>
+@section scripts {
+    <script>
+
+        $(document).ready(function () {
+            $('#send-main-form-btn').click(function () {
+                console.log("=== send-main-form-btn btn clicked");
+                var form = document.getElementById("main-add-form");
+                console.log("--- form: ", form);
+                form.submit();
+            });
+            $('#AccGroupId').on('change', function () {
+                // استدعاء الدالة GetCustomerLocations() وتمرير قيمة BranchId المحددة
+                var selectedAccGroupId = $(this).val();
+                GetGroupParentDdl(selectedAccGroupId);
+            });
+
+            function GetGroupParentDdl(AccGroupId) {
+                $.ajax({
+                    url: '/GB/InitialCredits/GetGroupParentDdl',
+                    type: 'GET',
+                    data: { AccGroupId: AccGroupId },
+                    success: function (response) {
+                        $('#AccAccountParentId').empty();
+                        $.each(response.parents, function (index, parent) {
+                            $('#AccAccountParentId').append($('<option></option>').val(parent.value).text(parent.text));
+                        });
+                    }
+                });
+            }
+
+            $('#search-loading-indicator-2').hide();
+
+   
+            $('#submitFrm').click(function (event) {
+                var formDiv = $('#main-add-form');
+                var formData = new FormData();
+                var inputs = formDiv.find('input, select, textarea');
+                inputs.each(function () {
+                    var input = $(this);
+                    var name = input.attr('name');
+                    var value = input.val();
+                    formData.append(name, value);
+                });
+                $('#search-loading-indicator-2').show();
+                $.ajax({
+                    url: '/GB/InitialCredits/GetSubitem',
+                    type: 'POST',
+                    dataType: 'html',
+                    data: formData,
+                    contentType: false,
+                    processData: false,
+                    success: function (data) {
+                        $('#edit-details-view').html(data); // تحديث الصفحة بالبيانات المستردة
+                        $('#search-loading-indicator-2').hide();
+                    },
+                    error: function () {
+                        alert('حدث خطأ أثناء استرداد البيانات.'); // التعامل مع الأخطاء
+                        $('#search-loading-indicator-2').hide();
+                    }
+                });
+            });
+        });
+    </script>
+    }
+
+
+
+
+
